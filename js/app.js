@@ -2314,7 +2314,11 @@ function wireUi() {
     }
     if (!plain) return;
     // A focused button takes Space and Enter itself; every other key is the player's.
-    if (tag === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+    // So does a fold's heading and a link: Enter on "Filter channels"
+    // folded it and opened the row under the cursor as well, which on the
+    // channel that played connected its stream again (seen on a television,
+    // where OK is Enter).
+    if ((tag === 'BUTTON' || tag === 'SUMMARY' || tag === 'A') && (e.key === ' ' || e.key === 'Enter')) return;
     if (guideOpen) {
       if (e.key === 'Escape') {
         if (programmeSearch.active) { programmeSearch.clear(); focusGrid(); } else closeGuide();

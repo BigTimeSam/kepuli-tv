@@ -7253,6 +7253,21 @@ async function filterfolds(page) {
   const [all, every] = channels.count.split(' / ');
   assert(channels.open && channels.label === 'Filter channels' && /^\d+ \/ \d+$/.test(channels.count) && all === every,
     `"Filter channels" at first: ${JSON.stringify(channels)}`);
+  // Enter on the fold's heading folds it and does nothing else: it used to
+  // open the row under the list's cursor as well, and on the channel that
+  // played that connected its stream again.
+  const said = `({ open: document.getElementById('channel-filters').open, now: document.getElementById('now-title').textContent, src: document.getElementById('video').currentSrc || document.getElementById('video').src })`;
+  const rowsThere = await evaluate(page, `(async () => { const { state } = await import('./js/state.js'); state.cursor = 0; document.querySelector('#channel-filters summary').focus(); return state.rows.length; })()`);
+  assert(rowsThere > 0, 'no row for the cursor to stand on');
+  const heading = await evaluate(page, said);
+  // With its text, as the fold answers to the key's character.
+  await page.call('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' });
+  await page.call('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+  await sleep(2000);
+  const folded = await evaluate(page, said);
+  assert(folded.open !== heading.open, `Enter on "Filter channels" left the fold ${folded.open ? 'open' : 'closed'}`);
+  assert(folded.now === heading.now && folded.src === heading.src, `Enter on "Filter channels" opened the row under the cursor: "${folded.now}"`);
+  await evaluate(page, `(() => { document.getElementById('channel-filters').open = ${heading.open}; document.activeElement.blur(); })()`);
   await evaluate(page, `[...document.querySelectorAll('#subcats .chip-main')][1].click()`);
   await sleep(500);
   const topic = await fold('channel-filters');
