@@ -928,6 +928,7 @@ async function activateTab(tab, { restore = false, keepPane = false } = {}) {
   if (state.sub != null && !groupHasTopic(type, state.group, state.sub)) state.sub = null;
 
   renderSidebar();
+  revealChosenGroup();
   // The rows on screen belong to the tab that was open, and refreshRows
   // waits for the network before it can replace them. Left there they sit
   // clickable under the new tab's heading, and a click in that moment
@@ -1193,6 +1194,23 @@ function markGroups() {
     state.groupCursor = chosen >= 0 ? chosen : 0;
   }
   paintGroupCursor();
+}
+
+/**
+ * The sidebar's chosen row in sight, as a tab is arrived at. The strip keeps
+ * the scroll of the tab that was open, so the channels came back from the
+ * films with "Finland" chosen somewhere below the edge and nothing on
+ * screen to say which country the list was of (seen on a television). A
+ * row that is in sight stays where it is; one that is not goes to the
+ * middle. The strip's own scroll is set, as scrollIntoView would move the
+ * page too where the sidebar is a phone's menu.
+ */
+function revealChosenGroup() {
+  const row = el.groups.querySelector('[aria-selected="true"]');
+  if (!row) return;
+  const box = el.groups.getBoundingClientRect();
+  const at = row.getBoundingClientRect();
+  if (at.top < box.top || at.bottom > box.bottom) el.groups.scrollTop += at.top - box.top - (box.height - at.height) / 2;
 }
 
 function paintGroupCursor() {

@@ -384,6 +384,8 @@
 //                                     it closes the drop-down that is open,
 //                                     leaves the player's pane for the list,
 //                                     and only then leaves the app
+//   node dev/playcheck.mjs chosengroup  the sidebar's chosen row is in sight
+//                                     when its tab is come back to
 //   node dev/playcheck.mjs appturn    in an app, a phone laid on its side
 //                                     with a channel on takes the picture
 //                                     full screen, and stood up leaves it
@@ -6796,6 +6798,38 @@ async function categories(page) {
 }
 
 /**
+ * The sidebar's chosen row is in sight when its tab is come back to. The
+ * strip is one box for every tab and kept the scroll of the tab that was
+ * open: with a country chosen far down the channels' list, a visit to the
+ * films brought the channels back with the strip at its top and the chosen
+ * country below the edge. The strip is made short here so that the mock's
+ * few groups scroll.
+ */
+async function chosengroup(page) {
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const chosen = `document.querySelector('#groups [aria-selected="true"]')`;
+  const seen = () => evaluate(page, `(() => { const box = document.getElementById('groups').getBoundingClientRect(); const row = ${chosen}; const at = row.getBoundingClientRect(); return { name: row.textContent.trim(), inSight: at.top >= box.top - 1 && at.bottom <= box.bottom + 1, scroll: Math.round(document.getElementById('groups').scrollTop) }; })()`);
+  try {
+    await evaluate(page, `document.querySelector('#tabs [data-tab="live"]').click()`);
+    await waitFor(page, `document.querySelectorAll('#groups .group').length > 3`, 'the countries');
+    await evaluate(page, `(() => { const g = document.getElementById('groups'); g.style.flex = 'none'; g.style.height = '90px'; })()`);
+    await evaluate(page, `[...document.querySelectorAll('#groups .group')].at(-1).click()`);
+    await waitFor(page, `[...document.querySelectorAll('#groups .group')].at(-1).getAttribute('aria-selected') === 'true'`, 'the last country chosen');
+    await evaluate(page, `document.querySelector('#tabs [data-tab="movie"]').click()`);
+    await waitFor(page, `document.getElementById('groups').getAttribute('aria-label') === 'Genres' || document.querySelector('#tabs [data-tab="movie"]').getAttribute('aria-selected') === 'true'`, 'the films');
+    await sleep(300);
+    await evaluate(page, `document.getElementById('groups').scrollTop = 0`);
+    await evaluate(page, `document.querySelector('#tabs [data-tab="live"]').click()`);
+    await waitFor(page, `document.querySelector('#tabs [data-tab="live"]').getAttribute('aria-selected') === 'true' && ${chosen} && ${chosen} === [...document.querySelectorAll('#groups .group')].at(-1)`, 'the channels with their country chosen');
+    const back = await seen();
+    assert(back.inSight, `back on the channels the chosen "${back.name}" is out of sight (the strip scrolled to ${back.scroll})`);
+    return { ok: true, detail: `"${back.name}" chosen at the foot of the countries, the films visited with the strip at its top: back on the channels it is in sight (the strip at ${back.scroll})` };
+  } finally {
+    await evaluate(page, `(() => { const g = document.getElementById('groups'); g.style.flex = ''; g.style.height = ''; })()`).catch(() => {});
+  }
+}
+
+/**
  * A click in the guide's grid answers as one in its search results: a
  * programme that has ended or is still to come is only chosen, and the
  * preview offers its catch-up or a reminder; one on now plays the channel
@@ -10767,7 +10801,7 @@ async function appplayer(page, { target }) {
 
 const SCENARIOS = { buffering, livebuffering, filmbuffering, emptyfile, tsasmp4, refusedfile, badgateway, livebadgateway, channelrefused, noanswer, longfilm, catalogUi, setupClarity, welcome, fullscreenControl, blockedplay, clickpause, pickers, touchcaret, touchsizes, screenbutton, topmenu, scrollbars, channelorder, lengthfilter, nowlogo, channels, home, resumemkv, restore, programmes, catchup, seek, death, cancel, timeout, search, paste, keys, switching, resume, connections, livezap, livequiet, reconnect, accounts, listerror, a11y, subtitles, audio, wasmaudio, settings,
   lastchannel, nextepisode, continuewatching, reminders, update, seeklag, cuesretry, quota, catchupfreeze, catchupfull, twotabs, switchstop, resettabs,
-  refresh, restorenav, guidekeep, removeaccount, m3u, sync, holes, picks, flakyserver, accountform, stalker, record, guidefavs, guidenames, categories, homecountry, noleak, perf, pseudo, startup, soak, phone, headline, accountnow, onerow, nowbarfit, subsize, arrowmiddle, idlelight, iossubs, starquiet, phonestar, pickertouch, pickerkeyboard, phonescroll, menutap, wakelock, livecut, episodenames, gotochannel, filmdetails, favorder, countryfilter, tilekeys, routes, programmekeys, searchlimit, filterfolds, focusrings, xtreamoffer, guideclick, filmaddress, filmfacts, playlistfile, perflive, perfplaylist, remoteimages, phoneguide, handoff, closedplan, secondpicture, liverewind, upcoming,
+  refresh, restorenav, guidekeep, removeaccount, m3u, sync, holes, picks, flakyserver, accountform, stalker, record, guidefavs, guidenames, categories, chosengroup, homecountry, noleak, perf, pseudo, startup, soak, phone, headline, accountnow, onerow, nowbarfit, subsize, arrowmiddle, idlelight, iossubs, starquiet, phonestar, pickertouch, pickerkeyboard, phonescroll, menutap, wakelock, livecut, episodenames, gotochannel, filmdetails, favorder, countryfilter, tilekeys, routes, programmekeys, searchlimit, filterfolds, focusrings, xtreamoffer, guideclick, filmaddress, filmfacts, playlistfile, perflive, perfplaylist, remoteimages, phoneguide, handoff, closedplan, secondpicture, liverewind, upcoming,
   polish, iosapp,
   remote, remotescrub, appback, appturn, appcast, appplayer, androidplayer };
 
