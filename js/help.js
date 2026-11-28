@@ -102,5 +102,11 @@ export function openHelp() {
     fold.hidden = !keyboard;
     if (!dialog.open) fold.open = keyboard;
   }
+  // Under a remote the help is read and then closed, and its cross is the
+  // one thing in it to press: the focus begins there, so that OK closes it
+  // and Down goes on into the text. After the dialog's own word on its
+  // first focus (js/modal.js), which takes it off the cross where no caret
+  // is welcome.
+  if (remote && !dialog.open) dialog.addEventListener('toggle', () => { if (dialog.open) $('help-close').focus(); }, { once: true });
   if (!dialog.open) dialog.showModal();
 }

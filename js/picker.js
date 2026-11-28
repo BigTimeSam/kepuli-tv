@@ -21,6 +21,7 @@
 // placed inside the dialog all the same, since a modal dialog makes the
 // rest of the page inert.
 
+import { remote } from './platform.js';
 import { searchKey, searchTerms, matchesTerms } from './name.js';
 import { t } from './i18n.js';
 import { caretWelcome } from './caret.js';
@@ -320,13 +321,28 @@ function onListKey(e) {
   const { items, active, input } = open;
   const page = Math.max(1, Math.floor(open.list.clientHeight / 32));
   switch (e.key) {
-    case 'ArrowDown': e.preventDefault(); step(1); return;
-    case 'ArrowUp': e.preventDefault(); step(-1); return;
+    // Under a remote the list has the focus, not the filter (a focused
+    // field raises the television's keyboard over the choices), and nothing
+    // led to the field at all. Up from the first choice goes to it, with the
+    // keyboard down until OK asks for it (js/remote.js); Down gives the
+    // focus back to the choices.
+    case 'ArrowDown':
+      e.preventDefault();
+      if (remote && input && e.target === input) { open.list.focus(); return; }
+      step(1);
+      return;
+    case 'ArrowUp':
+      e.preventDefault();
+      if (remote && input && e.target !== input && active <= items.findIndex((item) => !item.li.hidden)) { input.focus(); return; }
+      step(-1);
+      return;
     case 'PageDown': e.preventDefault(); step(page); return;
     case 'PageUp': e.preventDefault(); step(-page); return;
     case 'Home': if (!input) { e.preventDefault(); step(-items.length); } return;
     case 'End': if (!input) { e.preventDefault(); step(items.length); } return;
     case 'Enter': {
+      // OK on the filter with the keyboard down is the keyboard's (js/remote.js).
+      if (remote && e.target === input && input.inputMode === 'none') return;
       e.preventDefault();
       const item = items[active];
       if (item && !item.li.hidden && !item.option.disabled) choose(item.option);

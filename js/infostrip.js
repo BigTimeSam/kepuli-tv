@@ -7,7 +7,6 @@
 // builds, from js/state.js.
 
 import { audioDetails, badge, subtitleSummary, verdict } from './probe.js';
-import * as store from './config.js';
 import { clock, progressOf } from './format.js';
 import { relatedTitles, titleWithoutYear, versionLabels } from './titlemeta.js';
 import { externalLinks, playbackFacts, titleCredits, titleFacts } from './titleinfo.js';
@@ -18,19 +17,15 @@ import { t } from './i18n.js';
 import { groupOfType, state, vlist } from './state.js';
 import { renderMediaSession } from './playercontrols.js';
 import { el } from './dom.js';
+import { remote } from './platform.js';
 import { splitDetails } from './secondui.js';
 import { addressChanges, freshItem, listName, probeFor, shownName, updateStoredItem } from './coversui.js';
 import { openItem } from './seriesui.js';
 import { bindTile } from './tilekeys.js';
 import { sideScroll } from './sidescroll.js';
 
-// The technical details' fold, open or shut as the viewer left it, over
-// the strip's repaints and over reloads (the ui state).
-let techOpen = false;
 /** The title whose details the strip last drew, as its kind and id. */
 let stripTitle = '';
-store.loadUiState().then((ui) => { techOpen = Boolean(ui.techOpen); });
-const keepTechOpen = (open) => { techOpen = open; store.saveUiState({ techOpen: open }); };
 
 /**
  * How the file plays here, in words, with the header read's reason as the
@@ -166,17 +161,15 @@ function renderFirstDetails() {
     bitrate: info?.bitrate || 0,
     size: Number(header?.size) || 0,
     playback: playbackWay(item, header),
-    open: techOpen,
-    onToggle: keepTechOpen,
+    tech: state.settings.techDetails,
     loading: {
       video: !video && ((!header && state.playbackInfoLoading) || Boolean(item.detailsLoading)),
       audio: !audio && !header && state.playbackInfoLoading,
       subtitles: !subtitles && state.playbackInfoLoading,
     },
   });
-  // The audio and the subtitles stay up here, with what the title is; the
-  // fold of technical details goes under everything said of the title,
-  // where it does not part the facts from the plot.
+  // The technical details, where Settings ask for them, go on after the
+  // credits as more lines of the same list, a little apart.
   const tech = facts.querySelector('.tech-facts');
   tech?.remove();
   // The subtitles are the last line of what is said of the title, under
@@ -199,14 +192,41 @@ function renderFirstDetails() {
   }
   const credits = titleCredits(info, { title: item.n });
   if (subtitled) credits.append(subtitled);
+  if (tech) {
+    if (credits.childElementCount) tech.firstElementChild.classList.add('tech-first');
+    credits.append(...tech.children);
+  }
   add(credits);
   // The title elsewhere (IMDb, TMDb, its trailer), in sight as a series'
   // page has them: for a film they were only in the player's menu.
   add(externalLinks(item, info));
-  if (tech) body.appendChild(tech);
   if (item.k === 1 || item.k === 2) add(relatedPart(item));
   box.appendChild(body);
+  // Under a remote the words about the title are a stop of their own. The
+  // arrows go from control to control, and above the titles alike there
+  // was none: once the strip had scrolled down to them, nothing led back
+  // up to the plot. The stop brings the strip to its top as it is reached.
+  const stop = remote ? body.querySelector('.plot') || body.firstElementChild : null;
+  if (stop) {
+    stop.classList.add('info-stop');
+    stop.tabIndex = 0;
+    stop.addEventListener('focus', () => { el.infostrip.scrollTop = 0; });
+  }
+  // The strip is drawn again at every fact that arrives: the stop keeps
+  // the focus over that.
+  const onStop = Boolean(stop) && document.activeElement?.classList.contains('info-stop');
+  // So do the strips of titles alike: each keeps how far along it stood,
+  // and the cover that had the focus has it again. Drawn anew they began
+  // at their start with the focus on nothing, or on a cover out of sight.
+  const strips = (root) => [...root.querySelectorAll('.related-row')];
+  const along = strips(el.infostrip).map((row) => row.scrollLeft);
+  const held = document.activeElement instanceof HTMLElement ? document.activeElement.closest('#infostrip .related-tile') : null;
+  const heldAt = held ? [strips(el.infostrip).indexOf(held.parentElement), [...held.parentElement.children].indexOf(held)] : null;
   el.infostrip.replaceChildren(box);
+  strips(box).forEach((row, i) => { if (along[i]) row.scrollLeft = along[i]; });
+  if (onStop) stop.focus({ preventScroll: true });
+  const again = heldAt && strips(box)[heldAt[0]]?.children[heldAt[1]];
+  if (again instanceof HTMLElement) { again.focus({ preventScroll: true }); again.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
   // Another title's details begin at their top: chosen from the titles
   // alike at the foot of the last one's, the new film's were shown from
   // wherever the old ones had been scrolled to.

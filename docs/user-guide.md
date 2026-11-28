@@ -695,7 +695,7 @@ and **Back** alone:
 | arrows | move the focus to the nearest control that way; in the list, the sidebar and the programme guide they move its cursor, and leave it from its edge |
 | **OK** | press what has the focus; on a row, play it; on the row already playing, fill the screen; on a text field, bring up the television's keyboard; on a country, a genre or a topic, show it and move to the first of its rows (a topic's fold closes) |
 | **OK** held down | the row's menu, which begins with **Add to favourites**; on a country, a topic or a card of the start page, its star (the stars are not stops of their own) |
-| **Back** | close what is open (the keyboard, a menu, a dialog, the full screen, the guide, a series' page), then return to the list; from the list a first press says so and a second within three seconds leaves the app |
+| **Back** | close what is open (the keyboard, a menu, a dialog, the full screen, the guide, a series' page), then return to the list, and from the list to the start page (what plays stops); from the start page a first press says so and a second within three seconds leaves the app |
 | in full screen | up and down change the channel, left and right move ten seconds in a film or an episode, **OK** pauses |
 | play/pause, rewind, fast forward, channel up and down | the same, where the remote has them |
 
@@ -871,13 +871,13 @@ trailer, where the provider names one, are in the player's ☰ menu. The directo
 the person; the original title shows when the provider gives one that differs,
 and the sound names its language when the file or the provider does
 (**AAC (5.1, Finnish)**). The subtitles are in sight, and so is a sound track
-the player cannot play; **Description** heads what the title is about; and
-**Technical details**, under the credits, folds away how the file plays here
-(**Directly, without conversion**, **Audio decoded by the player**, **Without
-sound**, **Cannot be played here**), its format, the picture's size
+the player cannot play; **Description** heads what the title is about. With
+**Show technical details of movies and episodes** on in **Settings › Viewing**
+(it is off at first), the credits go on, a little apart, with how the file
+plays here (**Directly, without conversion**, **Audio decoded by the player**,
+**Without sound**, **Cannot be played here**), its format, the picture's size
 (**1920×800, 1080p**, measured from the picture once it plays), the sound, the
-bit rate and the file's size where the header read gave it, and stays open or
-shut as you left it.
+bit rate and the file's size where the header read gave it.
 TMDb is in the ☰ menu beside IMDb when the provider names the film's TMDb
 id. Under them, **Other versions** lists the other
 copies of the same film, each named by what tells it apart (where it is

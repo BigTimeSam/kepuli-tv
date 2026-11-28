@@ -22,7 +22,9 @@ import { playRelative, playerLayout, state } from './state.js';
 import { toggleSubtitleLook } from './tracksui.js';
 
 /** The items on offer: Cast is not among them without the API behind it. */
-export const moreItems = () => [...el.morePop.querySelectorAll('.popitem')].filter((item) => !item.hidden);
+// Those in sight: with nothing playing the stylesheet leaves out what acts
+// on a stream (css/last.css), and the first of them could not take the focus.
+export const moreItems = () => [...el.morePop.querySelectorAll('.popitem')].filter((item) => !item.hidden && item.getClientRects().length > 0);
 
 /**
  * The player's menu, opened from the hamburger at the end of the row.

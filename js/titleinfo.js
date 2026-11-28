@@ -4,6 +4,7 @@ import { t, localeTag } from './i18n.js';
 import { duration, fileSize, nf } from './format.js';
 import { personUrl, titleLinks } from './titlelinks.js';
 import { searchKey } from './name.js';
+import { remote } from './platform.js';
 import { languageName, languageSummary, orderedLanguageNames, shortLanguage } from './lang.js';
 import { ratingText } from './rating.js';
 
@@ -56,6 +57,11 @@ function people(names, limit) {
   const frag = document.createDocumentFragment();
   names.slice(0, limit).forEach((name, i) => {
     if (i) frag.append(', ');
+    // A television has nowhere to follow a link to, and its links are
+    // hidden (css/last.css): the names went with them and left the commas,
+    // "Cast: , , , ," under a director's empty line. There a name is its
+    // text alone.
+    if (remote) { frag.append(name); return; }
     const a = document.createElement('a');
     a.href = personUrl(name);
     a.target = '_blank';
@@ -149,18 +155,19 @@ const channelLayout = (n) => LAYOUT[n] || t('audio.channels', { count: n, n });
 /**
  * The file's facts. The subtitles are in sight, as they decide whether
  * one can follow the film, and so is an audio track the player cannot
- * play, with its warning; the way it plays, the format, the picture, the
- * audio, the bit rate and the size are under "Technical details", folded
- * unless the viewer opened it (`open`, kept by the caller through
- * `onToggle`). The audio stood in sight always, alone above the fold,
- * until the owner asked why one technical fact was apart from the rest.
+ * play, with its warning. The way it plays, the format, the picture, the
+ * audio, the bit rate and the size are the technical details: few viewers
+ * want them, so they are given only where Settings ask for them (`tech`),
+ * as a second list (.tech-facts) for the caller to place. They were a fold
+ * in every film's details, the one thing there a television's remote
+ * stopped on.
  */
-export function playbackFacts({ ext, video, audio, subtitles, bitrate = 0, size = 0, playback = null, loading = {}, open = false, onToggle = null }) {
+export function playbackFacts({ ext, video, audio, subtitles, bitrate = 0, size = 0, playback = null, loading = {}, tech: wanted = false }) {
   const out = document.createDocumentFragment();
   const list = document.createElement('dl');
   list.className = 'playback-facts';
   const tech = document.createElement('dl');
-  tech.className = 'playback-facts';
+  tech.className = 'tech-facts';
   list.setAttribute('aria-busy', String(Object.values(loading).some(Boolean)));
   const add = (key, value, { unsupported = false, title = '', into = list } = {}) => {
     const pending = !value && loading[key];
@@ -213,18 +220,7 @@ export function playbackFacts({ ext, video, audio, subtitles, bitrate = 0, size 
   if (bitrate > 0) add('bitrate', t('info.bitrate.value', { n: nf.format(Math.round(bitrate)) }), { into: tech });
   if (size > 0) add('size', fileSize(size), { into: tech });
   out.append(list);
-  if (tech.childElementCount) {
-    const fold = document.createElement('details');
-    fold.className = 'tech-facts';
-    fold.open = open;
-    const summary = document.createElement('summary');
-    summary.className = 'tech-toggle';
-    summary.append(Object.assign(document.createElement('span'), { textContent: t('info.tech') }));
-    summary.insertAdjacentHTML('beforeend', '<svg class="section-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>');
-    fold.append(summary, tech);
-    if (onToggle) fold.addEventListener('toggle', () => onToggle(fold.open));
-    out.append(fold);
-  }
+  if (wanted && tech.childElementCount) out.append(tech);
   return out;
 }
 

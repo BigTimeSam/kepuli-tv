@@ -19,13 +19,17 @@ import { svg } from './svg.js';
  * outside the item. Called for the item that takes the focus, and for one
  * chosen with no focus on it: a tap focuses no button on an iPhone, and a
  * tab chosen at the strip's end stayed under the arrow.
+ * An arrow that is not drawn at all is not in the way: a television has
+ * none (css/last.css), and with their boxes read as nothing every item
+ * seemed to lie under the right one, so the row was pushed to its end at
+ * each step and stayed there.
  * @param {HTMLElement} list
  * @param {HTMLElement} item
  */
 export function reveal(list, item) {
   item.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   requestAnimationFrame(() => {
-    const arrow = (/** @type {string} */ dir) => { const a = list.parentElement?.querySelector(`:scope > .side-scroll-arrow.${dir}`); return a instanceof HTMLElement && !a.hidden ? a : null; };
+    const arrow = (/** @type {string} */ dir) => { const a = list.parentElement?.querySelector(`:scope > .side-scroll-arrow.${dir}`); return a instanceof HTMLElement && !a.hidden && a.getClientRects().length ? a : null; };
     const r = item.getBoundingClientRect(), prev = arrow('prev'), next = arrow('next');
     const room = 6;
     if (next) {

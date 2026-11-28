@@ -219,6 +219,11 @@ const SETTINGS_DEFAULTS = {
   // engine carrying the stream. Diagnostics rather than viewing, so it is
   // asked for rather than given: see the stat badge in js/app.js.
   statsEnabled: false,
+  // A film's technical details (how it plays, format, picture, audio, bit
+  // rate, size) among what is said of it under the picture. Off: the owner
+  // found them in too large a part for what an average viewer wants, and
+  // asked for them to be a choice.
+  techDetails: false,
   // Recording, off until it is turned on in Settings, where turning it on
   // first says what may be recorded: a copy to keep is lawful only of what
   // the viewer has the right to, see the rec-consent dialog in js/app.js.

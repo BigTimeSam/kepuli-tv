@@ -144,6 +144,8 @@ input[type="search"], input[type="text"], input[type="url"], input:not([type]) {
   .chip-star { min-width: 2.5rem; margin-inline: -4px -13px; padding: 0 0 2px 4px; text-align: start; font-size: 0.9375rem; }
   .ios .chip-star { padding-bottom: 0; }
   .search-clear { width: 2.5rem; height: 2.5rem; right: 0; }
+  /* The cross of every other field (js/clearfield.js), a finger's size too. */
+  .field-clear { width: 2.5rem; height: 2.5rem; }
   .field-reveal button { width: 2.5rem; right: 0; }
   .field-reveal input { padding-right: 2.5rem; }
   /* The foot's two marks of the view are 36 px wide, with the gap between
@@ -293,17 +295,95 @@ html.ios :is(input, textarea, .detail-plot, .plot, .epgdesc, .epgv-desc) { -webk
    menu opened from a row, which read as the list flashing. The row keeps
    its ring while its menu is open. */
 .tv .list-frame:has(> .list:focus-visible)::after { content: none; }
-/* The same ring while the search field has the focus: a word typed there
-   keeps the keyboard up and the arrows walk the results from the field, so
-   the row they stood on had the keyboard viewer's thin bar alone. */
-.tv #list:focus-visible .row.selected:not(.card), .tv:has(.row-menu) #list .row.selected:not(.card), .tv:has(#search:focus) #list .row.selected:not(.card), .tv .groups-list:focus-visible .group.cursor { outline: 3px solid var(--accent-ink); outline-offset: -3px; }
+/* The sidebar likewise: the ring round the whole strip of countries stood
+   round the ringed row as a second frame. The row's ring is the mark, and
+   the keyboard viewer's turquoise edge inside it goes too. */
+.tv .groups-list:focus-visible { outline: none; }
+.tv .groups-list:focus-visible .group.cursor { box-shadow: none; }
+.tv #list:focus-visible .row.selected:not(.card), .tv:has(.row-menu) #list .row.selected:not(.card), .tv .groups-list:focus-visible .group.cursor { outline: 3px solid var(--accent-ink); outline-offset: -3px; }
 /* The ring is that row's whole mark: the bar a keyboard's viewer has at
    the row's left edge stayed inside it, a strip of turquoise in a purple
    ring that read as a fault on a television. The bar of the channel that
    plays goes as well: it is the row's full height and stood a pixel out
    of the ring above and below. That row still says it plays by its
    ground and its bold name. */
-.tv #list:focus-visible .row.selected:not(.card), .tv:has(.row-menu) #list .row.selected:not(.card), .tv:has(#search:focus) #list .row.selected:not(.card) { box-shadow: none; }
+.tv #list:focus-visible .row.selected:not(.card), .tv:has(.row-menu) #list .row.selected:not(.card) { box-shadow: none; }
+/* A cover under the remote wears the ring every other stop wears there,
+   three pixels of the same colour, clear of the cover. The film that plays
+   had a ring of its own purple, two pixels wide, and from a sofa the two
+   could not be told apart: it has the remote's ring in thin, one pixel in
+   the same place and colour, which the remote's grows out of when it
+   comes to that cover. The wide ring is drawn only while the covers have
+   the focus, so that the one left behind does not pass for it. */
+.tv #list .row.card.selected .card-poster { box-shadow: none; }
+.tv #list .row.card.playing .card-poster { box-shadow: 0 0 0 2px var(--panel), 0 0 0 3px var(--accent-ink); }
+.tv #list:focus-visible .row.card.selected .card-poster, .tv:has(.row-menu) #list .row.card.selected .card-poster { box-shadow: 0 0 0 2px var(--panel), 0 0 0 5px var(--accent-ink); }
+/* The player's menu with nothing playing: reloading the stream, the small
+   window, the stream's address and another player all act on what plays,
+   and are left out; the recordings are the one thing there that does not.
+   With them out too (recording off and nothing recorded) the menu would be
+   empty, and its button goes: it stood on the start page offering to
+   reload a stream that was not there. */
+main:not(.has-playback) :is(#btn-reload, #btn-pip, #btn-second, #btn-copy, #btn-ext, #more-imdb, #more-tmdb, #more-trailer) { display: none; }
+main:not(.has-playback):not(:has(#btn-recordings-menu:not([hidden]))) #btn-more { display: none; }
+/* Where a pane stands in what it scrolls (js/remote.js): a thin track at
+   its right edge and the part in sight on it, in the ring's colour. */
+/* The television's own bar, drawn over the content while it moves, is
+   left out: it showed beside this one for a moment after every change,
+   paler and of another length. */
+.tv, .tv * { scrollbar-width: none; }
+.pane-bar { position: fixed; z-index: 30; width: 4px; border-radius: 2px; background: color-mix(in srgb, var(--text) 14%, transparent); pointer-events: none; }
+.pane-bar > i { position: absolute; left: 0; width: 100%; border-radius: 2px; background: var(--accent-ink); }
+.pane-bar[hidden] { display: none; }
+/* The list's rows end short of that bar, as the sidebar's do: a row ran to
+   the list's very edge, and its ring was drawn across the bar. */
+.tv .list:not(.covers) .vlist-window { padding-inline-end: 10px; }
+.pane-bar.across { width: auto; height: 4px; }
+.pane-bar.across > i { top: 0; width: auto; height: 100%; }
+/* The arrows at the ends of a strip that goes on sideways are a pointer's:
+   a remote walks the strip's covers, and the bar along its foot says how
+   far it goes. */
+.tv .side-scroll-arrow { display: none; }
+/* Any strip that goes on sideways has room under its items for its bar
+   (js/remote.js marks it): the bar lay over a series' season buttons. */
+.tv .pane-across { padding-bottom: 12px; }
+/* Room in such a strip for the remote's ring, five pixels out of a cover,
+   which the strip cut at its top and foot, and under that for the bar,
+   which the ring was drawn across. */
+.tv :is(.idle-cards, .related-row) { padding: 6px 6px 16px; margin: -6px -6px -6px; scroll-padding-inline: 6px; }
+/* A chosen radio's dot on a television, whose page is drawn at one and a
+   half device pixels to one: the dot's ten-pixel tile is fifteen of the
+   screen's, an odd number inside a ring that leaves twenty, so it stood
+   half a pixel off the middle and was drawn to one side. A tile of
+   sixteen screen pixels has a whole pixel on each side and a centre of
+   its own. */
+.tv input[type="radio"]:checked { background-size: calc(16px / 1.5) calc(16px / 1.5); }
+/* A "?" beside a setting: at a finger's size its box reaches eleven pixels
+   out of what is drawn and over the button beside it, and a box that
+   overlaps the one in focus is not "to the right of" it for the arrows:
+   the "?" after "Filter countries" could not be reached. A remote needs no
+   finger's room, so it has the small size and overlaps nothing. */
+.tv .hint-btn { width: 1.5rem; height: 1.5rem; margin: -3px; border-width: 3px; }
+/* The "?" of Accounts opens one line, "Your provider's address and
+   credentials", whose worth is its link to where those are found; a
+   television hides links, so there the "?" explained nothing. */
+.tv #accounts-help { display: none; }
+/* The choice the remote stands on in a drop-down's list: the ring of every
+   other stop. It had the pointer's faint ground alone, which from a sofa
+   said nothing. */
+.tv .picker-option.active { outline: 3px solid var(--accent-ink); outline-offset: -3px; }
+/* The handle of a pair that the remote moves (OK takes the other one): the
+   same three pixels round it, and round it alone. The field itself is a
+   finger's height here and its own ring was a box over the label above. */
+.tv .range-pair input[type="range"]:focus-visible { outline: none; }
+.tv .range-pair input:focus-visible::-moz-range-thumb { outline-width: 3px; }
+.tv .range-pair input:focus-visible::-webkit-slider-thumb { outline-width: 3px; }
+/* A small cover among the titles alike: the same three pixels. */
+.tv .related-tile:focus-visible .related-cover { outline-width: 3px; }
+/* The words about a title as the remote's stop (js/infostrip.js), and a
+   text that scrolls made one (js/remote.js): the ring stands clear of the
+   text. */
+.tv :is(.info-stop, .read-stop):focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 4px; border-radius: 6px; }
 /* A topic is one stop for the remote, its star with it (OK held down):
    the ring goes round the whole of it, not round its name alone. */
 .tv .chip:has(> .chip-main:focus-visible) { outline: 3px solid var(--accent-ink); outline-offset: 2px; }

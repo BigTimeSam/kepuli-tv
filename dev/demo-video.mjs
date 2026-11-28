@@ -739,13 +739,11 @@ async function walk() {
   await waitFor(PLAYING, 'the movie');
 
   await scene('details', 'left');
-  await click(`document.querySelector('.tech-toggle')`, { pause: 2200 });
+  await sleep(2200);
   await evaluate(`document.querySelector('.related')?.scrollIntoView({ behavior: 'smooth', block: 'end' })`);
   await sleep(1400);
   await move(WIDTH * 0.8, HEIGHT * 0.86, 800);
   await sleep(2600);
-  // Folded again, so the later scenes show the page as it first opens.
-  await click(`document.querySelector('.tech-toggle')`, { pause: 300 });
 
   // A series.
   await scene('series', 'right');

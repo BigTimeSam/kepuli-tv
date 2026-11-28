@@ -384,6 +384,8 @@
 //                                     it closes the drop-down that is open,
 //                                     leaves the player's pane for the list,
 //                                     and only then leaves the app
+//   node dev/playcheck.mjs clearfields  every text field with words in it has
+//                                     a cross at its end that empties it
 //   node dev/playcheck.mjs chosengroup  the sidebar's chosen row is in sight
 //                                     when its tab is come back to
 //   node dev/playcheck.mjs appturn    in an app, a phone laid on its side
@@ -1074,7 +1076,8 @@ async function cancel(page) {
   // Cancel, and the player underneath being live throughout.
   for (const control of ['Escape', 'lp-cancel']) {
     before = await loadAll(page);
-    const live = await evaluate(page, `(() => { const b = document.getElementById('btn-more');
+    // (the player's menu when something plays; with nothing on it is not there, and the picture's own place stands for the player)
+    const live = await evaluate(page, `(() => { const more = document.getElementById('btn-more'); const b = more.getClientRects().length > 0 ? more : document.getElementById('videowrap');
       return !b.disabled && b.getClientRects().length > 0 && b.contains(document.elementFromPoint(
         Math.round(b.getBoundingClientRect().left + b.getBoundingClientRect().width / 2),
         Math.round(b.getBoundingClientRect().top + b.getBoundingClientRect().height / 2))); })()`);
@@ -2524,6 +2527,9 @@ async function phonescroll(page) {
 async function menutap(page) {
   const assert = (ok, detail) => { if (!ok) throw new Error(detail); };
   const seen = [];
+  // The player's menu is there with nothing playing only when it has the
+  // recordings to show: shown here, as nothing plays.
+  const recordings = await evaluate(page, `(() => { const item = document.getElementById('btn-recordings-menu'); const was = item.hidden; item.hidden = false; return was; })()`);
   for (const [button, pop, width] of [['btn-more', 'more-pop', 1280], ['btn-topmenu', 'topmenu-pop', 905]]) {
     await page.call('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: false });
     await sleep(400);
@@ -2550,6 +2556,7 @@ async function menutap(page) {
     seen.push(`${button} closed by a tap and by Tab`);
   }
   await page.call('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false }).catch(() => {});
+  await evaluate(page, `(document.getElementById('btn-recordings-menu').hidden = ${recordings}, true)`);
   return { ok: true, detail: seen.join('; ') };
 }
 
@@ -3714,7 +3721,7 @@ async function touchsizes(page, { target }) {
     assert(ring === null || ring.plain === ring.marked, `${where}: the cursor's ring round a cover under a finger: ${JSON.stringify(ring)}`);
     await run(`document.querySelector('#list .row, #list .card').click()`);
     await waitFor(page, PLAYING, 'the film');
-    await waitFor(page, `document.querySelector('.tech-toggle') && document.querySelector('.title-credits a.person')`, 'the film\'s facts and credits', 15000);
+    await waitFor(page, `document.querySelector('.title-credits a.person')`, 'the film\'s credits', 15000);
     // The three columns' bars, where all three stand side by side: the
     // feet end on one line at one height, and the heads (the categories'
     // search, the films' fold, the film's name) are one height too. On an
@@ -3972,6 +3979,15 @@ async function home(page) {
     label: document.getElementById('btn-home').getAttribute('aria-label'), idle: !document.getElementById('idle-home').hidden,
     watched: [...document.querySelectorAll('.idle-channel-wrap:not([hidden]) .idle-name')].map((n) => n.textContent) })`);
   assert(at.group && !at.query && at.top === 0 && !at.playing && !at.title && at.idle && at.watched[0] === playing && at.label === 'Kepuli-TV, to the start page', `the start: ${JSON.stringify(at)}`);
+  // The player's menu has nothing to offer with nothing playing (recording
+  // is off here): its button is gone, where it used to offer to reload a
+  // stream that was not there. With recordings to show it is there, and
+  // they are the one thing in it.
+  const menu = await evaluate(page, `(() => { const seen = (id) => document.getElementById(id).getClientRects().length > 0; const rec = document.getElementById('btn-recordings-menu'); const was = rec.hidden;
+    rec.hidden = true; const without = seen('btn-more'); rec.hidden = false; const withRec = seen('btn-more');
+    document.getElementById('more-pop').hidden = false; const items = [...document.querySelectorAll('#more-pop .popitem')].filter((i) => i.getClientRects().length).map((i) => i.id); document.getElementById('more-pop').hidden = true;
+    rec.hidden = was; return { without, withRec, items }; })()`);
+  assert(!menu.without && menu.withRec && menu.items.join() === 'btn-recordings-menu', `the player's menu on the start page: ${JSON.stringify(menu)}`);
   // Asked for where the list and the start page stand side by side, the
   // start page is in sight and the request is not kept: the viewer went
   // on to another country, and a window made narrow after that (a phone
@@ -4576,12 +4592,18 @@ async function settings(page, { requests, target }) {
   await page.call('Page.navigate', { url: bare(target.url) });
   await waitFor(page, CONNECTED, 'M3U connection');
   await open();
-  assert(await evaluate(page, `document.activeElement.id === 'f-paste'`), 'M3U focused a hidden field');
+  // An Xtream account made from a playlist address opens on its own form,
+  // the server's, with its details in it: it opened on the playlist's,
+  // which is empty for it.
+  const ownForm = await evaluate(page, `({ kind: document.querySelector('input[name="source"]:checked').value, host: document.getElementById('f-host').value, focusSeen: document.activeElement.getClientRects().length > 0, focus: document.activeElement.id })`);
+  assert(ownForm.kind === 'xtream' && ownForm.host && ownForm.focusSeen, `an Xtream account made from a playlist address opened on ${JSON.stringify(ownForm)}`);
+  const playlistForm = () => evaluate(page, `(() => { const m3u = document.querySelector('input[name="source"][value="m3u"]'); m3u.click(); return m3u.checked; })()`);
   await tab('general');
   await change('f-resume', true, true);
   await press('f-save');
   await waitFor(page, `!document.getElementById('setup').open`, 'M3U preferences saved without URL');
   await open();
+  await playlistForm();
   await change('f-paste', 'invalid');
   await tab('subs');
   await press('f-save');
@@ -4592,6 +4614,7 @@ async function settings(page, { requests, target }) {
   // must commit neither credentials nor preferences.
   await open();
   const beforeConnection = await saved();
+  await playlistForm();
   await change('f-paste', `http://127.0.0.1:${MOCK_PORT}/get.php?username=demo&password=changed`);
   await tab('general');
   await change('f-epg', true, true);
@@ -5090,7 +5113,8 @@ async function programmes(page, { requests }) {
   // is asked at once. One letter asks nothing, an emptied field puts the
   // guide back.
   const type = (text) => evaluate(page, `(() => { const f = document.getElementById('programme-query'); f.value = ${JSON.stringify(text)}; f.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
-  const form = await evaluate(page, `({ controls: [...document.querySelectorAll('#programme-form select, #programme-form button')].map((n) => n.id).join(),
+  // (the field's own cross, js/clearfield.js, is the field's, not a control of the search)
+  const form = await evaluate(page, `({ controls: [...document.querySelectorAll('#programme-form select, #programme-form button:not(.field-clear)')].map((n) => n.id).join(),
     foot: [...document.querySelectorAll('#programme-panel .programme-foot select')].map((n) => n.id), period: document.getElementById('programme-period').options[0].value })`);
   await evaluate(page, `(document.getElementById('programme-period').value = 'upcoming', true)`);
   // (beside the field only the guide's favourites switch, which is not the search's)
@@ -6798,6 +6822,52 @@ async function categories(page) {
 }
 
 /**
+ * Every text field with words in it has a cross at its right end that
+ * empties it, as the top bar's search has: the sidebar's filter here, a
+ * drop-down's filter, and a field of Settings, which the app fills itself.
+ */
+async function clearfields(page) {
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const crossOf = (field) => `(() => { const f = ${field}; const c = f?.nextElementSibling; if (!f || !c?.classList.contains('field-clear')) return null; const a = f.getBoundingClientRect(), b = c.getBoundingClientRect();
+    return { shown: !c.hidden && b.width > 0, inside: b.left >= a.left && b.right <= a.right + 1 && b.top >= a.top - 1 && b.bottom <= a.bottom + 1, atEnd: a.right - b.right < 8, room: parseFloat(getComputedStyle(f).paddingRight), name: c.getAttribute('aria-label') }; })()`;
+  await openLiveList(page, 3);
+  const side = `document.getElementById('category-filter')`;
+  const all = await evaluate(page, `document.querySelectorAll('#groups .group').length`);
+  assert((await evaluate(page, crossOf(side)))?.shown !== true, 'an empty field shows a cross');
+  await evaluate(page, `(() => { const f = ${side}; f.focus(); f.value = 'can'; f.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  await waitFor(page, `${crossOf(side)}?.shown && document.querySelectorAll('#groups .group').length < ${all}`, 'the cross of the sidebar\'s filter');
+  const there = await evaluate(page, crossOf(side));
+  assert(there.inside && there.atEnd && there.room >= 30 && there.name === 'Clear', `the sidebar filter's cross: ${JSON.stringify(there)}`);
+  await evaluate(page, `${side}.nextElementSibling.click()`, { gesture: true });
+  await waitFor(page, `${side}.value === '' && document.querySelectorAll('#groups .group').length === ${all} && document.activeElement === ${side}`, 'the filter emptied by its cross, the focus back in it');
+  assert((await evaluate(page, crossOf(side)))?.shown === false, 'the cross stayed on an emptied field');
+  // A field the app fills, in a dialog: no letter was typed there.
+  await evaluate(page, `document.getElementById('btn-settings').click()`, { gesture: true });
+  await waitFor(page, `document.getElementById('setup').open`, 'Settings');
+  const filled = await evaluate(page, `(() => { const f = [...document.querySelectorAll('#setup input[type="text"], #setup input[type="password"]')].find((x) => x.value && x.getClientRects().length); if (!f) return null; f.focus(); return f.id; })()`);
+  assert(filled, 'no filled field in Settings to look at');
+  await waitFor(page, `${crossOf(`document.getElementById('${filled}')`)}?.shown`, `the cross of #${filled} in Settings`);
+  const inForm = await evaluate(page, crossOf(`document.getElementById('${filled}')`));
+  assert(inForm.inside && inForm.atEnd, `the cross of #${filled}: ${JSON.stringify(inForm)}`);
+  // The panel scrolled, the cross goes with its field: it stood still, and
+  // was drawn where the field had been.
+  const scrolled = await evaluate(page, `(() => { let pane = document.getElementById('${filled}').parentElement; while (pane && !(pane.scrollHeight > pane.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(pane).overflowY))) pane = pane.parentElement;
+    if (!pane) { const panel = document.getElementById('${filled}').closest('.setup-panel, form, dialog'); panel.style.maxHeight = '160px'; panel.style.overflowY = 'auto'; pane = panel; }
+    pane.scrollTop = 40; return Math.round(pane.scrollTop); })()`);
+  await sleep(300);
+  const afterScroll = await evaluate(page, crossOf(`document.getElementById('${filled}')`));
+  assert(scrolled > 0 && afterScroll.inside, `the cross of #${filled} with its panel scrolled ${scrolled} px: ${JSON.stringify(afterScroll)}`);
+  // The password's field has both: its cross to the left of its "show"
+  // button, neither over the other, and the words clear of both.
+  const both = await evaluate(page, `(async () => { const f = document.getElementById('f-password'); if (!f.getClientRects().length) return null; if (!f.value) { f.value = 'demo'; f.dispatchEvent(new Event('input', { bubbles: true })); }
+    f.focus(); await new Promise((r) => setTimeout(r, 300)); const box = (n) => n.getBoundingClientRect(); const a = box(f), c = box(f.parentElement.querySelector('.field-clear')), e = box(document.getElementById('f-password-show'));
+    return { cross: c.width > 0, apart: c.right <= e.left + 1, inside: c.left >= a.left && e.right <= a.right + 1 && c.top >= a.top - 1 && c.bottom <= a.bottom + 1, level: Math.abs((c.top + c.bottom) - (e.top + e.bottom)) <= 2, room: parseFloat(getComputedStyle(f).paddingRight) >= a.right - c.left }; })()`);
+  assert(both === null || (both.cross && both.apart && both.inside && both.level && both.room), `the password's cross and its "show" button: ${JSON.stringify(both)}`);
+  await evaluate(page, `document.getElementById('setup').close()`);
+  return { ok: true, detail: `the sidebar's filter with "can": a cross inside its right end, named "${there.name}", the words ${there.room} px clear of it; pressed, the field was empty with the focus in it and the cross gone; #${filled} in Settings, filled by the app, has one too` };
+}
+
+/**
  * The sidebar's chosen row is in sight when its tab is come back to. The
  * strip is one box for every tab and kept the scroll of the tab that was
  * open: with a country chosen far down the channels' list, a visit to the
@@ -8323,6 +8393,9 @@ async function filmdetails(page) {
     await evaluate(page, `(async () => (await ${cardOf('5000')}).click())()`, { gesture: true });
     await waitFor(page, PLAYING, 'the film', 30000);
     await waitFor(page, `document.querySelector('.related') && document.querySelector('.title-credit-original')`, 'the details', 20000);
+    // With the technical details asked for in Settings: the sound's language is one of them.
+    await evaluate(page, `(async () => { const { state } = await import('./js/state.js'); const config = await import('./js/config.js'); state.settings = await config.saveSettings({ techDetails: true });
+      (await import('./js/infostrip.js')).renderInfoStrip(); return true; })()`);
     await sleep(500);
     const strip = await evaluate(page, `({ title: document.getElementById('now-title').textContent, sub: document.getElementById('now-sub').textContent,
       original: document.querySelector('.title-credit-original dd')?.textContent,
@@ -8350,6 +8423,7 @@ async function filmdetails(page) {
     return { ok: true, detail: `covers ${JSON.stringify(covers)}; ✓ on the film seen; "${strip.title}" in ${strip.sub}; ${strip.ends}; original "${strip.original}"; sound ${strip.audio}; ${strip.tiles.map((r) => r.length).join(' + ')} related, ✓ once played to its end, a part played from its tile` };
   } finally {
     process.env.KEPULI_MOCK_VERSIONS = '';
+    await evaluate(page, `(async () => { const { state } = await import('./js/state.js'); const config = await import('./js/config.js'); state.settings = await config.saveSettings({ techDetails: false }); return true; })()`).catch(() => {});
   }
 }
 
@@ -8689,15 +8763,24 @@ async function filmfacts(page) {
   assert(mkv && avi, `an MKV and an AVI in Action: ${JSON.stringify({ mkv, avi })}`);
   await evaluate(page, `(async () => (await ${cardOf(mkv)}).click())()`, { gesture: true });
   await waitFor(page, PLAYING, 'the MKV film', 30000);
-  await waitFor(page, `document.querySelector('#infostrip .tech-facts') && document.querySelector('#infostrip .playback-fact-audio')`, 'the facts', 20000);
+  // The technical details are a choice in Settings, off at first: only the
+  // subtitles are said of the file then.
+  const TECH = (on) => `(async () => { const { state } = await import('./js/state.js'); const config = await import('./js/config.js'); state.settings = await config.saveSettings({ techDetails: ${on} });
+    (await import('./js/infostrip.js')).renderInfoStrip(); return true; })()`;
+  await waitFor(page, `document.querySelector('#infostrip .playback-fact-subtitles')`, 'the facts', 20000);
   await sleep(800);
-  const strip = () => evaluate(page, `(() => { const fold = document.querySelector('#infostrip .tech-facts');
+  const quiet = await evaluate(page, `({ tech: ['playback', 'format', 'video', 'audio', 'size'].filter((key) => document.querySelector('#infostrip .playback-fact-' + key)), fold: Boolean(document.querySelector('#infostrip details')) })`);
+  assert(!quiet.tech.length && !quiet.fold, `technical details in a film's details unasked: ${JSON.stringify(quiet)}`);
+  await evaluate(page, TECH(true));
+  await waitFor(page, `document.querySelector('#infostrip .playback-fact-audio')`, 'the technical details once asked for', 20000);
+  const strip = () => evaluate(page, `(() => { const credits = document.querySelector('#infostrip .title-credits');
     const fact = (key) => document.querySelector('#infostrip .playback-fact-' + key + ' dd')?.textContent || null;
-    const inFold = (key) => Boolean(fold?.querySelector('.playback-fact-' + key));
-    return { open: fold?.open, audio: fact('audio'), audioInSight: !inFold('audio'), subtitlesInSight: Boolean(document.querySelector('#infostrip .playback-fact-subtitles')) && !inFold('subtitles'),
-      video: fact('video'), size: fact('size'), playback: fact('playback'), format: fact('format'), formatFolded: inFold('format'),
+    const lines = [...credits.children].map((line) => line.className);
+    const first = credits.querySelector('.tech-first');
+    return { lines, gap: first ? parseFloat(getComputedStyle(first.querySelector('dt')).marginTop) : 0, audio: fact('audio'), subtitlesInSight: Boolean(document.querySelector('#infostrip .playback-fact-subtitles')),
+      video: fact('video'), size: fact('size'), playback: fact('playback'), format: fact('format'),
       similar: [...document.querySelectorAll('#infostrip .related h4')].map((h) => h.textContent),
-      foldPlace: [fold?.previousElementSibling?.className, fold?.nextElementSibling?.className],
+      after: credits.nextElementSibling?.className,
       tmdb: document.getElementById('more-tmdb').hidden ? null : document.getElementById('more-tmdb').href }; })()`);
   // The cover's bar follows the film as it plays: it came only when the
   // list was drawn again for something else. The bar arrives with the
@@ -8717,26 +8800,25 @@ async function filmfacts(page) {
   assert(later.same && Math.abs(later.width - 70) < 12, `the bar on the playing film's cover: ${JSON.stringify({ early, later })}`);
   await evaluate(page, RESUME(false));
   const first = await strip();
-  assert(first.open === false && !first.audioInSight && first.subtitlesInSight && first.formatFolded, `the fold and what is in sight: ${JSON.stringify(first)}`);
+  // They are the credits' own last lines, a little apart from them.
+  const firstTech = first.lines.findIndex((name) => /tech-first/.test(name));
+  assert(first.subtitlesInSight && firstTech > 0 && first.lines.slice(0, firstTech).every((name) => !/tech-first/.test(name) && /title-credit-|playback-fact-subtitles/.test(name))
+    && first.lines.slice(firstTech).every((name) => /playback-fact-/.test(name)) && first.gap >= 8, `the technical details after the credits, apart: ${JSON.stringify(first)}`);
   assert(/\d+×\d+, (4K|1080p|720p)/.test(first.video || '') && /(GB|MB|kB)$/.test(first.size || '') && first.playback && /^[25]\.[01]|^[0-9]\.[0-9]/.test((first.audio || '').replace(/^[A-Z0-9-]+ \(/, '')),
     `the technical details: ${JSON.stringify(first)}`);
   assert(new RegExp(`^https://www\\.themoviedb\\.org/movie/${900000 + Number(mkv)}$`).test(first.tmdb || ''), `TMDb in the menu: ${first.tmdb}`);
   assert(first.similar.includes('Similar'), `titles alike under the film: ${JSON.stringify(first.similar)}`);
-  // The fold is under what is said of the title and above the titles alike, not between the facts and the plot.
-  // (after the film's links elsewhere, which are in sight under the credits as a series' are on its page)
-  assert(first.foldPlace.join() === 'title-links,related', `the technical details lie between ${first.foldPlace.join(' and ')}`);
+  assert(first.after === 'title-links', `after the credits and their technical lines comes ${first.after}`);
   const elsewhere = await evaluate(page, `[...document.querySelectorAll('#infostrip .title-links a')].map((a) => new URL(a.href).host)`);
   assert(elsewhere.some((host) => /imdb\.com$/.test(host)) && elsewhere.some((host) => /themoviedb\.org$/.test(host)), `the film's links under its credits: ${JSON.stringify(elsewhere)}`);
-  // The fold opened stays open over the strip's repaints and a reload.
-  await evaluate(page, `(() => { const fold = document.querySelector('#infostrip .tech-facts'); fold.open = true; fold.dispatchEvent(new Event('toggle')); return true; })()`);
-  await sleep(600);
+  // The choice is kept over a reload, and off again takes the lines away.
   await page.call('Page.reload');
   await waitFor(page, CONNECTED, 'the connection');
   await openFilms();
   await evaluate(page, `(async () => (await ${cardOf(mkv)}).click())()`, { gesture: true });
-  await waitFor(page, `document.querySelector('#infostrip .tech-facts')`, 'the facts after the reload', 30000);
-  const kept = await evaluate(page, `document.querySelector('#infostrip .tech-facts').open`);
-  assert(kept === true, 'the technical details folded again after a reload');
+  await waitFor(page, `document.querySelector('#infostrip .playback-fact-format')`, 'the technical details after the reload', 30000);
+  await evaluate(page, TECH(false));
+  await waitFor(page, `!document.querySelector('#infostrip .playback-fact-format')`, 'the technical details gone once not asked for', 8000);
   // Watched by hand, from the card's menu, and unwatched again.
   const menu = async (id) => {
     await evaluate(page, `(async () => { const card = await ${cardOf(id)}; const r = card.getBoundingClientRect();
@@ -8808,7 +8890,7 @@ async function filmfacts(page) {
     delete process.env.KEPULI_MOCK_FILM_FAILS;
     await evaluate(page, `clearInterval(window.__watch)`).catch(() => {});
   }
-  return { ok: true, detail: `audio "${first.audio}", video "${first.video}", ${first.size}, "${first.playback}", folded and kept open; TMDb ${first.tmdb}; ${first.similar.join(', ')}; watched and unwatched from the menu; a film that does not play "${warned}"` };
+  return { ok: true, detail: `audio "${first.audio}", video "${first.video}", ${first.size}, "${first.playback}", only once asked for in Settings, after the credits and kept over a reload; TMDb ${first.tmdb}; ${first.similar.join(', ')}; watched and unwatched from the menu; a film that does not play "${warned}"` };
 }
 
 /**
@@ -10342,6 +10424,82 @@ async function remotescrub(page, { target }) {
     await waitFor(page, `document.querySelectorAll('#list .row').length > 0`, 'the movie rows');
     await evaluate(page, `document.querySelector('#list .row').click()`);
     await waitFor(page, `!document.getElementById('video').paused && document.getElementById('video').readyState > 2 && document.getElementById('video').duration > 30`, 'the film playing', 30000);
+    // The film's details under the picture, a short strip here so that it
+    // scrolls. Up from its foot lands on the words about the film with the
+    // strip back at its top: nothing used to lead back up there. OK on
+    // those words presses nothing: it opened the row under the list's
+    // cursor. Down from them stays in the strip until its end, scrolling
+    // it where there is nothing to stop on, and a bar at the strip's edge
+    // says how far that is, as one does on every pane that scrolls.
+    await waitFor(page, `document.querySelector('#infostrip .vodinfo-body .info-stop')`, 'the details with their stop', 15000);
+    await evaluate(page, `(() => { const s = document.getElementById('infostrip'); s.style.flex = 'none'; s.style.height = '150px'; s.scrollTop = 9999;
+      ([...s.querySelectorAll('.related-tile')].at(-1) || s.querySelector('.info-stop')).focus(); })()`);
+    for (let i = 0; i < 6 && !(await evaluate(page, `document.activeElement.classList.contains('info-stop')`)); i++) { await pressKey(page, 'ArrowUp', 'ArrowUp', 38); await sleep(450); }
+    const upThere = await evaluate(page, `({ stop: document.activeElement.classList.contains('info-stop'), top: document.getElementById('infostrip').scrollTop })`);
+    if (!upThere.stop || upThere.top !== 0) throw new Error(`Up from the foot of the film's details left ${JSON.stringify(upThere)}`);
+    const titleBefore = await evaluate(page, `document.getElementById('now-title').textContent`);
+    await evaluate(page, `import('./js/state.js').then(({ state }) => { state.cursor = 1; })`);
+    await pressKey(page, 'Enter', 'Enter', 13);
+    await sleep(1200);
+    const titleAfter = await evaluate(page, `document.getElementById('now-title').textContent`);
+    if (titleAfter !== titleBefore) throw new Error(`OK on the words about "${titleBefore}" opened "${titleAfter}"`);
+    // Down from those words lands on a cover that is in sight, however far
+    // along its strip stands: the first cover, scrolled away, took the
+    // focus unseen.
+    const strips = await evaluate(page, `(() => { const row = [...document.querySelectorAll('#infostrip .related-row')].find((r) => r.scrollWidth > r.clientWidth + 4); if (!row) return false; row.scrollLeft = row.scrollWidth; return true; })()`);
+    if (strips) {
+      await sleep(300);
+      // The short strip scrolls a step or two before its covers are near.
+      for (let i = 0; i < 6 && !(await evaluate(page, `Boolean(document.activeElement.closest('.related-row'))`)); i++) { await pressKey(page, 'ArrowDown', 'ArrowDown', 40); await sleep(500); }
+      const landed = await evaluate(page, `(() => { const a = document.activeElement; const row = a.closest('.related-row'); if (!row) return { on: a.className };
+        const r = a.getBoundingClientRect(), f = row.getBoundingClientRect(); return { on: 'tile', seen: r.left >= f.left - 1 && r.right <= f.right + 1, along: Math.round(row.scrollLeft) }; })()`);
+      if (landed.on !== 'tile' || !landed.seen || !(landed.along > 0)) throw new Error(`Down from the words about the film, its titles alike scrolled along: ${JSON.stringify(landed)}`);
+      // The strip drawn again keeps its place and the cover its focus.
+      await evaluate(page, `import('./js/infostrip.js').then((m) => m.renderInfoStrip())`);
+      await sleep(300);
+      const redrawn = await evaluate(page, `(() => { const a = document.activeElement; const row = a.closest?.('.related-row'); return { tile: Boolean(row), along: row ? Math.round(row.scrollLeft) : 0 }; })()`);
+      if (!redrawn.tile || !(redrawn.along > 0)) throw new Error(`the titles alike drawn again lost their place or the focus: ${JSON.stringify(redrawn)}`);
+      await evaluate(page, `document.querySelector('#infostrip .info-stop').focus()`);
+    }
+    const walked = [];
+    for (let i = 0; i < 14; i++) {
+      await pressKey(page, 'ArrowDown', 'ArrowDown', 40);
+      await sleep(450);
+      const at = await evaluate(page, `(() => { const s = document.getElementById('infostrip'); return { inStrip: Boolean(document.activeElement.closest('#infostrip')), top: Math.round(s.scrollTop), end: s.scrollHeight - s.clientHeight - s.scrollTop <= 1 }; })()`);
+      walked.push(at);
+      if (at.end || !at.inStrip) break;
+    }
+    const foot = walked.at(-1);
+    if (!foot.inStrip || !foot.end) throw new Error(`Down through the film's details left the strip before its end: ${JSON.stringify(walked)}`);
+    await sleep(500);
+    const bars = await evaluate(page, `(() => { const near = (pane) => { const s = pane.getBoundingClientRect(); const bar = [...document.querySelectorAll('.pane-bar')].find((b) => { const r = b.getBoundingClientRect(); return Math.abs(r.right - s.right) <= 8 && r.top >= s.top && r.bottom <= s.bottom + 1; });
+        return bar ? parseFloat(bar.firstElementChild.style.top) : null; };
+      const list = document.getElementById('list');
+      return { strip: near(document.getElementById('infostrip')), list: near(list), listScrolls: list.scrollHeight > list.clientHeight + 1 }; })()`);
+    if (!(bars.strip > 0) || (bars.listScrolls && bars.list === null)) throw new Error(`the bars of the panes that scroll: ${JSON.stringify(bars)}`);
+    // A strip that goes on sideways has its bar along its foot, and no
+    // arrows at its ends: those are a pointer's.
+    await evaluate(page, `document.querySelector('#infostrip .related-row')?.scrollIntoView({ block: 'end' })`);
+    await sleep(300);
+    const sideways = await evaluate(page, `(() => { const row = [...document.querySelectorAll('#infostrip .related-row')].find((r) => r.scrollWidth > r.clientWidth + 4);
+      const arrows = [...document.querySelectorAll('.side-scroll-arrow')].filter((a) => a.getClientRects().length).length;
+      if (!row) return { arrows, row: false };
+      const s = row.getBoundingClientRect(); const bar = [...document.querySelectorAll('.pane-bar.across')].find((b) => { const r = b.getBoundingClientRect(); return Math.abs(r.bottom - s.bottom) <= 8 && r.left >= s.left && r.right <= s.right + 1; });
+      return { arrows, row: true, bar: Boolean(bar) }; })()`);
+    if (sideways.arrows || (sideways.row && !sideways.bar)) throw new Error(`a strip that goes on sideways: ${JSON.stringify(sideways)}`);
+    // Its covers follow the focus both ways (without arrows to stand clear
+    // of, the strip was pushed to its end at every step and stayed), and a
+    // cover's ring fits in the strip, clear of the bar under it.
+    if (sideways.row) {
+      const walk = await evaluate(page, `(async () => { const row = [...document.querySelectorAll('#infostrip .related-row')].find((r) => r.scrollWidth > r.clientWidth + 4); const tiles = [...row.children]; const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        tiles.at(-1).focus(); await wait(500); const atEnd = Math.round(row.scrollLeft); tiles[0].focus(); await wait(500); const back = Math.round(row.scrollLeft);
+        row.scrollIntoView({ block: 'end' }); await wait(400);
+        const cover = tiles[0].querySelector('.related-cover').getBoundingClientRect(), frame = row.getBoundingClientRect();
+        const bar = [...document.querySelectorAll('.pane-bar.across')].map((b) => b.getBoundingClientRect()).find((b) => Math.abs(b.bottom - frame.bottom) <= 8);
+        return { atEnd, back, ringTop: Math.round(cover.top - frame.top), ringLeft: Math.round(cover.left - frame.left), barGap: bar ? Math.round(bar.top - tiles[0].getBoundingClientRect().bottom) : null }; })()`);
+      if (!(walk.atEnd > 0) || walk.back !== 0 || walk.ringTop < 5 || walk.ringLeft < 5 || !(walk.barGap >= 5)) throw new Error(`the covers of a strip under the remote: ${JSON.stringify(walk)}`);
+    }
+    await evaluate(page, `(() => { const s = document.getElementById('infostrip'); s.style.flex = ''; s.style.height = ''; })()`);
     await page.call('Runtime.evaluate', { expression: `document.getElementById('videowrap').requestFullscreen()`, userGesture: true, awaitPromise: true });
     await waitFor(page, `document.fullscreenElement?.id === 'videowrap'`, 'the picture full screen', 5000);
     const length = await video('duration');
@@ -10364,6 +10522,26 @@ async function remotescrub(page, { target }) {
     if (after - before < 20 || !barGone) problems.push(`three presses and a rest took ${before.toFixed(1)} s to ${after.toFixed(1)} s of ${length.toFixed(0)} s${barGone ? '' : ', the bar still showing'}`);
     if (kept - after > 6 || !stillFull) problems.push(`Back on an aim ${stillFull ? '' : 'left the full screen and '}took the picture to ${kept.toFixed(1)} s`);
     if (problems.length) return { ok: false, detail: problems.join('; ') };
+    // The cross of a card of Continue watching: OK held down on the card
+    // asks (the cross takes the focus, armed), a plain OK then takes the
+    // card away, and the focus is not left on nothing.
+    const enterKey = (type) => page.call('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, ...(type === 'keyDown' ? { text: '\r' } : {}) });
+    await evaluate(page, `document.exitFullscreen?.().catch(() => {})`);
+    await sleep(300);
+    await evaluate(page, `document.getElementById('btn-home').click()`, { gesture: true });
+    await waitFor(page, `document.querySelector('.idle-cards .idle-card')`, 'a card of Continue watching', 10000);
+    const cardsBefore = await evaluate(page, `(() => { document.querySelector('.idle-cards .idle-card').focus(); return document.querySelectorAll('.idle-cards .idle-card').length; })()`);
+    await enterKey('keyDown');
+    await sleep(900);
+    await enterKey('keyUp');
+    await sleep(300);
+    const asked = await evaluate(page, `({ on: document.activeElement.className, title: document.querySelectorAll('.idle-cards .idle-card').length })`);
+    await enterKey('keyDown');
+    await enterKey('keyUp');
+    await sleep(900);
+    const taken = await evaluate(page, `({ cards: document.querySelectorAll('.idle-cards .idle-card').length, focus: document.activeElement.id || document.activeElement.className || document.activeElement.tagName })`);
+    if (!/idle-forget/.test(asked.on) || !/armed/.test(asked.on) || asked.title !== cardsBefore || taken.cards !== cardsBefore - 1 || taken.focus === 'BODY')
+      throw new Error(`the cross of a Continue watching card under the remote: ${JSON.stringify({ cardsBefore, asked, taken })}`);
     return { ok: true, detail: `three presses aimed at ${aimed} with the picture at ${during.toFixed(0)} s, and the rest took it to ${after.toFixed(0)} s; Back let a fourth go` };
   } finally {
     await evaluate(page, `document.fullscreenElement && document.exitFullscreen()`).catch(() => {});
@@ -10437,6 +10615,20 @@ async function remote(page, { target }) {
     await ok();
     await sleep(200);
     const afterSearch = await focus();
+    // The × of a field with words in it is one press to the right of the
+    // field, and the field one to the left of it: it lies inside the field's
+    // own box, and was reached only from beyond the field.
+    await evaluate(page, `(() => { const s = document.getElementById('search'); s.focus(); s.value = 'maple'; s.dispatchEvent(new Event('input', { bubbles: true })); s.inputMode = 'none'; s.setSelectionRange(0, 0); })()`);
+    await sleep(600);
+    await arrow('ArrowRight');
+    const onCross = await evaluate(page, `({ id: document.activeElement.id || document.activeElement.className, inField: (() => { const a = document.activeElement.getBoundingClientRect(), f = document.getElementById('search').closest('.search-field, .searchbox, label, div').getBoundingClientRect(); return a.left >= f.left && a.right <= f.right + 1; })() })`);
+    await arrow('ArrowLeft');
+    const backInField = await focus();
+    await arrow('ArrowRight');
+    await ok();
+    await sleep(600);
+    const cleared = await evaluate(page, `document.getElementById('search').value`);
+    if (onCross.id === 'search' || !onCross.inField || backInField !== 'search' || cleared !== '') problems.push(`the search field's ×: Right went to ${JSON.stringify(onCross)}, Left back to ${backInField}, OK left "${cleared}"`);
     // Back from a control that is not the list returns to the list.
     await evaluate(page, `document.getElementById('tab-live').focus()`);
     await ok();
@@ -10451,8 +10643,15 @@ async function remote(page, { target }) {
     await ok();
     await waitFor(page, playing, 'the channel playing on OK', 20000);
     const one = await title();
+    await evaluate(page, `(() => { window.__fs = []; const note = (w) => (e) => window.__fs.push(w + ':' + (e.key || e.target.id || '') + ':' + navigator.userActivation?.isActive);
+      addEventListener('keydown', note('down'), true); addEventListener('keyup', note('up'), true); document.addEventListener('fullscreenerror', note('error'), true); document.addEventListener('fullscreenchange', note('change'), true); })()`);
     await ok();
-    await waitFor(page, `document.fullscreenElement?.id === 'videowrap'`, 'the picture full screen on a second OK', 5000);
+    await waitFor(page, `document.fullscreenElement?.id === 'videowrap'`, 'the picture full screen on a second OK', 5000).catch(async (err) => {
+      // What the page stood at, as this has timed out now and then without saying why.
+      const at = await evaluate(page, `import('./js/state.js').then(({ state }) => ({ cursor: state.cursor, row: state.rows[state.cursor]?.id, playing: state.playing?.id, focus: document.activeElement.id || document.activeElement.tagName,
+        menu: Boolean(document.querySelector('.row-menu')), active: navigator.userActivation?.isActive, inFront: document.hasFocus(), seen: document.visibilityState, fs: window.__fs, pane: document.getElementById('main').className }))`).catch(() => null);
+      throw new Error(`${err.message}: ${JSON.stringify(at)}`);
+    });
     await arrow('ArrowDown');
     await waitFor(page, `(document.querySelector('#list .row.playing')?.textContent.trim().slice(0, 40) || '') !== ${JSON.stringify(one)} && ${playing}`, 'the next channel on Down', 20000).catch(() => {});
     const two = await title();
@@ -10518,6 +10717,22 @@ async function remote(page, { target }) {
     }
     // A country chosen with OK: the cursor is on the first of its rows.
     await evaluate(page, `document.getElementById('groups').focus()`);
+    // The sidebar with the focus is told by its row's ring alone: no frame
+    // round the whole strip, no second edge inside the ring.
+    const side = await evaluate(page, `(() => { const g = getComputedStyle(document.getElementById('groups')); const r = getComputedStyle(document.querySelector('#groups .group.cursor'));
+      return { strip: g.outlineStyle, row: r.outlineStyle + ' ' + r.outlineWidth, edge: r.boxShadow }; })()`);
+    if (side.strip !== 'none' || side.row !== 'solid 3px' || side.edge !== 'none') countryProblems.push(`the sidebar under the remote wears ${JSON.stringify(side)}`);
+    // On its last row the sidebar is at its very end, and so is the list:
+    // each stopped a few pixels short, and so did the bar that shows it.
+    const ends = {};
+    for (const [id, cursor, count] of [['groups', 'groupCursor', `document.getElementById('groups').children.length`], ['list', 'cursor', 'state.rows.length']]) {
+      await evaluate(page, `import('./js/state.js').then(({ state }) => { const pane = document.getElementById('${id}'); pane.style.flex = 'none'; pane.style.height = '160px'; pane.focus(); state.${cursor} = ${count} - 2; })`);
+      await arrow('ArrowDown');
+      await sleep(400);
+      ends[id] = await evaluate(page, `(() => { const pane = document.getElementById('${id}'); const short = Math.round(pane.scrollHeight - pane.clientHeight - pane.scrollTop); pane.style.flex = ''; pane.style.height = ''; return short; })()`);
+    }
+    if (ends.groups > 1 || ends.list > 1) countryProblems.push(`on the last row the pane is short of its end by ${JSON.stringify(ends)} px`);
+    await evaluate(page, `document.getElementById('groups').focus()`);
     await ok();
     await sleep(800);
     const onRows = await evaluate(page, `({ focus: document.activeElement.id, first: document.querySelector('#list .row.selected') === document.querySelector('#list .row') })`);
@@ -10527,11 +10742,16 @@ async function remote(page, { target }) {
     const worn = `(() => { const s = getComputedStyle(document.querySelector('#list .row.selected')); return { ring: s.outlineStyle + ' ' + s.outlineWidth, bar: s.boxShadow }; })()`;
     const ringed = await evaluate(page, worn);
     if (ringed.ring !== 'solid 3px' || ringed.bar !== 'none') countryProblems.push(`the row under the remote wears ${JSON.stringify(ringed)}`);
-    // So does the row that plays, whose own bar stood out of the ring, and
-    // the row the arrows stand on while the search field has the focus.
+    // The ringed row ends short of the bar at the list's edge, not under it.
+    const clear = await evaluate(page, `(() => { const row = document.querySelector('#list .row.selected').getBoundingClientRect(); const list = document.getElementById('list').getBoundingClientRect(); return Math.round(list.right - row.right); })()`);
+    if (clear < 8) countryProblems.push(`the row under the remote ends ${clear} px from the list's edge, under its bar`);
+    // So does the row that plays, whose own bar stood out of the ring. With
+    // the focus in the search field there is one ring, the field's: the
+    // row the list last stood on wore one as well, as if it were chosen.
     const others = await evaluate(page, `(async () => { const row = document.querySelector('#list .row.selected'); row.classList.add('playing'); const playing = ${worn}; row.classList.remove('playing');
       document.getElementById('search').focus(); await new Promise((r) => setTimeout(r, 100)); const searching = ${worn}; document.getElementById('list').focus(); return { playing, searching }; })()`);
-    for (const [which, wears] of Object.entries(others)) if (wears.ring !== 'solid 3px' || wears.bar !== 'none') countryProblems.push(`the row under the remote, ${which}, wears ${JSON.stringify(wears)}`);
+    if (others.playing.ring !== 'solid 3px' || others.playing.bar !== 'none') countryProblems.push(`the row under the remote, playing, wears ${JSON.stringify(others.playing)}`);
+    if (/^solid/.test(others.searching.ring)) countryProblems.push(`with the focus in the search field a row of the list wears a ring too: ${JSON.stringify(others.searching)}`);
 
     // A topic chosen with OK: its fold closes and the cursor is on the
     // first of its channels. The focus used to be on nothing afterwards.
@@ -10580,8 +10800,55 @@ async function remote(page, { target }) {
     // under the card it lay over the next line's cards.
     await evaluate(page, `document.getElementById('tab-movie').click()`);
     await waitFor(page, `document.querySelector('#list .row.card')`, 'the films as cards');
+    // A film's length has two handles on one track: OK on one takes the
+    // other, which then moves by Left and Right. Only the first could be reached.
+    const handles = await evaluate(page, `(() => { const d = document.getElementById('movie-filters') || document.querySelector('.range-pair')?.closest('details'); if (d) d.open = true;
+      const from = document.querySelector('.range-pair input[data-end="from"]'); if (!from || !from.getClientRects().length) return null; from.focus(); return { to: document.querySelector('.range-pair input[data-end="to"]').value }; })()`);
+    if (handles) {
+      await ok();
+      await sleep(200);
+      const taken = await evaluate(page, `document.activeElement.dataset.end || document.activeElement.id`);
+      const boxed = await evaluate(page, `getComputedStyle(document.activeElement).outlineStyle`);
+      if (boxed !== 'none') countryProblems.push(`the length's handle in focus has a ring round its whole field as well (${boxed})`);
+      await arrow('ArrowLeft');
+      await sleep(300);
+      const moved = await evaluate(page, `document.querySelector('.range-pair input[data-end="to"]').value`);
+      if (taken !== 'to' || !(Number(moved) < Number(handles.to))) countryProblems.push(`OK on the length's first handle took ${taken}, and Left moved the second from ${handles.to} to ${moved}`);
+      await evaluate(page, `(() => { const to = document.querySelector('.range-pair input[data-end="to"]'); to.value = to.max; to.dispatchEvent(new Event('input', { bubbles: true })); to.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+      await sleep(500);
+    } else countryProblems.push('no length filter in the films to try the remote on');
+    // A drop-down's list: the choice the remote stands on wears the ring.
+    await evaluate(page, `(document.querySelector('.range-pair')?.closest('details') || document.body).querySelector('select')?.focus()`);
+    await ok();
+    await sleep(400);
+    await arrow('ArrowDown');
+    const choice = await evaluate(page, `(() => { const at = document.querySelector('.picker-option.active'); if (!at) return null; const s = getComputedStyle(at); return s.outlineStyle + ' ' + s.outlineWidth; })()`);
+    if (choice !== 'solid 3px') countryProblems.push(`the choice under the remote in a drop-down's list wears ${choice}`);
+    // Its filter field is reached by Up from the first choice, the keyboard
+    // down until OK; Down gives the focus back to the choices.
+    if (await evaluate(page, `Boolean(document.querySelector('.picker-pop .picker-filter'))`)) {
+      for (let i = 0; i < 40 && !(await evaluate(page, `document.activeElement.classList.contains('picker-filter')`)); i++) await arrow('ArrowUp');
+      const onFilter = await evaluate(page, `({ on: document.activeElement.classList.contains('picker-filter'), mode: document.activeElement.inputMode })`);
+      await ok();
+      await sleep(200);
+      const typingThere = await evaluate(page, `({ on: document.activeElement.classList.contains('picker-filter'), mode: document.activeElement.inputMode, open: Boolean(document.querySelector('.picker-pop')) })`);
+      await arrow('ArrowDown');
+      const backOnList = await evaluate(page, `document.activeElement.classList.contains('picker-list')`);
+      if (!onFilter.on || onFilter.mode !== 'none' || !typingThere.on || typingThere.mode === 'none' || !typingThere.open || !backOnList)
+        countryProblems.push(`a drop-down's filter under the remote: ${JSON.stringify({ onFilter, typingThere, backOnList })}`);
+    } else countryProblems.push('no drop-down with a filter field in the films to try the remote on');
+    await back();
+    await sleep(300);
     await evaluate(page, `document.getElementById('list').focus()`);
     await arrow('ArrowDown');
+    // The cover under the remote is told from the film that plays: the two
+    // rings were both two pixels of purple. The ring is the colour of the
+    // row's ring in the channels, the film that plays has it in thin.
+    const rings = await evaluate(page, `(() => { const ring = (card) => getComputedStyle(card.querySelector('.card-poster')).boxShadow; const at = document.querySelector('#list .row.card.selected');
+      const other = [...document.querySelectorAll('#list .row.card')].find((c) => c !== at); other.classList.add('playing'); at.classList.add('playing');
+      const said = { focus: ring(at), playing: ring(other) }; other.classList.remove('playing'); at.classList.remove('playing'); return said; })()`);
+    const ink = await evaluate(page, `(() => { const probe = document.createElement('i'); probe.style.color = 'var(--accent-ink)'; document.body.append(probe); const c = getComputedStyle(probe).color; probe.remove(); return c; })()`);
+    if (!rings.focus.includes(`${ink} 0px 0px 0px 5px`) || !rings.playing.includes(`${ink} 0px 0px 0px 3px`)) countryProblems.push(`the cover under the remote wears ${rings.focus}, the film that plays ${rings.playing}`);
     await enter('keyDown');
     await sleep(900);
     await enter('keyUp');
@@ -10594,8 +10861,17 @@ async function remote(page, { target }) {
     await waitFor(page, `document.querySelector('#list .row:not(.card)')`, 'the channels again');
     await evaluate(page, `document.getElementById('list').focus()`);
 
-    // Back from the list, with nothing open, says what a second one does,
-    // and only the second asks for the window to be closed.
+    // Back from the list, with a channel on, goes to the start page (what
+    // plays stops) and asks for nothing yet: it left the app from wherever
+    // the list stood. From the start page a first Back says what a second
+    // one does, and only the second asks for the window to be closed.
+    const before = await evaluate(page, `import('./js/state.js').then(({ state }) => ({ playing: Boolean(state.playing), closed: window.__closed }))`);
+    await back();
+    await waitFor(page, `!document.getElementById('idle-home').hidden && !document.getElementById('main').classList.contains('has-playback')`, 'the start page on Back from the list', 8000).catch(() => {});
+    await sleep(600);
+    const atStart = await evaluate(page, `({ start: !document.getElementById('idle-home').hidden && !document.getElementById('main').classList.contains('has-playback'), focus: document.activeElement.id, closed: window.__closed,
+      said: !document.getElementById('toast').hidden && /Back again/.test(document.getElementById('toast').textContent) })`);
+    if (!before.playing || !atStart.start || atStart.focus !== 'list' || atStart.closed !== before.closed || atStart.said) problems.push(`Back from the list with a channel on: ${JSON.stringify({ before, atStart })}`);
     await back();
     await sleep(200);
     const closedAtOnce = await evaluate(page, `({ closed: window.__closed, said: !document.getElementById('toast').hidden && document.getElementById('toast').textContent.trim() })`);
@@ -10612,6 +10888,11 @@ async function remote(page, { target }) {
     if (second !== 'row-1' || first !== 'row-0') problems.push(`the arrows moved the list to ${second} then ${first}, not row-1 then row-0`);
     if (above === 'list' || above === 'BODY') problems.push('Up from the first row stayed in the list');
     if (onTab !== 'tab-movie' || !tabKept) problems.push(`Right on the tabs gave the focus to ${onTab}, Channels still chosen: ${tabKept}`);
+    // The names of a film's makers are text on a television: as links they
+    // were hidden with every other link, and the commas between them stayed.
+    const credits = await evaluate(page, `import('./js/titleinfo.js').then(({ titleCredits }) => { const list = titleCredits({ director: 'Ada Lund', cast: 'Bo Ek, Cy Dahl, Di Falk' }); document.body.append(list);
+      const said = [...list.querySelectorAll('dd')].map((dd) => dd.innerText.trim()).join(' | '); list.remove(); return said; })`);
+    if (credits !== 'Ada Lund | Bo Ek, Cy Dahl, Di Falk') problems.push(`a film's director and cast read "${credits}"`);
     if (afterSearch !== 'list') problems.push(`Enter in the search field left the focus on ${afterSearch || 'nothing'}, not on the results`);
     if (field !== 'search' || held !== 'none') problems.push(`the field took the focus as ${field} with inputmode "${held}", not none`);
     if (typing === 'none') problems.push('OK on the field left the keyboard held down');
@@ -10631,6 +10912,98 @@ async function remote(page, { target }) {
     if (stops.some((name) => /chip-star/.test(name))) problems.push(`the arrows stopped at a topic's star (${stops.join(', ')})`);
     if (!menuShut) problems.push('Back left the menu open');
     if (closed !== 1) problems.push(`Back from the list asked to close ${closed} time(s), not once`);
+    // In Settings the "?" beside "Filter countries" is one press to its
+    // right (at a finger's size its box lay over the button, which is not
+    // "to the right" for the arrows), and the "?" of Accounts, which opens
+    // a line about a link a television hides, is not there.
+    await evaluate(page, `document.getElementById('btn-settings').click()`, { gesture: true });
+    await sleep(700);
+    const accountsHint = await evaluate(page, `document.getElementById('accounts-help').getClientRects().length > 0`);
+    await evaluate(page, `(() => { document.getElementById('tab-general').click(); document.getElementById('f-countries').focus(); })()`);
+    await sleep(300);
+    await arrow('ArrowRight');
+    const onHint = await evaluate(page, `({ cls: document.activeElement.className, for: document.activeElement.getAttribute('aria-controls') })`);
+    await arrow('ArrowLeft');
+    const backOnButton = await focus();
+    await evaluate(page, `document.getElementById('setup').close()`);
+    await sleep(300);
+    if (accountsHint || onHint.for !== 'countries-hint' || backOnButton !== 'f-countries') problems.push(`the "?" marks of Settings under the remote: ${JSON.stringify({ accountsHint, onHint, backOnButton })}`);
+    // The help opens with the focus on its cross, and OK there closes it.
+    await evaluate(page, `document.getElementById('btn-help').focus()`);
+    await ok();
+    await sleep(500);
+    const helpAtCross = await evaluate(page, `({ open: document.getElementById('help').open, focus: document.activeElement.id })`);
+    await ok();
+    await sleep(400);
+    const helpClosedByOk = await evaluate(page, `document.getElementById('help').open`);
+    if (!helpAtCross.open || helpAtCross.focus !== 'help-close' || helpClosedByOk) problems.push(`the help under the remote: opened ${JSON.stringify(helpAtCross)}, still open after OK: ${helpClosedByOk}`);
+    // A series' description that is longer than its box is a stop of its
+    // own: Down scrolls it to its end with the focus on it, and only then
+    // goes on. It could be neither reached nor read.
+    await evaluate(page, `document.getElementById('tab-series').click()`);
+    await waitFor(page, `document.querySelector('#list .row')`, 'the series', 8000).catch(() => {});
+    await evaluate(page, `document.querySelector('#list .row').click()`);
+    await waitFor(page, `document.querySelector('.detail-plot')`, 'a series page with its description', 10000).catch(() => {});
+    const plotThere = await evaluate(page, `(() => { const p = document.querySelector('.detail-plot'); if (!p) return false; p.style.maxHeight = '1.2rem'; p.textContent = (p.textContent + ' ').repeat(12); return true; })()`);
+    if (plotThere) {
+      await waitFor(page, `document.querySelector('.detail-plot.read-stop')`, 'the description made a stop', 3000).catch(() => {});
+      const stopMade = await evaluate(page, `(() => { const p = document.querySelector('.detail-plot'); const made = p.classList.contains('read-stop') && p.tabIndex === 0; p.focus(); return made; })()`);
+      await arrow('ArrowDown');
+      await sleep(500);
+      const reading = await evaluate(page, `(() => { const p = document.querySelector('.detail-plot'); return { on: document.activeElement === p, top: Math.round(p.scrollTop) }; })()`);
+      for (let i = 0; i < 40 && await evaluate(page, `document.activeElement === document.querySelector('.detail-plot')`); i++) { await arrow('ArrowDown'); await sleep(350); }
+      const afterText = await evaluate(page, `(() => { const p = document.querySelector('.detail-plot'); return { left: document.activeElement !== p, end: p.scrollHeight - p.clientHeight - p.scrollTop <= 1 }; })()`);
+      if (!stopMade || !reading.on || !(reading.top > 0) || !afterText.left || !afterText.end) problems.push(`a series' long description under the remote: ${JSON.stringify({ stopMade, reading, afterText })}`);
+    } else problems.push('no series page with a description to try the remote on');
+    // The keyboard's own key puts the keyboard away in every field that is
+    // being written in, the focus staying on the field: the filter of
+    // "Filter countries", the guide's search and a field of Settings here.
+    const keyboards = {};
+    const written = async (name, open, field, close) => {
+      await evaluate(page, open, { gesture: true });
+      await sleep(700);
+      const there = await evaluate(page, `(() => { const f = ${field}; if (!f || !f.getClientRects().length) return false; f.focus(); f.removeAttribute('inputmode'); f.value = 'a'; f.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+      if (there) {
+        await ok();
+        await sleep(300);
+        // A field that is gone took the key for its form, and the keyboard went with it.
+        keyboards[name] = await evaluate(page, `(() => { const f = ${field}; if (!f) return 'on the field, inputmode none'; return (document.activeElement === f ? 'on the field' : 'off the field') + ', inputmode ' + (f.inputMode || 'unset'); })()`);
+        await evaluate(page, `(() => { const f = ${field}; if (!f) return; f.value = ''; f.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+      } else keyboards[name] = 'no such field in sight';
+      await evaluate(page, close);
+      await sleep(400);
+    };
+    await evaluate(page, `document.getElementById('tab-live').click()`);
+    await waitFor(page, `document.querySelectorAll('#groups .group').length > 3`, 'the countries before the fields', 8000).catch(() => {});
+    await written('Filter countries', `document.getElementById('btn-countries').click()`, `document.getElementById('countries-filter')`, `document.getElementById('countries').close()`);
+    await written('the guide', `document.getElementById('btn-guide').click()`, `document.getElementById('programme-query')`, `document.getElementById('btn-guide').click()`);
+    await written('Settings', `document.getElementById('btn-settings').click()`, `[...document.querySelectorAll('#setup input[type="text"]')].find((f) => f.getClientRects().length)`, `document.getElementById('setup').close()`);
+    for (const [name, left] of Object.entries(keyboards)) if (left !== 'on the field, inputmode none') problems.push(`the keyboard's key in a field of ${name} left it ${left}`);
+    // The same key in the sidebar's field: the keyboard is put away (the
+    // field lets go of the focus) and the first country found has the cursor.
+    await evaluate(page, `document.getElementById('tab-live').click()`);
+    await waitFor(page, `document.querySelectorAll('#groups .group').length > 3`, 'the countries for a filter', 8000).catch(() => {});
+    const sideField = await evaluate(page, `(() => { const f = document.querySelector('#groups-col input[type="search"], #groups-col input'); f.focus(); f.removeAttribute('inputmode'); f.value = 'can'; f.dispatchEvent(new Event('input', { bubbles: true })); return f.id; })()`);
+    await ok();
+    await sleep(400);
+    const found = await evaluate(page, `(() => { const rows = [...document.querySelectorAll('#groups .group')]; return { focus: document.activeElement.id, rows: rows.map((r) => r.textContent.trim()).slice(0, 3), first: rows.length > 0 && rows[0].classList.contains('cursor') }; })()`);
+    if (found.focus !== 'groups' || !found.first || !/Canada/.test(found.rows.join())) problems.push(`the Search key in the sidebar's field (${sideField}) left ${JSON.stringify(found)}`);
+    await evaluate(page, `(() => { const f = document.getElementById(${JSON.stringify(sideField)}); f.value = ''; f.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+    await sleep(400);
+    // The keyboard's Search key with results in the list: the cursor is on
+    // the first of them, wherever it stood before.
+    await evaluate(page, `document.getElementById('tab-live').click()`);
+    await waitFor(page, `document.querySelector('#list .row:not(.card)')`, 'the channels for a search', 8000).catch(() => {});
+    await evaluate(page, `document.getElementById('list').focus()`);
+    await arrow('ArrowDown', 2);
+    await evaluate(page, `(() => { const s = document.getElementById('search'); s.focus(); s.removeAttribute('inputmode'); s.value = 'maple'; s.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+    await waitFor(page, `document.querySelectorAll('#list .row').length > 0 && [...document.querySelectorAll('#list .row-name')].every((n) => /maple/i.test(n.textContent))`, 'the channels searched for', 8000).catch(() => {});
+    await ok();
+    await sleep(400);
+    const firstResult = await evaluate(page, `(() => { const rows = [...document.querySelectorAll('#list .row')]; return { focus: document.activeElement.id, rows: rows.length, first: rows.length > 0 && rows[0].classList.contains('selected') }; })()`);
+    if (firstResult.focus !== 'list' || !firstResult.rows || !firstResult.first) problems.push(`the Search key with results left ${JSON.stringify(firstResult)}`);
+    await evaluate(page, `(() => { const s = document.getElementById('search'); s.value = ''; s.dispatchEvent(new Event('input', { bubbles: true })); document.getElementById('list').focus(); })()`);
+    await waitFor(page, `document.querySelectorAll('#list .row').length > 2`, 'the channels again after the search', 8000).catch(() => {});
     if (problems.length) return { ok: false, detail: problems.join('; ') };
     return { ok: true, detail: `the arrows left the list for #${above}, moved among the tabs without changing one, held the keyboard down on the search field until OK; OK played "${one}" and filled the screen, Down went on to "${two}"; OK held down opened the menu (${menu.join(', ')}); Back returned to the list and then asked to close` };
   } finally {
@@ -10832,7 +11205,7 @@ async function appplayer(page, { target }) {
 
 const SCENARIOS = { buffering, livebuffering, filmbuffering, emptyfile, tsasmp4, refusedfile, badgateway, livebadgateway, channelrefused, noanswer, longfilm, catalogUi, setupClarity, welcome, fullscreenControl, blockedplay, clickpause, pickers, touchcaret, touchsizes, screenbutton, topmenu, scrollbars, channelorder, lengthfilter, nowlogo, channels, home, resumemkv, restore, programmes, catchup, seek, death, cancel, timeout, search, paste, keys, switching, resume, connections, livezap, livequiet, reconnect, accounts, listerror, a11y, subtitles, audio, wasmaudio, settings,
   lastchannel, nextepisode, continuewatching, reminders, update, seeklag, cuesretry, quota, catchupfreeze, catchupfull, twotabs, switchstop, resettabs,
-  refresh, restorenav, guidekeep, removeaccount, m3u, sync, holes, picks, flakyserver, accountform, stalker, record, guidefavs, guidenames, categories, chosengroup, homecountry, noleak, perf, pseudo, startup, soak, phone, headline, accountnow, onerow, nowbarfit, subsize, arrowmiddle, idlelight, iossubs, starquiet, phonestar, pickertouch, pickerkeyboard, phonescroll, menutap, wakelock, livecut, episodenames, gotochannel, filmdetails, favorder, countryfilter, tilekeys, routes, programmekeys, searchlimit, filterfolds, focusrings, xtreamoffer, guideclick, filmaddress, filmfacts, playlistfile, perflive, perfplaylist, remoteimages, phoneguide, handoff, closedplan, secondpicture, liverewind, upcoming,
+  refresh, restorenav, guidekeep, removeaccount, m3u, sync, holes, picks, flakyserver, accountform, stalker, record, guidefavs, guidenames, categories, chosengroup, clearfields, homecountry, noleak, perf, pseudo, startup, soak, phone, headline, accountnow, onerow, nowbarfit, subsize, arrowmiddle, idlelight, iossubs, starquiet, phonestar, pickertouch, pickerkeyboard, phonescroll, menutap, wakelock, livecut, episodenames, gotochannel, filmdetails, favorder, countryfilter, tilekeys, routes, programmekeys, searchlimit, filterfolds, focusrings, xtreamoffer, guideclick, filmaddress, filmfacts, playlistfile, perflive, perfplaylist, remoteimages, phoneguide, handoff, closedplan, secondpicture, liverewind, upcoming,
   polish, iosapp,
   remote, remotescrub, appback, appturn, appcast, appplayer, androidplayer };
 

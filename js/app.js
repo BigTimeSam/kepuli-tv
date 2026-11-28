@@ -44,6 +44,7 @@ import { pickEncoder } from './transcode.js';
 import * as store from './config.js';
 import { applyTheme, earlyTheme, onSystemTheme } from './theme.js';
 import { wirePickers } from './picker.js';
+import { wireClearFields } from './clearfield.js';
 import { listChosen, wireRemote } from './remote.js';
 import { nf } from './format.js';
 import { t, applyStatic, setLanguage, loadLanguage } from './i18n.js';
@@ -1227,6 +1228,11 @@ function moveGroupCursor(to) {
   state.groupCursor = Math.max(0, Math.min(rows.length - 1, to));
   paintGroupCursor();
   rows[state.groupCursor].scrollIntoView({ block: 'nearest' });
+  // The strip's own edge is a few pixels past its first and last rows: on
+  // the last row it stopped that short of its end, and a bar that shows
+  // where the strip stands (js/remote.js) stood short of its foot.
+  if (state.groupCursor === rows.length - 1) el.groups.scrollTop = el.groups.scrollHeight;
+  else if (state.groupCursor === 0) el.groups.scrollTop = 0;
 }
 
 /** A sidebar row's choice, after which a remote's cursor is on the rows it lists (js/remote.js). */
@@ -2117,6 +2123,18 @@ function wireUi() {
     clearTimeout(filterTimer);
     filterTimer = setTimeout(() => { state.categoryFilter = el.categoryFilter.value; renderCategories(); }, 120);
   });
+  // The on-screen keyboard's own Search key, as in the search field above:
+  // the strip has followed every letter, so the key puts the keyboard away.
+  // It did nothing here, and on a television the keyboard stayed over the
+  // countries it had found. Under a remote the first of them has the cursor.
+  el.categoryFilter.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || caretWelcome()) return;
+    e.preventDefault();
+    clearTimeout(filterTimer);
+    if (state.categoryFilter !== el.categoryFilter.value) { state.categoryFilter = el.categoryFilter.value; renderCategories(); }
+    el.categoryFilter.blur();
+    if (remote && el.groups.children.length) { el.groups.focus({ preventScroll: true }); moveGroupCursor(0); }
+  });
 
   // In Settings, among the stored data: the dialog gives way to the list's
   // progress, unless something in it is still unsaved.
@@ -2276,7 +2294,16 @@ function wireUi() {
     // Under a remote the results take the focus then: left on nothing, the
     // arrows still walked the rows, but without the ring a television's
     // viewer follows (css/last.css).
-    if (e.target === el.search && e.key === 'Enter' && !caretWelcome()) { el.search.blur(); if (remote) el.list.focus({ preventScroll: true }); return; }
+    // The first result has the cursor, when there is one, so that OK plays
+    // what was searched for and Down goes on from there.
+    if (e.target === el.search && e.key === 'Enter' && !caretWelcome()) {
+      el.search.blur();
+      if (remote) {
+        el.list.focus({ preventScroll: true });
+        if (state.rows.length) { state.cursor = -1; moveCursor(1); }
+      }
+      return;
+    }
     if (e.target === el.search && e.key === 'Escape') {
       e.preventDefault(); catalogueSearch.clear(); el.list.focus(); return;
     }
@@ -2373,6 +2400,7 @@ provide({
 
 applyTheme(earlyTheme());
 wirePickers();
+wireClearFields();
 if (ios) {
   // In the app the help leads to the app's own guide: the README and the
   // user guide the two links name otherwise are about browsers.
@@ -2401,6 +2429,15 @@ const driven = {
     if (guideOpen) { closeGuide(); return true; }
     if (state.detail) { closeDetail(); return true; }
     return false;
+  },
+  // Back from the list under a remote: the start page, as the logo goes to
+  // it (what plays stops, the channels' own list, no search), unless that
+  // is where the page stands already. Only from there does Back leave.
+  home: () => {
+    if (!state.lib) return false;
+    const there = !state.playing && !$('idle-home').hidden && state.tab === 'live' && !el.search.value;
+    if (there) return false;
+    return goHome();
   },
   guideRow: () => (guideOpen ? grid.cursorRow : -1),
 };

@@ -69,7 +69,11 @@ button.series-favorite.on { color: var(--gold); }
 .related { display: grid; gap: 8px; margin-top: 4px; }
 .vodinfo .plot-head { margin: 0 0 4px; color: var(--muted); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .related h4 { margin: 6px 0 0; color: var(--muted); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-.related-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
+/* Room round the covers for the focus ring, which stands four pixels out of
+   a cover: a strip that scrolls sideways cuts at its upper edge too, and the
+   ring lost its top (and, on the first cover, its left side). The margins
+   take the room back, so nothing moves. */
+.related-row { display: flex; gap: 12px; overflow-x: auto; padding: 5px 5px 6px; margin: -5px -5px -2px; scroll-padding-inline: 5px; }
 .related-tile { flex: none; width: 6rem; display: flex; flex-direction: column; gap: 3px; padding: 0; border: 0; background: transparent; color: var(--text); text-align: left; cursor: pointer; font: inherit; }
 .related-cover { width: 96px; aspect-ratio: 2 / 3; border-radius: 6px; }
 /* Hover lifts the cover as a cover in the list does; the keyboard's focus

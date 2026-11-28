@@ -546,28 +546,15 @@ main:not(.guide) .stage:has(> .videowrap.sized:not(:fullscreen, .full)) .info-co
 .playback-facts dd.playback-pending { align-items: center; min-width: 86px; color: var(--muted); }
 .playback-pending .fact-spinner { width: 14px; height: 14px; }
 .playback-warning { color: var(--gold); font-size: var(--fs-xs); }
-/* The format, the picture, the bit rate, the size and the way it plays,
-   folded under the audio and the subtitles (playbackFacts). */
-.tech-facts { margin: 8px 0; }
-.tech-toggle { display: inline-flex; align-items: center; gap: 4px; list-style: none; color: var(--muted); font-size: var(--fs-xs); cursor: pointer; border-radius: 4px; }
-.tech-toggle::-webkit-details-marker { display: none; }
-.tech-toggle:hover { color: var(--text); }
-.tech-toggle:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
-.tech-facts[open] > .tech-toggle .section-chevron { rotate: 180deg; }
-/* Its facts are lines of a name and a value, as the credits above them
-   are (.title-credits), in a first column of the same least width so
-   that the two groups' values begin together. They stood side by side,
-   each name over its value, the one group of the details laid out so. */
-.tech-facts > .playback-facts { display: grid; grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr); gap: 5px 14px; margin: 8px 0 0; padding-top: 0; border-top: 0; font-size: var(--fs-s); }
-.tech-facts > .playback-facts > div { display: contents; }
-.tech-facts > .playback-facts dt { margin: 0; font-size: inherit; }
-.tech-facts > .playback-facts dd { font-size: inherit; }
 .vodinfo .plot { color: var(--muted); font-size: var(--fs-m); }
 /* Who made it, under the plot (titleCredits in js/titleinfo.js): the
    label in a narrow column and the names beside it, line by line. */
 .title-credits { display: grid; grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr); gap: 5px 14px; margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--border); font-size: var(--fs-s); }
 .title-credits:empty { display: none; }
 .title-credits > div { display: contents; }
+/* The technical details, where Settings ask for them, are that list's
+   last lines, a little apart from the credits (js/infostrip.js). */
+.title-credits > .tech-first > :is(dt, dd) { margin-top: 10px; }
 .title-credits dt { color: var(--muted); }
 .title-credits dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
 /* The subtitles' line among them (js/infostrip.js): its wait and its warning as the file's facts have them. */

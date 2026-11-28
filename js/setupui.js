@@ -8,6 +8,7 @@
 // Sync object, built from js/sync.js alone; everything else waits until the
 // player calls in.
 
+import { remote } from './platform.js';
 import { $, el } from './dom.js';
 import { caretWelcome } from './caret.js';
 import { SCALE_BASE, pictureHeight, subtitleLook } from './subdisplay.js';
@@ -17,6 +18,7 @@ import { api } from './browser.js';
 import { applyLanguage, renderIdleOverlay } from './languageui.js';
 import { applySubtitleLook, chooseSubtitleLook, lookOf, showSubtitleSize, toggleSubtitleLook } from './tracksui.js';
 import { autoNext, renderStatBadge } from './nextepisode.js';
+import { renderInfoStrip } from './infostrip.js';
 import { cacheClear, storageEstimate, wipeStorage } from './db.js';
 import { canRecord, renderRecordingState } from './recordingsui.js';
 import { canNotify, forgetNotifications, notifying, showRefusal } from './remindersui.js';
@@ -68,6 +70,7 @@ export function openSetup({ section, adding = false } = {}) {
   $('f-resume').checked = state.settings.resumeEnabled;
   $('f-autonext').checked = state.settings.autoNext;
   $('f-stats').checked = state.settings.statsEnabled;
+  $('f-tech').checked = state.settings.techDetails;
   $('f-record').checked = state.settings.recordingEnabled === true;
   $('f-home-picks').checked = state.settings.homePicks !== false;
   $('f-home-continue').checked = state.settings.homeContinue !== false;
@@ -235,6 +238,14 @@ export function editAccount(target, { render = true } = {}) {
 export function pickAccount(target) {
   if (setupConnectionChanged()) { setupError('setup.maintenance.pending'); return; }
   editAccount(target);
+  // Under a remote the form the account opened in takes the focus, at the
+  // kind of connection it shows: the row only chose it, and the way from
+  // the row down to its details was the viewer's to find.
+  if (remote) {
+    const kind = /** @type {HTMLElement | null} */ (document.querySelector('input[name="source"]:checked'));
+    kind?.focus();
+    kind?.scrollIntoView({ block: 'nearest' });
+  }
 }
 let setupInitial = null;
 let setupSaving = false;
@@ -248,6 +259,7 @@ function readSetupSettings() {
     resumeEnabled: $('f-resume').checked,
     autoNext: $('f-autonext').checked,
     statsEnabled: $('f-stats').checked,
+    techDetails: $('f-tech').checked,
     recordingEnabled: $('f-record').checked,
     homePicks: $('f-home-picks').checked,
     homeContinue: $('f-home-continue').checked,
@@ -306,8 +318,15 @@ function showPickedFile() {
 /** The keys that say where the connection goes, for the form's kind. */
 const connectionKeys = (c) => ['type', ...(c.type === 'm3u' ? ['url', 'epgUrl', 'fileId'] : c.type === 'stalker' ? ['url', 'mac'] : FIELDS)];
 
-/** The form an account opens in. */
-const baseMode = (c) => (c.type === 'm3u' ? 'm3u' : c.type === 'stalker' ? 'stalker' : c.sourceMode === 'stalker' ? 'xtream' : c.sourceMode);
+/**
+ * The form an account opens in: its own kind's, with its details in it. An
+ * Xtream account that was made from a playlist address (most are: the
+ * provider sends one long address) used to open on the playlist's form,
+ * which is empty for it, and its server, user name and password had to be
+ * looked for under another choice. The form it was made in decides only
+ * while there is no server yet.
+ */
+const baseMode = (c) => (c.type === 'm3u' ? 'm3u' : c.type === 'stalker' ? 'stalker' : c.host || c.sourceMode === 'stalker' ? 'xtream' : c.sourceMode);
 
 /** Whether the form points somewhere else than the configuration it edits. */
 function connectionTargetChanged() {
@@ -987,6 +1006,8 @@ export function wireSetup() {
       // The international channels shown or hidden repaint the channel
       // list where it stands; a changed connection is about to load it
       // again anyway.
+      // A film's details under the picture gain or lose their technical lines.
+      if ('techDetails' in settingsPatch) renderInfoStrip();
       if ('showInternational' in settingsPatch && (!changed || other)) {
         renderSidebar();
         await refreshRows({ keepScroll: true });

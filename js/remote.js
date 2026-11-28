@@ -76,6 +76,31 @@ export function wireRemote(app) {
   document.addEventListener('keyup', onKeyUp, true);
   // A field the focus arrives at keeps the keyboard down until OK asks for it.
   document.addEventListener('focusin', (e) => { if (!typing && isText(e.target)) /** @type {HTMLElement} */ (e.target).inputMode = 'none'; }, true);
+  // A card taken away by its cross took the focus with it: the card beside
+  // it has it then, or the list when that was the last one.
+  document.addEventListener('click', (e) => {
+    const cross = e.target instanceof Element ? e.target.closest('.idle-forget') : null;
+    if (!cross) return;
+    const wrap = cross.parentElement;
+    const tile = (/** @type {Element | null | undefined} */ w) => /** @type {HTMLElement | null} */ (w?.querySelector('.idle-card, .idle-channel') ?? null);
+    const beside = [tile(wrap?.nextElementSibling), tile(wrap?.previousElementSibling)];
+    // The card goes once its place has been forgotten in the store, a
+    // moment later; a first press only asks, and the cross stays.
+    let tries = 0;
+    const settle = () => {
+      if (cross.isConnected) { if (++tries < 15 && !cross.classList.contains('armed')) setTimeout(settle, 100); return; }
+      if (document.activeElement && document.activeElement !== document.body && document.activeElement.isConnected) return;
+      const next = beside.find((node) => node?.isConnected) || /** @type {HTMLElement | null} */ (document.querySelector('.idle-card, .idle-channel'));
+      if (next && visible(next)) next.focus(); else focusList();
+    };
+    setTimeout(settle, 0);
+  }, true);
+  // Where each pane stands in what it scrolls (paintPaneBars): looked for
+  // again whenever the page changes, as a list fills or a dialog opens.
+  document.addEventListener('scroll', onPaneScroll, true);
+  addEventListener('resize', soonPaneBars);
+  new MutationObserver(soonPaneBars).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open', 'class'] });
+  soonPaneBars();
   // The app sent to the background stops the picture (the television's
   // Home, or Back from the list); brought back, it goes on by itself, as a
   // television does, rather than standing still until OK is found.
@@ -154,6 +179,9 @@ function ownsArrow(active, zone, [dx, dy]) {
   if (active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement) {
     if (active.type === 'range') return dx !== 0;
     if (!dx || active.type === 'checkbox' || active.type === 'radio') return false;
+    // A field with the keyboard down is not being written in: the arrows
+    // pass it by rather than walk its text a letter at a time.
+    if (active.inputMode === 'none') return false;
     // The caret moves within the text and leaves the field from its end.
     try {
       return dx < 0 ? active.selectionStart > 0 : active.selectionEnd < active.value.length;
@@ -180,7 +208,9 @@ function controls(root, active) {
     if (node.matches('.skip-link, video')) return false;
     // A topic's star and a start page card's are not stops of their own:
     // OK held down on the topic or the card is its star, as on a row.
-    if (node.matches('.chip-star, .idle-star')) return false;
+    // Nor is the cross of a card or a tile there: it lies inside the card,
+    // where no arrow leads, and was a stop only on the way back from beyond it.
+    if (node.matches('.chip-star, .idle-star, .idle-forget')) return false;
     // A list is one stop, and its rows are its own.
     const within = node.closest('#list, #groups, #epg-scroll');
     if (within && within !== node) return false;
@@ -189,22 +219,224 @@ function controls(root, active) {
   });
 }
 
+/**
+ * The pane that scrolls up and down around a control: the details under
+ * the picture, a dialog's body, a long help text.
+ */
+function scrollPane(node, root) {
+  for (let pane = node.parentElement; pane && pane !== root && pane !== document.body; pane = pane.parentElement) {
+    if (pane.scrollHeight > pane.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(pane).overflowY)) return pane;
+  }
+  return null;
+}
+
+/**
+ * The texts that scroll and hold nothing to stop on (a series' long
+ * description, a programme's in the guide): each is made a stop of its own
+ * under a remote, where Up and Down then scroll it. Without one such a
+ * text could be neither reached nor read to its end. Kept here so that the
+ * stop is taken away again when the text no longer scrolls.
+ */
+const readStops = new WeakSet();
+
+/**
+ * Up and Down inside a pane that scrolls are the pane's first. The arrows
+ * go from control to control, and a pane is mostly text: what lay between
+ * two controls, or past the last one, could not be brought into sight at
+ * all (a film's technical details, once opened), and a control out of line
+ * with the one in focus and out of sight was not reached either (the fold
+ * of those details from a cover at the strip's far end). So: the next
+ * control within the pane that way, when it is near; else the pane itself
+ * a step that way, the focus staying where it is; and only at the pane's
+ * end does the arrow leave it.
+ */
+function moveInPane(active, from, way) {
+  const dy = way[1];
+  // A text that scrolls by itself and has the focus (readStops) is its own pane.
+  const pane = !dy ? null : readStops.has(active) && active.scrollHeight > active.clientHeight + 1 ? active : scrollPane(active, layer());
+  if (!pane) return false;
+  // Not a control that a strip inside the pane has scrolled out of sight
+  // sideways: the focus went to a cover nobody could see, which looked
+  // like a stop on nothing.
+  const inSight = (node) => {
+    const box = node.getBoundingClientRect();
+    for (let strip = node.parentElement; strip && strip !== pane; strip = strip.parentElement) {
+      if (strip.scrollWidth <= strip.clientWidth + 4) continue;
+      const frame = strip.getBoundingClientRect();
+      if (box.right < frame.left + 8 || box.left > frame.right - 8) return false;
+    }
+    return true;
+  };
+  const inside = controls(pane, active).filter(inSight);
+  const boxes = inside.map((node) => node.getBoundingClientRect());
+  const at = towards(from, boxes, way);
+  const view = pane.getBoundingClientRect();
+  const step = Math.round(pane.clientHeight * 0.6);
+  const room = dy > 0 ? pane.scrollHeight - pane.clientHeight - pane.scrollTop > 1 : pane.scrollTop > 0;
+  const near = at >= 0 && (dy > 0 ? boxes[at].top < view.bottom + step / 2 : boxes[at].bottom > view.top - step / 2);
+  if (at >= 0 && (near || !room)) {
+    if (isText(inside[at])) inside[at].inputMode = 'none';
+    inside[at].focus();
+    inside[at].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    return true;
+  }
+  if (!room) return false;
+  pane.scrollBy({ top: dy * step, behavior: 'smooth' });
+  return true;
+}
+
+/**
+ * A bar at the right edge of every pane that has more than it shows, and
+ * along the foot of one that goes on sideways: how much there is and where
+ * one stands in it. A television's own scrollbars
+ * are drawn over the content for the moment it moves and are gone again,
+ * so nothing said that the details under the picture went on below, or
+ * that a list had an end. The panes are looked for rather than listed:
+ * whatever scrolls up and down and is in sight gets one, a list, the
+ * sidebar, the details, a dialog's body.
+ */
+// Per pane, its bar down the right edge (`y`) and along the foot (`x`).
+const paneBars = new Map();
+let paneScan = 0;
+// A pane that changes its size moves its bars with it, at once: a list
+// drawn shorter by a choice kept the long bar of the list before for a
+// moment.
+const paneSizes = new ResizeObserver((entries) => {
+  for (const { target } of entries) placePaneBars(target);
+});
+
+/** The panes in sight that scroll, with the ways they do. */
+function findPanes() {
+  const found = new Map();
+  for (const node of document.body.getElementsByTagName('*')) {
+    // The cheap question first: nearly nothing on the page passes it.
+    const down = node.clientHeight > 0 && node.scrollHeight > node.clientHeight + 1;
+    const across = node.clientWidth > 0 && node.scrollWidth > node.clientWidth + 4;
+    if (!down && !across) continue;
+    if (isText(node) || node instanceof HTMLSelectElement) continue;
+    const style = getComputedStyle(node);
+    const ways = { y: down && /auto|scroll/.test(style.overflowY), x: across && /auto|scroll/.test(style.overflowX) };
+    if (!ways.y && !ways.x) continue;
+    if (!node.checkVisibility({ visibilityProperty: true })) continue;
+    found.set(node, ways);
+  }
+  return found;
+}
+
+function placePaneBars(pane) {
+  const bars = paneBars.get(pane);
+  if (!bars) return;
+  const own = pane.getBoundingClientRect();
+  // A pane inside another that scrolls is in sight only as far as that
+  // one shows it: its bar is cut to the same, and gone with it.
+  const box = { left: own.left, right: own.right, top: own.top, bottom: own.bottom };
+  for (let outer = pane.parentElement; outer; outer = outer.parentElement) {
+    if (!paneBars.has(outer)) continue;
+    const frame = outer.getBoundingClientRect();
+    box.left = Math.max(box.left, frame.left); box.right = Math.min(box.right, frame.right);
+    box.top = Math.max(box.top, frame.top); box.bottom = Math.min(box.bottom, frame.bottom);
+  }
+  box.width = box.right - box.left;
+  box.height = box.bottom - box.top;
+  for (const [way, bar] of Object.entries(bars)) {
+    if (!bar) continue;
+    const down = way === 'y';
+    // Its own edge out of sight (the strip's foot below the fold), or too little of it left to read.
+    bar.hidden = box.width < 40 || box.height < 12 || (down ? box.right !== own.right : box.bottom !== own.bottom);
+    if (bar.hidden) continue;
+    const [shown, whole, at] = down ? [pane.clientHeight, pane.scrollHeight, pane.scrollTop] : [pane.clientWidth, pane.scrollWidth, Math.abs(pane.scrollLeft)];
+    const length = Math.max(0, (down ? box.height : box.width) - 8);
+    const thumb = Math.max(24, length * shown / whole);
+    const place = Math.round((length - thumb) * at / Math.max(1, whole - shown));
+    const mark = /** @type {HTMLElement} */ (bar.firstElementChild);
+    if (down) {
+      bar.style.left = `${Math.round(box.right - 6)}px`;
+      bar.style.top = `${Math.round(box.top + 4)}px`;
+      bar.style.height = `${Math.round(length)}px`;
+      mark.style.height = `${Math.round(thumb)}px`;
+      mark.style.top = `${place}px`;
+    } else {
+      bar.style.left = `${Math.round(box.left + 4)}px`;
+      bar.style.top = `${Math.round(box.bottom - 5)}px`;
+      bar.style.width = `${Math.round(length)}px`;
+      mark.style.width = `${Math.round(thumb)}px`;
+      mark.style.left = `${place}px`;
+    }
+  }
+}
+
+function paintPaneBars() {
+  const panes = findPanes();
+  for (const [pane, bars] of paneBars) {
+    const ways = panes.get(pane);
+    for (const way of ['y', 'x']) if (bars[way] && !ways?.[way]) { bars[way].remove(); bars[way] = null; }
+    if (!ways) { paneBars.delete(pane); paneSizes.unobserve(pane); pane.classList.remove('pane-across'); }
+    if (!ways?.y && readStops.has(pane)) { readStops.delete(pane); pane.removeAttribute('tabindex'); pane.classList.remove('read-stop'); }
+  }
+  for (const [pane, ways] of panes) {
+    let bars = paneBars.get(pane);
+    if (!bars) { bars = { y: null, x: null }; paneBars.set(pane, bars); paneSizes.observe(pane); }
+    // Inside the dialog or the menu the pane is in: those are drawn over all else.
+    const home = pane.closest('dialog, [popover]') || document.body;
+    for (const way of ['y', 'x']) {
+      if (!ways[way]) continue;
+      if (!bars[way]) {
+        bars[way] = document.createElement('div');
+        bars[way].className = way === 'x' ? 'pane-bar across' : 'pane-bar';
+        bars[way].append(document.createElement('i'));
+      }
+      if (bars[way].parentElement !== home) home.append(bars[way]);
+    }
+    // A text with more than it shows and nothing in it to stop on is a stop itself.
+    if (ways.y && !readStops.has(pane) && !pane.hasAttribute('tabindex') && !pane.matches('#list, #groups, #epg-scroll, dialog') && !pane.querySelector(CONTROLS)) {
+      readStops.add(pane);
+      pane.tabIndex = 0;
+      pane.classList.add('read-stop');
+    }
+    // Room under a strip that goes on sideways for its bar (css/last.css):
+    // the bar lay over the strip's own buttons, a series' seasons say.
+    pane.classList.toggle('pane-across', Boolean(ways.x));
+    placePaneBars(pane);
+  }
+}
+
+/** The bars drawn again soon: once for a burst of changes. */
+function soonPaneBars() {
+  if (paneScan) return;
+  paneScan = setTimeout(() => { paneScan = 0; paintPaneBars(); }, 80);
+}
+
+/** A pane that scrolls moves its own bar at once; a new one is found soon. */
+function onPaneScroll(e) {
+  // Every bar, as the panes inside the one that scrolled moved with it.
+  if (paneBars.has(e.target)) for (const pane of paneBars.keys()) placePaneBars(pane);
+  else soonPaneBars();
+}
+
 function move(active, zone, way) {
   const from = boxOf(active, zone);
   const [dx] = way;
+  if (!zone && moveInPane(active, from, way)) return true;
   // What a pane has scrolled out of sight is reached from within the pane,
   // by a control in line with it: from the bar under the list, Down led to
   // the far end of the details beside it, which lay below the window.
   const reachable = (box) => (box.bottom > 0 && box.top < innerHeight && box.right > 0 && box.left < innerWidth)
     || (dx ? box.bottom > from.top && box.top < from.bottom : box.right > from.left && box.left < from.right);
   const nodes = controls(layer(), active).filter((node) => reachable(node.getBoundingClientRect()));
+  // A button drawn inside a field (the search's ×) lies within the field's
+  // own box, which is ahead of nothing: it was reached only from beyond
+  // the field, coming back. Right from the field goes to it, and Left
+  // from it to the field.
+  const holds = (outer, inner) => inner.left >= outer.left - 1 && inner.right <= outer.right + 1 && inner.top >= outer.top - 1 && inner.bottom <= outer.bottom + 1;
+  const inField = dx > 0 && isText(active) ? nodes.find((node) => !isText(node) && holds(from, node.getBoundingClientRect()))
+    : dx < 0 ? nodes.find((node) => isText(node) && holds(node.getBoundingClientRect(), from)) : null;
   // A dialog that took the focus itself as it opened (js/modal.js) has
   // every control inside its own box and none in any direction from it:
   // the hidden channels' list could not be entered with a remote at all.
   // The first arrow there lands on its first control, the cross last.
-  const next = active instanceof HTMLDialogElement
+  const next = inField || (active instanceof HTMLDialogElement
     ? nodes.find((node) => !node.matches('.modal-close')) || nodes[0]
-    : nodes[towards(from, nodes.map((node) => node.getBoundingClientRect()), way)];
+    : nodes[towards(from, nodes.map((node) => node.getBoundingClientRect()), way)]);
   if (!next) return false;
   if (isText(next)) next.inputMode = 'none';
   // A list just filled has no row chosen, and OK would press nothing.
@@ -353,6 +585,10 @@ function onKeyDown(e) {
     swallow(e);
     if (hooks.back()) return;
     if (zone !== 'list' && listShown()) focusList();
+    // From the list Back goes on to the start page, and only from there
+    // out of the app: pressed a few times to get out of where one was, it
+    // used to leave the app from wherever the list happened to stand.
+    else if (goneHome()) leaving = 0;
     else if (Date.now() - leaving < LEAVE_MS) window.close();
     else { leaving = Date.now(); toast(t('remote.back.again'), { duration: LEAVE_MS }); }
     return;
@@ -364,8 +600,10 @@ function onKeyDown(e) {
     // television the menu flashed and the channel was starred by the one
     // press. Nothing more comes of the press until it is let go.
     if (held) { swallow(e); return; }
-    // The star that stands beside what has the focus (a start page's card).
-    const beside = active.parentElement?.querySelector(':scope > .idle-star');
+    // The star that stands beside what has the focus (a start page's card),
+    // or the cross that takes a card of Continue watching or a tile of the
+    // history away: no arrow led to the cross, and nothing pressed it.
+    const beside = /** @type {HTMLElement | null} */ (active.parentElement?.querySelector(':scope > .idle-star, :scope > .idle-forget'));
     const holdable = zone === 'list' || zone === 'groups' || active.matches('.chip-main') || Boolean(beside);
     if (isText(active) && active.inputMode === 'none') {
       // The keyboard comes up for a field as it takes the focus, so the
@@ -379,11 +617,36 @@ function onKeyDown(e) {
     } else if (holdable) {
       swallow(e);
       if (e.repeat) return;
-      held = { active, zone, timer: setTimeout(() => { held.timer = 0; if (zone === 'list') hooks.menu(); else if (beside) beside.click(); else hooks.star(); }, HOLD_MS) };
+      held = { active, zone, timer: setTimeout(() => { held.timer = 0; if (zone === 'list') hooks.menu(); else if (beside) pressBeside(beside); else hooks.star(); }, HOLD_MS) };
+    } else if (active.matches('.range-pair input[type="range"]')) {
+      // Two handles on one track (a film's length, js/mediafilters.js) lie
+      // in one place, so no arrow leads from one to the other, and Left
+      // and Right are the handle's own: only the first could be reached.
+      // OK takes the other handle, and its ring shows which one moves.
+      swallow(e);
+      if (!e.repeat) /** @type {HTMLElement | null} */ ([...active.parentElement.querySelectorAll('input[type="range"]')].find((input) => input !== active))?.focus();
     } else if (active.matches('input[type="checkbox"], input[type="radio"]')) {
       // A remote has no Space, which is the key these answer to.
       swallow(e);
       if (!e.repeat) active.click();
+    } else if (active instanceof HTMLInputElement && isText(active) && active.inputMode !== 'none') {
+      // The on-screen keyboard's own key (Search, Done, Go) in a field that
+      // is being written in: whatever the field does with it, the keyboard
+      // goes down. Two fields did that for themselves and the rest did not,
+      // so in "Filter countries" the keyboard stayed over what it had found.
+      // After the field's own handlers: one that moves the focus on (the
+      // search to its results) or closes its list has done it already.
+      setTimeout(() => {
+        if (document.activeElement !== active) return;
+        active.inputMode = 'none';
+        active.blur();
+        active.focus();
+      }, 0);
+    } else if (!active.matches('button, a[href], summary, select, input, textarea')) {
+      // A stop that is only read (the words about a film, js/infostrip.js)
+      // has nothing for OK to press: the key went on to the page, which
+      // opened the row under the list's cursor, another film.
+      swallow(e);
     }
     return;
   }
@@ -402,6 +665,29 @@ function onKeyDown(e) {
   // A closed menu would step to its next choice instead.
   if (move(active, zone, way) || active instanceof HTMLSelectElement) e.preventDefault();
   e.stopPropagation();
+}
+
+/**
+ * Back from the list: to the start page, when the page is not there yet.
+ * The list has the focus once the page has got there: the way there goes
+ * through the channels' tab, which took it.
+ */
+function goneHome() {
+  const going = hooks.home();
+  if (!going) return false;
+  Promise.resolve(going).then(() => focusList(), () => {});
+  return true;
+}
+
+/**
+ * OK held down on a card: its star is pressed. Its cross is pressed as
+ * well, which only asks (the second press takes the card away, within a few
+ * seconds), and takes the focus, so that the second press is a plain OK
+ * and the viewer sees what it will do.
+ */
+function pressBeside(beside) {
+  if (beside.matches('.idle-forget')) beside.focus();
+  beside.click();
 }
 
 function onKeyUp(e) {

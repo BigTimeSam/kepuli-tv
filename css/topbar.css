@@ -54,6 +54,16 @@
 .search-clear { position: absolute; right: 3px; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: var(--muted); cursor: pointer; font-size: 1.125rem; }
 .search-clear:hover { color: var(--text); background: var(--row-hover); }
 .search-clear[hidden] { display: none; }
+/* The same cross for every other field (js/clearfield.js): laid over the
+   field's end by the script, which also keeps the field's words clear of it. */
+.field-clear { position: absolute; z-index: 1; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: var(--muted); cursor: pointer; font: inherit; font-size: 1.125rem; line-height: 1; }
+.field-clear:hover { color: var(--text); background: var(--row-hover); }
+.field-clear[hidden] { display: none; }
+/* Beside a password's "show" button, whose own rule (every button in that
+   field, css/dialogs.css) would lay the cross over it. */
+.field-reveal .field-clear { right: auto; transform: none; }
+/* The browser's own cross in a search field would stand beside this one. */
+input[type="search"]::-webkit-search-cancel-button { display: none; }
 .compact-nav { display: none; }
 
 .topbar-end { margin-left: auto; display: flex; align-items: center; flex: none; gap: 6px; }
