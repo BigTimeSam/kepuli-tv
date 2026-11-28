@@ -293,7 +293,17 @@ html.ios :is(input, textarea, .detail-plot, .plot, .epgdesc, .epgv-desc) { -webk
    menu opened from a row, which read as the list flashing. The row keeps
    its ring while its menu is open. */
 .tv .list-frame:has(> .list:focus-visible)::after { content: none; }
-.tv #list:focus-visible .row.selected:not(.card), .tv:has(.row-menu) #list .row.selected:not(.card), .tv .groups-list:focus-visible .group.cursor { outline: 3px solid var(--accent-ink); outline-offset: -3px; }
+/* The same ring while the search field has the focus: a word typed there
+   keeps the keyboard up and the arrows walk the results from the field, so
+   the row they stood on had the keyboard viewer's thin bar alone. */
+.tv #list:focus-visible .row.selected:not(.card), .tv:has(.row-menu) #list .row.selected:not(.card), .tv:has(#search:focus) #list .row.selected:not(.card), .tv .groups-list:focus-visible .group.cursor { outline: 3px solid var(--accent-ink); outline-offset: -3px; }
+/* The ring is that row's whole mark: the bar a keyboard's viewer has at
+   the row's left edge stayed inside it, a strip of turquoise in a purple
+   ring that read as a fault on a television. The bar of the channel that
+   plays goes as well: it is the row's full height and stood a pixel out
+   of the ring above and below. That row still says it plays by its
+   ground and its bold name. */
+.tv #list:focus-visible .row.selected:not(.card), .tv:has(.row-menu) #list .row.selected:not(.card), .tv:has(#search:focus) #list .row.selected:not(.card) { box-shadow: none; }
 /* A topic is one stop for the remote, its star with it (OK held down):
    the ring goes round the whole of it, not round its name alone. */
 .tv .chip:has(> .chip-main:focus-visible) { outline: 3px solid var(--accent-ink); outline-offset: 2px; }

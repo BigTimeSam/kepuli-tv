@@ -10432,6 +10432,11 @@ async function remote(page, { target }) {
     const held = await evaluate(page, `document.getElementById('search').inputMode`);
     await ok();
     const typing = await evaluate(page, `document.getElementById('search').inputMode`);
+    // The keyboard's own Search key (Enter) hands the focus to the results:
+    // it was left on nothing, and the rows were walked without their ring.
+    await ok();
+    await sleep(200);
+    const afterSearch = await focus();
     // Back from a control that is not the list returns to the list.
     await evaluate(page, `document.getElementById('tab-live').focus()`);
     await ok();
@@ -10517,6 +10522,16 @@ async function remote(page, { target }) {
     await sleep(800);
     const onRows = await evaluate(page, `({ focus: document.activeElement.id, first: document.querySelector('#list .row.selected') === document.querySelector('#list .row') })`);
     if (onRows.focus !== 'list' || !onRows.first) countryProblems.push(`a country chosen with OK left ${JSON.stringify(onRows)}`);
+    // The row under the remote wears its ring alone: the keyboard's bar at
+    // its left edge used to stay inside the ring, turquoise in purple.
+    const worn = `(() => { const s = getComputedStyle(document.querySelector('#list .row.selected')); return { ring: s.outlineStyle + ' ' + s.outlineWidth, bar: s.boxShadow }; })()`;
+    const ringed = await evaluate(page, worn);
+    if (ringed.ring !== 'solid 3px' || ringed.bar !== 'none') countryProblems.push(`the row under the remote wears ${JSON.stringify(ringed)}`);
+    // So does the row that plays, whose own bar stood out of the ring, and
+    // the row the arrows stand on while the search field has the focus.
+    const others = await evaluate(page, `(async () => { const row = document.querySelector('#list .row.selected'); row.classList.add('playing'); const playing = ${worn}; row.classList.remove('playing');
+      document.getElementById('search').focus(); await new Promise((r) => setTimeout(r, 100)); const searching = ${worn}; document.getElementById('list').focus(); return { playing, searching }; })()`);
+    for (const [which, wears] of Object.entries(others)) if (wears.ring !== 'solid 3px' || wears.bar !== 'none') countryProblems.push(`the row under the remote, ${which}, wears ${JSON.stringify(wears)}`);
 
     // A topic chosen with OK: its fold closes and the cursor is on the
     // first of its channels. The focus used to be on nothing afterwards.
@@ -10597,6 +10612,7 @@ async function remote(page, { target }) {
     if (second !== 'row-1' || first !== 'row-0') problems.push(`the arrows moved the list to ${second} then ${first}, not row-1 then row-0`);
     if (above === 'list' || above === 'BODY') problems.push('Up from the first row stayed in the list');
     if (onTab !== 'tab-movie' || !tabKept) problems.push(`Right on the tabs gave the focus to ${onTab}, Channels still chosen: ${tabKept}`);
+    if (afterSearch !== 'list') problems.push(`Enter in the search field left the focus on ${afterSearch || 'nothing'}, not on the results`);
     if (field !== 'search' || held !== 'none') problems.push(`the field took the focus as ${field} with inputmode "${held}", not none`);
     if (typing === 'none') problems.push('OK on the field left the keyboard held down');
     if (home !== 'list' || closedEarly) problems.push(`Back from a tab left the focus on ${home} and asked to close ${closedEarly} time(s)`);

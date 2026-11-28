@@ -2273,7 +2273,10 @@ function wireUi() {
     if (e.key === '/' && !typing && plain) { e.preventDefault(); el.search.focus(); el.search.select(); return; }
     // Under a finger Return is the keyboard's Search (enterkeyhint): the
     // list has followed every letter, so it puts the keyboard away.
-    if (e.target === el.search && e.key === 'Enter' && !caretWelcome()) { el.search.blur(); return; }
+    // Under a remote the results take the focus then: left on nothing, the
+    // arrows still walked the rows, but without the ring a television's
+    // viewer follows (css/last.css).
+    if (e.target === el.search && e.key === 'Enter' && !caretWelcome()) { el.search.blur(); if (remote) el.list.focus({ preventScroll: true }); return; }
     if (e.target === el.search && e.key === 'Escape') {
       e.preventDefault(); catalogueSearch.clear(); el.list.focus(); return;
     }
