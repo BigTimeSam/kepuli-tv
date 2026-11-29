@@ -11,6 +11,7 @@ ega meie juures kontot luua ning sinu andmed jäävad sinu brauserisse.
 | Mozilla Firefox 130 või uuem | [Firefoxi lisad](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
 | Android: Firefox Androidile 142 või uuem | [Firefoxi lisad](https://addons.mozilla.org/firefox/addon/kepuli-tv/), vaata [Telefonis või tahvelarvutis](#telefonis-või-tahvelarvutis) |
 | iPhone (iOS): Orion | Orioni enda laienduste loend, vaata [Telefonis või tahvelarvutis](#telefonis-või-tahvelarvutis) |
+| Androidi telefon, tahvelarvuti või teler: rakendus | Testimisel Google Plays, vaata [Androidi rakendus](#androidi-rakendus) |
 
 **[Vaata neljaminutilist tutvustust YouTube'is](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -53,6 +54,39 @@ kolmekümnes keeles.
 
 > [!IMPORTANT]
 > Kepuli-TV ei sisalda kanaleid ega sisu: vaja on sinu enda tellimust.
+
+## Androidi rakendus
+
+Kepuli-TV on ka omaette rakendus Androidi telefonidele, tahvelarvutitele ja
+Android TV-le (Google TV), mille pleier edastab pildi Chromecasti ja mida
+teleris juhitakse kaugjuhtimispuldiga. See on Google Plays suletud testimisel:
+Google avab poe kõigile alles siis, kui piisavalt inimesi on rakendust kaks
+nädalat testinud, nii et iga testija toob selle päeva lähemale. Liitumine
+võtab minuti ja on tasuta:
+
+1. Liitu
+   [Kepuli-TV testijate grupiga](https://groups.google.com/g/kepuli-tv-testers)
+   selle Google'i kontoga, mida su telefon või teler Play poes kasutab: ava
+   leht sisselogituna ja vajuta **Liitu grupiga**.
+2. Ava
+   [testimisleht Google Plays](https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv)
+   sama kontoga ja vajuta **Hakka testijaks**.
+3. Installi
+   [Kepuli-TV Google Playst](https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv).
+   Leht võib mõne minuti jooksul öelda, et rakendust ei leitud; see möödub,
+   kui Google on su testijaks märkinud.
+
+**Teleris** tee sammud 1 ja 2 telefonis või arvutis, olles sisse logitud
+kontole, mida teler kasutab. Seejärel ava seal 3. sammu Play leht, vajuta
+**Installi** ja vali seadmeks teler, või otsi Kepuli-TV teleri enda Play
+poest.
+
+Rakendus on sama pleier mis brauserites ja saab samad versioonid ning konto
+lisad selles nagu jaotises [Alustamine](#alustamine). Grupp on ainult
+testijate loend, mida Google Play nõuab: liitumisel näeb sinu Google'i konto
+aadressi grupi omanik ja mitte keegi teine, seda ei kasutata millekski ning
+grupist ja testist võid lahkuda millal tahes. Kirjuta, mis ei tööta,
+[GitHubi teadetesse](https://github.com/BigTimeSam/kepuli-tv/issues).
 
 ## Telefonis või tahvelarvutis
 

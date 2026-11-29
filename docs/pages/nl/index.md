@@ -12,6 +12,7 @@ je browser.
 | Mozilla Firefox 130 of nieuwer | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
 | Android: Firefox voor Android 142 of nieuwer | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), zie [Op een telefoon of tablet](#op-een-telefoon-of-tablet) |
 | iPhone (iOS): Orion | De eigen extensielijst van Orion, zie [Op een telefoon of tablet](#op-een-telefoon-of-tablet) |
+| Android-telefoon, -tablet of -tv: de app | In test op Google Play, zie [De Android-app](#de-android-app) |
 
 **[Bekijk de rondleiding van vier minuten op YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -56,6 +57,41 @@ in dertig talen.
 
 > [!IMPORTANT]
 > Kepuli-TV bevat geen zenders of content: je hebt een eigen abonnement nodig.
+
+## De Android-app
+
+Kepuli-TV is er ook als eigen app voor Android-telefoons, tablets en Android
+TV (Google TV), met een speler die naar een Chromecast cast en op een tv met
+de afstandsbediening wordt bediend. De app zit in een gesloten test op Google
+Play: Google opent de winkel pas voor iedereen als genoeg mensen een app twee
+weken hebben getest, dus elke tester brengt die dag dichterbij. Meedoen kost
+een minuut en is gratis:
+
+1. Word lid van de
+   [groep van Kepuli-TV-testers](https://groups.google.com/g/kepuli-tv-testers)
+   met het Google-account dat je telefoon of tv in de Play Store gebruikt:
+   open de pagina terwijl je bent ingelogd en druk op
+   **Lid worden van groep**.
+2. Open de
+   [testpagina op Google Play](https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv)
+   met hetzelfde account en druk op **Tester worden**.
+3. Installeer
+   [Kepuli-TV via Google Play](https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv).
+   De pagina kan een paar minuten zeggen dat de app niet is gevonden; dat gaat
+   voorbij zodra Google je als tester heeft genoteerd.
+
+**Op een tv** doe je stap 1 en 2 op een telefoon of computer, ingelogd op het
+account dat de tv gebruikt. Open daarna daar de Play-pagina van stap 3, druk
+op **Installeren** en kies de tv als apparaat, of zoek Kepuli-TV in de Play
+Store van de tv zelf.
+
+De app is dezelfde speler als in de browsers en krijgt dezelfde versies, en je
+voegt je account erin toe zoals in [Aan de slag](#aan-de-slag). De groep is
+alleen de lijst met testers waar Google Play om vraagt: als je lid wordt, ziet
+de eigenaar van de groep, en niemand anders, het adres van je Google-account,
+het wordt nergens voor gebruikt, en je kunt de groep en de test verlaten
+wanneer je wilt. Meld wat niet werkt in de
+[issues op GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).
 
 ## Op een telefoon of tablet
 

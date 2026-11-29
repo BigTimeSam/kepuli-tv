@@ -11,6 +11,7 @@ ei asenneta eikä meille luoda tiliä, ja tietosi pysyvät selaimessasi.
 | Mozilla Firefox 130 tai uudempi | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
 | Android: Firefox for Android 142 tai uudempi | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), katso [Puhelimella tai tabletilla](#puhelimella-tai-tabletilla) |
 | iPhone (iOS): Orion | Orionin oma laajennusluettelo, katso [Puhelimella tai tabletilla](#puhelimella-tai-tabletilla) |
+| Android-puhelin, -tabletti tai -televisio: sovellus | Testattavana Google Playssa, katso [Android-sovellus](#android-sovellus) |
 
 **[Katso neljän minuutin esittely YouTubessa](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -55,6 +56,39 @@ kolmellakymmenellä kielellä.
 
 > [!IMPORTANT]
 > Kepuli-TV ei sisällä kanavia eikä muuta sisältöä: tarvitset oman tilauksen.
+
+## Android-sovellus
+
+Kepuli-TV on myös oma sovelluksensa Android-puhelimelle, tabletille ja Android
+TV:lle (Google TV), ja sen soitin lähettää kuvan Chromecastiin ja toimii
+televisiossa kaukosäätimellä. Sovellus on suljetussa testissä Google Playssa:
+Google avaa kaupan kaikille vasta, kun riittävän moni on testannut sovellusta
+kaksi viikkoa, joten jokainen testaaja tuo sitä päivää lähemmäs. Liittyminen
+vie minuutin eikä maksa mitään:
+
+1. Liity
+   [Kepuli-TV:n testaajien ryhmään](https://groups.google.com/g/kepuli-tv-testers)
+   sillä Google-tilillä, jota puhelimesi tai televisiosi käyttää Play
+   Kaupassa: avaa sivu kirjautuneena ja paina **Liity ryhmään**.
+2. Avaa
+   [testaussivu Google Playssa](https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv)
+   samalla tilillä ja paina **Ryhdy testaajaksi**.
+3. Asenna
+   [Kepuli-TV Google Playsta](https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv).
+   Sivu voi muutaman minuutin ajan sanoa, ettei sovellusta löydy; se menee
+   ohi, kun Google on merkinnyt sinut testaajaksi.
+
+**Televisiossa** tee vaiheet 1 ja 2 puhelimella tai tietokoneella
+kirjautuneena tilille, jota televisio käyttää. Avaa sitten vaiheen 3 Play-sivu
+siellä, paina **Asenna** ja valitse laitteeksi televisio, tai etsi Kepuli-TV
+television omasta Play Kaupasta.
+
+Sovellus on sama soitin kuin selaimissa ja saa samat versiot, ja tili lisätään
+siinä kuten kohdassa [Alkuun](#alkuun). Ryhmä on vain Google Playn vaatima
+testaajaluettelo: liittyminen näyttää Google-tilisi osoitteen ryhmän
+omistajalle eikä kenellekään muulle, sitä ei käytetä mihinkään, ja voit lähteä
+ryhmästä ja testistä milloin haluat. Kerro, mikä ei toimi,
+[GitHubin issueissa](https://github.com/BigTimeSam/kepuli-tv/issues).
 
 ## Puhelimella tai tabletilla
 

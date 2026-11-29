@@ -11,6 +11,7 @@ cadastro conosco, e os seus dados ficam no seu navegador.
 | Mozilla Firefox 130 ou mais recente | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
 | Android: Firefox para Android 142 ou mais recente | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), veja [No celular ou no tablet](#no-celular-ou-no-tablet) |
 | iPhone (iOS): Orion | A lista de extensões do próprio Orion, veja [No celular ou no tablet](#no-celular-ou-no-tablet) |
+| Celular, tablet ou TV Android: o aplicativo | Em teste no Google Play, veja [O aplicativo para Android](#o-aplicativo-para-android) |
 
 **[Assista ao tour de quatro minutos no YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -56,6 +57,40 @@ idiomas.
 > [!IMPORTANT]
 > O Kepuli-TV não contém canais nem conteúdo: você precisa da sua própria
 > assinatura.
+
+## O aplicativo para Android
+
+O Kepuli-TV também é um aplicativo próprio para celulares e tablets Android e
+para Android TV (Google TV), com um player que transmite para um Chromecast e
+que, numa TV, é comandado pelo controle remoto. Ele está em teste fechado no
+Google Play: o Google só abre a loja para todos depois que pessoas suficientes
+testaram um aplicativo por duas semanas, então cada testador aproxima esse
+dia. Participar leva um minuto e é gratuito:
+
+1. Entre no
+   [grupo de testadores do Kepuli-TV](https://groups.google.com/g/kepuli-tv-testers)
+   com a conta do Google que o seu celular ou a sua TV usa na Play Store: abra
+   a página conectado e toque em **Participar do grupo**.
+2. Abra a
+   [página de teste no Google Play](https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv)
+   com a mesma conta e toque em **Torne-se um testador**.
+3. Instale o
+   [Kepuli-TV pelo Google Play](https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv).
+   A página pode dizer por alguns minutos que o aplicativo não foi encontrado;
+   isso passa assim que o Google registra você como testador.
+
+**Numa TV**, faça os passos 1 e 2 num celular ou computador, conectado à conta
+que a TV usa. Depois abra ali a página do Play do passo 3, toque em
+**Instalar** e escolha a TV como dispositivo, ou procure Kepuli-TV na Play
+Store da própria TV.
+
+O aplicativo é o mesmo player dos navegadores e recebe as mesmas versões, e
+você adiciona a sua conta nele como em [Como começar](#como-começar). O grupo
+é apenas a lista de testadores que o Google Play exige: ao entrar, o endereço
+da sua conta do Google fica visível para o dono do grupo e para mais ninguém,
+não é usado para nada, e você pode sair do grupo e do teste quando quiser.
+Conte o que não funciona nas
+[issues do GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).
 
 ## No celular ou no tablet
 

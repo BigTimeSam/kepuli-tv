@@ -12,6 +12,7 @@ böngésződben maradnak.
 | Mozilla Firefox 130 vagy újabb | [Firefox kiegészítők](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
 | Android: Firefox for Android 142 vagy újabb | [Firefox kiegészítők](https://addons.mozilla.org/firefox/addon/kepuli-tv/), lásd: [Telefonon vagy táblagépen](#telefonon-vagy-táblagépen) |
 | iPhone (iOS): Orion | Az Orion saját bővítménylistája, lásd: [Telefonon vagy táblagépen](#telefonon-vagy-táblagépen) |
+| Androidos telefon, táblagép vagy tévé: az alkalmazás | Tesztelés alatt a Google Playen, lásd: [Az androidos alkalmazás](#az-androidos-alkalmazás) |
 
 **[Nézd meg a négyperces bemutatót a YouTube-on](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -57,6 +58,41 @@ előfizetésfajtához, harminc nyelven.
 > [!IMPORTANT]
 > A Kepuli-TV nem tartalmaz csatornákat vagy tartalmat: saját előfizetésre
 > van szükséged.
+
+## Az androidos alkalmazás
+
+A Kepuli-TV önálló alkalmazásként is létezik androidos telefonra, táblagépre
+és Android TV-re (Google TV), olyan lejátszóval, amely Chromecastra küldi a
+képet, és tévén a távirányítóval kezelhető. Zárt tesztelés alatt áll a Google
+Playen: a Google csak akkor nyitja meg az áruházat mindenki előtt, ha elég
+sokan tesztelték az alkalmazást két hétig, így minden tesztelő közelebb hozza
+azt a napot. A csatlakozás egy perc, és ingyenes:
+
+1. Csatlakozz a
+   [Kepuli-TV tesztelőinek csoportjához](https://groups.google.com/g/kepuli-tv-testers)
+   azzal a Google-fiókkal, amelyet a telefonod vagy a tévéd a Play Áruházban
+   használ: nyisd meg az oldalt bejelentkezve, és nyomd meg a
+   **Csatlakozás a csoporthoz** gombot.
+2. Nyisd meg a
+   [tesztelési oldalt a Google Playen](https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv)
+   ugyanazzal a fiókkal, és nyomd meg a **Legyen Ön is tesztelő** gombot.
+3. Telepítsd a
+   [Kepuli-TV-t a Google Playről](https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv).
+   Az oldal néhány percig azt írhatja, hogy az alkalmazás nem található; ez
+   elmúlik, amint a Google tesztelőként jegyzett fel.
+
+**Tévén** az 1. és a 2. lépést telefonon vagy számítógépen végezd el, a tévé
+által használt fiókba bejelentkezve. Ezután ott nyisd meg a 3. lépés
+Play-oldalát, nyomd meg a **Telepítés** gombot, és válaszd eszközként a tévét,
+vagy keresd meg a Kepuli-TV-t a tévé saját Play Áruházában.
+
+Az alkalmazás ugyanaz a lejátszó, mint a böngészőkben, és ugyanazokat a
+verziókat kapja; a fiókodat úgy adod hozzá, mint az
+[Első lépések](#első-lépések) részben. A csoport csupán a tesztelők listája,
+amelyet a Google Play kér: csatlakozáskor a Google-fiókod címét a csoport
+tulajdonosa látja, senki más, semmire nem használjuk, és a csoportból és a
+tesztből bármikor kiléphetsz. Ami nem működik, azt a
+[GitHub-hibajegyekben](https://github.com/BigTimeSam/kepuli-tv/issues) jelezd.
 
 ## Telefonon vagy táblagépen
 

@@ -12,6 +12,7 @@ tvojem brskalniku.
 | Mozilla Firefox 130 ali novejši | [Dodatki za Firefox](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
 | Android: Firefox za Android 142 ali novejši | [Dodatki za Firefox](https://addons.mozilla.org/firefox/addon/kepuli-tv/), glej [Na telefonu ali tablici](#na-telefonu-ali-tablici) |
 | iPhone (iOS): Orion | Orionov lastni seznam razširitev, glej [Na telefonu ali tablici](#na-telefonu-ali-tablici) |
+| Telefon, tablica ali televizor z Androidom: aplikacija | V preizkušanju v Googlu Play, glej [Aplikacija za Android](#aplikacija-za-android) |
 
 **[Oglej si štiriminutno predstavitev na YouTubu](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -54,6 +55,40 @@ tridesetih jezikih.
 
 > [!IMPORTANT]
 > Kepuli-TV ne vsebuje kanalov ne vsebin: potrebuješ svojo naročnino.
+
+## Aplikacija za Android
+
+Kepuli-TV je tudi samostojna aplikacija za telefone in tablice z Androidom ter
+za Android TV (Google TV), s predvajalnikom, ki predvaja na Chromecast in se
+na televizorju upravlja z daljinskim upravljalnikom. Je v zaprtem preizkušanju
+v Googlu Play: Google odpre trgovino vsem šele, ko je dovolj ljudi aplikacijo
+preizkušalo dva tedna, zato vsak preizkuševalec ta dan približa. Pridružitev
+vzame minuto in je brezplačna:
+
+1. Pridruži se
+   [skupini preizkuševalcev Kepuli-TV](https://groups.google.com/g/kepuli-tv-testers)
+   z Google Računom, ki ga tvoj telefon ali televizor uporablja v Trgovini
+   Play: odpri stran prijavljen in pritisni **Pridruži se skupini**.
+2. Odpri
+   [stran za preizkušanje v Googlu Play](https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv)
+   z istim računom in pritisni **Postanite preizkuševalec**.
+3. Namesti
+   [Kepuli-TV iz Googla Play](https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv).
+   Stran lahko nekaj minut sporoča, da aplikacije ni mogoče najti; to mine, ko
+   te Google zabeleži kot preizkuševalca.
+
+**Na televizorju** koraka 1 in 2 opravi na telefonu ali računalniku,
+prijavljen v račun, ki ga uporablja televizor. Nato tam odpri stran Play iz
+koraka 3, pritisni **Namesti** in za napravo izberi televizor, ali poišči
+Kepuli-TV v Trgovini Play na samem televizorju.
+
+Aplikacija je isti predvajalnik kot v brskalnikih in dobiva iste različice,
+račun pa vanjo dodaš kot v razdelku [Prvi koraki](#prvi-koraki). Skupina je le
+seznam preizkuševalcev, ki ga zahteva Google Play: ob pridružitvi naslov
+tvojega Google Računa vidi lastnik skupine in nihče drug, za nič se ne
+uporablja, skupino in preizkušanje pa lahko zapustiš kadar koli. Povej, kaj ne
+deluje, v
+[prijavah na GitHubu](https://github.com/BigTimeSam/kepuli-tv/issues).
 
 ## Na telefonu ali tablici
 

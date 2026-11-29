@@ -11,6 +11,7 @@ filme și seriale într-o filă de browser. Nu instalezi nicio aplicație și nu
 | Mozilla Firefox 130 sau mai nou | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
 | Android: Firefox pentru Android 142 sau mai nou | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), vezi [Pe telefon sau pe tabletă](#pe-telefon-sau-pe-tabletă) |
 | iPhone (iOS): Orion | Lista de extensii a lui Orion, vezi [Pe telefon sau pe tabletă](#pe-telefon-sau-pe-tabletă) |
+| Telefon, tabletă sau televizor cu Android: aplicația | În testare pe Google Play, vezi [Aplicația pentru Android](#aplicația-pentru-android) |
 
 **[Urmărește turul de patru minute pe YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -54,6 +55,41 @@ limbi.
 
 > [!IMPORTANT]
 > Kepuli-TV nu conține canale sau conținut: ai nevoie de propriul abonament.
+
+## Aplicația pentru Android
+
+Kepuli-TV este și o aplicație de sine stătătoare pentru telefoane și tablete
+cu Android și pentru Android TV (Google TV), cu un player care proiectează pe
+un Chromecast și care, pe televizor, se folosește cu telecomanda. Este în
+testare închisă pe Google Play: Google deschide magazinul pentru toată lumea
+abia după ce destui oameni au testat o aplicație timp de două săptămâni, așa
+că fiecare tester aduce acea zi mai aproape. Înscrierea durează un minut și
+este gratuită:
+
+1. Intră în
+   [grupul testerilor Kepuli-TV](https://groups.google.com/g/kepuli-tv-testers)
+   cu contul Google pe care telefonul sau televizorul tău îl folosește în
+   Magazin Play: deschide pagina conectat și apasă **Înscrie-te în grup**.
+2. Deschide
+   [pagina de testare de pe Google Play](https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv)
+   cu același cont și apasă **Devino tester**.
+3. Instalează
+   [Kepuli-TV din Google Play](https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv).
+   Pagina poate spune câteva minute că aplicația nu a fost găsită; trece după
+   ce Google te-a notat ca tester.
+
+**Pe un televizor**, fă pașii 1 și 2 pe un telefon sau un computer, conectat
+la contul pe care îl folosește televizorul. Apoi deschide acolo pagina Play de
+la pasul 3, apasă **Instalează** și alege televizorul ca dispozitiv, sau caută
+Kepuli-TV în Magazin Play de pe televizor.
+
+Aplicația este același player ca în browsere și primește aceleași versiuni,
+iar contul îl adaugi în ea ca în [Primii pași](#primii-pași). Grupul este doar
+lista de testeri pe care o cere Google Play: când te înscrii, adresa contului
+tău Google este văzută de proprietarul grupului și de nimeni altcineva, nu
+este folosită la nimic, și poți părăsi grupul și testarea oricând. Spune ce nu
+merge în
+[sesizările de pe GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).
 
 ## Pe telefon sau pe tabletă
 

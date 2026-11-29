@@ -11,6 +11,7 @@ perlu dipasang dan tidak ada akun pada kami, dan datamu tetap di browsermu.
 | Mozilla Firefox 130 atau lebih baru | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
 | Android: Firefox untuk Android 142 atau lebih baru | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), lihat [Di ponsel atau tablet](#di-ponsel-atau-tablet) |
 | iPhone (iOS): Orion | Daftar ekstensi milik Orion sendiri, lihat [Di ponsel atau tablet](#di-ponsel-atau-tablet) |
+| Ponsel, tablet, atau televisi Android: aplikasinya | Sedang diuji di Google Play, lihat [Aplikasi Android](#aplikasi-android) |
 
 **[Tonton tur empat menit di YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -53,6 +54,41 @@ tiga puluh bahasa.
 
 > [!IMPORTANT]
 > Kepuli-TV tidak berisi saluran atau konten: kamu perlu langganan sendiri.
+
+## Aplikasi Android
+
+Kepuli-TV juga tersedia sebagai aplikasi tersendiri untuk ponsel dan tablet
+Android serta Android TV (Google TV), dengan pemutar yang mentransmisikan ke
+Chromecast dan, di televisi, dikendalikan dengan remote. Aplikasi ini sedang
+dalam pengujian tertutup di Google Play: Google baru membuka toko untuk semua
+orang setelah cukup banyak orang menguji sebuah aplikasi selama dua minggu,
+jadi setiap penguji mendekatkan hari itu. Bergabung hanya butuh semenit dan
+gratis:
+
+1. Bergabunglah dengan
+   [grup penguji Kepuli-TV](https://groups.google.com/g/kepuli-tv-testers)
+   memakai akun Google yang digunakan ponsel atau televisi Anda di Play Store:
+   buka halamannya dalam keadaan login dan tekan **Gabung ke grup**.
+2. Buka
+   [halaman pengujian di Google Play](https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv)
+   dengan akun yang sama dan tekan **Jadilah penguji**.
+3. Instal
+   [Kepuli-TV dari Google Play](https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv).
+   Selama beberapa menit halaman itu mungkin mengatakan aplikasi tidak
+   ditemukan; itu hilang setelah Google mencatat Anda sebagai penguji.
+
+**Di televisi**, lakukan langkah 1 dan 2 di ponsel atau komputer, dengan login
+ke akun yang dipakai televisi. Lalu buka halaman Play dari langkah 3 di sana,
+tekan **Instal** dan pilih televisi sebagai perangkat, atau cari Kepuli-TV di
+Play Store televisi itu sendiri.
+
+Aplikasi ini adalah pemutar yang sama dengan yang ada di browser dan mendapat
+versi yang sama, dan Anda menambahkan akun di dalamnya seperti pada
+[Memulai](#memulai). Grup itu hanyalah daftar penguji yang diminta Google
+Play: saat bergabung, alamat akun Google Anda terlihat oleh pemilik grup dan
+tidak oleh orang lain, tidak dipakai untuk apa pun, dan Anda dapat keluar dari
+grup dan pengujian kapan saja. Beri tahu apa yang tidak berfungsi di
+[isu GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).
 
 ## Di ponsel atau tablet
 

@@ -11,6 +11,7 @@ lietotne un nav jāveido konts pie mums, un tavi dati paliek tavā pārlūkā.
 | Mozilla Firefox 130 vai jaunāks | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
 | Android: Firefox for Android 142 vai jaunāks | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), skati [Telefonā vai planšetdatorā](#telefonā-vai-planšetdatorā) |
 | iPhone (iOS): Orion | Orion paša paplašinājumu saraksts, skati [Telefonā vai planšetdatorā](#telefonā-vai-planšetdatorā) |
+| Android tālrunis, planšetdators vai televizors: lietotne | Tiek testēta pakalpojumā Google Play, skati [Android lietotne](#android-lietotne) |
 
 **[Noskaties četru minūšu ieskatu vietnē YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -54,6 +55,39 @@ trīsdesmit valodās.
 
 > [!IMPORTANT]
 > Kepuli-TV nesatur ne kanālus, ne saturu: tev vajadzīgs savs abonements.
+
+## Android lietotne
+
+Kepuli-TV ir arī atsevišķa lietotne Android tālruņiem, planšetdatoriem un
+Android TV (Google TV), ar atskaņotāju, kas pārraida uz Chromecast un
+televizorā tiek vadīts ar tālvadības pulti. Tā ir slēgtā testēšanā pakalpojumā
+Google Play: Google atver veikalu visiem tikai tad, kad pietiekami daudz
+cilvēku lietotni ir testējuši divas nedēļas, tāpēc katrs testētājs šo dienu
+tuvina. Pievienošanās aizņem minūti un ir bez maksas:
+
+1. Pievienojies
+   [Kepuli-TV testētāju grupai](https://groups.google.com/g/kepuli-tv-testers)
+   ar Google kontu, ko tavs tālrunis vai televizors izmanto Play veikalā:
+   atver lapu, būdams pierakstījies, un nospied **Pievienoties grupai**.
+2. Atver
+   [testēšanas lapu pakalpojumā Google Play](https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv)
+   ar to pašu kontu un nospied **Kļūt par testētāju**.
+3. Instalē
+   [Kepuli-TV no Google Play](https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv).
+   Lapa dažas minūtes var ziņot, ka lietotne nav atrasta; tas pāriet, tiklīdz
+   Google tevi ir atzīmējis kā testētāju.
+
+**Televizorā** 1. un 2. soli veic tālrunī vai datorā, pierakstījies kontā, ko
+izmanto televizors. Pēc tam turpat atver 3. soļa Play lapu, nospied
+**Instalēt** un kā ierīci izvēlies televizoru, vai sameklē Kepuli-TV paša
+televizora Play veikalā.
+
+Lietotne ir tas pats atskaņotājs, kas pārlūkos, un saņem tās pašas versijas,
+un kontu tajā pievieno tāpat kā sadaļā [Kā sākt](#kā-sākt). Grupa ir tikai
+testētāju saraksts, ko prasa Google Play: pievienojoties tava Google konta
+adresi redz grupas īpašnieks un neviens cits, tā netiek izmantota nekam, un
+grupu un testēšanu vari pamest, kad vien vēlies. Par to, kas nedarbojas,
+raksti [GitHub pieteikumos](https://github.com/BigTimeSam/kepuli-tv/issues).
 
 ## Telefonā vai planšetdatorā
 

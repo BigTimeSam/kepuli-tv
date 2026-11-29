@@ -12,6 +12,7 @@ në shfletuesin tënd.
 | Mozilla Firefox 130 ose më i ri | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
 | Android: Firefox për Android 142 ose më i ri | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), shih [Në telefon ose tablet](#në-telefon-ose-tablet) |
 | iPhone (iOS): Orion | Lista e shtesave e vetë Orion-it, shih [Në telefon ose tablet](#në-telefon-ose-tablet) |
+| Telefon, tablet ose televizor Android: aplikacioni | Në testim në Google Play, shih [Aplikacioni për Android](#aplikacioni-për-android) |
 
 **[Shiko prezantimin katërminutësh në YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -54,6 +55,40 @@ pas hapi për çdo shfletues, telefon dhe lloj abonimi, në tridhjetë gjuhë.
 
 > [!IMPORTANT]
 > Kepuli-TV nuk përmban kanale as përmbajtje: të duhet abonimi yt.
+
+## Aplikacioni për Android
+
+Kepuli-TV është edhe aplikacion më vete për telefona dhe tabletë Android dhe
+për Android TV (Google TV), me një luajtës që transmeton në Chromecast dhe që
+në televizor përdoret me telekomandë. Është në testim të mbyllur në Google
+Play: Google e hap dyqanin për të gjithë vetëm pasi mjaft njerëz ta kenë
+testuar një aplikacion për dy javë, prandaj çdo testues e afron atë ditë.
+Bashkimi zgjat një minutë dhe është falas:
+
+1. Bashkohu me
+   [grupin e testuesve të Kepuli-TV](https://groups.google.com/g/kepuli-tv-testers)
+   me llogarinë Google që telefoni ose televizori yt përdor në Play Store:
+   hape faqen i identifikuar dhe shtyp **Bashkohu me grupin**.
+2. Hap
+   [faqen e testimit në Google Play](https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv)
+   me të njëjtën llogari dhe shtyp **Bëhu testues**.
+3. Instalo
+   [Kepuli-TV nga Google Play](https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv).
+   Faqja mund të thotë për disa minuta se aplikacioni nuk u gjet; kjo kalon
+   sapo Google të të ketë shënuar si testues.
+
+**Në televizor**, bëji hapat 1 dhe 2 në një telefon ose kompjuter, i
+identifikuar në llogarinë që përdor televizori. Pastaj hap aty faqen e Play
+nga hapi 3, shtyp **Instalo** dhe zgjidh televizorin si pajisje, ose kërko
+Kepuli-TV në Play Store të vetë televizorit.
+
+Aplikacioni është i njëjti luajtës si në shfletues dhe merr të njëjtat
+versione, dhe llogarinë e shton në të si te [Si të fillosh](#si-të-fillosh).
+Grupi është vetëm lista e testuesve që kërkon Google Play: kur bashkohesh,
+adresën e llogarisë sate Google e sheh pronari i grupit dhe askush tjetër, ajo
+nuk përdoret për asgjë, dhe mund të largohesh nga grupi dhe testimi kur të
+duash. Trego çfarë nuk punon te
+[çështjet në GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).
 
 ## Në telefon ose tablet
 

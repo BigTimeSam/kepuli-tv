@@ -12,6 +12,7 @@ bạn nằm lại trong trình duyệt.
 | Mozilla Firefox 130 trở lên | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
 | Android: Firefox cho Android 142 trở lên | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), xem [Trên điện thoại hoặc máy tính bảng](#trên-điện-thoại-hoặc-máy-tính-bảng) |
 | iPhone (iOS): Orion | Danh sách tiện ích của chính Orion, xem [Trên điện thoại hoặc máy tính bảng](#trên-điện-thoại-hoặc-máy-tính-bảng) |
+| Điện thoại, máy tính bảng hoặc TV Android: ứng dụng | Đang thử nghiệm trên Google Play, xem [Ứng dụng Android](#ứng-dụng-android) |
 
 **[Xem video giới thiệu dài bốn phút trên YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -55,6 +56,39 @@ ngữ.
 
 > [!IMPORTANT]
 > Kepuli-TV không chứa kênh hay nội dung nào: bạn cần có gói của riêng mình.
+
+## Ứng dụng Android
+
+Kepuli-TV cũng là một ứng dụng riêng cho điện thoại, máy tính bảng Android và
+Android TV (Google TV), với trình phát truyền được tới Chromecast và trên TV
+thì điều khiển bằng điều khiển từ xa. Ứng dụng đang trong giai đoạn thử nghiệm
+kín trên Google Play: Google chỉ mở cửa hàng cho mọi người sau khi đủ số người
+thử nghiệm một ứng dụng trong hai tuần, nên mỗi người thử nghiệm đều đưa ngày
+đó đến gần hơn. Tham gia chỉ mất một phút và miễn phí:
+
+1. Tham gia
+   [nhóm người thử nghiệm Kepuli-TV](https://groups.google.com/g/kepuli-tv-testers)
+   bằng tài khoản Google mà điện thoại hoặc TV của bạn dùng trong Cửa hàng
+   Play: mở trang khi đã đăng nhập và nhấn **Tham gia nhóm**.
+2. Mở
+   [trang thử nghiệm trên Google Play](https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv)
+   bằng cùng tài khoản đó và nhấn **Trở thành người thử nghiệm**.
+3. Cài đặt
+   [Kepuli-TV từ Google Play](https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv).
+   Trong vài phút trang có thể báo không tìm thấy ứng dụng; điều đó sẽ hết khi
+   Google đã ghi nhận bạn là người thử nghiệm.
+
+**Trên TV**, hãy làm bước 1 và 2 trên điện thoại hoặc máy tính, đăng nhập bằng
+tài khoản mà TV dùng. Sau đó mở trang Play ở bước 3 tại đó, nhấn **Cài đặt**
+và chọn TV làm thiết bị, hoặc tìm Kepuli-TV trong Cửa hàng Play của chính TV.
+
+Ứng dụng là cùng một trình phát như trong các trình duyệt và nhận cùng các
+phiên bản, và bạn thêm tài khoản trong đó như ở phần [Bắt đầu](#bắt-đầu). Nhóm
+chỉ là danh sách người thử nghiệm mà Google Play yêu cầu: khi tham gia, địa
+chỉ tài khoản Google của bạn hiển thị với chủ nhóm và không ai khác, không
+được dùng vào việc gì, và bạn có thể rời nhóm và cuộc thử nghiệm bất cứ lúc
+nào. Hãy cho biết điều gì không hoạt động trong
+[các issue trên GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).
 
 ## Trên điện thoại hoặc máy tính bảng
 
