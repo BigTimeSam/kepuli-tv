@@ -647,7 +647,13 @@ interrupted channel-list load restores the previous list.
   becomes an account of its own beside the playlist, with the server's
   categories, covers and guide. The `m3u_plus` list carries the groups,
   logos and guide ids itself — see
-  [Connection mode](internals.md#connection-mode)
+  [Connection mode](internals.md#connection-mode). A group written as
+  several tags joined by semicolons ("Animation;Kids", as public lists
+  write them) is each of its tags: the channel is under **Animation** and
+  under **Kids**, and where five channels or more share two tags, one is
+  a topic to narrow the other by. A group named "Undefined" is the
+  channels with no group. A playlist file read before this takes the new
+  grouping when it is chosen again
 - **Stalker portals** by portal address and MAC address, as a MAG box sees
   them — see [Stalker portals](#stalker-portals)
 - **Recording** a live channel now or a programme from the guide, to the

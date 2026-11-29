@@ -1860,6 +1860,26 @@ check('xmltv: times with and without an offset or seconds', [
   parseXmltvTime('20261101190800 Z'),
   parseXmltvTime('20261101143800 -0430'),
   Number.isNaN(parseXmltvTime('soon')),
+  {
+    // Tags joined by semicolons are a set, not a path: the channel is
+    // under each, and one tag is a topic of another when enough channels
+    // share the two (five: "Kids" with "Animation" here, not "Classic").
+    const tagged = (group, n) => Array.from({ length: n }, (_, i) => `#EXTINF:-1 group-title="${group}",${group} ${i}\nhttp://p/${encodeURIComponent(group)}/${i}\n`).join('');
+    const list = parseM3u('#EXTM3U\n' + tagged('Animation', 2) + tagged('Animation;Kids', 5) + tagged('Kids', 1) + tagged('Animation;Classic;Kids', 1)
+      + tagged('Undefined', 1) + tagged('News &amp; Sport', 1) + '#EXTINF:-1,No group\nhttp://p/none\n').entries;
+    const c = buildCatalogue(list, {}, 'Other');
+    const { buildGroups, Library } = await import('../js/library.js');
+    const groups = buildGroups(c.categories.live);
+    check('catalogue: a group of several tags is each tag\'s, and a tag enough channels share is the other\'s topic',
+      groups.map((g) => `${g.name}: ${g.cats.map((k) => k.sub ?? '–').sort().join(', ')}`),
+      ['Animation: Kids, –', 'Classic: –', 'Kids: Animation, –', 'News &amp; Sport: –', 'Other: –']);
+    const lib = new Library({}, 'tags');
+    lib.categories.live = c.categories.live; lib.groups.live = groups; lib.full.live = c.items.live;
+    check('catalogue: a channel of several tags counts once in each group; "Undefined" is no group\'s name',
+      [...lib.groupCounts('live')], [['Animation', 8], ['Classic', 1], ['Kids', 7], ['News &amp; Sport', 1], ['Other', 2]]);
+    check('catalogue: the ids of such channels are made of the group as written', c.items.live[2].id,
+      buildCatalogue(parseM3u('#EXTM3U\n#EXTINF:-1 group-title="Animation;Kids",Animation;Kids 0\nhttp://p/x\n').entries).items.live[0].id);
+  }
 ], [Date.UTC(2026, 10, 1, 19, 8), Date.UTC(2026, 10, 1, 19, 8), Date.UTC(2026, 10, 1, 19, 8), Date.UTC(2026, 10, 1, 19, 8), Date.UTC(2026, 10, 1, 19, 8), true]);
 check('xmltv: entities, references and CDATA', decodeXml('L&apos;equipe &amp; A&#38;E &#x263A; <![CDATA[a & b]]>'), 'L\'equipe & A&E ☺ a & b');
 {

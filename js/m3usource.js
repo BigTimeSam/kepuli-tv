@@ -44,6 +44,8 @@ export const PLAYLIST_TTL = 12 * 3600e3;
 const TYPES = ['live', 'movie', 'series'];
 // The titles a code in their names must have to make a group of its own.
 const MIN_CODE_GROUP = 20;
+// The channels two tags of a playlist must share to make one a topic of the other.
+const MIN_TAG_TOPIC = 5;
 
 /**
  * The catalogue a playlist's entries make: categories and items per type,
@@ -63,10 +65,43 @@ export function buildCatalogue(entries, header = {}, noGroup = 'Other') {
     return id;
   };
   const category = (type, group) => {
-    const name = group || noGroup;
+    // A list that files every channel writes "Undefined" for the ones it
+    // has no group for: 1,548 channels of a public list stood under that
+    // word, beside the "Other" of the rows with no group at all.
+    const name = !group || /^undefined$/i.test(group) ? noGroup : group;
     let cat = cats[type].get(name);
     if (!cat) { cat = { id: shortHash(`${type}|${name}`), name }; cats[type].set(name, cat); }
     return cat.id;
+  };
+  // A group may be several tags joined by semicolons: "Animation;Kids",
+  // "Classic;Comedy;Public;Series". They are a set, in alphabetical order,
+  // not a path: a public list of 11,589 channels has 30 tags and wrote 188
+  // such groups of them, each a row of the sidebar. The channel is filed
+  // under every one of its tags, and within one tag under each of the
+  // others, as the category "Animation - Kids": the form a provider writes
+  // a country and its topic in, which buildGroups (js/library.js) makes a
+  // group and its topic chip of. So "Animation" is one row with "Kids" and
+  // "Comedy" to narrow it by, and "Kids" another with "Animation". Two
+  // tags that only a few channels share are no topic: that list gave
+  // "Culture" sixteen chips, nine of them of one or two channels, and
+  // those channels stay with the tag's own. A semicolon that ends a
+  // character reference ("News &amp; Sport") is not such a join.
+  const tagsOf = (group) => (group.includes(';') && !/&#?\w+;/.test(group) ? [...new Set(group.split(';').map((tag) => tag.trim()).filter(Boolean))] : []);
+  /** @type {Map<string, number>} */
+  const pairs = new Map();
+  for (const entry of entries) {
+    const tags = entry.group ? tagsOf(entry.group) : [];
+    if (tags.length < 2) continue;
+    const type = classify(entry);
+    for (const tag of tags) for (const other of tags) if (tag !== other) pairs.set(`${type}|${tag}|${other}`, (pairs.get(`${type}|${tag}|${other}`) || 0) + 1);
+  }
+  const categories = (type, group) => {
+    const tags = tagsOf(group);
+    if (tags.length < 2) return [category(type, tags[0] ?? group)];
+    return tags.flatMap((tag) => {
+      const shared = tags.filter((other) => other !== tag && (pairs.get(`${type}|${tag}|${other}`) || 0) >= MIN_TAG_TOPIC);
+      return shared.length ? shared.map((other) => category(type, `${tag} - ${other}`)) : [category(type, tag)];
+    });
   };
   let num = 0;
   // A playlist with no groups at all may still have its sections: an Xtream
@@ -118,7 +153,7 @@ export function buildCatalogue(entries, header = {}, noGroup = 'Other') {
         k: 0,
         n: spaced(entry.name),
         logo,
-        cats: [category('live', group)],
+        cats: categories('live', group),
         // Every channel is worth asking the guide about: one with no tvg-id
         // may still be found there by its name.
         epgId: a['tvg-id'] || a['tvg-name'] || entry.name,
@@ -140,7 +175,7 @@ export function buildCatalogue(entries, header = {}, noGroup = 'Other') {
         k: 1,
         n: spaced(entry.name),
         logo,
-        cats: [category('movie', group)],
+        cats: categories('movie', group),
         ext: extensionOf(entry.url) || 'mp4',
         durationSec: entry.duration > 0 ? Math.round(entry.duration) : 0,
         year: releaseYear('', entry.name),
@@ -160,7 +195,7 @@ export function buildCatalogue(entries, header = {}, noGroup = 'Other') {
           k: 2,
           n: ep.series,
           logo,
-          cats: [category('series', group)],
+          cats: categories('series', group),
           plot: '',
           genre: '',
           rating: providerRating({}),

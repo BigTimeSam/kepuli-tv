@@ -358,13 +358,17 @@ export class Library {
    * @returns {Map<string, number>|null}
    */
   groupCounts(type) {
-    const counts = this.categoryCounts(type);
-    if (!counts) return null;
-    const out = new Map();
-    for (const group of this.groups[type]) {
-      let total = 0;
-      for (const cat of group.cats) total += counts.get(cat.id) || 0;
-      out.set(group.name, total);
+    const items = this.full[type];
+    if (!items) return null;
+    const groupOf = new Map(this.groups[type].flatMap((group) => group.cats.map((cat) => [cat.id, group.name])));
+    const out = new Map(this.groups[type].map((group) => [group.name, 0]));
+    const count = (/** @type {string|undefined} */ name) => { if (name != null) out.set(name, (out.get(name) || 0) + 1); };
+    // An item is counted once in a group, in however many of its
+    // categories it is filed: a playlist's channel of three tags is in two
+    // categories of each (js/m3usource.js).
+    for (const it of items) {
+      if (it.cats.length === 1) count(groupOf.get(it.cats[0]));
+      else for (const name of new Set(it.cats.map((id) => groupOf.get(id)))) count(name);
     }
     return out;
   }
