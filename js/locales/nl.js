@@ -324,7 +324,7 @@ export default {
  "playback.startfailed": "Het afspelen kon niet worden gestart. Probeer het opnieuw of kies iets anders om te kijken.",
  "playback.hint.copy": "{reason} Kopieer het adres via het ☰-menu en open het bijvoorbeeld in VLC.",
  "playback.nosource": "De stream startte niet: de server van de aanbieder stuurde hem niet, of hij heeft een formaat dat hier niet kan worden afgespeeld.",
- "playback.live.notplayed": "De stream van het kanaal komt binnen, maar het beeld of geluid heeft een indeling die hier niet kan worden afgespeeld.",
+ "playback.live.notplayed": "De stream van de zender komt binnen, maar het beeld of geluid heeft een indeling die hier niet kan worden afgespeeld.",
  "playback.nosource.next": "Probeer het opnieuw, zet de afspeelmodus onder het beeld op TS of HLS, of open hem in een externe speler via het ☰-menu.",
  "playback.empty": "De server van de provider stuurde niets voor deze titel. Probeer het later opnieuw.",
  "playback.servererror": "De server van de provider antwoordde met fout {status}. Probeer het later opnieuw.",

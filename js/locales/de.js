@@ -324,7 +324,7 @@ export default {
  "playback.startfailed": "Die Wiedergabe konnte nicht gestartet werden. Erneut versuchen oder etwas anderes wählen.",
  "playback.hint.copy": "{reason} Die Adresse über das ☰-Menü kopieren und zum Beispiel in VLC öffnen.",
  "playback.nosource": "Der Stream ist nicht gestartet: Entweder hat der Server des Anbieters ihn nicht geschickt, oder er hat ein Format, das sich hier nicht abspielen lässt.",
- "playback.live.notplayed": "Der Stream des Senders kommt an, aber sein Bild oder Ton hat ein Format, das sich hier nicht abspielen lässt.",
+ "playback.live.notplayed": "Der Stream des Kanals kommt an, aber sein Bild oder Ton hat ein Format, das sich hier nicht abspielen lässt.",
  "playback.nosource.next": "Erneut versuchen, unter dem Bild den Wiedergabemodus auf TS oder HLS umstellen oder ihn über das ☰-Menü in einem externen Player öffnen.",
  "playback.empty": "Der Server des Anbieters hat für diesen Titel nichts gesendet. Später erneut versuchen.",
  "playback.servererror": "Der Server des Anbieters antwortete mit Fehler {status}. Später erneut versuchen.",
