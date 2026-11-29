@@ -5283,7 +5283,7 @@ async function guidekeep(page) {
   await evaluate(page, `document.querySelector('#epg-chans-inner [data-row="9"]').click()`);
   await sleep(300);
   const place = () => evaluate(page, `({ top: document.getElementById('epg-scroll').scrollTop,
-    cursor: document.querySelector('#epg-chans-inner .epg-chan.cursor')?.title || null,
+    cursor: document.querySelector('#epg-chans-inner .epg-chan.cursor .epg-chan-name')?.title || null,
     day: document.querySelector('#epg-days button')?.textContent })`);
   const before = await place();
   assert(before.top > 100 && before.cursor && before.day === 'yesterday', `the guide before: ${JSON.stringify(before)}`);
