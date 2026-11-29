@@ -10,11 +10,20 @@ assert.equal(duration(3599, { compact: true }), '1h');
 assert.equal(duration(2100, { compact: true }), '35 min');
 for (const value of [0, -1, NaN, Infinity]) assert.equal(duration(value), '');
 const api = new XtreamApi({ host: 'test.invalid' });
-for (const [raw, seconds] of [[{ duration_secs: '5700' }, 5700], [{ duration: '01:35:00' }, 5700], [{ duration: 95 }, 0], [{ duration: '01:90:00' }, 0], [{ duration_secs: -1 }, 0], [{}, 0]]) {
+for (const [raw, seconds] of [[{ duration_secs: '5700' }, 5700], [{ duration: '01:35:00' }, 5700], [{ duration: '01:51:00', duration_secs: '111' }, 6660], [{ duration: 95 }, 0], [{ duration: '01:90:00' }, 0], [{ duration_secs: -1 }, 0], [{}, 0]]) {
   api.call = async () => [{ stream_id: 1, ...raw }];
   assert.equal((await api.streams('movie'))[0].durationSec, seconds);
   api.call = async () => ({ info: raw });
   assert.equal((await api.vodInfo('1')).durationSec, seconds);
+}
+
+// What the player measured replaces what the provider said, for this session's details too.
+{
+  const measured = new Library({});
+  const info = { durationSec: 600 };
+  measured.details.set('vod:v3:7', info);
+  await measured.noteLength('7', 5614);
+  assert.equal(info.durationSec, 5614);
 }
 
 // A scroll replaces queued rows, without starting more than two requests.

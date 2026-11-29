@@ -6,6 +6,7 @@
 // Moved out of app.js. It takes the player's state, and the parts app.js
 // builds, from js/state.js.
 
+import { fillName } from './rows.js';
 import { EpgGrid, catchupAvailable } from './epggrid.js';
 import { ProgrammeSearch } from './programmesearch.js';
 import { clock, duration } from './format.js';
@@ -289,7 +290,7 @@ export function renderGuideGroups() {
   for (const group of visibleGroups('live')) {
     const option = document.createElement('option');
     option.value = group.name;
-    option.textContent = group.name;
+    option.textContent = state.lib.label('live', group.name);
     frag.appendChild(option);
   }
   select.replaceChildren(frag);
@@ -350,12 +351,12 @@ export function renderGuidePreview(channel, programme, { upcoming = false } = {}
   logo.id = 'epgv-logo';
   $('epgv-logo').replaceWith(logo);
 
-  $('epgv-name').textContent = listName(channel);
+  fillName($('epgv-name'), listName(channel), channel.n);
 
   const now = Date.now();
   const meta = [];
   if (channel.archive > 0) meta.push(t('guide.catchup', { days: channel.archive }));
-  if (state.lib && channel.cats && channel.cats.length) meta.push(state.lib.categoryName('live', channel.cats[0]));
+  if (state.lib && channel.cats && channel.cats.length) meta.push(state.lib.categoryLabel('live', channel.cats[0]));
   if (programme) {
     const minutes = Math.round((programme.stop - programme.start) / 60000);
     if (minutes > 0) meta.push(duration(minutes * 60));

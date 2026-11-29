@@ -108,7 +108,42 @@ main:not(.guide) .stage:has(> .infostrip:not([hidden])) > .videowrap.split.sized
    them a line, with the next programme to be scrolled to. Within a third of
    the column, so that a low window still has its picture. */
 main:not(.guide) .stage:has(> .videowrap.sized:not(:fullscreen, .full)) > .infostrip { flex: 1 1 auto; max-height: none; min-height: min(8.5rem, 33%); }
+/* A stage so wide that the picture at its full height leaves room at its
+   side (placeDetails in js/tracksui.js): the details stand there, the
+   stage's whole height, in place of black bands either side of the
+   picture and a strip of a few lines under it. The picture's column is
+   --beside-w wide, the details have the rest: 26 to 40 rem, so that the
+   cover, the facts and the names read as a page. */
+main:not(.guide) .stage.beside { display: grid; grid-template-columns: var(--beside-w) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+main:not(.guide) .stage.beside > .stagehead { grid-column: 1 / -1; grid-row: 1; }
+main:not(.guide) .stage.beside > .nowbar { grid-column: 1 / -1; grid-row: 3; }
+/* The picture at the top of its column and as tall as its own shape makes
+   it there: where the column is narrower than the picture at full height,
+   what is left is under it, not black bands over and under. */
+main:not(.guide) .stage.beside:has(> .infostrip:not([hidden])) > .videowrap.sized:not(:fullscreen, .full) { grid-column: 1; grid-row: 2; align-self: start; width: 100%; height: auto; max-height: 100%; aspect-ratio: var(--pic-ratio); min-height: 0; }
+main:not(.guide) .stage.beside:has(> .videowrap.sized:not(:fullscreen, .full)) > .infostrip { grid-column: 2; grid-row: 2; max-height: none; min-height: 0; border-top: 0; border-left: 1px solid var(--border); padding: 14px 16px; }
+/* The rows of other versions, parts and similar titles are rows no more in
+   the column: the covers stand in a grid as wide as it and go on downwards,
+   as the column scrolls that way already. A row that also scrolled
+   sideways inside it showed two and a half covers and an arrow. */
+main:not(.guide) .stage.beside > .infostrip .related-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr)); gap: 12px 10px; overflow: visible; }
+main:not(.guide) .stage.beside > .infostrip .related-tile { width: auto; min-width: 0; }
+main:not(.guide) .stage.beside > .infostrip .related-cover { width: 100%; }
+main:not(.guide) .stage.beside > .infostrip .side-scroll-arrow { display: none; }
+/* In the column the cover is a fixed share of it, not of the window (it
+   stands in the text's corner there as under the picture, css/playback.css). */
+main:not(.guide) .stage.beside:has(> .videowrap.sized:not(:fullscreen, .full)) .info-cover { width: 6.5rem; margin-right: 14px; }
+/* In the column there is no room for the plot beside the cover: its
+   heading and its text both start under the cover, at the left edge. */
+main:not(.guide) .stage.beside > .infostrip .plot-head { clear: left; }
 .vodinfo .title-facts { grid-template-columns: repeat(auto-fit, minmax(5.625rem, 1fr)); }
+/* Four facts are four in a row or two and two, never three and one, and
+   six are six or three and three: where the row cannot hold them all, a
+   column's least width becomes a half (a third) of the row, which leaves
+   room for exactly that many. The width that holds them all is their
+   least widths and the gaps between them. */
+.vodinfo .title-facts:has(> :nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(max(5.625rem, min(50% - 8px, (4 * 5.625rem + 48px - 100%) * 9999)), 1fr)); }
+.vodinfo .title-facts:has(> :nth-child(6):last-child) { grid-template-columns: repeat(auto-fit, minmax(max(5.625rem, min(33.33% - 11px, (6 * 5.625rem + 80px - 100%) * 9999)), 1fr)); }
 .vodinfo .meta { padding-top: 8px; border-top: 1px solid var(--border); }
 .vodinfo .meta:empty { display: none; }
 

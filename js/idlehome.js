@@ -229,7 +229,7 @@ function idleTile(className, item, onClick) {
   const tile = document.createElement('button');
   tile.type = 'button';
   tile.className = className;
-  tile.title = item.n;
+  tile.title = shownName(item) || item.n;
   tile.addEventListener('click', onClick);
   return tile;
 }

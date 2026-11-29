@@ -444,7 +444,7 @@ export function playCatchup(item, programme, { from = 0 } = {}) {
   el.mode.disabled = true;
   $('btn-live').hidden = false;
   el.nowTitle.textContent = `${listName(item)} — ${programme.title}`;
-  el.nowTitle.title = item.n;
+  el.nowTitle.title = el.nowTitle.textContent;
   renderNowLogo(item);
   updateAddress();
   renderNowSub();

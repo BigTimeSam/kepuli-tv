@@ -29,6 +29,7 @@ import { ReconnectingLiveLoader } from './liveloader.js';
  * @typedef {object} PlaySpec
  * @property {string} url
  * @property {string} [hlsUrl] a live channel's HLS address, the fallback for MPEG-TS
+ * @property {boolean} [arrived] the server has been sending this stream's bytes (runAttempt)
  * @property {boolean} [live]
  * @property {boolean} [catchup] an archive programme
  * @property {boolean} [recording] a recording from the disk, see js/recorder.js
@@ -603,6 +604,14 @@ export class Playback {
    * @param {{ refused?: boolean }} [options]
    */
   async explain(spec, token, { refused = false } = {}) {
+    // A channel whose stream arrived and still did not play: said as that,
+    // and the account is left out of it (reachable), as its count is this
+    // stream's own.
+    if (spec.live && spec.arrived && !refused) {
+      const cause = t('playback.live.notplayed');
+      this.onState({ status: 'error', message: `${cause} ${t('playback.nosource.next')}`, cause, verdict: spec.verdict, reachable: true });
+      return;
+    }
     if (spec.live || spec.catchup || spec.recording) { this.onState({ status: 'error', ...noSource(), verdict: spec.verdict, refused }); return; }
     if (spec.probe) return this.askServer(spec, token, spec.verdict);
     const known = await this.inspect(spec, token);
@@ -752,12 +761,21 @@ export class Playback {
     const after = (/** @type {number} */ ms, /** @type {() => void} */ fail) => {
       waits.push(setTimeout(() => (this.blocked ? after(ms, fail) : fail()), ms));
     };
-    after(TIMEOUT_MS[name], () => finish(false, t('playback.reason.timeout'), { refused: liveTs }));
+    // Not when its bytes have been arriving all the while: a stream the
+    // server is sending was not turned away, it is one this player cannot
+    // show (a channel in interlaced H.264 with MPEG-1 Layer II sound came
+    // at 11 Mbit/s and never drew a frame; another sent AC-3 sound and no
+    // picture). Called refused, it went to the account, whose one
+    // connection was this very stream, and the viewer was told the server
+    // was still counting a stream just closed.
+    after(TIMEOUT_MS[name], () => finish(false, t('playback.reason.timeout'), { refused: liveTs && !flowing }));
     let flowing = false;
     // The server has answered: from here on the wait is for the picture's
     // bytes, and the viewer is told how they are coming.
     const answered = () => {
       flowing = true;
+      // Kept for explain(): what failed is then the playing, not the asking.
+      spec.arrived = true;
       if (!settled && token === this.token) this.startMeter(token, 'start');
     };
     after(ANSWER_MS, () => {

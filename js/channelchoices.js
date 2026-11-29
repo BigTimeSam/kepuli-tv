@@ -72,11 +72,14 @@ export class CountryPicker {
    * @param {string[]} suggested groups to offer first: the browser's country
    *        or countries, ticked as an offer while nothing has been chosen
    */
-  show({ groups, counts, chosen, mode = 'chosen', favorites = [], suggested = [], onSave = null, texts = null }) {
+  show({ groups, counts, chosen, mode = 'chosen', favorites = [], suggested = [], onSave = null, texts = null, label = (name) => name }) {
+    // What a group is shown as (a country in the viewer's language); it
+    // is chosen and kept by its own name.
+    this.label = label;
     // The same dialog chooses the films' and the series' categories: their
     // own words and their own place to save, the countries' otherwise.
     this.save = onSave;
-    this.texts = { title: 'countries.title', help: 'countries.help', filter: 'countries.filter', all: 'countries.all', words: 'countries', ...texts };
+    this.texts = { title: 'categories.title', help: 'categories.help', filter: 'categories.filter', all: 'categories.all', words: 'categories', ...texts };
     for (const value of ['all', 'favorites', 'chosen']) $(`countries-mode-${value}`).textContent = t(`${this.texts.words}.mode.${value}`);
     this.favorites = favorites.filter((name) => groups.some((g) => g.name === name));
     $('countries-title').textContent = t(this.texts.title);
@@ -99,12 +102,12 @@ export class CountryPicker {
   render() {
     const collate = new Intl.Collator(localeTag()).compare;
     const ordered = [...this.groups].sort((a, b) =>
-      Number(this.suggested.has(b.name)) - Number(this.suggested.has(a.name)) || collate(a.name, b.name));
+      Number(this.suggested.has(b.name)) - Number(this.suggested.has(a.name)) || collate(this.label(a.name), this.label(b.name)));
     const list = $('countries-list');
     list.replaceChildren(...ordered.map((group) => {
       const row = document.createElement('label');
       row.className = 'choice-row';
-      row.dataset.key = searchKey(group.name);
+      row.dataset.key = searchKey(`${this.label(group.name)} ${group.name}`);
       row.dataset.name = group.name;
       const box = document.createElement('input');
       box.type = 'checkbox';
@@ -117,7 +120,7 @@ export class CountryPicker {
       });
       const name = document.createElement('span');
       name.className = 'choice-name';
-      name.textContent = group.name;
+      name.textContent = this.label(group.name);
       row.append(box, name);
       if (this.suggested.has(group.name)) {
         const tag = document.createElement('span');

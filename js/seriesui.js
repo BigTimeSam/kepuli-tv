@@ -12,7 +12,7 @@ import { listName, toggleFavorite } from './coversui.js';
 import { beginListLoad, catalogueSearch, listNavigation, mediaFilters, refreshRows, showListError, state, updateAddress, vlist } from './state.js';
 import { playItem } from './playing.js';
 import { renderSeriesFavorite } from './playercontrols.js';
-import { openFavCategory } from './collections.js';
+import { favCategoryName, favGroupLabel, openFavCategory } from './collections.js';
 import * as store from './config.js';
 import { el } from './dom.js';
 import { sideScroll } from './sidescroll.js';
@@ -164,7 +164,7 @@ export function renderDetail() {
   const label = document.createElement('span');
   const displayTitle = detail.view === 'series' ? (detail.cleanName ? detail.cleanName(detail.item.n) : detail.item.displayName || detail.item.n) : '';
   label.textContent = detail.view === 'category' ? crumbLabel(detail.entry) : displayTitle;
-  if (detail.view === 'series') label.title = detail.item.n;
+  if (detail.view === 'series') label.title = displayTitle;
   el.crumbs.append(back, label);
 
   if (detail.view === 'category') { el.detail.replaceChildren(); return; }
@@ -183,7 +183,7 @@ export function renderDetail() {
   const title = document.createElement('div');
   title.className = 'detail-title';
   title.textContent = displayTitle;
-  title.title = detail.item.n;
+  title.title = displayTitle;
   const favorite = document.createElement('button');
   favorite.type = 'button';
   favorite.id = 'detail-fav';
@@ -242,7 +242,7 @@ export function renderDetail() {
 /** "Finland › MTV Liiga" — the same path by which the category is found
  *  when browsing. */
 export function crumbLabel(entry) {
-  return entry.g && entry.g !== entry.n ? `${entry.g} › ${entry.n}` : entry.n;
+  return entry.g && entry.g !== entry.n ? `${favGroupLabel(entry)} › ${favCategoryName(entry)}` : favCategoryName(entry);
 }
 
 export function closeDetail() {

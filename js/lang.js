@@ -88,7 +88,9 @@ export function orderedLanguageNames(codes) {
 const SUMMARY_NAMES = 3;
 
 /**
- * The languages on one line: "English, Finnish, Danish + 2". The number of
+ * The languages on one line: "English, Finnish, Danish and 2 more" (in
+ * words: "+ 2" read as arithmetic, and left the reader to work out what
+ * was being added). The number of
  * tracks used to stand in front of the names, but a file holds more tracks
  * than languages — two Finnish tracks are one language — and the two
  * counts next to each other only invited the reader to check a subtraction
@@ -98,7 +100,7 @@ export function languageSummary(codes) {
   const names = orderedLanguageNames(codes);
   const rest = names.length - SUMMARY_NAMES;
   const head = names.slice(0, SUMMARY_NAMES).join(', ');
-  return rest > 0 ? `${head} + ${nf.format(rest)}` : head;
+  return rest > 0 ? t('lang.andmore', { names: head, count: rest, n: nf.format(rest) }) : head;
 }
 
 // The names of one language in the tags a track's own name might be

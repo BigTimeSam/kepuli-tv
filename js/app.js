@@ -47,7 +47,8 @@ import { wirePickers } from './picker.js';
 import { wireClearFields } from './clearfield.js';
 import { listChosen, wireRemote } from './remote.js';
 import { nf } from './format.js';
-import { t, applyStatic, setLanguage, loadLanguage } from './i18n.js';
+import { t, applyStatic, localeTag, setLanguage, loadLanguage } from './i18n.js';
+import { ageMark, isAdultGroup } from './grouplabel.js';
 import { askRecordingConsent, closeRecordingConsent, loadRecordingList, openRecordings, retryPlayback, toggleRecordNow } from './recordingsui.js';
 import { offerXtream, renderAccountList } from './accountsui.js';
 import { loadNotifying, loadReminders, onNotifying, reminders, setNotifying, showReminders, watchAsked } from './remindersui.js';
@@ -61,7 +62,7 @@ import { askExternal, nameExternalItem, playExternal } from './externalui.js';
 import { keepScreenOnWhilePlaying } from './wakelock.js';
 import { $, el } from './dom.js';
 import { state, TYPE_KIND, unit, kindLabel, KIND_ORDER, KIND_INDEX, kindGroup, ROW_H, setRowHeight, listNavigation, isCollection, tabType, isAbort, same, resetting, startReset, connecting, setConnecting, provide } from './state.js';
-import { categoryCountsFor, collectionItems, favCategoryEntry, historyToClear, isFavorite, isUnfinished, kindIndex, loadGroupItems, openFavCategory, refreshCatalogue, refreshWhenStale, removeFromHistory, removeUpcoming, renderSubcats, upcomingCount, sectionsFor, toggleFavCategory } from './collections.js';
+import { categoryCountsFor, codeTopicLabel, collectionItems, favCategoryEntry, historyToClear, isFavorite, isUnfinished, kindIndex, loadGroupItems, openFavCategory, refreshCatalogue, refreshWhenStale, removeFromHistory, removeUpcoming, renderSubcats, upcomingCount, sectionsFor, toggleFavCategory, shownTopic, topicCats, underTopic } from './collections.js';
 import { renderSecondItem, secondFor, secondOffered } from './secondui.js';
 import { clickPicture, enterFullscreen, moreItems, pictureFull, renderScreenButton, renderSeriesFavorite, toggleFullscreen, toggleMoreMenu, togglePause, toggleScreen, wireMediaSession } from './playercontrols.js';
 import { reveal } from './sidescroll.js';
@@ -676,9 +677,7 @@ function ownRoute() {
 /** A topic by the name on its chip: "Sport", or "General" for a group's own. */
 function topicLabel(id) {
   const type = tabType();
-  const group = type && state.group ? state.lib?.group(type, state.group) : null;
-  const cat = group?.cats.find((c) => c.id === id);
-  return cat ? cat.sub || t('subcats.general') : null;
+  return type && state.group && groupHasTopic(type, state.group, id) ? shownTopic(type, state.group, id) : null;
 }
 
 /**
@@ -690,7 +689,7 @@ function topicLabel(id) {
 function pathLabels() {
   const labels = [t(`tab.${state.tab}`)];
   if (state.kind != null) labels.push(kindLabel(state.kind));
-  if (state.group) labels.push(state.group);
+  if (state.group) labels.push(state.lib?.label(tabType(), state.group) ?? state.group);
   if (state.sub != null) labels.push(topicLabel(state.sub));
   const chain = [];
   for (let detail = state.detail; detail; detail = detail.back) chain.unshift(detail);
@@ -862,7 +861,10 @@ function findLoaded(kind, id) {
 function groupHasTopic(type, groupName, id) {
   if (!type || !groupName) return false;
   if (type === 'live' && state.channelPrefs.hiddenCategories.includes(id)) return false;
-  return Boolean(state.lib?.group(type, groupName)?.cats.some((cat) => cat.id === id));
+  // A country read from the channels' names: known once the list is in.
+  if (codeTopicLabel(id)) return Boolean(state.lib?.group(type, groupName));
+  const cats = state.lib?.group(type, groupName)?.cats || [];
+  return (topicCats(id) || [id]).every((one) => cats.some((cat) => cat.id === one));
 }
 
 /**
@@ -1009,9 +1011,7 @@ async function refreshRows({ keepScroll = false, returnPosition = null, restoreF
         if (!current()) return null;
       }
       state.groupItems = items;
-      rows = state.sub
-        ? state.groupItems.filter((it) => it.cats.includes(state.sub))
-        : state.groupItems;
+      rows = state.sub ? underTopic(state.groupItems, state.sub) : state.groupItems;
     }
   } catch (err) {
     if (!current()) return null;
@@ -1030,6 +1030,7 @@ async function refreshRows({ keepScroll = false, returnPosition = null, restoreF
   // The visible name decides the order: once a prefix has been stripped
   // from a row, the library's sorting no longer matches what the list
   // shows.
+  rows = withoutAdult(rows);
   state.cleanName = nameCleanerFor(rows);
   // Episode order comes from season/episode numbers, even when names are tidied.
   const channelList = (type === 'live' || state.detail?.entry?.t === 'live') && !state.query;
@@ -1171,10 +1172,10 @@ function renderCountriesButton() {
   const chosen = live ? chosenCountries() : chosenCategories(type);
   button.dataset.kind = live ? 'countries' : 'categories';
   const total = nf.format(state.lib.groups[type].length);
-  const words = live ? 'countries' : 'categories';
-  $('btn-countries-text').textContent = chosen && groupFilterMode(type) === 'favorites' ? t(`${words}.button.favorites`)
-    : live ? (chosen ? t('countries.button.chosen', { count: chosen.size, n: nf.format(chosen.size), total }) : t('countries.button'))
-    : (chosen ? t('categories.button.chosen', { n: nf.format(chosen.size), total }) : t('categories.button'));
+  // "Categories" for the channels as well: a provider's groups there are
+  // countries, languages, picture sizes and sports alike.
+  $('btn-countries-text').textContent = chosen && groupFilterMode(type) === 'favorites' ? t('categories.button.favorites')
+    : chosen ? t('categories.button.chosen', { n: nf.format(chosen.size), total }) : t('categories.button');
   // The words may be cut short where the sidebar is narrow (css/layout.css).
   button.title = $('btn-countries-text').textContent;
 }
@@ -1386,7 +1387,7 @@ function renderCategories() {
   // The filter matches sub-categories too, so that "sport" finds the
   // countries that have one even when the country's name lacks the word.
   const groups = visibleGroups(type).filter((g) => (!filter
-    || matchesTerms(searchKey(g.name), terms)
+    || matchesTerms(searchKey(`${g.name} ${state.lib.label(type, g.name)}`), terms)
     || g.cats.some((c) => matchesTerms(searchKey(c.name), terms))));
 
   const frag = document.createDocumentFragment();
@@ -1404,7 +1405,7 @@ function renderCategories() {
     // country's whole offering, including what appears in it later.
     const entry = favCategoryEntry(type, group.name, null);
     frag.appendChild(categoryRow({
-      id: group.name, name: group.name,
+      id: group.name, name: state.lib.label(type, group.name), mark: isAdultGroup(group.name) ? ageMark(localeTag()) : '',
       count: counts ? counts.get(group.name) || 0 : null,
       active: state.group === group.name,
       favorite: isFavorite(entry),
@@ -1417,7 +1418,7 @@ function renderCategories() {
   $('groups-empty').hidden = !none;
   $('groups-empty').replaceChildren(...(none ? [emptyState(t('empty.nohits'), t('empty.nohits.text', { query: state.categoryFilter.trim() }), null, 'search')] : []));
   const starred = new Set(visibleGroups(type).filter((g) => isFavorite(favCategoryEntry(type, g.name, null))).map((g) => g.name));
-  fillGroupPicker(visibleGroups(type).map((g) => [g.name, g.name]), state.group ?? '', starred, t(genres ? 'groups.genres.aria' : 'groups.aria'));
+  fillGroupPicker(visibleGroups(type).map((g) => [g.name, state.lib.label(type, g.name)]), state.group ?? '', starred, t(genres ? 'groups.genres.aria' : 'groups.aria'));
   paintGroupPickerStar(type);
   // Here and not only in renderSidebar: a star and the filter above draw
   // the rows again by this function alone, and the new rows had no cursor.
@@ -1495,8 +1496,22 @@ async function selectGroup(name) {
   }
 }
 
+/**
+ * Without adult content where the viewer asked for that (Settings): the
+ * groups named so, and whatever the provider itself marks or files there.
+ */
+const adultCats = new WeakMap();
+function withoutAdult(rows) {
+  if (!state.settings?.hideAdult || !state.lib) return rows;
+  const groups = state.lib.groups;
+  let cats = adultCats.get(groups);
+  if (!cats) adultCats.set(groups, cats = new Set(Object.values(groups).flatMap((list) => list.filter((g) => isAdultGroup(g.name)).flatMap((g) => g.cats.map((c) => c.id)))));
+  return rows.filter((item) => !item.adult && !(item.cats || []).some((id) => cats.has(id)));
+}
+
 function visibleGroups(type) {
-  const groups = state.lib?.groups[type] || [];
+  const all = state.lib?.groups[type] || [];
+  const groups = state.settings?.hideAdult ? all.filter((g) => !isAdultGroup(g.name)) : all;
   if (type !== 'live') {
     const chosen = chosenCategories(type);
     return chosen ? groups.filter((g) => chosen.has(g.name)) : groups;
@@ -1517,7 +1532,7 @@ function visibleGroups(type) {
 function searchLimit(type) {
   const chosen = groupFilter(type);
   if (!chosen) return null;
-  return t(type === 'live' ? 'search.limited.countries' : 'search.limited.categories',
+  return t('search.limited.categories',
     { n: nf.format(chosen.size), total: nf.format(state.lib.groups[type].length) });
 }
 
@@ -1697,6 +1712,7 @@ function openCountryPicker() {
     mode: groupFilterMode('live'),
     favorites: favoriteGroups('live'),
     suggested,
+    label: (name) => state.lib.label('live', name),
   });
 }
 
@@ -1710,8 +1726,8 @@ function openCategoryPicker(type) {
     chosen: state.channelPrefs[key],
     mode: groupFilterMode(type),
     favorites: favoriteGroups(type),
+    label: (name) => state.lib.label(type, name),
     onSave: ({ mode, chosen }) => saveChannelChoices({ ...state.channelPrefs, [key]: chosen, [MODE_PREFS[type]]: mode }),
-    texts: { title: 'categories.title', help: 'categories.help', filter: 'categories.filter', all: 'categories.all', words: 'categories' },
   });
 }
 
@@ -1725,7 +1741,7 @@ async function openHiddenList() {
   if (state.channelPrefs.hiddenChannels.length && !await ensureFull('live', t('hidden.loading'))) return;
   const full = state.lib.full.live || [];
   hiddenList.show(state.channelPrefs, (id) => full.find((item) => String(item.id) === id) || null,
-    (id) => state.lib.categoryName('live', id));
+    (id) => state.lib.categoryLabel('live', id));
 }
 
 /** Whether a row has a menu: a channel, a film, an entry of the history. */
@@ -2109,7 +2125,7 @@ function wireUi() {
     if (!type || state.group == null) return;
     const entry = favCategoryEntry(type, state.group, null);
     toggleFavCategory(entry);
-    toast(t(isFavorite(entry) ? 'fav.added' : 'fav.removed', { name: state.group }));
+    toast(t(isFavorite(entry) ? 'fav.added' : 'fav.removed', { name: state.lib.label(type, state.group) }));
   });
   $('group-select').addEventListener('change', (e) => {
     const value = e.target.value;

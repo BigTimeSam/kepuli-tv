@@ -136,7 +136,7 @@ export function pictureHeight(width, height, videoWidth, videoHeight) {
 // and how far from the bottom edge the pointer counts as resting on the
 // controls.
 const CONTROLS_LINGER_MS = 2500;
-const CONTROLS_BAND_PX = 132;
+const CONTROLS_BAND_PX = 76;
 
 export class SubtitleDisplay {
   /**
@@ -337,5 +337,32 @@ function cueBox(cue) {
   let content = null;
   try { content = typeof cue.getCueAsHTML === 'function' ? cue.getCueAsHTML() : null; } catch { content = null; }
   box.appendChild(content || document.createTextNode(cue.text || ''));
+  // The direction marks of a file that has no right-to-left words go (undirected).
+  const text = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+  const whole = box.textContent || '';
+  for (let node = text.nextNode(); node; node = text.nextNode()) {
+    if (node.nodeValue !== undirected(node.nodeValue || '', whole)) node.nodeValue = undirected(node.nodeValue || '', whole);
+  }
   return box;
+}
+
+// The marks that turn a run of text right to left or back, and the letters
+// written that way (Hebrew, Arabic and their neighbours).
+const DIRECTION_MARKS = /[\u202a-\u202e\u2066-\u2069]/g;
+const RIGHT_TO_LEFT = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/;
+
+/**
+ * A subtitle line without the marks that set its direction, where it has
+ * no right-to-left letters for them to set. A series' twenty subtitle
+ * tracks, the Finnish and the English among them, began every line with
+ * U+202B (a right-to-left embedding, left by a tool made for Arabic): the
+ * letters stayed in place and the line's last mark moved to its front,
+ * "?Onko sinulla ongelma". An Arabic or a Hebrew line keeps its marks:
+ * there they are right.
+ * @param {string} text the part to clean
+ * @param {string} [whole] the whole cue it is a part of, when it is one of several
+ * @returns {string}
+ */
+export function undirected(text, whole = text) {
+  return RIGHT_TO_LEFT.test(whole) ? text : text.replace(DIRECTION_MARKS, '');
 }

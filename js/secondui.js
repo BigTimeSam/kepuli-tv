@@ -235,11 +235,11 @@ function renderHead() {
   logo.id = 'now2-logo';
   $('now2-logo').replaceWith(logo);
   $('now2-title').textContent = item.displayName || item.n || '';
-  $('now2-title').title = item.n || '';
+  $('now2-title').title = $('now2-title').textContent;
   // This account's channel names its category, as the first picture's
   // does; another account's is named by the account it plays through.
   const own = store.accountKey(config) === store.accountKey(state.config);
-  const category = own && state.lib && item.cats?.length ? state.lib.categoryName('live', item.cats[0]) : '';
+  const category = own && state.lib && item.cats?.length ? state.lib.categoryLabel('live', item.cats[0]) : '';
   $('now2-sub').textContent = (own ? category : store.accountLabel(config)) || '—';
 }
 

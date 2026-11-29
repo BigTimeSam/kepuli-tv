@@ -14,7 +14,7 @@ import { LIST_ORDERS, ORDER_SETTINGS, listOrder } from './listorder.js';
 import * as store from './config.js';
 import { activateTab, catalogueSearch, isAbort, isCollection, kindLabel, mediaFilters, openHiddenList, refreshRows, renderSidebar, searchesEveryGroup, searchLimit, showListCancelled, showListError, state, tabType, unit } from './state.js';
 import { hideProgress, progressSignal, showProgress, updateProgress } from './progressdialog.js';
-import { clearHistory, historyToClear } from './collections.js';
+import { clearHistory, historyToClear, shownTopic } from './collections.js';
 import { $, el } from './dom.js';
 import { optionMarks } from './picker.js';
 import { configured, openSetup } from './setupui.js';
@@ -57,12 +57,12 @@ function subcatsBounds() {
  * empty panel, and the list needs the pixels more.
  */
 export function applySubcatsHeight() {
-  // Inside the channels' fold the bar is as tall as its chips: folding the
+  // Inside a fold (the channels', the films') the bar is as tall as its chips: folding the
   // whole of it is what gives the list its room. Asked before the bar's
   // hidden state, as a ceiling left over from the bar's own place wins over
   // the stylesheet and let a long country's chips run under "Show only
   // favourites".
-  const fold = el.subcats.closest('.channel-filters');
+  const fold = el.subcats.closest('details.media-filters');
   if (fold) { fitSubcatsInFold(fold); return; }
   el.subcats.classList.remove('capped');
   if (el.subcats.hidden) return;
@@ -318,8 +318,8 @@ export function renderListInfo() {
   if (state.group && !state.detail && !state.query) {
     const group = state.lib.group(type, state.group);
     parts.push(state.sub
-      ? state.lib.categoryName(type, state.sub)
-      : `${state.group}${group && group.cats.length > 1 ? ` (${t('list.topics', { n: nf.format(group.cats.length) })})` : ''}`);
+      ? `${state.lib.label(type, state.group)} › ${shownTopic(type, state.group, state.sub)}`
+      : `${state.lib.label(type, state.group)}${group && group.cats.length > 1 ? ` (${t('list.topics', { n: nf.format(group.cats.length) })})` : ''}`);
   }
 
   // The tab's own mark before the count, so the line reads as the list's
@@ -469,7 +469,7 @@ async function setListOrder(list, order) {
 function renderListHeading() {
   const type = tabType();
   const group = !isCollection() && !state.query && state.lib && state.group ? state.group : null;
-  const where = group && state.sub ? state.lib.categoryName(type, state.sub) : group;
+  const where = group && state.sub ? `${state.lib.label(type, group)} › ${shownTopic(type, group, state.sub)}` : group && state.lib.label(type, group);
   $('list-heading').textContent = [t(`tab.${state.tab}`), where].filter(Boolean).join(': ');
 }
 

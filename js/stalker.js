@@ -28,6 +28,7 @@
 // id that only some portals give), and the portal's own XMLTV ids — the
 // programmes come from the portal itself.
 
+import { spaced } from './name.js';
 import { t } from './i18n.js';
 import { ApiError, safeUrl } from './api.js';
 import { releaseYear } from './mediafilters.js';
@@ -190,7 +191,7 @@ export function stalkerChannel(ch, origin) {
   return {
     id: String(ch.id),
     k: 0,
-    n: String(ch.name || ''),
+    n: spaced(ch.name),
     logo: pictureOf(ch.logo, origin),
     cats: ch.tv_genre_id != null ? [String(ch.tv_genre_id)] : [],
     // The programmes are asked of the portal by the channel's own id; the
@@ -210,7 +211,7 @@ export function stalkerMovie(v, categoryId, origin) {
   return {
     id: String(v.id),
     k: 1,
-    n: String(v.name || ''),
+    n: spaced(v.name),
     logo: pictureOf(v.screenshot_uri || v.cover_big || v.pic, origin),
     cats: [String(categoryId ?? v.category_id ?? '')],
     ext: ext || 'mp4',
@@ -397,7 +398,7 @@ export class StalkerSource {
         const item = {
           id: String(v.id),
           k: 2,
-          n: String(v.name || ''),
+          n: spaced(v.name),
           logo: pictureOf(v.screenshot_uri || v.cover_big, this.origin),
           cats: [String(categoryId ?? v.category_id ?? '')],
           plot: String(v.description || ''),

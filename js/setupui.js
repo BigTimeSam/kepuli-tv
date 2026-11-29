@@ -71,6 +71,7 @@ export function openSetup({ section, adding = false } = {}) {
   $('f-autonext').checked = state.settings.autoNext;
   $('f-stats').checked = state.settings.statsEnabled;
   $('f-tech').checked = state.settings.techDetails;
+  $('f-shownew').checked = state.settings.showNew === true;
   $('f-record').checked = state.settings.recordingEnabled === true;
   $('f-home-picks').checked = state.settings.homePicks !== false;
   $('f-home-continue').checked = state.settings.homeContinue !== false;
@@ -82,6 +83,7 @@ export function openSetup({ section, adding = false } = {}) {
   // What an earlier press of the switch was answered is not said again.
   showRefusal(false);
   $('f-international').checked = state.settings.showInternational;
+  $('f-hideadult').checked = state.settings.hideAdult === true;
   setupInitial = { ...state.settings, subtitleStyle: subtitleLook(state.settings).style, subtitleScale: subtitleLook(state.settings).scale, subtitleScaleBase: SCALE_BASE, subtitleLift: subtitleLook(state.settings).lift };
   applySubtitleLook(state.settings);
   previewSetupLook();
@@ -260,11 +262,13 @@ function readSetupSettings() {
     autoNext: $('f-autonext').checked,
     statsEnabled: $('f-stats').checked,
     techDetails: $('f-tech').checked,
+    showNew: $('f-shownew').checked,
     recordingEnabled: $('f-record').checked,
     homePicks: $('f-home-picks').checked,
     homeContinue: $('f-home-continue').checked,
     homeRecent: $('f-home-recent').checked,
     showInternational: $('f-international').checked,
+    hideAdult: $('f-hideadult').checked,
     subtitleStyle: $('f-substyle').value,
     subtitleScale: Number($('f-subsize').value),
     // The slider's value is on the present scale (js/subdisplay.js).
@@ -436,9 +440,13 @@ function fitSubtitlePreview() {
   frame.style.setProperty('--sub-preview-scale', String(scale));
 }
 
-function closeSetup() {
+function closeSetup(event) {
   if (setupSaving) return;
-  if (setupDirty()) {
+  // The cross is Cancel in another place: pressed on purpose, it closes
+  // and the changes go, as that button's do. Escape and a press beside the
+  // dialog may be a slip, and those still ask.
+  const cross = event?.currentTarget instanceof Element && event.currentTarget.matches('[data-modal-close]');
+  if (setupDirty() && !cross) {
     $('setup-discard').hidden = false;
     $('f-keep').focus();
     return;
@@ -858,7 +866,9 @@ export function wireSetup() {
     if (e.inputType !== 'insertFromPaste' && e.inputType !== 'insertFromDrop') return;
     showSourceMode('xtream');
     updateSetupActions();
-    $('f-host').focus();
+    // The address filled the server, the user name and the password: what
+    // is left to say is what to call the account.
+    $('f-name').focus();
   });
   $('f-host').addEventListener('change', splitServerField);
   $('f-add-account').addEventListener('click', () => pickAccount('new'));
@@ -1008,7 +1018,10 @@ export function wireSetup() {
       // again anyway.
       // A film's details under the picture gain or lose their technical lines.
       if ('techDetails' in settingsPatch) renderInfoStrip();
-      if ('showInternational' in settingsPatch && (!changed || other)) {
+      // The covers gain or lose their "New" marks where they stand.
+      if ('showNew' in settingsPatch && (!changed || other)) await refreshRows({ keepScroll: true });
+      // Adult content hidden or shown likewise, in the sidebar too.
+      if (('showInternational' in settingsPatch || 'hideAdult' in settingsPatch) && (!changed || other)) {
         renderSidebar();
         await refreshRows({ keepScroll: true });
       }

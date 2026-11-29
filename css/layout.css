@@ -121,6 +121,11 @@ main.guide #btn-copy { display: none; }
 .group-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* The kinds in the favourites and the history carry the tabs' marks. */
 .group-icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* The age limit of adult content ("K18", "18+"), after a group's name in
+   the sidebar and a channel's in its row: an outlined mark, quiet until
+   read. */
+.age-mark { flex: none; margin-left: 6px; padding: 0 4px; border: 1px solid var(--border-strong); border-radius: 4px; font-size: var(--fs-xs); font-weight: 600; line-height: 1.5; color: var(--muted); }
+.group.active .age-mark { color: #fff; border-color: rgba(255, 255, 255, .6); }
 .group-count { font-size: var(--fs-xs); color: var(--dim); font-variant-numeric: tabular-nums; }
 .group.all { color: var(--text); font-weight: 550; }
 /* The same highlight as on the tabs and the topic chips: the selection is
@@ -192,6 +197,8 @@ button.group-star.on:hover { color: var(--gold); }
    box is padded out by a ring's width, which its edge would cut. */
 .channel-filters-body > .subcats.capped { overflow-y: auto; overscroll-behavior: contain; padding: 4px; margin: -4px -4px -2px; }
 .channel-filters-body > .subcats-grip { display: none; }
+/* In the films' fold the topics come before the fields. */
+#media-filters > .channel-filters-body:has(> .subcats:not([hidden])) { margin-bottom: 10px; }
 .media-filter-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .media-filter-controls label { display: grid; gap: 4px; min-width: 0; color: var(--muted); font-size: var(--fs-xs); }
 .media-filter-controls label[hidden] { display: none; }
@@ -242,5 +249,8 @@ button.group-star.on:hover { color: var(--gold); }
    overridden separately — otherwise a hidden breadcrumb leaves a band above
    the list. */
 .crumbs[hidden] { display: none; }
-.crumbs button { background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
-.crumbs span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+/* Back keeps its one line and its width whatever stands beside it: a long
+   title gives way and ends in an ellipsis, where the button used to be
+   squeezed onto two lines. */
+.crumbs button { flex: none; white-space: nowrap; background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+.crumbs span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }

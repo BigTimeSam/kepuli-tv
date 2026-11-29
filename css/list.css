@@ -62,6 +62,9 @@
 .row-body { flex: 1; min-width: 0; }
 .row-name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row.playing .row-name { font-weight: 600; }
+/* The picture's quality after a channel's name (js/display.js): of the name's
+   line, but not of the name. */
+.row-quality { margin-left: 6px; font-size: var(--fs-xs); font-weight: 500; color: var(--dim); }
 .row-sub { display: flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--dim); margin-top: 2px; }
 .row-sub .txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row-progress { width: min(140px, 100%); height: 3px; margin-top: 5px; border-radius: 2px; background: var(--track); overflow: hidden; }
@@ -187,9 +190,15 @@ button.group-star, button.group-star:hover, .group.active .group-star:hover { wi
 .row.card.selected { box-shadow: none; background: none; }
 /* The cover alone is marked, not its name and facts: a ring a little away
    from it, as every focus ring on the page is drawn. */
-.row.card.selected .card-poster { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--accent-ink); }
+.row.card.selected .card-poster { box-shadow: 0 0 0 2px var(--panel), 0 0 0 5px var(--accent-ink); }
 .row.card.playing { background: none; box-shadow: none; }
 .row.card.playing .card-poster { box-shadow: 0 0 0 2px var(--accent); }
+/* The cursor on the film that is playing: both rings, the playing one on
+   the cover and the cursor's round it. The two were as thick and the
+   playing one was drawn alone, so the cursor vanished on that one card
+   and the keys seemed to have stopped. The cursor's ring is the thicker
+   everywhere, by a pixel, to be told from the playing one at a glance. */
+.row.card.selected.playing .card-poster { box-shadow: 0 0 0 2px var(--accent), 0 0 0 4px var(--panel), 0 0 0 7px var(--accent-ink); }
 .card-poster .row-progress { position: absolute; left: 6px; right: 6px; bottom: 6px; width: auto; margin: 0; background: rgba(10, 12, 17, .7); }
 /* The star on a cover is the one the start page's cards had:
    a small disc with a hairline, where it was a dark square as large as
@@ -197,8 +206,13 @@ button.group-star, button.group-star:hover, .group.active .group-star:hover { wi
 .card-star { position: absolute; top: 5px; left: 5px; }
 /* Seen to the end, or new from the provider: the cover's top right corner,
    the star having the left. */
-.card-flag { position: absolute; top: 6px; right: 6px; padding: 2px 7px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 650; line-height: 1.4; pointer-events: none; }
+/* The marks in a cover's top corner stand in a row, the copy's size
+   outermost: "✓ 4K". */
+.card-corner { position: absolute; top: 6px; right: 6px; display: flex; gap: 4px; pointer-events: none; }
+.card-flag { padding: 2px 7px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 650; line-height: 1.4; pointer-events: none; }
 .card-flag.new { background: var(--accent); color: #fff; }
+.card-flag.age { padding: 2px 5px; border-radius: 5px; background: rgba(10, 12, 17, .78); color: #fff; border: 1px solid rgba(255, 255, 255, .45); }
+.card-flag.quality { padding: 2px 5px; border-radius: 5px; background: rgba(10, 12, 17, .78); color: #fff; letter-spacing: .02em; }
 .card-flag.watched { min-width: 1.4em; text-align: center; background: rgba(10, 12, 17, .78); color: var(--seen-on-cover); }
 .card-flag.warn { background: rgba(10, 12, 17, .82); color: var(--warn); border: 1px solid var(--warn-line); }
 /* Which copy of a title this is, after the facts on their line. */

@@ -11,7 +11,10 @@ import { listChosen } from './remote.js';
 import { dayLabel, nf } from './format.js';
 import { el } from './dom.js';
 import { renderDetail } from './seriesui.js';
-import { t } from './i18n.js';
+import { localeTag, t } from './i18n.js';
+import { nameParts, present, presentTopic } from './display.js';
+import { codeLabel, codeTopics, tagCode, tagTopics, topicCode, topicTag } from './grouplabel.js';
+import { filedTag } from './name.js';
 import * as store from './config.js';
 import { reminders, toggleReminder } from './remindersui.js';
 import { KIND_INDEX, KIND_ORDER, TYPE_KIND, beginListLoad, catalogueSearch, connecting, isAbort, isCollection, kindGroup, kindLabel, listNavigation, refreshRows, renderCategories, renderSidebar, showListError, state, tabType, updateAddress, visibleRows, vlist, withoutInternational } from './state.js';
@@ -122,7 +125,52 @@ export function favCategoryEntry(type, groupName, cat) {
 export const isFavorite = (entry) => state.favorites.has(`${entry.k}:${entry.id}`);
 
 /** A topic's name on its chip and wherever it is named: its part after the country, or General. */
-export const topicLabel = (cat) => cat.sub || t('subcats.general');
+export const topicLabel = (cat, type = 'live') => (cat.sub && presentTopic(cat.sub, type)) || t('subcats.general');
+
+// Several categories behind one chip: the topics that read alike once the
+// picture's quality is off them ("Finland HD", "Finland VIP", "Finland
+// Ultra"). Kept in the view and the address as their ids in a row.
+const MERGED = 'cats:';
+/** The categories of a topic that stands for several, or null for any other topic. */
+export const topicCats = (topic) => (typeof topic === 'string' && topic.startsWith(MERGED) ? topic.slice(MERGED.length).split(',') : null);
+
+/**
+ * A topic by its id as the list's heading and the chips say it: a country
+ * read from the names, the category's topic, or failing both the
+ * category's whole name.
+ */
+export function shownTopic(type, groupName, id) {
+  const first = topicCats(id)?.[0] ?? id;
+  const cat = state.lib?.group(type, groupName)?.cats.find((c) => c.id === first);
+  return codeTopicLabel(id) || (cat ? topicLabel(cat, type) : present(state.lib?.categoryName(type, id) || ''));
+}
+
+/**
+ * The name of a topic that is a country read from the channels' names
+ * ("code:FR" is "France"; js/grouplabel.js), or null for any other topic.
+ */
+export function codeTopicLabel(topic) {
+  // A tag the titles are filed by: named from the list at hand, as its
+  // name is what it adds to the others' ("Retro" of "XXX-RETRO").
+  if (topicTag(topic)) return tagTopics(state.groupItems || [], t('subcats.general'), localeTag())?.find((one) => one.id === topic)?.label || topicTag(topic);
+  const code = topicCode(topic);
+  return code ? codeLabel(code, localeTag()) || code : null;
+}
+
+/** The rows of a list under a topic: its category's, or its code's. */
+export function underTopic(items, topic) {
+  const code = topicCode(topic);
+  if (code) return items.filter((it) => tagCode(it.n) === code);
+  const filed = topicTag(topic);
+  if (filed) return items.filter((it) => filedTag(it.n) === filed);
+  const several = topicCats(topic);
+  return several ? items.filter((it) => it.cats.some((cat) => several.includes(cat))) : items.filter((it) => it.cats.includes(topic));
+}
+
+/** A starred category's group as it is shown: a country in the viewer's language. */
+export const favGroupLabel = (entry) => state.lib?.label(entry.t, entry.g) ?? entry.g;
+/** A starred category's own name: its topic, or the whole group's label. */
+export const favCategoryName = (entry) => (entry.c == null ? favGroupLabel(entry) : presentTopic(entry.n, entry.t) || present(entry.n));
 
 /**
  * A row's subtitle: what and from where. The type is needed because a
@@ -134,7 +182,7 @@ export function favCategorySubtitle(entry) {
   if (entry.c == null) {
     const group = state.lib ? state.lib.group(entry.t, entry.g) : null;
     if (group && group.cats.length > 1) bits.push(t('list.topics', { n: nf.format(group.cats.length) }));
-  } else if (entry.g && entry.g !== entry.n) bits.push(entry.g);
+  } else if (entry.g && entry.g !== entry.n) bits.push(favGroupLabel(entry));
   return bits.join(', ');
 }
 
@@ -387,7 +435,7 @@ export function refreshWhenStale() {
 export async function loadGroupItems(type, groupName, current = () => true) {
   const group = state.lib.group(type, groupName);
   const heavy = group && group.cats.length > 3 && !state.lib.isFull(type);
-  if (heavy) showProgress(t('progress.group', { group: groupName }), t('progress.categories', { done: nf.format(0), total: nf.format(group.cats.length) }), 0);
+  if (heavy) showProgress(t('progress.group', { group: state.lib.label(type, groupName) }), t('progress.categories', { done: nf.format(0), total: nf.format(group.cats.length) }), 0);
   try {
     return await state.lib.groupItems(type, groupName, {
       signal: progressSignal(),
@@ -408,17 +456,39 @@ function showSubcats(on) {
   el.subcatsGrip.hidden = !on;
 }
 
+/**
+ * What a chip says when pointed at: the picture qualities it gathers, in
+ * ordinary letters ("Finland: HD, Ultra, VIP"), or
+ * nothing where the chip's own words are all there is. The provider's
+ * strings were here once ("FI| FINLAND ᴴᴰ, FI| FINLAND ⱽᴵᴾ"): the very
+ * thing the chip was made not to show.
+ */
+function chipTitle(label, cats) {
+  const qualities = cats.map((cat) => nameParts(cat.sub).tags).filter(Boolean);
+  return qualities.length && !qualities.every((q) => label.endsWith(q)) ? `${label}: ${qualities.join(', ')}` : '';
+}
+
 /** The topic filters within the chosen group. */
 export function renderSubcats() {
   const type = tabType();
   const group = type && state.group ? state.lib?.group(type, state.group) : null;
-  if (!group || group.cats.length < 2 || state.detail || state.query) {
+  if (!group || state.detail || state.query) {
     showSubcats(false);
     el.subcats.replaceChildren();
     return;
   }
   const counts = new Map();
   const visibleItems = type === 'live' ? withoutInternational(visibleRows(state.groupItems)) : state.groupItems;
+  // A group of one category has no topics of the provider's; where its
+  // channels' names say their countries, those are its topics.
+  // And where its films or series are filed by more than one tag, those.
+  const codes = group.cats.length >= 2 ? null
+    : type === 'live' ? codeTopics(visibleItems, localeTag()) : tagTopics(visibleItems, t('subcats.general'), localeTag());
+  if (group.cats.length < 2 && !codes) {
+    showSubcats(false);
+    el.subcats.replaceChildren();
+    return;
+  }
   // Nothing in the group yet — its list still on the way — is no reason
   // for a bar reading "All 0": it appears with the first rows.
   if (!visibleItems.length) {
@@ -429,14 +499,21 @@ export function renderSubcats() {
   for (const item of visibleItems) {
     for (const cat of item.cats) counts.set(cat, (counts.get(cat) || 0) + 1);
   }
-  // The buttons in alphabetical order, but the group's own general
-  // category ("Sweden" with no topic) right after the All button: it is not
-  // a topic among topics but the country's main channels.
-  let cats = [...group.cats].sort((a, b) => {
-    if (!a.sub !== !b.sub) return a.sub ? 1 : -1;
-    return (a.sub || '').localeCompare(b.sub || '', 'fi');
-  });
-  if (type === 'live') cats = cats.filter((c) => !state.channelPrefs.hiddenCategories.includes(c.id));
+  // A chip a topic as it reads, not a chip a category: the categories that
+  // differ only in the picture's quality share one. The buttons in
+  // alphabetical order, but the group's own general category ("Sweden"
+  // with no topic) right after the All button: it is not a topic among
+  // topics but the country's main channels.
+  const general = t('subcats.general');
+  const shownCats = type === 'live' ? group.cats.filter((c) => !state.channelPrefs.hiddenCategories.includes(c.id)) : group.cats;
+  const labelOf = new Map(shownCats.filter((cat) => counts.get(cat.id)).map((cat) => [cat.id, topicLabel(cat, type)]));
+  const topics = new Map();
+  for (const [id, label] of labelOf) topics.set(label, [...(topics.get(label) || []), shownCats.find((cat) => cat.id === id)]);
+  const within = new Map();
+  for (const item of visibleItems) {
+    for (const label of new Set(item.cats.map((cat) => labelOf.get(cat)).filter(Boolean))) within.set(label, (within.get(label) || 0) + 1);
+  }
+  const ordered = [...topics].sort(([a], [b]) => (a === general) !== (b === general) ? (a === general ? -1 : 1) : a.localeCompare(b, localeTag()));
 
   const frag = document.createDocumentFragment();
   // "All" is the whole group, and its star is on the sidebar row — two
@@ -444,15 +521,22 @@ export function renderSubcats() {
   frag.appendChild(chipRow({
     label: t('subcats.all'), count: nf.format(visibleItems.length), active: state.sub == null,
   }, () => listChosen(selectSub(null), true)));
-  for (const cat of cats) {
-    const count = counts.get(cat.id) || 0;
-    if (count === 0) continue;
-    const entry = favCategoryEntry(type, group.name, cat);
+  // No star on a country read from the names: a favourite category is
+  // the provider's category, and this is a filter within one.
+  for (const topic of codes || []) {
     frag.appendChild(chipRow({
-      label: topicLabel(cat), count: nf.format(count), active: state.sub === cat.id, title: cat.name,
-      favorite: isFavorite(entry),
-      onFavorite: () => toggleFavCategory(entry),
-    }, () => listChosen(selectSub(cat.id), true)));
+      label: topic.label, count: nf.format(topic.count), active: state.sub === topic.id,
+    }, () => listChosen(selectSub(topic.id), true)));
+  }
+  for (const [label, cats] of codes ? [] : ordered) {
+    const [cat] = cats;
+    // A star is a category's: a chip that stands for several has none.
+    const entry = cats.length === 1 ? favCategoryEntry(type, group.name, cat) : null;
+    const id = entry ? cat.id : MERGED + cats.map((c) => c.id).join(',');
+    frag.appendChild(chipRow({
+      label, count: nf.format(within.get(label) || 0), active: state.sub === id, title: chipTitle(label, cats),
+      ...(entry ? { favorite: isFavorite(entry), onFavorite: () => toggleFavCategory(entry) } : {}),
+    }, () => listChosen(selectSub(id), true)));
   }
   el.subcats.replaceChildren(frag);
   // One Tab stop for the whole bar, on the chosen chip (wireSubcatsKeys).

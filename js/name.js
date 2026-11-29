@@ -33,21 +33,57 @@ const LEADING_JUNK = /^[^\p{L}\p{N}]+/u;
 // Finland is a tag, but "F1 - Qualifying" under Sport is a name, however
 // many rows share its beginning.
 const RE_CODE = /^\s*\|?\s*([\p{L}\p{N}]{2,6}(?:[-/][\p{L}\p{N}]{2,6})?)\s*[:|]/u;
+// The tag most of a set begins with may be any short word a provider
+// files by, not only a country's code: "Q+: Pier 1", "24/7: Pier", "DVB-T:
+// Quay", "F: Dock". Looser than RE_CODE, as only a majority makes it a tag.
+const RE_TAG = /^\s*\|?\s*([\p{L}\p{N}+]{1,6}(?:[-/][\p{L}\p{N}+]{1,6})?)\s*[:|]/u;
 const RE_CODE_DASH = /^\s*\|?\s*([\p{L}\p{N}]{2,6}(?:[-/][\p{L}\p{N}]{2,6})?)\s*-\s/u;
+
+// A film's or a series' title after the tag its list was filed by: "NL -
+// The Harbour (2025)", "4K-Q+ - Tide", "QA-XB-S-S - Quay", "PT/BR - Cais",
+// "SPT- Pier v Dock", "VQ -The Mole", and with a colon after two letters
+// or after a tag of several parts, "QF: Jetty", "4K-QC: Mole"; a size
+// before the tag ("4K -QC- Mole"), and a tag of two parts with only a
+// space after it ("QA-SUBS Mole"). Capitals, digits and a plus only, in short parts, and a dash
+// with a space on one side at least: "It - Chapter Two" is a title, and
+// so are "WALL-E" and "X-Men". A mark typed in front of the tag (a stray
+// Arabic vowel sign, a direction mark) goes with it. Measured on one long
+// list of films and series: all but one or two names in a thousand.
+const RE_FILED = /^[\s\p{M}\p{Cf}]*(?:(?:4K|8K|UHD)\s+-\s*)?(?:[A-Z]{2}-[A-Z]{2,5}\s+(?=[\p{Lu}\P{ASCII}])|(?:[A-Z0-9]{2,4}\+?|[A-Z]\+)(?:[-/=][A-Z0-9]{1,5}\+?[A-Z]?){0,3}(?:\s+-\s*|-\s+)|(?:[A-Z]{2}|[A-Z0-9]{2,4}(?:[-/=][A-Z0-9]{1,5}){1,3})\s?:\s+)(?=\S)/u;
+
+/**
+ * The tag a title was filed by, as written ("XXX-RETRO" of "XXX-RETRO - Pier",
+ * "4K-Q+" of "4K-Q+ - Tide"), or null for a title without one.
+ * @param {string|null|undefined} name
+ * @returns {string|null}
+ */
+export function filedTag(name) {
+  const m = RE_FILED.exec(String(name ?? ''));
+  return m ? (/[A-Z0-9+]+(?:[-/=][A-Z0-9+]+)*/.exec(m[0].replace(/^[\s\p{M}\p{Cf}]+/u, ''))?.[0] ?? null) : null;
+}
+
+/**
+ * A title without its filing tag, whatever the rest of its list does: for
+ * telling that "Q+ - Tide" and "4K-Q+ - Tide" are one film.
+ * @param {string|null|undefined} name
+ * @returns {string}
+ */
+export const unfiled = (name) => String(name ?? '').replace(RE_FILED, '');
 
 const wordsOf = (label) => (String(label || '').toLowerCase().match(/[\p{L}\p{N}]+/gu) || []);
 
 // The codes providers put in front of a country's channels, by the names
 // the sidebar shows for the country: the provider's own category names,
 // which come in English, in the language of the country and now and then
-// in Finnish. Two-letter ISO codes, the three-letter ones that are common
+// in Finnish, and the adjective a country's films and series are headed
+// with ("Suomen", "Svenska", "Dansk", "Polskie"). Two-letter ISO codes, the three-letter ones that are common
 // in listings, and a few that are neither ("EX-YU").
 const COUNTRIES = [
-  [['fi', 'fin'], 'finland', 'suomi'],
-  [['se', 'swe'], 'sweden', 'sverige', 'ruotsi'],
-  [['no', 'nor'], 'norway', 'norge', 'norja'],
-  [['dk', 'den', 'dnk'], 'denmark', 'danmark', 'tanska'],
-  [['is', 'ice', 'isl'], 'iceland', 'island', 'islanti'],
+  [['fi', 'fin'], 'finland', 'suomi', 'suomen'],
+  [['se', 'swe'], 'sweden', 'sverige', 'ruotsi', 'svenska', 'svensk'],
+  [['no', 'nor'], 'norway', 'norge', 'norja', 'norsk', 'norske'],
+  [['dk', 'den', 'dnk'], 'denmark', 'danmark', 'tanska', 'dansk', 'danske'],
+  [['is', 'ice', 'isl'], 'iceland', 'island', 'islanti', 'ísland', 'íslands', 'islands'],
   [['ee', 'est'], 'estonia', 'eesti', 'viro'],
   [['lv', 'lat', 'lva'], 'latvia', 'latvija'],
   [['lt', 'lit', 'ltu'], 'lithuania', 'lietuva', 'liettua'],
@@ -56,18 +92,18 @@ const COUNTRIES = [
   [['ch', 'sui', 'swi', 'che'], 'switzerland', 'schweiz', 'suisse', 'sveitsi'],
   [['nl', 'ned', 'nld'], 'netherlands', 'netherland', 'nederland', 'holland', 'alankomaat', 'hollanti'],
   [['be', 'bel'], 'belgium', 'belgië', 'belgique', 'belgia'],
-  [['fr', 'fra'], 'france', 'ranska'],
-  [['es', 'esp', 'spa'], 'spain', 'españa', 'espanja'],
-  [['pt', 'por', 'prt'], 'portugal', 'portugali'],
-  [['it', 'ita'], 'italy', 'italia'],
+  [['fr', 'fra'], 'france', 'ranska', 'français', 'francais'],
+  [['es', 'esp', 'spa'], 'spain', 'españa', 'espana', 'espanja', 'español'],
+  [['pt', 'por', 'prt'], 'portugal', 'portugali', 'português', 'portugues'],
+  [['it', 'ita'], 'italy', 'italia', 'italiano'],
   [['uk', 'gb', 'eng', 'gbr'], 'united kingdom', 'uk', 'england', 'great britain', 'britain', 'iso-britannia', 'britannia', 'englanti'],
   [['ie', 'irl'], 'ireland', 'irlanti'],
-  [['pl', 'pol'], 'poland', 'polska', 'puola'],
+  [['pl', 'pol'], 'poland', 'polska', 'puola', 'polski', 'polskie'],
   [['cz', 'cze'], 'czech', 'czechia', 'czech republic', 'česko', 'tšekki'],
   [['sk', 'svk'], 'slovakia', 'slovensko'],
   [['hu', 'hun'], 'hungary', 'magyar', 'magyarország', 'unkari'],
   [['ro', 'rou', 'rom'], 'romania', 'românia'],
-  [['bg', 'bul', 'bgr'], 'bulgaria', 'българия'],
+  [['bg', 'bul', 'bgr'], 'bulgaria', 'bulgariya', 'българия'],
   [['gr', 'gre', 'grc'], 'greece', 'hellas', 'ελλάδα', 'kreikka'],
   [['tr', 'tur'], 'turkey', 'türkiye', 'turkki'],
   [['ru', 'rus'], 'russia', 'россия', 'venäjä'],
@@ -131,8 +167,12 @@ const WHOLE_LETTER = { ø: 'o', œ: 'oe', æ: 'ae', ð: 'd', đ: 'd', þ: 'th', 
 export const searchKey = (text) => String(text ?? '')
   .toLowerCase()
   .replace(WHOLE_LETTERS, (c) => WHOLE_LETTER[c])
-  .normalize('NFD')
-  .replace(/\p{M}/gu, '');
+  // NFKD rather than NFD: a letter set as a superscript ("ᴴᴰ") is found
+  // by the letter itself, as the player shows it (js/display.js).
+  .normalize('NFKD')
+  .replace(/\p{M}/gu, '')
+  // Again: what a raised letter came apart into is a capital ("ᴴ" is "H").
+  .toLowerCase();
 
 /**
  * The channel in another account's list that is this one: the one of the
@@ -161,8 +201,33 @@ export const searchTerms = (query) => searchKey(query).split(/\s+/).filter(Boole
  */
 export const matchesTerms = (key, terms) => terms.every((term) => key.includes(term));
 
+/**
+ * A provider's name with its spaces set right: one between words, none at
+ * the ends. A list is in alphabetical order, and a space sorts before
+ * every letter: "PIER  SPORT 5", typed with two, stood above "PIER SPORT 1"
+ * in its country and in every search that found both.
+ * @param {unknown} name
+ * @returns {string}
+ */
+export const spaced = (name) => String(name ?? '').replace(/\s+/g, ' ').trim();
+
 export function isCountryCode(code) {
   return CODES_BY_CODE.has(String(code || '').toLowerCase());
+}
+
+/**
+ * The ISO region the table above knows a code or a name by ("swe",
+ * "Sverige" and "ruotsi" are all SE; "uk" is GB), or null: for what it
+ * does not know, and for its two lines that are no country (Arabic,
+ * ex-Yugoslavia).
+ * @param {string} text a code or a country's name
+ * @returns {string|null}
+ */
+export function regionOf(text) {
+  const words = wordsOf(text).join(' ');
+  const codes = CODES_BY_NAME.get(words) || CODES_BY_CODE.get(words);
+  if (!codes || codes.includes('arab') || codes.includes('ex-yu')) return null;
+  return codes[0] === 'uk' ? 'GB' : codes[0].toUpperCase();
 }
 
 /**
@@ -349,13 +414,17 @@ export function episodeTitle(name, { series = [] } = {}) {
  * virtualised list the same reasoning would repeat on every scroll.
  *
  * @param {string[]} labels active filters in order, e.g. ["USA", "NHL"]
- * @param {{n:string}[]} items the visible set
+ * @param {{n:string, k?: number}[]} items the visible set; `k` tells a film or a series (1, 2) from a channel
  * @returns {((name: string) => string)|null} null when there is nothing to strip
  */
 export function nameCleaner(labels, items) {
   if (!items || !items.length) return null;
 
   let names = items.map((item) => String(item.n || ''));
+  // Asked of the names as they came: the steps below take the country's own
+  // tag off them ("FR - "), and counted after that the films still tagged
+  // ("4K-FR - ") were a minority, left as they were.
+  const filed = Boolean(items[0].k) && names.filter((name) => RE_FILED.test(name)).length * 2 > names.length;
   const steps = [];
 
   // The chosen country's codes need no majority; any other code does.
@@ -391,8 +460,15 @@ export function nameCleaner(labels, items) {
     names = stripped;
   }
 
-  if (!steps.length) return null;
-  return (name) => clean(String(name || ''), steps);
+  // Films and series are filed by a tag where channels carry a country:
+  // when most of the set begins with one, whichever it is, it goes from
+  // each title, once ("EN - IT - Welcome" keeps its "IT"). Channels do
+  // not get this: "F1 - Qualifying" is a name, as said above.
+  if (!steps.length && !filed) return null;
+  return (name) => {
+    const text = String(name || '');
+    return clean(filed ? text.replace(RE_FILED, '') || text : text, steps);
+  };
 }
 
 const searchCleaners = new WeakMap();
@@ -454,7 +530,7 @@ function clean(name, steps) {
 function dominantCode(names) {
   const counts = new Map();
   for (const name of names) {
-    const m = RE_CODE.exec(name);
+    const m = RE_TAG.exec(name);
     if (m) {
       const code = m[1].toLowerCase();
       counts.set(code, (counts.get(code) || 0) + 1);
@@ -478,6 +554,8 @@ function stripCode(name, own, dominant) {
   if (m && (own.has(m[1].toLowerCase()) || m[1].toLowerCase() === dominant)) {
     return name.slice(m[0].length).replace(LEADING_JUNK, '');
   }
+  m = dominant ? RE_TAG.exec(name) : null;
+  if (m && m[1].toLowerCase() === dominant) return name.slice(m[0].length).replace(LEADING_JUNK, '');
   m = RE_CODE_DASH.exec(name);
   if (m && own.has(m[1].toLowerCase())) return name.slice(m[0].length).replace(LEADING_JUNK, '');
   return null;

@@ -171,11 +171,35 @@ export function noteEnded(item) {
   if (state.settings.resumeEnabled && state.resume.delete(key)) store.setResume(key, null);
 }
 /**
+ * A film's length is what the player measures, not what the provider
+ * says: where the two are more than a minute and a twentieth apart (or
+ * the provider said nothing), the measured one goes on the film, its row
+ * and its details, and is kept for the next time (noteLength in
+ * js/library.js). Once per film: after that the two agree.
+ */
+function noteLength(item, duration) {
+  if (item.k !== 1 || duration < 60) return;
+  const said = item.details?.durationSec || item.durationSec || 0;
+  if (Math.abs(said - duration) <= Math.max(60, duration * 0.05)) return;
+  const seconds = Math.round(duration);
+  const index = state.rowIndex.get(`1:${item.id}`);
+  for (const film of [item, index != null ? state.rows[index] : null]) {
+    if (!film) continue;
+    film.durationSec = seconds;
+    if (film.details) film.details.durationSec = seconds;
+  }
+  state.lib?.noteLength(String(item.id), seconds);
+  if (index != null) vlist.refreshRow(index);
+  if (state.playing === item) renderInfoStrip();
+}
+
+/**
  * Where a film or an episode has got to, here or on the Chromecast: seen
  * past 96 % of it, and with `save` the place kept, from 20 s in up to there.
  */
 export function notePlace(item, position, duration, save = true) {
   if (!Number.isFinite(duration) || duration <= 0) return;
+  noteLength(item, duration);
   const key = `${item.k}:${item.id}`, end = position > duration * 0.96;
   if (end) noteSeen(item);
   if (!save || !state.settings.resumeEnabled || position < 20) return;

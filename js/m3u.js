@@ -244,10 +244,14 @@ export function episodeOf(name) {
 
 /**
  * A row that is only a heading in the provider's list — "===== Sweden =====",
- * "##### SPORTS #####" — with an address that plays nothing.
+ * "##### SPORTS #####" — with an address that plays nothing. Three marks
+ * at each end, or two of the marks no name is written with: "## Sport ##"
+ * headed 28 of one provider's categories, while "--Title--" may be a name.
  */
 export function isDivider(name) {
-  return /^\s*([=#*~_-])\1{2,}.*?([=#*~_-])\2{2,}\s*$/.test(String(name || '')) || /^\s*[=#*~_-]{3,}\s*$/.test(String(name || ''));
+  const text = String(name || '');
+  return /^\s*([=#*~_-])\1{2,}.*?([=#*~_-])\2{2,}\s*$/.test(text) || /^\s*[=#*~_-]{3,}\s*$/.test(text)
+    || /^\s*([=#])\1.*[^=#].*\1\1\s*$/.test(text);
 }
 
 /**

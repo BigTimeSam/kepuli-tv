@@ -224,6 +224,10 @@ const SETTINGS_DEFAULTS = {
   // found them in too large a part for what an average viewer wants, and
   // asked for them to be a choice.
   techDetails: false,
+  // "New" on a cover the provider added within two weeks. Off: beside the
+  // picture's size it crowded the cover's corner, and a provider that adds
+  // a category at once marks every cover of it.
+  showNew: false,
   // Recording, off until it is turned on in Settings, where turning it on
   // first says what may be recorded: a copy to keep is lawful only of what
   // the viewer has the right to, see the rec-consent dialog in js/app.js.
@@ -251,6 +255,10 @@ const SETTINGS_DEFAULTS = {
   // told apart. Shown, because the provider files them there and a Finnish
   // feed of a global channel cannot be told from the channel itself.
   showInternational: true,
+  // Adult content (the provider's own mark of it, and a group named so)
+  // left out of the lists, the sidebar and the search. Off: the player
+  // shows what the subscription holds unless the viewer asks otherwise.
+  hideAdult: false,
   // system | dark | light: the system's mode until the button at the right
   // end of the header or Settings chooses one.
   theme: 'system',

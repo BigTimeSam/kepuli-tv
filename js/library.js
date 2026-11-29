@@ -15,6 +15,8 @@ import { cacheGet, cacheEntry, cachePut, cacheClear } from './db.js';
 import { localeTag } from './i18n.js';
 import { channelLogo } from './logos.js';
 import { internationalChannels } from './international.js';
+import { groupLabels } from './grouplabel.js';
+import { presentGroup, presentTopic } from './display.js';
 import { labelCodes, searchKey, searchTerms } from './name.js';
 
 /** @typedef {import('./api.js').CatalogueType} CatalogueType */
@@ -148,6 +150,10 @@ export class Library {
     this.categories = { live: [], movie: [], series: [] };
     /** @type {PerType<Group[]>} */
     this.groups = { live: [], movie: [], series: [] };
+    /** @type {Partial<PerType<Map<string, string>>>} */
+    this.labels = {};
+    /** @type {string|null} */
+    this.labelTag = null;
     /** @type {PerType<CatalogueItem[]|null>} */
     this.full = { live: null, movie: null, series: null };
     /** @type {PerType<string[]|null>} */
@@ -199,6 +205,7 @@ export class Library {
     }));
     this.categoriesAt = Math.min(...times);
     for (const type of TYPES) this.groups[type] = buildGroups(this.categories[type]);
+    this.sortGroups();
     // The channel logos need to know which country a channel belongs to,
     // and the column it is filed under is where that is written down. The
     // group's name rather than the category's: it is the category name
@@ -221,6 +228,50 @@ export class Library {
   categoryName(type, id) {
     const hit = this.categories[type].find((c) => c.id === id);
     return hit ? hit.name : id;
+  }
+
+  /**
+   * A category as the sidebar says it: its group's label, and its topic
+   * after it ("Suomi › Viaplay"). For the lines that name where a title or
+   * a channel is filed, which used to give the provider's own string.
+   * @param {CatalogueType} type
+   * @param {string} id
+   * @returns {string}
+   */
+  categoryLabel(type, id) {
+    for (const group of this.groups[type] || []) {
+      const cat = group.cats.find((c) => c.id === id);
+      if (!cat) continue;
+      const topic = cat.sub ? presentTopic(cat.sub, type) : '';
+      return topic ? `${this.label(type, group.name)} › ${topic}` : this.label(type, group.name);
+    }
+    return presentGroup(this.categoryName(type, id), type);
+  }
+
+  /**
+   * A group's name as it is shown: a country or a language in the language
+   * of the interface ("FI" and "Finland" are "Suomi"; js/grouplabel.js),
+   * anything else as the provider wrote it, tidied (js/display.js). The name itself stays what
+   * the group is found, starred and filtered by.
+   * @param {CatalogueType} type
+   * @param {string} name
+   * @returns {string}
+   */
+  label(type, name) {
+    if (this.labelTag !== localeTag()) { this.labelTag = localeTag(); this.labels = {}; }
+    const labels = this.labels[type] || (this.labels[type] = groupLabels(this.groups[type] || [], this.labelTag));
+    return labels.get(name) || presentGroup(name, type);
+  }
+
+  /**
+   * The groups in the alphabetical order of what they are shown as, in
+   * place: after the categories load and after the language changes.
+   */
+  sortGroups() {
+    this.labels = {};
+    for (const type of TYPES) {
+      this.groups[type].sort((a, b) => collator().compare(this.label(type, a.name), this.label(type, b.name)));
+    }
   }
 
   /**
@@ -519,9 +570,28 @@ export class Library {
     return this.share(key, async () => {
       let info = await cacheGet(this.scope + key, TTL.vodInfo);
       if (!info) { info = await this.api.vodInfo(vodId); await cachePut(this.scope + key, info); }
+      // What the player measured is the film's length, whatever the
+      // provider says of it.
+      const measured = Number(await cacheGet(this.scope + `length:${vodId}`));
+      if (measured > 0) info.durationSec = measured;
       this.details.set(key, info);
       return info;
     });
+  }
+
+  /**
+   * A film's length as the player found it, kept in place of the
+   * provider's: one provider said "10 min" of a film of 1 h 33 min, in
+   * both of its fields, and no reading of them could mend that. Kept on a
+   * key of its own that does not expire, as the details it corrects are
+   * fetched again every 90 days.
+   * @param {string} vodId
+   * @param {number} seconds
+   */
+  async noteLength(vodId, seconds) {
+    const info = this.details.get(`vod:v3:${vodId}`);
+    if (info) info.durationSec = seconds;
+    await cachePut(this.scope + `length:${vodId}`, seconds);
   }
 
   /**
@@ -643,6 +713,10 @@ export class Library {
   async reset() {
     this.categories = { live: [], movie: [], series: [] };
     this.groups = { live: [], movie: [], series: [] };
+    /** @type {Partial<PerType<Map<string, string>>>} */
+    this.labels = {};
+    /** @type {string|null} */
+    this.labelTag = null;
     this.full = { live: null, movie: null, series: null };
     this.keys = { live: null, movie: null, series: null };
     this.fullAt = { live: null, movie: null, series: null };
@@ -705,20 +779,78 @@ function matchScore(name, query, at) {
  * The provider's category names hold two levels encoded into one string:
  * "Sweden - Sport", "Movies: NL - Kids". They are split into a
  * country/subject and a topic, so that 519 categories fit into 81 rows.
+ *
+ * How the two are joined is the provider's own habit, and it is read from
+ * the list as a whole, one list at a time, as a provider may write its
+ * channels one way and its films another:
+ * - a spaced dash ("Sweden - Sport") is split wherever it stands;
+ * - a code closed by a bar ("UK| Sport", "|SE| Barn") is split when most
+ *   of the list is written so. A lone "MTV | HD" in a list of another
+ *   habit is a name, as it always was;
+ * - with neither, the first word is the subject ("France Series", "France
+ *   Netflix"), but only in a list still too long to read and only for a
+ *   word several categories begin with (byFirstWord). A list of a few
+ *   dozen stays as its provider wrote it: "Nordic 4K" and "Nordic Kids"
+ *   are two rows a viewer may have starred by those names. In such a
+ *   list the names written in Arabic are one group, "Arabic".
  * @param {Category[]} categories
  * @returns {Group[]}
  */
 export function buildGroups(categories) {
   const prefix = commonPrefix(categories.map((c) => c.name));
+  const barred = categories.filter((c) => BARRED.test(c.name)).length * 2 > categories.length;
+  const parts = categories.map((cat) => ({ cat, ...splitCategoryName(cat.name, prefix, barred) }));
+  if (new Set(parts.map((p) => p.group)).size > READABLE_GROUPS) byFirstWord(parts);
   /** @type {Map<string, Group>} */
   const map = new Map();
-  for (const cat of categories) {
-    const { group, sub } = splitCategoryName(cat.name, prefix);
+  for (const { cat, group, sub } of parts) {
     let entry = map.get(group);
     if (!entry) { entry = { name: group, cats: [] }; map.set(group, entry); }
     entry.cats.push({ id: cat.id, name: cat.name, sub });
   }
   return [...map.values()].sort((a, b) => collator().compare(a.name, b.name));
+}
+
+// "UK| Sport", "|SE| Barn", "EX-YU | Sport": the code as name.js reads it
+// in front of a channel's name, closed by a bar and followed by a topic.
+const BARRED = /^\s*\|?\s*([\p{L}\p{N}]{2,6}(?:[-/][\p{L}\p{N}]{2,6})?)\s*\|\s*(?=\S)/u;
+
+// More groups than this and the sidebar is a list to search, not to read:
+// measured on a provider whose several hundred series categories carried no separator
+// at all. The lists that were fine unsplit have a few dozen.
+const READABLE_GROUPS = 100;
+
+/**
+ * The names left whole take their first word as the group when another
+ * category begins with it or a group already goes by it: "France Series"
+ * and "France Cinema" become France's two topics, and "PT/BR Novelas"
+ * joins the group "PT/BR - Kids" made. A word nothing else shares stays in
+ * its name, and so does a number ("2026 Ramadan" is not the year's group).
+ * @param {{ group: string, sub: string|null }[]} parts changed in place
+ */
+function byFirstWord(parts) {
+  // A name written in Arabic among Latin ones is the Arabic section,
+  // whatever its first word ("Films", "Series", "Plays" and a hundred
+  // more made a group each): one group, named as a provider that has an
+  // "Arabic" group names it, and each category a topic of it in its own
+  // words.
+  for (const part of parts) {
+    if (part.sub != null) continue;
+    const letters = part.group.match(/\p{L}/gu) || [];
+    const arabic = part.group.match(/\p{Script=Arabic}/gu) || [];
+    if (arabic.length * 2 > letters.length) { part.sub = part.group; part.group = 'Arabic'; }
+  }
+  const first = (/** @type {string} */ name) => /^(\S*\p{L}\S*)\s+(\S.*)$/u.exec(name);
+  const counts = new Map();
+  const count = (/** @type {string} */ word) => counts.set(word, (counts.get(word) || 0) + 1);
+  for (const part of parts) {
+    if (part.sub != null) count(part.group);
+    else count(first(part.group)?.[1] ?? part.group);
+  }
+  for (const part of parts) {
+    const m = part.sub == null ? first(part.group) : null;
+    if (m && counts.get(m[1]) > 1) { part.group = m[1]; part.sub = m[2]; }
+  }
 }
 
 /**
@@ -742,11 +874,14 @@ function commonPrefix(names) {
 /**
  * @param {string} name
  * @param {string|null} [prefix]
+ * @param {boolean} [barred] the list writes "UK| Sport" (buildGroups)
  * @returns {{ group: string, sub: string|null }}
  */
-export function splitCategoryName(name, prefix) {
+export function splitCategoryName(name, prefix, barred = false) {
   let rest = prefix && name.startsWith(prefix) ? name.slice(prefix.length) : name;
   rest = rest.trim();
+  const bar = barred ? BARRED.exec(rest) : null;
+  if (bar) return { group: bar[1], sub: rest.slice(bar[0].length).trim() };
   const i = rest.indexOf(' - ');
   if (i === -1) return { group: rest, sub: null };
   return { group: rest.slice(0, i).trim(), sub: rest.slice(i + 3).trim() };

@@ -84,10 +84,66 @@ buttons along the top narrow it to a subject. The buttons are in alphabetical
 order, except for the country's own general category, which sits right after
 the *All* button.
 
-On the channels the topics stand inside **Filter channels**, a fold above the
-list (`js/listfilters.js`), at their full height: folding it is what gives
-the list its room, and there the handle below is not drawn. Elsewhere (a
-group of films or series with several categories) the button bar is as tall
+How the two levels are joined is each provider's habit, so `buildGroups`
+(`js/library.js`) reads it from the list itself, one list at a time, never
+from who the provider is: a spaced dash splits wherever it stands; a code
+closed by a bar (`UK| Sport`) splits when most of the list is written so;
+and a list with neither that is still over a hundred groups long takes the
+first word several categories share as the group (`France Series`,
+`France Cinema`). On one such provider that made some seventy groups of each list's
+several hundred categories, and left a list that was already split as it
+was. A group that is a country or a language is shown in the language of
+the interface (`js/grouplabel.js`: `FI` and `Finland` are both *Suomi*),
+and the sidebar is in the alphabetical order of what it shows; the group
+is still kept by the provider's name, which a star, a filter and the
+address hold. A code is read against the group's own topics, as providers
+use codes ISO gives to another country (`SR| Serbia HD` is Serbia, not
+Suriname).
+
+A group that is no country may still say each channel's country in front
+of its name: one category of several hundred channels named `FR: …`, `GR: …`, `HR: …`.
+Where a live group has a single category, most of its names carry such a
+code and there are at least two, the codes are its topics (`codeTopics` in
+`js/grouplabel.js`): a chip each under **Filter channels**, named as the
+countries in the sidebar, kept in the view and the address as `code:FR`.
+Under a chip every row carries the code, so the name tidier takes it off.
+The codes do not group the channels: on one long list 40 %
+of the names began with their group's code, 25 % with a word that is no
+country (`PRIME:`, `NEXT |`) and 35 % with none. A one-category group
+of films or series does the same with the tags its titles are filed by
+(`tagTopics`): `XXX - …` and `XXX-RETRO - …` are two chips, the tag the
+others begin with being the general one and the rest named by what they
+add, kept as `tag:XXX-RETRO`. What is shown of a name is set by `js/display.js`, last in every list's
+tidier and behind `lib.label` and the topics: letters a provider set as
+superscripts (`SVT 1 ᴴᴰ`) are the picture's quality and become the name's
+tags in ordinary letters, which a channel's row sets after the name in a
+quieter style and a single line of text ends with; ornaments go; and a
+name in capitals throughout is set as names are written (`BBC ONE LONDON`
+is *BBC One London*, the category `NORTHSTAR PICTURES` *Northstar Pictures*:
+a category is set as a name too, as most of them are names).
+On the list that was measured four channels in five were capitals
+throughout. Which short words stay capitals is a guess tuned on that
+list's words of three letters or fewer, some sixteen hundred of them: such a word stays
+(`BBC`, `RTL`, `PPV`) unless it is a listed common word (`THE`, `NOW`,
+`SKY`), a longer one is lowered unless it has no vowel or is a listed
+abbreviation. The name an item is kept, searched and sorted by is the
+provider's, with its spaces set right (`spaced` in `js/name.js`: two
+spaces once put `PIER  SPORT 5` above `PIER SPORT 1`), and a search finds a
+raised letter by the letter. In a long list the categories written in
+Arabic are one group. A film's length is the one the player measures,
+kept in the cache in place of the provider's (`noteLength` in
+`js/library.js`), and of the provider's two fields the clock is read
+first, as its seconds are sometimes minutes.
+
+A heading row among the channels (`##### SPORT #####`) is dropped
+from an Xtream list as it is from a playlist (`isDivider` in `js/m3u.js`).
+
+The topics stand inside the list's fold (`js/listfilters.js`): **Filter
+channels** on the channels, and first in **Filter movies** and **Filter
+series**, above their fields. They are there at their full height: folding
+it is what gives the list its room, and there the handle below is not
+drawn. Outside a fold (where the bar once stood for the films, and where
+the page first has it) the button bar is as tall
 as its topics need, up to a ceiling of a quarter of the column: Albania's three take one row and reserve nothing, USA's 48 fill six
 or seven before the rest is left to scroll. A ceiling counted in rows rather
 than in the column's height would be right for the small countries and short

@@ -14,15 +14,17 @@ globalThis.MediaSource = { isTypeSupported: (type) => /mp4a\.40/.test(type) };
 import { parseServer, parsePlaylistUrl, pastedKind, directSource, serverStamp, timeshiftUrl, streamUrl } from '../js/xtream.js';
 import { safeUrl, decodeField, XtreamApi, ApiError } from '../js/api.js';
 import { syncOffset, afterTail, ReconnectingLiveLoader } from '../js/liveloader.js';
-import { nameCleaner, labelCodes, countryCodes, searchKey, searchTerms, matchesTerms, homeCountryCodes, homeGroup, viewerTags, episodeTitle, genericEpisode } from '../js/name.js';
+import { spaced, nameCleaner, labelCodes, countryCodes, searchKey, searchTerms, matchesTerms, homeCountryCodes, homeGroup, viewerTags, episodeTitle, genericEpisode } from '../js/name.js';
 import { Library, buildGroups, cacheTtl } from '../js/library.js';
 import { channelKey, internationalChannels, isNationalTopic } from '../js/international.js';
+import { present, presentGroup, presentTopic, nameParts, splitTags } from '../js/display.js';
+import { ageMark, isAdultGroup, codeLabel, codeTopics, groupLabels, tagCode, tagTopics, topicCode, topicTag } from '../js/grouplabel.js';
 import { unwrap, repeats, check as checkListings, readListings, CHROME_UNSUPPORTED } from './listings.mjs';
 import { edgeDescription, otherBrowsers, certificationNotes, operationId, outcome, LANGUAGE_NAMES } from './edge-publish.mjs';
 import { holds } from './glossarycheck.mjs';
 import { channelLogo, slugify } from '../js/logos.js';
 import { cueText, label as subtitleLabel } from '../js/subs.js';
-import { subtitleLook, stepScale, pictureHeight, STYLES, MIN_SCALE, MAX_SCALE, DEFAULT_SCALE, SCALE_STEP, SIZE_SHARE, MIN_PX, MIN_LIFT, MAX_LIFT, DEFAULT_LIFT } from '../js/subdisplay.js';
+import { undirected, subtitleLook, stepScale, pictureHeight, STYLES, MIN_SCALE, MAX_SCALE, DEFAULT_SCALE, SCALE_STEP, SIZE_SHARE, MIN_PX, MIN_LIFT, MAX_LIFT, DEFAULT_LIFT } from '../js/subdisplay.js';
 import { describe, describeAll, label, preferred, route } from '../js/audio.js';
 import { languageSummary, orderedLanguageNames, trackLanguage } from '../js/lang.js';
 import { GENRE_TABLE, genreName, genreNames } from '../js/genres.js';
@@ -39,7 +41,7 @@ import { probeCacheTtl } from '../js/probe.js';
 import { formatRoute, parseRoute } from '../js/route.js';
 import { neighbourTile, scrubStep, towards } from '../js/listnavigation.js';
 import { LIST_ORDERS, ORDER_SETTINGS, listOrder, orderTitles } from '../js/listorder.js';
-import { titleWithoutYear, nameHasYear, nameTags, versionLabels, franchiseKey, relatedTitles, isNew, oneCopyEach } from '../js/titlemeta.js';
+import { titleWithoutYear, nameHasYear, nameTags, qualityMark, versionChoices, versionLabels, franchiseKey, relatedTitles, isNew, oneCopyEach } from '../js/titlemeta.js';
 import { audioSpecificConfig, boxHeader, parseMoov } from '../js/mp4file.js';
 import { parseM3u, parseExtinf, classify, dividerTitle, episodeOf, isDivider, nameCode, shortHash, xtreamPanel, fillCatchup, catchupAddress, playlistAddress } from '../js/m3u.js';
 import { parseXmltv, parseXmltvTime, decodeXml, settle, channelMatchKey } from '../js/xmltv.js';
@@ -548,6 +550,10 @@ check('accountKey: the host in any case, a blank port as the scheme\'s own', [
 /* ---------------------------------------------------- subs.js: cueText */
 
 const bytes = (text) => new TextEncoder().encode(text);
+check('a subtitle line of left-to-right words loses a right-to-left embedding, which put its last mark first',
+  [undirected('\u202bOnko sinulla ongelma?'), undirected('\u202b- Hei.\u202c'), undirected('Plain line')], ['Onko sinulla ongelma?', '- Hei.', 'Plain line']);
+check('a line with Arabic or Hebrew letters keeps its marks, and so does each part of such a cue',
+  [undirected('\u202bمرحبا؟'), undirected('\u202b', '\u202bשלום')], ['\u202bمرحبا؟', '\u202b']);
 const srt = (what, text, expected) => check(`cueText SRT ${what}`, cueText('S_TEXT/UTF8', bytes(text)), expected);
 const ass = (what, text, expected) => check(`cueText ASS ${what}`, cueText('S_TEXT/ASS', bytes(text)), expected);
 
@@ -723,7 +729,7 @@ check('trackLanguage: an explicit und stays unknown', trackLanguage({ lang: 'und
 check('trackLanguage: BCP 47 beats ISO 639-2', trackLanguage({ lang: 'eng', langBcp: 'sv-SE' }), 'sv-se');
 
 check('languageSummary: English and Finnish first, the rest alphabetic, then a count',
-      languageSummary(['dan', 'nor', 'swe', 'fin', 'eng']), 'English, Finnish, Danish + 2');
+      languageSummary(['dan', 'nor', 'swe', 'fin', 'eng']), 'English, Finnish, Danish and 2 more');
 check('languageSummary: three names need no count', languageSummary(['swe', 'dan', 'fin']), 'Finnish, Danish, Swedish');
 check('languageSummary: the same language written two ways is one language',
       languageSummary(['fin', 'fi', 'fin']), 'Finnish');
@@ -1139,6 +1145,185 @@ await quietly(async () => {
   }
 });
 
+/* ------------------------------- library.js: categories into groups */
+
+// A provider writes its two levels its own way, and each list is read by
+// the way most of it is written. One provider's nine hundred channel categories
+// ("UK| Sport") and several hundred series categories ("France Series") each stood as
+// a group of their own, as only the spaced dash was read.
+{
+  const cats = (names) => names.map((name, id) => ({ id: String(id), name }));
+  const shape = (names) => buildGroups(cats(names)).map((g) => [g.name, g.cats.map((c) => c.sub)]);
+  check('a spaced dash splits a country from its topic',
+    shape(['Sweden - Sport', 'Sweden - Barn', 'Sweden', 'Music']), [['Music', [null]], ['Sweden', ['Sport', 'Barn', null]]]);
+  check('a code closed by a bar does, when most of the list is written so',
+    shape(['UK| Sport', 'UK| News HD', '|SE| Barn', 'EX-YU | Sport', 'For adults']),
+    [['EX-YU', ['Sport']], ['For adults', [null]], ['SE', ['Barn']], ['UK', ['Sport', 'News HD']]]);
+  check('one bar in a list of another habit is a name',
+    shape(['Sweden - Sport', 'Sweden - Barn', 'MTV | HD', 'Music']).map((g) => g[0]), ['MTV | HD', 'Music', 'Sweden']);
+  check('a shared "Movies:" goes before either is read',
+    shape(['Movies: NL - Kids', 'Movies: NL - Docu', 'Movies: Nordic 4K', 'Movies: Nordic Kids']),
+    [['NL', ['Kids', 'Docu']], ['Nordic 4K', [null]], ['Nordic Kids', [null]]]);
+  // Past a hundred groups the first word is the subject.
+  const many = Array.from({ length: 101 }, (_, i) => `Land${i} Series`);
+  const long = shape([...many, 'France Series', 'France Cinema', 'France', 'PT/BR - Kids', 'PT/BR Novelas', '2026 Ramadan', '2026 Kids', 'Agent Pier 007']);
+  const group = (name) => long.find((g) => g[0] === name)?.[1];
+  check('a long list without separators groups by the word several categories begin with',
+    [group('France'), group('PT/BR')], [['Series', 'Cinema', null], ['Kids', 'Novelas']]);
+  const arabic = shape([...many, 'أفلام عربية', 'مسلسلات تركية', '2026 رمضانك', 'QSN+ أفلام 4K HDR UHD']);
+  check('in a long list the names written in Arabic are one group, each a topic in its own words',
+    [arabic.find((g) => g[0] === 'Arabic')?.[1], arabic.some((g) => g[0].startsWith('QSN'))], [['أفلام عربية', 'مسلسلات تركية', '2026 رمضانك'], true]);
+  check('a word nothing shares stays in its name, and a number is no subject',
+    [group('Land7 Series'), group('Agent Pier 007'), group('2026 Ramadan'), group('2026')], [[null], [null], [null], undefined]);
+}
+
+/* --------------------------- name.js: a title without its filing tag */
+
+// Films and series are filed by a tag in front of the title; when most of
+// a set begins with one it goes from each, whichever it is.
+{
+  const films = ['Q+ - Harbour Lights (2019)', '4K-Q+ - Harbour Lights (2019)', 'QA-XB-S-S - Quay Song', 'SPT- Pier v Dock 05.05.2024', 'VQ -The Mole (2022)',
+    'QF: Jetty (2024)', '4K-QC: Breakwater (US)', '4K -QC- Groyne (2025)', 'QA-SUBS Land of Tides (2020)', 'QSC+ - Tide Watch', 'PT/BR - Cais (2020)', '\u0650QA-SUB - Little Lord (1980)', 'EN - IT - Welcome to Dock', 'WALL-E (2008)', 'It - Chapter Two', 'X-Men - Pier Days', 'Thor: Love and Tide'].map((n) => ({ n, k: 1 }));
+  const clean = nameCleaner(['Films'], films);
+  check('a filing tag goes from a title, in every form a list writes it, and once',
+    films.map((f) => clean(f.n)),
+    ['Harbour Lights (2019)', 'Harbour Lights (2019)', 'Quay Song', 'Pier v Dock 05.05.2024', 'The Mole (2022)',
+      'Jetty (2024)', 'Breakwater (US)', 'Groyne (2025)', 'Land of Tides (2020)', 'Tide Watch', 'Cais (2020)', 'Little Lord (1980)', 'IT - Welcome to Dock', 'WALL-E (2008)', 'It - Chapter Two', 'X-Men - Pier Days', 'Thor: Love and Tide']);
+  const french = ['FR - Quai (2001)', 'FR - Jetée (2011)', '4K-FR - Harbour Lights (2019)'].map((n) => ({ n, k: 1 }));
+  check('under its own country a film with a longer tag loses it as the others lose theirs',
+    french.map((f) => nameCleaner(['FR'], french)(f.n)), ['Quai (2001)', 'Jetée (2011)', 'Harbour Lights (2019)']);
+  const copies = [{ k: 1, id: 1, n: 'Q+ - Harbour Lights (2019)', year: 2019 }, { k: 1, id: 2, n: '4K-Q+ - Harbour Lights (2019)', year: 2019 }, { k: 1, id: 3, n: 'Q+ - Harbour Nights (2019)', year: 2019 }];
+  check('two copies of a film filed by different tags are one title in a list, the other on its page with what tells it apart',
+    [oneCopyEach(copies).map((c) => c.id), [...versionLabels(copies)].map(([key, own]) => `${key} ${own.join()}`)], [[1, 3], ['1:2 4K']]);
+  const [plain, sized] = copies;
+  const told = versionLabels(copies.slice(0, 2));
+  check('each of the two can be chosen from the other\'s page: the sized one from the plain, the plain one from the sized',
+    [versionChoices(plain, [sized], told).map((c) => c.id), versionChoices(sized, [plain], told).map((c) => c.id)], [[2], [1]]);
+  const twins = [{ k: 1, id: 7, n: 'EN - Pier (2020)', year: 2020 }, { k: 1, id: 8, n: 'EN - Pier (2020)', year: 2020 }];
+  check('two copies nothing tells apart are still no choice', versionChoices(twins[0], [twins[1]], versionLabels(twins)), []);
+  check('which copy a cover is, in two or three letters: from its name, then the picture found, then its category',
+    [qualityMark('4K-Q+ - Harbour Lights'), qualityMark('Harbour Lights 2160p'), qualityMark('Q+ - Harbour Lights', null, 'HARBOUR+ MOVIES ⁴ᴷ ³⁸⁴⁰ᴾ'), qualityMark('Pier', { width: 1920, height: 800 }, 'FILMY 4K'),
+      qualityMark('Pier', null, 'KINO HD'), qualityMark('HD Pier and the SD Quay'), qualityMark('Pier', null, 'KINO'), qualityMark('Pier 8K')],
+    ['4K', '4K', '4K', 'FHD', 'HD', '', '', '8K']);
+  const feeds = ['Q+: Pier Uno', 'Q+: Pier Dos', 'Q+: Pier Sport', 'Canal Quay'].map((n) => ({ n, k: 0 }));
+  check('the tag most channels of a set begin with goes, whatever short word it is',
+    [feeds.map((f) => nameCleaner(['ES', 'Harbour'], feeds)(f.n)), ['24/7: Pier', '24/7: Quay', '24/7: Dock'].map((n, i, all) => nameCleaner(['KU'], all.map((x) => ({ n: x, k: 0 })))(n))],
+    [['Pier Uno', 'Pier Dos', 'Pier Sport', 'Canal Quay'], ['Pier', 'Quay', 'Dock']]);
+  const filedBy = (tag, n) => Array.from({ length: n }, (_, i) => ({ n: `${tag} - Pier ${i}`, k: 1 }));
+  check('the tags a one-category group files its titles by are its topics: the common one general, the others by what they add',
+    tagTopics([...filedBy('XXX', 5), ...filedBy('XXX-RETRO', 2), { n: 'Loose Title', k: 1 }], 'General', 'en')?.map((t) => [t.id, t.label, t.count]),
+    [['tag:XXX', 'General', 5], ['tag:XXX-RETRO', 'Retro', 2]]);
+  check('tags with nothing in common keep their own letters; one tag, or a single stray title of another, makes no topics',
+    [tagTopics([...filedBy('BN', 3), ...filedBy('IN-BI', 2)], 'General', 'en')?.map((t) => t.label), tagTopics(filedBy('NL', 4), 'General', 'en'), tagTopics([...filedBy('NL', 4), ...filedBy('EN', 1)], 'General', 'en')],
+    [['BN', 'IN-BI'], null, null]);
+  check('a topic made of a tag is told from the others', [topicTag('tag:XXX-RETRO'), topicTag('code:FR'), topicTag('662')], ['XXX-RETRO', null, null]);
+  check('channels are never read so', nameCleaner(['Sport'], ['F1 - Qualifying', 'F1 - Race', 'F1 - Sprint'].map((n) => ({ n, k: 0 }))), null);
+}
+
+/* ------------------------------------ display.js: a name as it is shown */
+
+// Raised letters are the picture's quality, ornaments nothing, and a name
+// in capitals throughout is set as names are written. The name an item is
+// kept by is not touched: these are what a row shows.
+check('raised letters become the name\'s tags in ordinary letters, ornaments go',
+  [nameParts('SE: SVT 1 ᴴᴰ ◉'), nameParts('Harbour Sport ᴿᴬᵂ ⁶⁰ᶠᵖˢ ⚽'), nameParts('Quay Films ⁴ᴷ ³⁸⁴⁰ᴾ ᴰᵒˡᵇʸ ⱽᶦˢᶦᵒⁿ'), nameParts('Pier ᴴᴰ/ᴿᴬᵂ')],
+  [{ text: 'SE: SVT 1', tags: 'HD' }, { text: 'Harbour Sport', tags: 'RAW 60FPS' }, { text: 'Quay Films', tags: '4K Dolby Vision' }, { text: 'Pier', tags: 'HD/RAW' }]);
+check('a name without them, and one that is nothing else, are whole',
+  [nameParts('Lighthouse TV'), nameParts('ᵁᴴᴰ ³⁸⁴⁰ᴾ').text], [{ text: 'Lighthouse TV', tags: '' }, 'ᵁᴴᴰ ³⁸⁴⁰ᴾ']);
+check('capitals throughout are set as a name is written; initials and numbers stay',
+  ['BBC ONE LONDON', 'HARBOUR SPORT NEWS HD', 'THE QUAY OF THE NORTH', 'RTL TV4 3SAT', 'CNBC HGTV ESPN UEFA', 'MEN\'S PIER CUP', 'ÇOCUKLAR TV'].map((n) => present(n)),
+  ['BBC One London', 'Harbour Sport News HD', 'The Quay of the North', 'RTL TV4 3SAT', 'CNBC HGTV ESPN UEFA', 'Men\'s Pier Cup', 'Çocuklar TV']);
+check('short words that are words are lowered, the rest of that length are initials',
+  ['SKY NOW MAX FOX', 'NBC CBS PPV VIP'].map((n) => present(n)), ['Sky Now Max Fox', 'NBC CBS PPV VIP']);
+check('two letters that are a word and a code: a word before a word, a code at the end and before a colon',
+  ['MADE IN CHELSEA', 'NO EVENT TODAY', 'HARBOUR KIDS DE', 'NO: HARBOUR SPORT', 'IT| PIER CINEMA'].map((n) => present(n)),
+  ['Made in Chelsea', 'No Event Today', 'Harbour Kids DE', 'NO: Harbour Sport', 'IT| Pier Cinema']);
+check('a name someone already set in lower case is left alone', ['Yle TV1', 'DE: Sky Go Filme 1 4K', 'iCarly'].map((n) => present(n)), ['Yle TV1', 'DE: Sky Go Filme 1 4K', 'iCarly']);
+check('a category is set as a name too: its words are mostly names (a studio, a service, a series of films)',
+  ['NORTHSTAR PICTURES', 'TVX ARABIA', 'AGENT PIER 007', 'KING OF THE HARBOUR'].map((n) => presentGroup(n, 'movie')), ['Northstar Pictures', 'TVX Arabia', 'Agent Pier 007', 'King of the Harbour']);
+check('a group among the films goes without the word its tab says and without the size in raised letters',
+  ['8K FILMS ⁸ᴷ ⁴³²⁰ᵖ', 'QSN+ MOVIES ⁴ᴷ ³⁸⁴⁰ᴾ', 'CHRISTIAN MOVIES', 'ASIA MOVIES (MULTI-SUBS)', 'MOVIES', 'PIER SERIES'].map((n) => presentGroup(n, 'movie')),
+  ['8K', 'QSN+', 'Christian', 'Asia (Multi-Subs)', 'Movies', 'Pier Series']);
+check('among the series it is their word that goes, and among the channels nothing does',
+  [presentGroup('QSN+ SERIES ⁴ᴷ ³⁸⁴⁰ᴾ', 'series'), presentGroup('RELAX MOVIES ᴴᴰ', 'live')], ['QSN+', 'Relax Movies']);
+check('a topic among the channels goes without the raised letters, and one that is nothing else is the general one',
+  ['FINLAND ᴴᴰ/ᴿᴬᵂ', 'FINLAND ⱽᴵᴾ', 'VIAPLAY PPV ⱽᴵᴾ', 'ᵁᴴᴰ ³⁸⁴⁰ᴾ'].map((n) => presentTopic(n, 'live')), ['Finland', 'Finland', 'Viaplay PPV', '']);
+check('among the films a topic keeps its quality, without the count of lines that repeats it',
+  ['SERIES ⁴ᴷ ³⁸⁴⁰ᴾ ᴰᵒˡᵇʸ ⱽᶦˢᶦᵒⁿ', 'MOVIES ᴰᴼᴸᴮʸ ᴬᵁᴰᴵᴼ', 'KIDS'].map((n) => presentTopic(n, 'series')), ['Series 4K Dolby Vision', 'Movies Dolby Audio', 'Kids']);
+check('a group\'s name never carries them', [presentGroup('RELAX ᵁᴴᴰ ³⁸⁴⁰ᴾ ☼', 'live'), presentGroup('QSN+ SERIES ⁴ᴷ ³⁸⁴⁰ᴾ', 'series')], ['Relax', 'QSN+']);
+check('one line of text ends with the tags, and a row takes them apart again',
+  [present('SVT 1 ᴴᴰ ◉'), splitTags('SVT 1 HD', 'SVT 1 ᴴᴰ ◉'), splitTags('Lighthouse TV', 'Lighthouse TV')], ['SVT 1 HD', ['SVT 1', 'HD'], ['Lighthouse TV', '']]);
+check('letters without case are neither loud nor changed', present('AR: يوميات رفيق'), 'AR: يوميات رفيق');
+check('a search finds a raised letter by the letter', [searchKey('SVT 1 ᴴᴰ').includes('hd'), searchKey('Eläinkanava')], [true, 'elainkanava']);
+check('a name is kept with one space between its words: two put "PIER  SPORT 5" above "PIER SPORT 1"',
+  ['FI: PIER  SPORT 5', ' Pier\u00a0TV '].map(spaced), ['FI: PIER SPORT 5', 'Pier TV']);
+
+/* --------------------------- grouplabel.js: a group in the viewer's language */
+
+// A group named by a code or by a country's name in some language is shown
+// in the interface's; what it is kept by does not change.
+{
+  const group = (name, ...topics) => ({ name, cats: topics.length ? topics.map((sub) => ({ sub })) : [{ sub: null }] });
+  const labels = (tag, ...groups) => { const map = groupLabels(groups, tag); return groups.map((g) => map.get(g.name) ?? null); };
+  check('a country is named in the language, by its code or by its name in any',
+    labels('fi', group('FI', 'Sport'), group('Sweden'), group('Türkiye'), group('UK', 'News'), group('NOR')),
+    ['Suomi', 'Ruotsi', 'Turkki', 'Iso-Britannia', 'Norja']);
+  check('and in another language', labels('de', group('FI'), group('Sweden'), group('Suomi')), ['Finnland', 'Schweden', null]);
+  check('a name that is already the language\'s, or no country at all, stays as written',
+    labels('fi', group('Albania'), group('Music'), group('4K', 'Relax'), group('Streamly', 'Kids')), [null, null, null, null]);
+  check('the topics overrule a code that is another country\'s by ISO',
+    labels('en', group('SR', 'Serbia HD', 'Serbia VIP'), group('TN', 'Taiwan HD'), group('MA', 'Malta HD', 'Malta VIP', 'Malaysia')),
+    ['Serbia', 'Taiwan', 'Malta']);
+  check('one stray topic in many overrules nothing',
+    labels('en', group('UK', 'Ukraine', ...Array.from({ length: 20 }, (_, i) => `Sport ${i}`))), ['United Kingdom']);
+  check('a code whose topics name other countries and never its own is the provider\'s own word',
+    labels('en', group('CR', 'Islands', 'Haiti', 'Play')), [null]);
+  check('"AR" and "LA" are a country\'s only where the topics say so',
+    labels('en', group('AR', 'Morocco', 'Sport', 'Kids'), group('LA', 'Colombia', 'Ecuador', 'General'), group('SR', 'Sport')), ['Arabic', 'Latin America', 'Serbia']);
+  check('but then they are', labels('en', group('AR', 'Argentina HD', 'Sport')), ['Argentina']);
+  check('a language is named too, by its code when the topics say it and by its English name',
+    labels('fi', group('KU', 'Kurdish Sport', 'Kurdish News'), group('EN', 'Comedy'), group('Hebrew'), group('QX', 'Harbour TV')),
+    ['Kurdi', 'Englanti', 'Heprea', null]);
+  check('parts of the world as listings write them', labels('fi', group('AFR', 'Somalia', 'VIP'), group('ASIA', 'Hindi'), group('Latino')),
+    ['Afrikka', 'Aasia', 'Latinalainen Amerikka']);
+  check('the continents in every language of the interface, as Chrome\'s own data has none of them',
+    Object.keys(LANGUAGES).filter((lang) => labels(lang, group('AFR'), group('ASIA'), group('EUROPE')).some((name) => !name || /^[A-Z]+$/.test(name))), []);
+  check('what is no country and written alike everywhere: the former Yugoslavia, adult entertainment, relaxation',
+    [...labels('fi', group('EXYU', '24/7'), group('EX-YU'), group('FOR ADULTS'), group('RX', 'Relax 4K')), ...labels('fi', group('EX', 'Movies'))],
+    ['Entinen Jugoslavia', null, 'Aikuisviihde', 'Rentoutuminen', 'Entinen Jugoslavia']);
+  check('each of them in every language of the interface',
+    Object.keys(LANGUAGES).filter((lang) => labels(lang, group('EXYU'), group('XXX'), group('RX'), group('NORDIC'), group('QC')).some((name) => !name)), []);
+  check('topics naming the code\'s language and never its country make it the language; two codes with a slash are both named',
+    labels('fi', group('BN', 'Bengali'), group('PT/BR', 'Filmes', 'Terror')), ['Bengali', 'Portugali / Brasilia']);
+  check('a code that shortens what its topics begin with is that, not the country ISO gives it; without such a topic it is the country',
+    [...labels('en', group('CR', 'Caribbean AMP', 'Haiti', 'Play'), group('TS', 'Tennis TV'), group('WT', 'World Cricket')), ...labels('en', group('CR', 'Costa Rica', 'Sport'))],
+    ['Caribbean', 'Tennis', 'World Tour', 'Costa Rica']);
+  check('a group whose topics are several sports is the sports, whatever it is called; one sport\'s own group is not',
+    labels('fi', group('SOCCER', 'Basketball', 'American Football', 'Hockey', 'Formula 1', 'Replays'), group('GOLF', 'PGA', 'Masters', 'Golf TV')), ['Urheilu', null]);
+  check('Quebec by its code and by its name', [...labels('fi', group('QC', 'Films', 'Documentaire')), ...labels('en', group('QUÉBEC'))], ['Quebec', 'Quebec']);
+  check('the adult group however it is written, and its age limit as the language writes one',
+    [['FOR ADULTS', 'XXX', 'Adult', 'Kids'].map(isAdultGroup), ageMark('fi-FI'), ageMark('en-GB')], [[true, true, true, false], 'K18', '18+']);
+  check('two groups never share a label: the country has it', labels('fi', group('GREEK'), group('GREECE')), [null, 'Kreikka']);
+  check('a name that is a sentence is the short one', labels('en', group('HK', 'Hongkong 4K')), ['Hong Kong']);
+}
+
+// A group that is no country says each channel's country in its name:
+// those codes are its topics, and under one the code is off the names.
+{
+  const list = (...names) => names.map((n) => ({ n }));
+  const mixed = list('FR: Canal Harbour', 'FR: Canal Harbour 2', 'GR: Nova Pier', 'HR| Arena Quay', 'NEXT | Dock Films', 'Lighthouse TV');
+  check('the countries the names begin with are topics, in alphabetical order',
+    codeTopics(mixed, 'fi')?.map((t) => [t.id, t.label, t.count]), [['code:GR', 'Kreikka', 1], ['code:HR', 'Kroatia', 1], ['code:FR', 'Ranska', 2]]);
+  check('one country alone, or names mostly without one, make no topics',
+    [codeTopics(list('FI: Yle', 'FI: MTV', 'FI: Nelonen'), 'fi'), codeTopics(list('FR: A', 'GR: B', 'One', 'Two', 'Three'), 'fi')], [null, null]);
+  check('a word that is no country is no topic, and a name\'s own colon no code',
+    [tagCode('NEXT | Dock Films'), codeLabel('NEXT', 'en'), tagCode('Lighthouse TV'), tagCode('24/7: Dock')], ['NEXT', null, null, null]);
+  check('a topic made of a code is told from a category\'s id', [topicCode('code:FR'), topicCode('662'), topicCode(null)], ['FR', null, null]);
+  const french = mixed.filter((it) => tagCode(it.n) === 'FR');
+  check('under a country every row carries its code, so it comes off',
+    french.map((it) => nameCleaner(['8K'], french)(it.n)), ['Canal Harbour', 'Canal Harbour 2']);
+}
+
 /* ------------------------------------------------- international.js */
 
 check('a channel is one key in every country\'s list',
@@ -1170,6 +1355,15 @@ check('the national topics in the providers\' languages',
   check('a country\'s topic-less category is its own channels', [found.has('itv'), found.has('itv0')], [false, true]);
   check('a dated event is the country\'s own broadcast', found.has('event0'), false);
   check('outside a country\'s list nothing is thinned', found.has('music'), false);
+}
+{
+  // Where the groups are codes, the country's own topic carries its name.
+  const codes = ['FI', 'SE', 'NO', 'DK'];
+  const names = { FI: 'FINLAND', SE: 'SWEDEN', NO: 'NORWAY', DK: 'DENMARK' };
+  const cats = codes.flatMap((c) => [{ id: `${c}-own`, name: `${c}| ${names[c]} HD` }, { id: `${c}-music`, name: `${c}| MUSIC` }]);
+  const items = codes.map((c, i) => ({ k: 0, id: `tv5${i}`, n: `${c}: TV5`, cats: [i ? `${c}-music` : `${c}-own`] }));
+  const found = internationalChannels(items, buildGroups(cats));
+  check('a topic named after the group\'s own country is its national one', [found.has('tv50'), found.has('tv51')], [false, true]);
 }
 
 /* ------------------------------ xtream.js: catch-up across a DST change */
@@ -1251,6 +1445,12 @@ check('a title that is no base64 at all stays too', decodeField('Ylen uutiset'),
   // A category without a name was called "Nimetön" in every language.
   globalThis.fetch = async () => new Response(JSON.stringify([{ category_id: 7, category_name: '' }]));
   try { check('a category without a name is named in the interface language', (await api.categories('live'))[0].name, 'Unnamed category'); }
+  finally { globalThis.fetch = realFetch; }
+  // A heading row among the channels was a channel that played nothing.
+  globalThis.fetch = async () => new Response(JSON.stringify([
+    { stream_id: 1, name: '##### SPORT #####' }, { stream_id: 2, name: 'UK: Harbour Sport 1' }, { stream_id: 3, name: '## NEWS ##' },
+  ]));
+  try { check('a heading row is not a channel in an Xtream list either', (await api.streams('live', null)).map((c) => c.n), ['UK: Harbour Sport 1']); }
   finally { globalThis.fetch = realFetch; }
 
   // The zone is trusted only when it agrees with the server's own clock.
@@ -1569,6 +1769,7 @@ check('m3u: the series, season and episode in a name', [
   null,
 ]);
 check('m3u: a heading row is not a channel', ['===== Sweden ======', '##### SPORTS #####', '-----', 'SE: SVT 1', 'A-Team'].map(isDivider), [true, true, true, false, false]);
+check('m3u: two marks at each end head a row when they are # or =, not a dash', ['## Sport ##', '== UK | News ==', '--Title--', '## Sport', 'C# ##'].map(isDivider), [true, true, false, false, false]);
 check('m3u: the hash is stable and short', [shortHash('abc'), shortHash('abc') === shortHash('abd')], [shortHash('abc'), false]);
 check('m3u: a playlist address is any http(s) address', [playlistAddress(' http://x.example/a.m3u '), playlistAddress('ftp://x'), playlistAddress('nonsense')], ['http://x.example/a.m3u', null, null]);
 {

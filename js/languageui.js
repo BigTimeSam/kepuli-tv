@@ -43,6 +43,9 @@ export async function applyLanguage(lang) {
   applyLocale();
   applyStatic();
   catalogueSearch.render();
+  // The groups are named and ordered in the language: "Germany" under G,
+  // "Saksa" under S.
+  state.lib?.sortGroups();
   renderSidebar();
   renderNowTitle();
   renderNowSub();

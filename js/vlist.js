@@ -65,6 +65,7 @@ export class VirtualList {
     this.offsets = null;      // null = every row is the same height
     this.ticking = false;
     this.nodes = new Map();   // index → element, kept for reuse
+    this.painted = '';        // the rows the last paint put up: first, last and columns
 
     this.spacer = document.createElement('div');
     this.spacer.className = 'vlist-spacer';
@@ -202,6 +203,18 @@ export class VirtualList {
     // a paint is queued by a scroll, which is exactly what moving a row with
     // the keyboard causes. The place the focus held is found again in the
     // row that now stands there.
+    // The same rows as last time, all of them still standing: nothing to
+    // move. Putting them into a fragment and back took each out of the
+    // document for an instant, and the card under the pointer (the film
+    // just clicked to play) lost its hover and took it again at every
+    // arrow: it flickered while the cursor walked the cards beside it.
+    const span = `${first}:${last}:${this.columns}`;
+    if (reuse && span === this.painted && this.nodes.size === last - first && [...this.nodes.values()].every((node) => node.isConnected)) {
+      this.onPaint?.();
+      if (this.onVisible) this.onVisible(first, last);
+      return;
+    }
+    this.painted = span;
     const held = this.heldFocus();
     const frag = document.createDocumentFragment();
     const painted = reuse ? this.nodes : new Map();

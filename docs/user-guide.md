@@ -293,7 +293,7 @@ language's own country (Finnish opens Finland, Swedish Sweden, German for
 Austria Austria, Swedish for Finland Finland). US and British
 English say nothing about where you are, so with only those the list starts
 at the provider's first country, as it does when the provider has none of
-yours. Countries you have chosen with **Filter countries** start at the first
+yours. Countries you have chosen with **Filter categories** start at the first
 of them instead.
 
 A search is a detour rather than a place: it stays out of the address, and
@@ -313,8 +313,22 @@ the player actually arrives.
 - Choose **Channels**, **Movies** or **Series** in the top bar, then narrow
   the list using the categories on the left. The search field finds titles
   within the selected content type.
+- Countries and languages in the list on the left are named in the
+  language of the interface, whichever way the provider wrote them (`FI`
+  and `Finland` are both *Suomi* in Finnish). A group that is no country
+  but whose channels' names begin with one (`FR: …`, `GR: …`) offers those
+  countries under **Filter channels**, and under one of them the code is
+  off the names. A group of films or series that is a single category but
+  files its titles by more than one tag offers those tags the same way.
+- Names are shown as names are written, however a provider wrote them: a
+  name in capitals throughout is set in ordinary ones (`BBC ONE LONDON` is
+  *BBC One London*), and what a provider wrote in raised letters, usually
+  the picture's quality (`ᴴᴰ`, `ᴿᴬᵂ`), follows a channel's name in a quieter
+  style. The search finds a title by either way of writing it.
+- A film's length is the one the player found once the film has been
+  opened, where the provider's own figure was wrong.
 - Above the list, **Filter channels** holds a country's topics, and
-  **Filter movies** and **Filter series** their filters; each has **Show only
+  **Filter movies** and **Filter series** a group's topics and their filters; each has **Show only
   favourites** at their foot. What is in force shows as chips under the
   fold, each with a × to take it away, and **Reset** after them; the
   choices are kept over a reload or a closed player until Reset or the
@@ -322,20 +336,21 @@ the player actually arrives.
   phone, where they would take half the screen) and fold away,
   and open or folded is remembered for each; folded or not, the heading
   says how many of how many are shown (**2 / 15**), with a dot after the
-  name while a topic or a filter narrows the list. **Filter countries** at the foot of the sidebar (**Filter
-  categories** on the films and the series) shows all of them, only the
+  name while a topic or a filter narrows the list. **Filter categories** at the foot of the sidebar (of the channels, the
+  films and the series alike: a provider's channel groups are countries,
+  languages, picture sizes and sports) shows all of them, only the
   favourite ones (those you have starred), or the ones you tick in its
   list; a tick chooses that last mode by itself, and the list is kept when
   you switch to another. The button says which is on, such as
-  **Countries: favourites** or **Countries: 3/12**. An account with twenty
+  **Categories: favourites** or **Categories: 3/12**. An account with twenty
   countries or more opens the dialog once by itself, at all countries, with
   the ones that match your browser's language ticked as a suggestion: a
   tick chooses them, **Save** keeps all. A filter typed in
   the sidebar or in the dialog that leaves nothing says so in the empty
   column.
 - A search that finds nothing says so, with **Clear search** back to the
-  list. When **Filter countries** (or **Filter categories**) leaves some
-  out, it also says how many were searched, such as **Countries searched:
+  list. When **Filter categories** leaves some
+  out, it also says how many were searched, such as **Categories searched:
   3/12**, with **Search all**, which runs the same search over every
   country; the next search keeps to the filter again.
 - Click a channel or movie to start playback. For a series, choose a season
@@ -372,8 +387,9 @@ the player actually arrives.
   right and a line up or down. A title the provider lists more than once
   (each language it has, a 4K copy) is one cover, the first; its other
   copies are under **Other versions** on its own page. A film you have seen to the
-  end carries a ✓ in its top corner, and one the provider added in the last
-  two weeks **New**. The list's rows say the same as badges, with the film's
+  end carries a ✓ in its top corner, and, with **Mark titles added in the
+  last two weeks as new** on in **Settings › Playback**, one the provider
+  added in that time **New**. The list's rows say the same as badges, with the film's
   first genre on its line (on a cover, in its tooltip). A film's menu (right
   click, a long press, or the context-menu key) has **Mark as watched** and
   **Mark as unwatched**: the mark is kept apart from the history, so a film
@@ -420,9 +436,10 @@ style, with an **X** close button at the top right. You can also press **Esc**
 or click outside the dialog. Player keyboard shortcuts are inactive while a
 dialog is open.
 
-- In **Settings**, X, Esc and clicking outside ask before discarding unsaved
-  changes. **Cancel** discards the draft; **Save** applies it.
-- In **Filter countries**, X, Esc, clicking outside and **Cancel** leave the
+- In **Settings**, **Cancel** and the X discard the draft and close; Esc
+  and clicking outside ask before discarding unsaved changes, as either
+  may be a slip. **Save** applies the draft.
+- In **Filter categories**, X, Esc, clicking outside and **Cancel** leave the
   choice as it was; **Save** applies it.
 - Enlarged covers close immediately without changing playback.
 
@@ -925,13 +942,13 @@ Settings always opens on **Connection**, with five focused tabs:
 | Section | Holds |
 | --- | --- |
 | **Connection** | the provider address and credentials, entered as Xtream Codes fields, an M3U address, or a Stalker portal and its MAC address |
-| **Viewing** | in four groups: *Language and appearance* (interface language, dark, light or the system's, the clock), *Channels* (the countries, the international channels), *Start page* (its sections) and *Programme guide* (automatic programme data, reminders as notifications) |
+| **Viewing** | in four groups: *Language and appearance* (interface language, dark, light or the system's, the clock), *Channels* (the countries, the international channels, **Hide adult content (18+)**, which leaves out of the sidebar, the lists and the search the group a provider names so and what it marks as adult), *Start page* (its sections) and *Programme guide* (automatic programme data, reminders as notifications) |
 | **Playback** | remembered playback positions, the next episode, the stream statistics over the picture and recording |
 | **Subtitles** | style and size, with a local preview |
 | **Account & data** | in three groups: *Subscription* (its details and the cache), *Sync between computers* and *Manage stored data* (cache clearing and reset) |
 
 Changes on every tab remain drafts until **Save**. Switching tabs keeps the
-draft; **Cancel** discards it. The cross, Escape and a backdrop click ask
+draft; **Cancel** and the cross discard it. Escape and a backdrop click ask
 before discarding unsaved changes. A slider drag released outside does not
 close the dialog. The tabs support arrow keys, Home and End.
 
@@ -1015,7 +1032,7 @@ group shows your favourite channels alone, from every country; it is
 remembered from one opening to the next, also while no channel is starred,
 when the guide says so in the grid's place: "No channel is a favourite yet:
 star one in the list, and only the starred ones are shown." It is separate
-from the favourite mode of **Filter countries**.
+from the favourite mode of **Filter categories**.
 
 On a phone (a window 600 px or narrower) the guide keeps to two rows of
 controls, the way back (←), the group, the favourites' star and the
@@ -1109,7 +1126,7 @@ them back, so a short query that matches nearly everything still leaves each
 channel a few rows. The line above them gives the number found and the channels
 searched, and failed channels are counted separately. A search that finds
 nothing says so in the results' place, with the query and **Clear search**,
-and, when **Filter countries** leaves countries out, how many were searched
+and, when **Filter categories** leaves countries out, how many were searched
 and **Search all**, which searches every visible channel of every country.
 **Stop search** keeps partial results. Selecting a result
 shows its description and live/catch-up actions, and `Enter` on one plays

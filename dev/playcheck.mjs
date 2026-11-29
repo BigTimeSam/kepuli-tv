@@ -4471,7 +4471,8 @@ async function audio(page, { requests, target }) {
   }
   await page.call('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
   await sleep(300);
-  if (!/^English \(AAC/.test(menu.options[0]) || !/^Finnish \(AAC/.test(menu.options[1]) || !/Commentary/.test(menu.options[2])) {
+  // In alphabetical order by what each reads as, not in the file's.
+  if (!/^English \(AAC/.test(menu.options[0]) || !/Commentary/.test(menu.options[1]) || !/^Finnish \(AAC/.test(menu.options[2])) {
     return { ok: false, detail: `the selector names them ${JSON.stringify(menu.options)}` };
   }
 
@@ -4526,12 +4527,12 @@ async function settings(page, { requests, target }) {
   await tab('subs');
   await change('f-subsize', '150');
   await change('f-substyle', 'yellow');
-  await press('f-close');
-  assert(await evaluate(page, `document.getElementById('setup').open && !document.getElementById('setup-discard').hidden`), 'X discarded unsaved settings without confirmation');
-  await press('f-keep');
   assert(JSON.stringify(await saved()) === JSON.stringify(initial), 'draft wrote to storage');
   assert(await evaluate(page, `document.documentElement.lang === 'en' && document.body.dataset.substyle === 'shadow' && document.querySelector('#panel-subs .sublook').dataset.substyle === 'yellow'`), 'draft changed runtime or failed to preview');
-  await press('f-done');
+  // The cross is Cancel: it closes at once and the changes go with it.
+  await press('f-close');
+  assert(await evaluate(page, `!document.getElementById('setup').open`), 'the cross asked before closing with unsaved changes');
+  assert(JSON.stringify(await saved()) === JSON.stringify(initial), 'the cross saved a draft');
   await open();
   assert(await evaluate(page, `document.getElementById('f-epg').checked && document.getElementById('f-lang').value === 'en' && document.getElementById('f-subsize').value === '100'`), 'Cancel retained a draft');
   await tab('general');
@@ -4823,7 +4824,7 @@ async function channels(page) {
   await sleep(300);
   const chosen = await groupsShown();
   assert(chosen.includes('Sweden') && !chosen.includes('Finland') && chosen.length < allGroups.length, `the sidebar after choosing Sweden: ${JSON.stringify(chosen)}`);
-  assert(await evaluate(page, `(() => { const text = document.getElementById('btn-countries-text').textContent; return text.startsWith('Countries: 1/'); })()`), 'the button does not say what is chosen');
+  assert(await evaluate(page, `(() => { const text = document.getElementById('btn-countries-text').textContent; return text.startsWith('Categories: 1/'); })()`), 'the button does not say what is chosen');
   await evaluate(page, `document.getElementById('btn-countries').click()`);
   await waitFor(page, `document.getElementById('countries').open`, 'the countries dialog again');
   // Select all ticks every country, which is all of them again.
@@ -5322,7 +5323,7 @@ async function setupClarity(page) {
   await paste('f-paste', 'http://example.test:8080/get.php?username=%3Cusername%3E&password=%3Cpassword%3E&type=m3u_plus&output=ts');
   const fields = await evaluate(page, `['scheme','host','port','username','password'].map(f=>document.getElementById('f-'+f).value)`);
   assert(JSON.stringify(fields) === JSON.stringify(['http','example.test','8080','<username>','<password>']), 'pasted URL was not decoded into visible fields');
-  assert(await evaluate(page, `!document.getElementById('src-xtream').hidden && document.getElementById('src-m3u').hidden && document.getElementById('playlist-status').hidden && document.activeElement.id==='f-host'`), 'a pasted address did not open and focus the fields it filled');
+  assert(await evaluate(page, `!document.getElementById('src-xtream').hidden && document.getElementById('src-m3u').hidden && document.getElementById('playlist-status').hidden && document.activeElement.id==='f-name'`), 'a pasted address did not open the fields it filled and go on to the name');
   await capture('subscription-url');
   assert(JSON.stringify(await evaluate(page, `chrome.storage.local.get(['config','settings'])`)) === JSON.stringify(before), 'pasting committed credentials before Save');
   await press('f-done');
@@ -5432,7 +5433,7 @@ async function welcome(page, { target }) {
   // Each kind of address to its own form.
   await paste(`http://127.0.0.1:${MOCK_PORT}/get.php?username=demo&password=demo&type=m3u_plus`);
   const xtream = await evaluate(page, `({ fields: ['scheme','host','port','username','password'].map((f) => document.getElementById('f-' + f).value), focus: document.activeElement.id })`);
-  assert(await mode() === 'xtream' && xtream.fields.join() === `http,127.0.0.1,${MOCK_PORT},demo,demo` && xtream.focus === 'f-host', `an Xtream address: ${await mode()} ${JSON.stringify(xtream)}`);
+  assert(await mode() === 'xtream' && xtream.fields.join() === `http,127.0.0.1,${MOCK_PORT},demo,demo` && xtream.focus === 'f-name', `an Xtream address: ${await mode()} ${JSON.stringify(xtream)}`);
   // The note on the prompt follows the address: none for a server the
   // browser allows already (stood in for here, as the suite's profile has
   // not allowed the mock server).
@@ -7159,13 +7160,13 @@ async function searchlimit(page) {
     await type('search', swedish);
     await waitFor(page, `document.querySelector('#list .empty')`, 'the empty search').catch(async (err) => { throw new Error(`${err.message}: ${swedish} → ${JSON.stringify(await names())}`); });
     const empty = await evaluate(page, `({ text: document.querySelector('#list .empty').textContent, buttons: [...document.querySelectorAll('#list .empty button')].map((b) => b.textContent) })`);
-    assert(empty.text.includes(`Countries searched: 1/${total}`) && JSON.stringify(empty.buttons) === '["Search all","Clear search"]', `the empty search: ${JSON.stringify(empty)}`);
+    assert(empty.text.includes(`Categories searched: 1/${total}`) && JSON.stringify(empty.buttons) === '["Search all","Clear search"]', `the empty search: ${JSON.stringify(empty)}`);
     await evaluate(page, `[...document.querySelectorAll('#list .empty button')].find((b) => b.textContent === 'Search all').click()`);
     await waitFor(page, `[...document.querySelectorAll('#list .row-name')].some((n) => (n.title || n.textContent) === ${JSON.stringify(swedish)})`, 'the Swedish channel after Search all');
     // Another search keeps to the filter again, and Clear search ends it.
     await type('search', 'zzqqxx');
     await waitFor(page, `document.querySelector('#list .empty')?.textContent.includes('zzqqxx')`, 'another empty search');
-    assert(await evaluate(page, `document.querySelector('#list .empty').textContent.includes('Countries searched')`), 'a new search ran past the filter');
+    assert(await evaluate(page, `document.querySelector('#list .empty').textContent.includes('Categories searched')`), 'a new search ran past the filter');
     await evaluate(page, `[...document.querySelectorAll('#list .empty button')].find((b) => b.textContent === 'Clear search').click()`);
     await waitFor(page, `!document.getElementById('search').value && document.querySelectorAll('#list .row').length > 0`, 'the list after Clear search');
 
@@ -7175,10 +7176,10 @@ async function searchlimit(page) {
     await evaluate(page, `document.getElementById('programme-query').value = 'zzqqxx'; document.getElementById('programme-scope').value = 'all'; document.getElementById('programme-form').requestSubmit()`);
     await waitFor(page, `document.getElementById('programme-panel').dataset.state === 'done'`, 'the guide search');
     const guide = await evaluate(page, `({ text: document.getElementById('programme-empty').textContent, buttons: [...document.querySelectorAll('#programme-empty button')].map((b) => b.textContent) })`);
-    assert(guide.text.includes(`Countries searched: 1/${total}`) && JSON.stringify(guide.buttons) === '["Search all","Clear search"]', `the guide's empty search: ${JSON.stringify(guide)}`);
+    assert(guide.text.includes(`Categories searched: 1/${total}`) && JSON.stringify(guide.buttons) === '["Search all","Clear search"]', `the guide's empty search: ${JSON.stringify(guide)}`);
     await evaluate(page, `[...document.querySelectorAll('#programme-empty button')].find((b) => b.textContent === 'Clear search').click()`);
     assert(await evaluate(page, `document.getElementById('programme-panel').hidden && !document.getElementById('epg-body').hidden && document.getElementById('main').classList.contains('guide')`), 'Clear search did not go back to the grid');
-    return { ok: true, detail: `the guide's search the same; the dialog's and the sidebar's filters said "no match"; "${swedish}" not found in Finland with "Countries searched: 1/${total}", found after Search all; Clear search went back to the list` };
+    return { ok: true, detail: `the guide's search the same; the dialog's and the sidebar's filters said "no match"; "${swedish}" not found in Finland with "Categories searched: 1/${total}", found after Search all; Clear search went back to the list` };
   } finally {
     await evaluate(page, `(async () => { const { state } = ${app}; const config = await import('./js/config.js');
       await config.saveChannelPreferences({ ...state.channelPrefs, countries: [], countriesMode: null }); })()`).catch(() => {});
@@ -8655,15 +8656,15 @@ async function countryfilter(page) {
     const dialog = await evaluate(page, `({ title: document.getElementById('countries-title').textContent,
       modes: [...document.querySelectorAll('input[name="countries-mode"]')].map((r) => r.value + (r.checked ? '*' : '')),
       labels: [...document.querySelectorAll('.choice-mode span')].map((s) => s.textContent) })`);
-    assert(!box && dialog.title === 'Filter countries' && dialog.modes.join() === 'all*,favorites,chosen'
-      && dialog.labels.join('|') === 'All countries|Favourite countries only|Countries I choose', `the dialog: ${JSON.stringify({ box, dialog })}`);
+    assert(!box && dialog.title === 'Filter categories' && dialog.modes.join() === 'all*,favorites,chosen'
+      && dialog.labels.join('|') === 'All categories|Favourite categories only|Categories I choose', `the dialog: ${JSON.stringify({ box, dialog })}`);
     // The favourite countries only.
     await evaluate(page, `document.querySelector('input[name="countries-mode"][value="favorites"]').click()`);
     await save();
     const favs = await side();
     const button = await evaluate(page, `document.getElementById('btn-countries-text').textContent`);
     const storedFavs = await evaluate(page, `(async () => { const { state } = ${app}; return state.channelPrefs.countriesMode; })()`);
-    assert(JSON.stringify(favs.filter((g) => g !== 'All').sort()) === JSON.stringify([...starred].sort()) && button === 'Countries: favourites' && storedFavs === 'favorites',
+    assert(JSON.stringify(favs.filter((g) => g !== 'All').sort()) === JSON.stringify([...starred].sort()) && button === 'Categories: favourites' && storedFavs === 'favorites',
       `favourites only: ${JSON.stringify({ favs, button, storedFavs })}`);
     // A tick in the list chooses "Countries I choose" by itself.
     const pick = before.filter((g) => g !== 'All')[0];

@@ -3,7 +3,8 @@
 // The list column used to stack up to three bands above the rows: the
 // topic chips, the films' filters and the favourites strip, each taking
 // height of its own. Now the films and the series have "Filter movies" and "Filter series"
-// (with "Show only favourites" in it, js/mediafilters.js), and the
+// (a group's topics first in it, then its fields and "Show only
+// favourites", js/mediafilters.js), and the
 // channels "Filter channels" holding the country's topics, at their full
 // height, as the fold itself is what gives the list its room back.
 // Folded, the list starts one row below the column's head.
@@ -19,7 +20,7 @@ import { filterChip, foldOpen, foldSummary, resetButton } from './mediafilters.j
 import * as store from './config.js';
 import { isCollection, refreshRows, state, visibleRows, withoutInternational } from './state.js';
 import { applySubcatsHeight, selectSub } from './topicbar.js';
-import { isFavorite, topicLabel } from './collections.js';
+import { isFavorite, shownTopic } from './collections.js';
 
 // "Show only favourites" in "Filter channels", kept across reloads as the
 // films' filters are (js/mediafilters.js).
@@ -67,6 +68,7 @@ export function clearChannelFilters() {
 
 let panel;
 let body;
+let titleBody;
 let count;
 let caption;
 // Where each moved part stood when the page loaded: its parent and the
@@ -100,7 +102,14 @@ export function wireListFilters(ui, mediaFilters) {
   const titles = $('media-filters');
   const narrow = matchMedia('(max-width: 600px)').matches;
   titles.open = foldOpen(ui.filtersOpen, narrow);
-  titles.addEventListener('toggle', () => store.saveUiState({ filtersOpen: titles.open }));
+  titles.addEventListener('toggle', () => { store.saveUiState({ filtersOpen: titles.open }); applySubcatsHeight(); });
+  // A group's topics stand in the films' fold as a country's do in the
+  // channels': first in it, above the fields. They used to stand over the
+  // fold in a band of their own, the one filter that was not in "Filter
+  // movies".
+  titleBody = document.createElement('div');
+  titleBody.className = 'channel-filters-body';
+  titles.querySelector('summary').after(titleBody);
   mediaFilters.restore(ui.mediaFilters);
   mediaFilters.persist = (values) => store.saveUiState({ mediaFilters: values });
   panel = $('channel-filters');
@@ -146,6 +155,13 @@ export function placeListFilters(rows) {
     return;
   }
   $('active-channel-filters').hidden = true;
+  const titles = (state.tab === 'movie' || state.tab === 'series') && !state.detail && Boolean(state.lib) && !isCollection();
+  if (titles) {
+    moveInto(el.subcats, titleBody);
+    moveInto(el.subcatsGrip, titleBody);
+    applySubcatsHeight();
+    return;
+  }
   sendHome(el.subcats);
   sendHome(el.subcatsGrip);
   applySubcatsHeight();
@@ -159,8 +175,7 @@ export function placeListFilters(rows) {
  */
 function renderChannelChips() {
   const host = $('active-channel-filters');
-  const cat = state.sub == null ? null : state.lib?.group('live', state.group)?.cats.find((c) => c.id === state.sub);
-  const topic = state.sub == null ? '' : cat ? topicLabel(cat) : state.lib?.categoryName('live', state.sub) || '';
+  const topic = state.sub == null ? '' : shownTopic('live', state.group, state.sub);
   // A chip taken away with the keyboard hands the focus to the fold's
   // heading, as the films' chips do: the chips are built again under it.
   const back = (act) => async () => {

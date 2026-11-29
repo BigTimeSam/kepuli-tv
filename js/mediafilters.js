@@ -430,10 +430,14 @@ export class MediaFilters {
     const results = filterMedia(entries, filters, this.isFavourite);
     const years = [...new Set(entries.map(e => e.facts.year).filter(Boolean))].sort((a, b) => b - a);
     const decades = [...new Set(years.map(y => Math.floor(y / 10) * 10))];
-    const genres = type === 'series' ? [...new Set(entries.flatMap(e => e.facts.genres))].sort((a, b) => a.localeCompare(b, localeTag())) : [];
+    // In the alphabetical order of what each reads as: ordered by the
+    // provider's English and then translated, "Toiminta ja seikkailu"
+    // (action & adventure) stood first and "Animaatio" second.
+    const named = (g) => { const name = genreName(g); return name.charAt(0).toLocaleUpperCase() + name.slice(1); };
+    const genres = type === 'series' ? [...new Set(entries.flatMap(e => e.facts.genres))].map(g => [g, named(g)]).sort((a, b) => a[1].localeCompare(b[1], localeTag())) : [];
     const options = {
       year: [['', t('filters.allYears')], ...decades.map(y => [`${y}:${y + 9}`, `${y}–${y + 9}`]), ...years.map(y => [String(y), String(y)]), ['missing', t('filters.missing')]],
-      genre: [['', t('filters.allGenres')], ...genres.map(g => { const name = genreName(g); return [g, name.charAt(0).toLocaleUpperCase() + name.slice(1)]; }), ['missing', t('filters.missing')]],
+      genre: [['', t('filters.allGenres')], ...genres, ['missing', t('filters.missing')]],
       rating: [['', t('filters.anyRating')], ...[6, 7, 8, 9].map(n => [String(n), `≥ ${nf.format(n)} / 10`]), ['missing', t('filters.missing')]],
     };
     for (const [key, field] of Object.entries(this.fields)) {

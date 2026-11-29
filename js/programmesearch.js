@@ -446,7 +446,7 @@ export class ProgrammeSearch {
       head.appendChild(poster('psr-logo', channel.logo, 'channel'));
       const name = document.createElement('strong');
       name.textContent = this.label(channel);
-      name.title = channel.n;
+      name.title = name.textContent;
       const n = document.createElement('span');
       n.className = 'psr-n';
       n.textContent = nf.format(count);

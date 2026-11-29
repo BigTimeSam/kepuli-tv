@@ -4,10 +4,11 @@
 // Moved out of app.js. It takes the player's state, and the parts app.js
 // builds, from js/state.js.
 
-import { isNew } from './titlemeta.js';
+import { isNew, qualityMark } from './titlemeta.js';
 import { clock, dayLabel, nf, stampFmt } from './format.js';
 import { favCategoryRow, itemRow, markFavorite, posterCard, reminderRow, sectionHeader } from './rows.js';
 import { nameCleaner, searchNameCleaner } from './name.js';
+import { present } from './display.js';
 import { peek } from './probe.js';
 import { renderInfoStrip } from './infostrip.js';
 import { rowDomId } from './listnavigation.js';
@@ -15,7 +16,7 @@ import { streamUrl } from './xtream.js';
 import { t } from './i18n.js';
 import * as store from './config.js';
 import { ROW_H, groupOfType, isCollection, listNavigation, liveGroupOf, openItemMenu, refreshRows, favouriteChanged, renderSidebar, same, showRows, state, tabType, vlist, mediaFilters } from './state.js';
-import { favCategorySubtitle, openFavCategory, removeFromHistory, toggleFavCategory } from './collections.js';
+import { favCategoryName, favCategorySubtitle, openFavCategory, topicCats, removeFromHistory, toggleFavCategory } from './collections.js';
 import { el } from './dom.js';
 import { pickIds, refreshIdleSoon } from './picksui.js';
 import { grid, guideChannel, guideOpen, showGuideChannel } from './guideui.js';
@@ -162,7 +163,9 @@ function coverFacts(item, key) {
   // A length chosen and this film's not known yet: the card says so (it is
   // in the list until its length is read, see filterMedia).
   const lengthUnknown = item.k === 1 && mediaFilters.byLength && !(item.details?.durationSec || item.durationSec);
-  return { watched, isNew: !watched && isNew(item), lengthUnknown };
+  // Which copy it is, for the corner of its cover.
+  const quality = qualityMark(item.n, item.details?.video || item.video || (item.k === 1 ? probeFor(item)?.video : null), item.cats?.length && state.lib ? state.lib.categoryName(TYPE_OF_KIND[item.k], item.cats[0]) : '');
+  return { watched, isNew: !watched && state.settings.showNew === true && isNew(item), lengthUnknown, quality };
 }
 
 export function renderRow(index) {
@@ -192,6 +195,7 @@ export function renderRow(index) {
     onOpen: () => { state.cursor = index; openItem(item); },
     onMenu: (at) => { state.cursor = index; openItemMenu(item, at); },
   }) : item.k === 'c' ? favCategoryRow(item, {
+    name: favCategoryName(item),
     subtitle: favCategorySubtitle(item),
     count: state.catCounts && state.catCounts.has(key) ? nf.format(state.catCounts.get(key)) : null,
     selected: index === state.cursor,
@@ -241,6 +245,13 @@ export function renderRow(index) {
  * rules, since one search can contain titles from several countries.
  */
 export function nameCleanerFor(rows) {
+  const tidy = tidierFor(rows);
+  // Whatever the list's own rules took off, the name is then set as the
+  // player shows every name (js/display.js): a tidier always comes back.
+  return (name, item) => present((tidy && tidy(name, item)) || name);
+}
+
+function tidierFor(rows) {
   if (state.detail?.view === 'series') return state.detail.cleanName;
   const type = tabType();
   // A search, and every channel at once, mix the countries: each row is
@@ -258,13 +269,14 @@ export function nameCleanerFor(rows) {
   }
   // The favourites and the history mix countries and kinds: each row by
   // its own group's rules, as in a search.
-  if (isCollection() && !state.detail) return tidyName;
+  if (isCollection() && !state.detail) return ownTidy;
   if (isCollection() || state.detail || state.query || state.group == null) return null;
   const group = type && state.lib ? state.lib.group(type, state.group) : null;
   if (!group) return null;
   const labels = [group.name];
   if (state.sub) {
-    const cat = group.cats.find((c) => c.id === state.sub);
+    const first = topicCats(state.sub)?.[0] ?? state.sub;
+    const cat = group.cats.find((c) => c.id === first);
     if (cat && cat.sub) labels.push(cat.sub);
   }
   return nameCleaner(labels, rows);
@@ -279,7 +291,8 @@ export function nameCleanerFor(rows) {
  * country's own code.
  */
 export const TYPE_OF_KIND = { 0: 'live', 1: 'movie', 2: 'series', 3: 'series' };
-function tidyName(name, item) {
+const tidyName = (name, item) => present(ownTidy(name, item));
+function ownTidy(name, item) {
   const type = TYPE_OF_KIND[item?.k];
   if (!type || !state.lib || !name) return name;
   const full = state.lib.full[type];

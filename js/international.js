@@ -25,7 +25,7 @@
 // Finnish feed of a global brand ("FI: Eurosport 1", with Finnish
 // commentary) looks exactly like the brand. Hiding is the viewer's choice.
 
-import { labelCodes, searchKey } from './name.js';
+import { countryCodes, labelCodes, searchKey } from './name.js';
 
 /** In this many groups (the country's own included), a name is international. */
 export const INTERNATIONAL_MIN = 4;
@@ -69,11 +69,15 @@ export function internationalChannels(items, groups) {
   const country = new Set();
   const national = new Set();
   for (const group of groups) {
-    const isCountry = labelCodes(group.name).length > 0;
+    const codes = labelCodes(group.name);
+    const isCountry = codes.length > 0;
+    // Where the group is a code, the country's own topic goes by the
+    // country's name: "FI| Finland HD" beside "FI| Viaplay".
+    const ownName = (sub) => countryCodes(String(sub).trim().split(/\s+/)[0]).some((code) => codes.includes(code));
     for (const cat of group.cats) {
       groupOf.set(cat.id, group.name);
       if (isCountry) country.add(cat.id);
-      if (isCountry && (!cat.sub || isNationalTopic(cat.sub))) national.add(cat.id);
+      if (isCountry && (!cat.sub || isNationalTopic(cat.sub) || ownName(cat.sub))) national.add(cat.id);
     }
   }
 

@@ -734,7 +734,7 @@ export async function playItem(item, { startAt, allowSilent } = {}) {
   renderAudio([], null);
   state.subtitleInfo = null;
   el.nowTitle.textContent = nowTitle(item);
-  el.nowTitle.title = item.n;
+  el.nowTitle.title = el.nowTitle.textContent;
   renderNowLogo(item);
   renderNowSub();
   updateAddress();
@@ -813,7 +813,7 @@ export function nowPlace() {
   // group alone, as the sidebar names it, is the part that tells anything.
   if (item.cats && item.cats.length && state.lib && type) {
     const group = type === 'live' ? null : item.cats.map((cat) => groupOfType(type).get(cat)).find(Boolean);
-    bits.push(group || state.lib.categoryName(type, item.cats[0]));
+    bits.push(group ? state.lib.label(type, group) : state.lib.categoryLabel(type, item.cats[0]));
   }
   // In words: the short code ("S1 E2") is for a row, where there is no room.
   if (item.k === 3) bits.push(item.season != null && item.episode != null ? t('episode.place', { season: item.season, episode: item.episode }) : episodeCode(item.season, item.episode));

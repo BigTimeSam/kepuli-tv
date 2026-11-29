@@ -1,10 +1,12 @@
 // DOM builders for list rows. Kept apart from the application logic
 // because these run on every scroll frame and must stay light.
 
+import { splitTags } from './display.js';
 import { clock, progressOf, duration, calendarDate, episodeCode, nf } from './format.js';
 import { badge as probeBadge } from './probe.js';
 import { genreName } from './genres.js';
-import { t } from './i18n.js';
+import { localeTag, t } from './i18n.js';
+import { ageMark } from './grouplabel.js';
 import { poster } from './poster.js';
 import { ratingText } from './rating.js';
 import { nameHasYear } from './titlemeta.js';
@@ -199,8 +201,12 @@ export function itemRow(item, ctx) {
   const body = el('div', 'row-body');
   // The visible name may have lost a prefix the filter already states;
   // the title keeps the whole name available.
-  const name = el('div', 'row-name', ctx.label || item.n);
-  name.title = item.n;
+  // The picture's quality, which the provider wrote into the name in
+  // raised letters, follows it in a quieter style of its own; a name too
+  // long for the row is cut there first.
+  const name = el('div', 'row-name');
+  fillName(name, ctx.label || item.n, item.n, ctx.quality);
+  if (item.adult) name.appendChild(el('span', 'age-mark', ageMark(localeTag())));
   body.appendChild(name);
 
   const sub = subLine(item, ctx);
@@ -232,6 +238,25 @@ export function itemRow(item, ctx) {
 }
 
 /**
+ * A name into its element as every list writes one: the name, then what
+ * the provider wrote in raised letters (the picture's quality) in a
+ * quieter style of its own, which a name too long for its place is cut at
+ * first. The tooltip is the name as shown, whole: it is there for a name
+ * the place cut short, and the provider's own string ("QX-ZZ - Harbour
+ * Patrol (2013)") is what the lists are made not to show.
+ * @param {HTMLElement} node
+ * @param {string} label the shown name (js/display.js)
+ * @param {string} raw the provider's name it was made from
+ * @param {string} [quality] a quality known otherwise, where the name has none
+ */
+export function fillName(node, label, raw, quality = '') {
+  const [shown, raised] = splitTags(label, raw);
+  node.textContent = shown;
+  if (raised || quality) node.appendChild(el('span', 'row-quality', raised || quality));
+  node.title = label;
+}
+
+/**
  * A film or a series as a cover in the grid. The same option as a row —
  * the same id, the same selection, the same star and the same click — so
  * the list's keyboard, its screen-reader names and its tests do not care
@@ -257,16 +282,24 @@ export function posterCard(item, ctx) {
   const known = ctx.probe ? probeBadge(ctx.probe) : null;
   const flag = known ? ['warn', known.text, known.title] : ctx.watched ? ['watched', '✓', t('cover.watched')]
     : ctx.isNew ? ['new', t('cover.new'), t('cover.new.title')] : null;
-  if (flag) {
-    const mark = el('span', `card-flag ${flag[0]}`, flag[1]);
-    mark.title = flag[2];
-    cover.appendChild(mark);
+  // Beside it, outermost, which copy this is ("4K", "HD"): one card
+  // stands for every copy of a title, and its name no longer says.
+  if (flag || ctx.quality || item.adult) {
+    const corner = el('span', 'card-corner');
+    if (flag) {
+      const mark = el('span', `card-flag ${flag[0]}`, flag[1]);
+      mark.title = flag[2];
+      corner.appendChild(mark);
+    }
+    if (item.adult) corner.appendChild(el('span', 'card-flag age', ageMark(localeTag())));
+    if (ctx.quality) corner.appendChild(el('span', 'card-flag quality', ctx.quality));
+    cover.appendChild(corner);
   }
   card.appendChild(cover);
   card.appendChild(quiet(star(ctx.favorite, ctx.onFavorite, 'row-star card-star')));
 
   const name = el('div', 'row-name card-name', ctx.label || item.n);
-  name.title = item.n;
+  name.title = ctx.label || item.n;
   card.appendChild(name);
 
   const bits = [];
@@ -282,7 +315,7 @@ export function posterCard(item, ctx) {
   // The genre has no room on the cover's line; the card's name and its
   // tooltip carry it.
   const genre = firstGenre(item);
-  if (genre) name.title = `${item.n}\n${genre}`;
+  if (genre) name.title = `${ctx.label || item.n}\n${genre}`;
   nameOption(card, [ctx.label || item.n, ctx.favorite ? t('favs.title') : null, genre, bits.join(', '),
     flag ? flag[2] : null]);
 
@@ -460,7 +493,7 @@ function badges(item, ctx) {
  * groups — a collection's type filters are not something that could be
  * marked as a favourite.
  */
-export function categoryRow({ id, name, count, active, all, favorite, onFavorite, indent, icon }, onSelect) {
+export function categoryRow({ id, name, mark, count, active, all, favorite, onFavorite, indent, icon }, onSelect) {
   const row = el('div', 'group' + (active ? ' active' : '') + (all ? ' all' : ''));
   // An option of the sidebar's listbox. It used to be a list item with a
   // tabindex — a role that tells a screen reader "not interactive" on an
@@ -481,6 +514,8 @@ export function categoryRow({ id, name, count, active, all, favorite, onFavorite
   const label = el('div', 'group-name', name);
   label.title = name;
   row.appendChild(label);
+  // An age limit after the adult group's name.
+  if (mark) row.appendChild(el('span', 'age-mark', mark));
   if (count != null) row.appendChild(el('div', 'group-count', typeof count === 'number' ? nf.format(count) : String(count)));
   nameOption(row, [name, favorite ? t('favs.title') : null, count != null ? (typeof count === 'number' ? nf.format(count) : String(count)) : null]);
   row.addEventListener('click', () => onSelect(id));
@@ -523,8 +558,8 @@ export function favCategoryRow(entry, ctx) {
   row.appendChild(icon);
 
   const body = el('div', 'row-body');
-  const name = el('div', 'row-name', entry.n);
-  name.title = entry.full || entry.n;
+  const name = el('div', 'row-name', ctx.name ?? entry.n);
+  name.title = entry.full || ctx.name || entry.n;
   body.appendChild(name);
   if (ctx.subtitle) {
     const sub = el('div', 'row-sub');

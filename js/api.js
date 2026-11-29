@@ -15,6 +15,8 @@ import { externalMetadata } from './titlelinks.js';
 import { releaseYear } from './mediafilters.js';
 import { providerRating } from './rating.js';
 import { directSource, serverStamp } from './xtream.js';
+import { isDivider } from './m3u.js';
+import { spaced } from './name.js';
 
 // The shapes the provider kinds hand the rest of the player. The other two
 // kinds (js/m3usource.js, js/stalker.js) answer with the same ones, so the
@@ -62,6 +64,7 @@ import { directSource, serverStamp } from './xtream.js';
  * @property {number} [num]
  * @property {string} [ext]
  * @property {number} [durationSec]
+ * @property {boolean} [adult] the provider's own mark of adult content (is_adult)
  * @property {number|null} [year]
  * @property {string} [genre]
  * @property {string} [plot]
@@ -266,7 +269,11 @@ export class XtreamApi {
       ? await this.callStreaming(action, params, { signal, onProgress })
       : await this.call(action, params, { signal });
     if (!Array.isArray(raw)) throw new ApiError('format', t('api.nostreams'));
-    return raw.map(type === 'series' ? normalizeSeries : type === 'movie' ? normalizeMovie : normalizeLive);
+    if (type !== 'live') return raw.map(type === 'series' ? normalizeSeries : normalizeMovie);
+    // A provider heads each category with a row that is no channel
+    // ("##### SPORT #####", a thousand of them in one list): it
+    // plays nothing, and the category's name already says what it says.
+    return raw.filter((s) => !isDivider(s.name)).map(normalizeLive);
   }
 
   /**
@@ -546,7 +553,8 @@ function normalizeLive(s) {
   return {
     id: String(s.stream_id),
     k: 0,
-    n: s.name || '',
+    ...adultMark(s),
+    n: spaced(s.name),
     logo: safeUrl(s.stream_icon),
     cats: categoryIds(s),
     epgId: s.epg_channel_id || null,
@@ -564,7 +572,8 @@ function normalizeMovie(s) {
   return {
     id: String(s.stream_id),
     k: 1,
-    n: s.name || '',
+    ...adultMark(s),
+    n: spaced(s.name),
     logo: safeUrl(s.stream_icon),
     cats: categoryIds(s),
     ext: s.container_extension || 'mp4',
@@ -595,10 +604,14 @@ function addedAt(value) {
  * @returns {number} seconds, 0 when the provider gave none
  */
 function movieDuration(info) {
-  const seconds = Number(info.duration_secs);
-  if (Number.isFinite(seconds) && seconds > 0) return seconds;
+  // The clock first: one provider's duration_secs held minutes for every
+  // fourth film sampled ("111" beside "01:51:00"), and a film of nearly
+  // two hours was said to last two minutes.
   const parts = /^(\d+):([0-5]\d):([0-5]\d)$/.exec(String(info.duration || '').trim());
-  return parts ? Number(parts[1]) * 3600 + Number(parts[2]) * 60 + Number(parts[3]) : 0;
+  const clock = parts ? Number(parts[1]) * 3600 + Number(parts[2]) * 60 + Number(parts[3]) : 0;
+  if (clock > 0) return clock;
+  const seconds = Number(info.duration_secs);
+  return Number.isFinite(seconds) && seconds > 0 ? seconds : 0;
 }
 
 /**
@@ -609,7 +622,8 @@ function normalizeSeries(s) {
   return {
     id: String(s.series_id),
     k: 2,
-    n: s.name || '',
+    ...adultMark(s),
+    n: spaced(s.name),
     logo: safeUrl(s.cover),
     cats: categoryIds(s),
     plot: s.plot || '',
@@ -620,6 +634,16 @@ function normalizeSeries(s) {
     num: Number(s.num) || 0,
     added: addedAt(s.last_modified),
   };
+}
+
+/**
+ * The provider's mark of adult content, kept on the item only where it is
+ * set: its row says "18+" ("K18" in Finnish).
+ * @param {any} s
+ * @returns {{ adult?: true }}
+ */
+function adultMark(s) {
+  return s.is_adult === 1 || s.is_adult === '1' || s.is_adult === true ? { adult: true } : {};
 }
 
 /**

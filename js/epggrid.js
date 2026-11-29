@@ -12,6 +12,7 @@
 // the day boundaries line up with the background pattern without an
 // offset.
 
+import { fillName } from './rows.js';
 import { clock, shortDay, stampFmt, progressOf } from './format.js';
 import { t } from './i18n.js';
 import { cssPixels } from './vlist.js';
@@ -306,7 +307,6 @@ export class EpgGrid {
         + (i === this.cursorRow ? ' cursor' : '');
       row.dataset.row = String(i);
       row.style.top = `${i * ROW_H}px`;
-      row.title = ch.n;
 
       row.appendChild(poster('epg-chan-logo', ch.logo, 'channel'));
 
@@ -314,7 +314,7 @@ export class EpgGrid {
       body.className = 'epg-chan-body';
       const name = document.createElement('span');
       name.className = 'epg-chan-name';
-      name.textContent = this.label(ch);
+      fillName(name, this.label(ch), ch.n);
       body.appendChild(name);
       row.appendChild(body);
 

@@ -8,7 +8,7 @@
 
 import { audioDetails, badge, subtitleSummary, verdict } from './probe.js';
 import { clock, progressOf } from './format.js';
-import { relatedTitles, titleWithoutYear, versionLabels } from './titlemeta.js';
+import { relatedTitles, titleWithoutYear, versionChoices, versionLabels } from './titlemeta.js';
 import { externalLinks, playbackFacts, titleCredits, titleFacts } from './titleinfo.js';
 import { titleLinks } from './titlelinks.js';
 import { poster } from './poster.js';
@@ -253,10 +253,10 @@ function relatedPart(item) {
   // Where each copy is filed, as the player's heading names it: "Spanish"
   // of "Movies: Spanish", the group the sidebar shows.
   const placeOf = (it) => (it.cats?.length && state.lib
-    ? it.cats.map((cat) => groupOfType(type).get(cat)).find(Boolean) || state.lib.categoryName(type, it.cats[0]) : '');
+    ? state.lib.label(type, it.cats.map((cat) => groupOfType(type).get(cat)).find(Boolean) || '') || state.lib.categoryLabel(type, it.cats[0]) : '');
   const labels = versions.length ? versionLabels([item, ...versions], placeOf) : new Map();
   // A copy nothing tells apart from this one, or from another, is no choice.
-  const choices = versions.filter((other) => labels.has(`${other.k}:${other.id}`));
+  const choices = versionChoices(item, versions, labels);
   const section = (key, items) => {
     if (!items.length) return;
     const head = document.createElement('h4');
@@ -282,7 +282,7 @@ function relatedPart(item) {
       const known = probeFor(other);
       const warning = known ? badge(known) : null;
       if (warning) meta.append(Object.assign(document.createElement('span'), { className: 'related-warn', textContent: warning.text, title: warning.title }));
-      tile.title = other.n;
+      tile.title = listName(other);
       tile.append(name, meta);
       tile.addEventListener('click', () => openItem(other));
       bindTile(tile, other);

@@ -30,6 +30,7 @@
 // download again, and chosen once more to bring it up to date. Another
 // computer the account syncs to has no file: it says so (m3u.file.again).
 
+import { spaced } from './name.js';
 import { t } from './i18n.js';
 import { cacheEntry, cacheGet, cachePutMany } from './db.js';
 import { safeUrl, ApiError } from './api.js';
@@ -115,7 +116,7 @@ export function buildCatalogue(entries, header = {}, noGroup = 'Other') {
       const item = {
         id: unique(shortHash(`l|${a['tvg-id'] || ''}|${entry.name}|${entry.group}`)),
         k: 0,
-        n: entry.name,
+        n: spaced(entry.name),
         logo,
         cats: [category('live', group)],
         // Every channel is worth asking the guide about: one with no tvg-id
@@ -137,7 +138,7 @@ export function buildCatalogue(entries, header = {}, noGroup = 'Other') {
       items.movie.push({
         id: unique(shortHash(`m|${entry.name}|${entry.group}`)),
         k: 1,
-        n: entry.name,
+        n: spaced(entry.name),
         logo,
         cats: [category('movie', group)],
         ext: extensionOf(entry.url) || 'mp4',

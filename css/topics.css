@@ -69,7 +69,19 @@ body.resizing { user-select: none; }
 .chip.plain .chip-main { padding-right: 11px; }
 /* The count in the chip's own colour: at 60 % opacity it was 2.9:1 on
    either ground, under the 4.5:1 that text of this size needs. */
-.chip .n { margin-left: 5px; font-variant-numeric: tabular-nums; }
+/* And in a pill of its own: beside the name in the name's own letters,
+   "Movies 221" read as one name, and a topic that ends in a number
+   ("Category 1" with 123 titles) would have read "Category 1 123". */
+.chip .n {
+  display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 99px;
+  background: var(--track); font-size: var(--fs-xs); line-height: 1.5; font-variant-numeric: tabular-nums;
+  /* The text's own colour, not the chip's muted one: on the pill's ground
+     that was 3.5:1 in the dark theme, under the 4.5:1 its size needs. */
+  color: var(--text);
+}
+/* Darker than the chosen chip, not lighter: white on a lightened accent
+   was 3.5:1. */
+.chip.active .n { background: rgba(0, 0, 0, .28); color: #fff; }
 /* Tight: the chip bar wraps in a narrow column, so every pixel the star
    takes costs a row's height across the whole bar. */
 .chip-star {
@@ -89,7 +101,9 @@ body.resizing { user-select: none; }
    hover, and a viewer who has asked for more contrast keeps every star in
    sight, as both did before. */
 @media (hover: hover) and (pointer: fine) and (prefers-contrast: no-preference) {
-  .row-star:not(.on), .group-star:not(.on), .chip-star:not(.on), .row-more { opacity: 0; transition: opacity .12s; }
+  /* Not a chip's: its star has a place kept inside the chip, and empty
+     that place read as a chip set off centre, its words pushed left. */
+  .row-star:not(.on), .group-star:not(.on), .row-more { opacity: 0; transition: opacity .12s; }
   .row:hover .row-more, .row.selected .row-more,
   .row:hover .row-star, .row.selected .row-star,
   .group:hover .group-star, .groups-list:focus-visible .group.cursor .group-star,

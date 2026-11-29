@@ -116,7 +116,7 @@
     <button type="button" id="btn-countries" class="groups-foot" hidden>
       <svg class="foot-countries" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M2.8 10h14.4M10 2.8c2 2 3 4.4 3 7.2s-1 5.2-3 7.2c-2-2-3-4.4-3-7.2s1-5.2 3-7.2z"/></svg>
       <svg class="foot-categories" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M5.5 10h9M8 15h4"/></svg>
-      <span id="btn-countries-text" data-i18n="countries.button">Filter countries</span>
+      <span id="btn-countries-text" data-i18n="categories.button">Filter categories</span>
     </button>
     <!-- The history emptied, under its kinds: all of it under All, the kind
          chosen alone under a kind. It was a word at the list's foot, where
@@ -538,10 +538,10 @@
 <dialog id="countries" aria-labelledby="countries-title">
   <div class="choice-content">
     <div class="modal-head">
-      <h2 id="countries-title" data-i18n="countries.title">Filter countries</h2>
+      <h2 id="countries-title" data-i18n="categories.title">Filter categories</h2>
       <button type="button" data-modal-close></button>
     </div>
-    <p class="editor-help" data-i18n="countries.help">The rest are left out of the lists, the search and the guide; favourites and history stay as they are. You can change this at any time.</p>
+    <p class="editor-help" data-i18n="categories.help">The rest are left out of the sidebar, the lists and the search; favourites and history stay as they are. You can change this at any time.</p>
     <!-- Which of three filters: everything, the favourite ones, or those
          ticked below; the list answers only the third. -->
     <div class="choice-modes" role="radiogroup" aria-labelledby="countries-mode-label">
@@ -552,7 +552,7 @@
     </div>
     <div class="choice-filter">
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 18 18"/></svg>
-      <input id="countries-filter" type="search" data-i18n-placeholder="countries.filter" data-i18n-label="countries.filter" autocomplete="off" spellcheck="false">
+      <input id="countries-filter" type="search" data-i18n-placeholder="categories.filter" data-i18n-label="categories.filter" autocomplete="off" spellcheck="false">
     </div>
     <!-- Every row the filter leaves, ticked or cleared at once: after the
          filter has narrowed the list to a region, or to undo a long choice. -->
@@ -670,15 +670,16 @@
       <section class="setup-group" aria-labelledby="group-channels">
         <h3 id="group-channels" data-i18n="tab.live">Channels</h3>
         <div class="group-head">
-          <button type="button" id="f-countries" class="ghost" data-i18n="countries.button">Filter countries</button>
+          <button type="button" id="f-countries" class="ghost" data-i18n="categories.button">Filter categories</button>
           <button type="button" class="hint-btn" aria-expanded="false" aria-controls="countries-hint" data-i18n-label="btn.help">?</button>
         </div>
-        <p class="field-hint" id="countries-hint" data-i18n="countries.setup.hint" hidden>Only the countries you watch in the lists, the search and the guide.</p>
+        <p class="field-hint" id="countries-hint" data-i18n="categories.help" hidden>The rest are left out of the sidebar, the lists and the search; favourites and history stay as they are. You can change this at any time.</p>
         <div class="toggle-line">
           <label class="toggle"><input type="checkbox" id="f-international" checked aria-describedby="international-hint"><span data-i18n="setup.international">Show international channels in each country’s list</span></label>
           <button type="button" class="hint-btn" aria-expanded="false" aria-controls="international-hint" data-i18n-label="btn.help">?</button>
         </div>
         <p class="field-hint" id="international-hint" data-i18n="setup.international.hint" hidden>Channels found in four or more countries’ lists, such as CNN, Discovery and Stingray. Each country’s main channels always stay.</p>
+        <label class="toggle"><input type="checkbox" id="f-hideadult"><span data-i18n="setup.hideadult">Hide adult content (18+)</span></label>
       </section>
       <section class="setup-group" aria-labelledby="group-home" aria-describedby="home-hint">
         <div class="group-head">
@@ -712,6 +713,7 @@
           <label class="toggle"><input type="checkbox" id="f-resume" checked><span data-i18n="setup.resume">Remember where movies and episodes were left</span></label>
           <label class="toggle"><input type="checkbox" id="f-autonext" checked><span data-i18n="setup.autonext">Play the next episode when one ends</span></label>
           <label class="toggle"><input type="checkbox" id="f-tech"><span data-i18n="setup.tech">Show technical details of movies and episodes</span></label>
+          <label class="toggle"><input type="checkbox" id="f-shownew"><span data-i18n="setup.shownew">Mark titles added in the last two weeks as new</span></label>
         </div>
       </section>
       <section class="setup-group" aria-labelledby="group-record">

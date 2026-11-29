@@ -106,7 +106,12 @@ main:has(.videowrap.full) :not(.videowrap, .videowrap *) { overflow: hidden; }
    desktop's measures, and in a picture lower than them (a phone's, 125 to
    240 px, the guide's corner picture) the text stood over the heading
    above the picture. Two lines keep their room under its top edge. */
-.videowrap.controls .subdisplay { bottom: min(max(var(--sub-rest), 132px), calc(100% - var(--pic-bar, 0px) - 3.5em)); }
+/* No higher than the controls reach: Chrome's bar and its buttons end 70 px
+   over the picture's foot (measured on a picture 560 px high). At 132 px
+   the text leapt some 85 px up at every move of the pointer and back
+   again, in a picture of that size; now it clears the buttons by a few
+   pixels, and where it already rests above them it does not move. */
+.videowrap.controls .subdisplay { bottom: min(max(var(--sub-rest), 76px), calc(100% - var(--pic-bar, 0px) - 3.5em)); }
 /* And above the subtitle-look popover while that is open: it is opened to
    judge the subtitles by, so it is the one thing that must not cover
    them. By as much as the panel lies over the picture, measured while it
@@ -405,9 +410,14 @@ main.guide .overlay:has(.idle-home:not([hidden])) { padding: 12px 14px; }
    sits on a card of its own: dimming alone left the words on top of
    whatever the frozen frame held. Clicks go through to the controls. */
 .overlay.stall { background: rgba(6, 7, 10, .3); pointer-events: none; }
+/* Solid, and no lower than the browser's own spinner: Chrome draws one in
+   the middle of a picture that waits for data, in a part of its controls
+   no page style reaches, and through a card at nine tenths it turned
+   behind the card's own, two spinners at once. The card covers it. */
 .overlay.stall .overlay-inner {
-  background: rgba(10, 12, 17, .9); border: 1px solid var(--border);
+  background: rgb(10, 12, 17); border: 1px solid var(--border);
   border-radius: 10px; padding: 14px 20px;
+  min-height: 6.5rem; display: flex; flex-direction: column; justify-content: center;
 }
 @media (prefers-reduced-motion: reduce) { .overlay-bar-fill { transition: none; } }
 
@@ -534,9 +544,20 @@ main.guide .videowrap:not(:fullscreen, .full) > .second { display: none; }
 .info-cover { width: 54px; height: 80px; border-radius: 5px; flex: none; align-self: flex-start; }
 /* With the picture at its own height the details have room (see
    .videowrap.sized), and the cover need not be a stamp: it grows with the
-   window, a poster's 2:3, up to about the height of the facts beside it. */
-main:not(.guide) .stage:has(> .videowrap.sized:not(:fullscreen, .full)) .vodinfo { gap: 16px; }
-main:not(.guide) .stage:has(> .videowrap.sized:not(:fullscreen, .full)) .info-cover { width: clamp(72px, 8vw, 136px); height: auto; aspect-ratio: 2 / 3; border-radius: 7px; }
+   window, a poster's 2:3, up to about the height of the facts beside it.
+   It stands in the text's corner, not in a column of its own down the
+   whole of the details: the facts and the plot go round it, and what
+   comes after (the names, the links, the other titles) has the whole
+   width, where it used to begin a cover's width in with nothing under
+   the cover. */
+main:not(.guide) .stage:has(> .videowrap.sized:not(:fullscreen, .full)) .vodinfo { display: flow-root; }
+main:not(.guide) .stage:has(> .videowrap.sized:not(:fullscreen, .full)) .info-cover { float: left; margin: 0 16px 8px 0; width: clamp(72px, 8vw, 136px); height: auto; aspect-ratio: 2 / 3; border-radius: 7px; }
+main:not(.guide) .stage:has(> .videowrap.sized:not(:fullscreen, .full)) > .infostrip :is(.title-credits, .title-links, .related, .playback-facts, .meta) { clear: left; }
+/* A heading and what it heads begin at one edge. The plot is a column of
+   its own beside the cover, under its heading: as plain text it went on
+   under the cover from the strip's left edge, its heading left standing
+   a cover's width in. */
+main:not(.guide) .stage:has(> .videowrap.sized:not(:fullscreen, .full)) > .infostrip .plot { display: flow-root; }
 .playback-facts { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 0 0 8px; padding-top: 8px; border-top: 1px solid var(--border); }
 .playback-facts:empty { display: none; }
 .vodinfo-body > .playback-facts:first-child { padding-top: 0; border-top: 0; }

@@ -6,7 +6,7 @@
 // (js/rows.js, js/coversui.js), the player's title (js/playing.js) and the
 // details strip (js/infostrip.js); dev/unitcheck.mjs tests them.
 
-import { searchKey } from './name.js';
+import { searchKey, unfiled } from './name.js';
 
 // A year at the end of a name, as providers write it: "Lakana - 2022",
 // "Iron Tide (2009)", "Planet Arctic 2019".
@@ -64,7 +64,9 @@ export function nameTags(name) {
 
 /** The title alone, for telling copies of one film apart from different films. */
 export function titleKey(item) {
-  const bare = titleWithoutYear(String(item.n ?? '').replace(/[[(][^\])]*[\])]/g, ' ').replace(QUALITY, ' '), item.year);
+  // Without the tag the list filed it by: "Q+ - Tide" and "4K-Q+ - Tide"
+  // were two films to this, and a group showed every title it has in 4K twice.
+  const bare = titleWithoutYear(unfiled(item.n).replace(/[[(][^\])]*[\])]/g, ' ').replace(QUALITY, ' '), item.year);
   return `${item.k}|${searchKey(bare).replace(/\s+/g, ' ').trim()}|${item.year || ''}`;
 }
 
@@ -154,6 +156,60 @@ export function franchiseKey(name, year) {
   // A word or two of four letters is too common to make a series ("The",
   // "Love"): such titles are left alone.
   return key.replace(/\s/g, '').length >= 5 ? key : null;
+}
+
+// A picture's size as a list writes it, to the mark a cover carries.
+const BOUND = (words) => new RegExp(`(?<![a-z0-9])(?:${words})(?![a-z0-9])`, 'i');
+/** @type {[string, RegExp][]} */
+const SIZE_MARKS = [['8K', BOUND('8k|4320p|8192p')], ['4K', BOUND('4k|uhd|2160p|3840p')], ['FHD', BOUND('fhd|1080p')], ['HD', BOUND('hd|720p')], ['SD', BOUND('sd|576p|480p')]];
+
+/**
+ * Which copy of a title this is, in two or three letters for the corner
+ * of its cover: "8K", "4K", "FHD", "HD", "SD", or '' when nothing says.
+ * Read from the title's own name first ("4K-Q+ - Tide", "Tide 2160p"),
+ * though not its "HD" or "SD", which may be words of a title; then from
+ * the picture the file was found to hold; then from its category ("Movies
+ * ⁴ᴷ ³⁸⁴⁰ᴾ", "Filmy 4K"). Since one card stands for every copy of a title,
+ * the name alone no longer tells them apart.
+ * @param {string|null|undefined} name the provider's name
+ * @param {{ width?: number, height?: number }|null|undefined} video what a header read found
+ * @param {string|null|undefined} category the category's name as the provider wrote it
+ * @returns {string}
+ */
+export function qualityMark(name, video, category) {
+  const title = String(name ?? '');
+  for (const [mark, words] of SIZE_MARKS.slice(0, 3)) if (words.test(title)) return mark;
+  if (video?.height) {
+    const { width = 0, height } = video;
+    return width >= 7000 || height >= 4000 ? '8K' : width >= 3200 || height >= 2000 ? '4K' : width >= 1800 || height >= 1000 ? 'FHD' : width >= 1200 || height >= 700 ? 'HD' : 'SD';
+  }
+  // NFKC: the letters a provider raises ("⁴ᴷ") read as the letters they are.
+  const filed = String(category ?? '').normalize('NFKC');
+  for (const [mark, words] of SIZE_MARKS) if (words.test(filed)) return mark;
+  return '';
+}
+
+/**
+ * The copies worth offering beside the one on show: each that something
+ * tells apart, and, when it is the shown one that carries the mark ("4K"),
+ * the first of those that carry none: that one is the copy without it.
+ * Two copies nothing tells apart, the shown one included, are no choice.
+ * The plain copy was once left out with them, and a film listed once for
+ * its two picture sizes offered only the size the list happened to show.
+ * @param {any} item the copy on show
+ * @param {any[]} versions its other copies (relatedTitles)
+ * @param {Map<string, string[]>} labels versionLabels of them all
+ * @returns {any[]}
+ */
+export function versionChoices(item, versions, labels) {
+  const told = (it) => labels.has(`${it.k}:${it.id}`);
+  let plain = !told(item);
+  return versions.filter((other) => {
+    if (told(other)) return true;
+    if (plain) return false;
+    plain = true;
+    return true;
+  });
 }
 
 /**

@@ -13,7 +13,7 @@ import { SCALE_BASE, stepScale, subtitleLook } from './subdisplay.js';
 import { label as audioLabel } from './audio.js';
 import { closeGuide, grid, guideOpen } from './guideui.js';
 import { duration, wholePercent } from './format.js';
-import { t } from './i18n.js';
+import { t, localeTag } from './i18n.js';
 import { newPlayRun, playback, renderNowLogo, renderNowSub, showOverlayActions } from './playing.js';
 import { rememberSubtitleLanguage, toggleMoreMenu } from './playercontrols.js';
 import { renderIdleOverlay } from './languageui.js';
@@ -52,7 +52,10 @@ export function renderSubtitles(tracks, active) {
       off.textContent = t('player.subs.off');
       options.push(off);
     }
-    for (const track of list) {
+    // "No subtitles" first, then the tracks in alphabetical order by what
+    // each reads as, as the sound tracks are below.
+    const order = new Intl.Collator(localeTag());
+    for (const track of [...list].sort((a, b) => order.compare(a.label, b.label))) {
       const option = document.createElement('option');
       option.value = String(track.number);
       option.textContent = track.label;
@@ -84,13 +87,17 @@ export function renderAudio(tracks, active) {
   if (list !== state.audioTracks) {
     state.audioTracks = list;
     select.hidden = list.length < 2;
+    // In alphabetical order by what each reads as: a film with twenty
+    // sound tracks lists them as its file happens to, and a language was
+    // found by reading them all. The a key still steps in the file's order.
+    const order = new Intl.Collator(localeTag());
     select.replaceChildren(...list.map((track) => {
       const option = document.createElement('option');
       option.value = String(track.number);
       option.textContent = audioLabel(track);
       option.title = `${track.language} (${track.codec || '?'})`;
       return option;
-    }));
+    }).sort((a, b) => order.compare(a.textContent, b.textContent)));
   }
   if (active != null) select.value = String(active);
 }
@@ -205,7 +212,67 @@ export function sizePicture() {
   // does not fill the column for a moment and then jump.
   if (state.playing && w > 0 && h > 0) el.videowrap.style.setProperty('--pic-ratio', `${w * across} / ${h}`);
   else if (!el.videowrap.style.getPropertyValue('--pic-ratio')) el.videowrap.style.setProperty('--pic-ratio', '16 / 9');
+  placeDetails();
 }
+
+// The details' column beside the picture, in rem: wide enough for the
+// cover, the facts and a line of names to read as a page (at 18 rem the
+// names broke after every word), and no wider than a column reads well.
+const DETAILS_MIN_REM = 26;
+const DETAILS_MAX_REM = 40;
+// The share of the stage's height the picture must fill beside its details.
+// At 0.8 a window 1,000 px high changed over at 2,300 px of width; at 0.6
+// it does at about 1,985, where the picture is already a quarter taller
+// beside its details than over them (607 px against 485 at 2,100).
+const BESIDE_FILLS = 0.6;
+
+/**
+ * Where the details stand: under the picture, or in a column of their own
+ * beside it. Whichever leaves the picture taller: a window of 2,500 by
+ * 1,000 gave the picture black bands of 370 px either side and the details
+ * a strip of four lines under it, to be scrolled, while a column beside it
+ * has the stage's whole height and costs the picture little or nothing.
+ * In a window of a laptop's shape the picture fills the width and the
+ * details stay under it as before (css/details.css).
+ */
+function placeDetails() {
+  const stage = el.videowrap.parentElement;
+  if (!stage) return;
+  const ratio = el.videowrap.style.getPropertyValue('--pic-ratio').split('/').map(Number);
+  const shape = ratio[0] > 0 && ratio[1] > 0 ? ratio[0] / ratio[1] : 16 / 9;
+  const taken = [...stage.children].filter((child) => child !== el.videowrap && child !== el.infostrip && getComputedStyle(child).position !== 'absolute')
+    .reduce((sum, child) => sum + /** @type {HTMLElement} */ (child).offsetHeight, 0);
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const room = stage.clientHeight - taken;
+  const width = stage.clientWidth;
+  // As wide as the picture at its full height leaves, within the two bounds.
+  const details = Math.round(Math.min(DETAILS_MAX_REM * rem, Math.max(DETAILS_MIN_REM * rem, width - room * shape)));
+  const tallBeside = Math.min(room, (width - details) / shape);
+  // Under the picture the details take what they hold, and the picture
+  // gives way down to half the column (css/details.css): measured with
+  // the details under it, as a channel's two lines and a film's page ask
+  // for very different heights.
+  const was = stage.classList.contains('beside');
+  stage.classList.remove('beside');
+  const need = el.infostrip.scrollHeight;
+  stage.classList.toggle('beside', was);
+  const tallUnder = Math.min(width / shape, Math.max(room - need, Math.min(240, room / 2)));
+  const beside = Boolean(state.playing) && !el.infostrip.hidden && el.videowrap.classList.contains('sized')
+    && !el.videowrap.classList.contains('split') && !el.videowrap.matches(':fullscreen, .full')
+    && !document.querySelector('main.guide') && room > 0
+    // By a margin, so that a window dragged across the line does not flip at every pixel.
+    && tallBeside > tallUnder + (was ? 0 : 24)
+    // And only where the picture then takes most of the column's height:
+    // at 1,920 by 1,000 it was 50 px taller beside its details than over
+    // them, with a blank 400 px under it, and stays as it was.
+    && tallBeside >= room * BESIDE_FILLS;
+  stage.classList.toggle('beside', beside);
+  if (beside) stage.style.setProperty('--beside-w', `${width - details}px`);
+}
+// The stage's own size, and the details coming and going, decide it again.
+new ResizeObserver(placeDetails).observe(el.videowrap.parentElement);
+new MutationObserver(placeDetails).observe(el.infostrip, { attributes: true, attributeFilter: ['hidden', 'class'] });
+new MutationObserver(placeDetails).observe(el.videowrap, { attributes: true, attributeFilter: ['class'] });
 el.video.addEventListener('loadedmetadata', sizePicture);
 el.video.addEventListener('resize', sizePicture);
 el.video.addEventListener('emptied', sizePicture);
