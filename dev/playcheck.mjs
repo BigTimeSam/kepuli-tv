@@ -2520,6 +2520,20 @@ async function phonescroll(page) {
   const assert = (ok, detail) => { if (!ok) throw new Error(detail); };
   await evaluate(page, `document.getElementById('tab-live').click()`);
   await waitFor(page, `document.querySelector('#group-select option[value="Finland"]')`, 'the channels');
+  // The menu is the sidebar in another shape: it says a group as the
+  // sidebar does, in Finnish here so that the countries have labels of
+  // their own, and keeps the choice by the provider's name. It said the
+  // provider's name and chose by the label once, and stood empty.
+  const menu = await evaluate(page, `Promise.all([import('./js/state.js'), import('./js/i18n.js')]).then(async ([{ state }, i18n]) => {
+    const had = i18n.language();
+    await i18n.setLanguage('fi'); state.lib.relabel?.(); document.getElementById('tab-live').click();
+    await new Promise((r) => setTimeout(r, 500));
+    const options = [...document.querySelectorAll('#group-select option')].filter((o) => o.value);
+    const out = { wrong: options.filter((o) => !state.lib.group('live', o.value) || o.textContent !== state.lib.label('live', o.value)).map((o) => o.value + '=' + o.textContent),
+      named: options.filter((o) => o.textContent !== o.value).length, chosen: document.getElementById('group-select').selectedIndex };
+    await i18n.setLanguage(had); document.getElementById('tab-live').click();
+    return out; })`);
+  assert(!menu.wrong.length && menu.named > 3 && menu.chosen >= 0, `the menu's groups: ${JSON.stringify(menu)}`);
   await page.call('Emulation.setDeviceMetricsOverride', { width: 390, height: 470, deviceScaleFactor: 1, mobile: true });
   await page.call('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   const swipe = async (selector) => {

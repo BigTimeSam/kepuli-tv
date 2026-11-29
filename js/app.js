@@ -1450,7 +1450,7 @@ function renderCategories() {
   $('groups-empty').hidden = !none;
   $('groups-empty').replaceChildren(...(none ? [emptyState(t('empty.nohits'), t('empty.nohits.text', { query: state.categoryFilter.trim() }), null, 'search')] : []));
   const starred = new Set(visibleGroups(type).filter((g) => isFavorite(favCategoryEntry(type, g.name, null))).map((g) => g.name));
-  fillGroupPicker(visibleGroups(type).map((g) => [g.name, state.lib.label(type, g.name)]), state.group ?? '', starred, t(genres ? 'groups.genres.aria' : 'groups.aria'));
+  fillGroupPicker(visibleGroups(type).map((g) => [state.lib.label(type, g.name), g.name]), state.group ?? '', starred, t(genres ? 'groups.genres.aria' : 'groups.aria'));
   paintGroupPickerStar(type);
   // Here and not only in renderSidebar: a star and the filter above draw
   // the rows again by this function alone, and the new rows had no cursor.
@@ -1464,6 +1464,11 @@ function renderCategories() {
  * never disagree about what is on offer or what is chosen.
  */
 function fillGroupPicker(options, chosen, starred = new Set(), restLabel = '') {
+  // Each option is [what the menu says, what the choice is kept by]. The
+  // sidebar's groups were once handed over the other way round: the menu
+  // said "AG" and "ASIA" where the sidebar said the countries' names, chose
+  // a group by its label, which is no group, and stood empty on a tab whose
+  // group had a label of its own.
   const picker = $('group-select');
   const option = ([label, value]) => new Option(label, value);
   // The favourites first, under a heading of their own, as the sidebar's
@@ -1480,6 +1485,9 @@ function fillGroupPicker(options, chosen, starred = new Set(), restLabel = '') {
     ? [section(t('favs.title'), favourites), section(restLabel, options.filter(([, value]) => !starred.has(value)))]
     : options.map(option)));
   picker.value = String(chosen);
+  // A choice that is not on offer (a group since hidden or gone from the
+  // provider's list) left the menu with nothing in it: it says "All" then.
+  if (picker.selectedIndex < 0) picker.value = '';
   $('group-picker').hidden = !state.lib && !isCollection();
 }
 
