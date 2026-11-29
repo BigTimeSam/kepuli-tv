@@ -1450,7 +1450,10 @@ function renderCategories() {
   $('groups-empty').hidden = !none;
   $('groups-empty').replaceChildren(...(none ? [emptyState(t('empty.nohits'), t('empty.nohits.text', { query: state.categoryFilter.trim() }), null, 'search')] : []));
   const starred = new Set(visibleGroups(type).filter((g) => isFavorite(favCategoryEntry(type, g.name, null))).map((g) => g.name));
-  fillGroupPicker(visibleGroups(type).map((g) => [state.lib.label(type, g.name), g.name]), state.group ?? '', starred, t(genres ? 'groups.genres.aria' : 'groups.aria'));
+  // The age mark the sidebar's row carries is words after the name here:
+  // an option holds text alone, and the menu is a phone's only list.
+  const menuName = (/** @type {string} */ name) => `${state.lib.label(type, name)}${isAdultGroup(name) ? ` ${ageMark(localeTag())}` : ''}`;
+  fillGroupPicker(visibleGroups(type).map((g) => [menuName(g.name), g.name]), state.group ?? '', starred, t(genres ? 'groups.genres.aria' : 'groups.aria'));
   paintGroupPickerStar(type);
   // Here and not only in renderSidebar: a star and the filter above draw
   // the rows again by this function alone, and the new rows had no cursor.

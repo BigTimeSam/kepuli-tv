@@ -2531,9 +2531,17 @@ async function phonescroll(page) {
     const options = [...document.querySelectorAll('#group-select option')].filter((o) => o.value);
     const out = { wrong: options.filter((o) => !state.lib.group('live', o.value) || o.textContent !== state.lib.label('live', o.value)).map((o) => o.value + '=' + o.textContent),
       named: options.filter((o) => o.textContent !== o.value).length, chosen: document.getElementById('group-select').selectedIndex };
+    // An adult group says its age mark in the menu as on its sidebar row.
+    const groups = state.lib.groups.live;
+    groups.push({ name: 'FOR ADULTS', cats: [{ id: 'adults-test', name: 'FOR ADULTS', sub: null }] });
+    state.lib.labels = {};
+    document.getElementById('tab-live').click();
+    await new Promise((r) => setTimeout(r, 500));
+    out.adult = [...document.querySelectorAll('#group-select option')].find((o) => o.value === 'FOR ADULTS')?.textContent ?? null;
+    groups.pop(); state.lib.labels = {};
     await i18n.setLanguage(had); document.getElementById('tab-live').click();
     return out; })`);
-  assert(!menu.wrong.length && menu.named > 3 && menu.chosen >= 0, `the menu's groups: ${JSON.stringify(menu)}`);
+  assert(!menu.wrong.length && menu.named > 3 && menu.chosen >= 0 && menu.adult === 'Aikuisviihde K18', `the menu's groups: ${JSON.stringify(menu)}`);
   await page.call('Emulation.setDeviceMetricsOverride', { width: 390, height: 470, deviceScaleFactor: 1, mobile: true });
   await page.call('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   const swipe = async (selector) => {
