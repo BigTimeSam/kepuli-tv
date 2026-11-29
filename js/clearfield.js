@@ -27,7 +27,9 @@ const wanted = (/** @type {Element} */ node) => node instanceof HTMLInputElement
 function place(/** @type {HTMLInputElement} */ field) {
   const cross = crosses.get(field);
   if (!cross) return;
-  const shown = Boolean(field.value) && !field.disabled && field.getClientRects().length > 0;
+  // Not in a field too short to spare the room: a phone's port field showed
+  // "87…" of 8790 beside its cross, and what cannot be read is no gain.
+  const shown = Boolean(field.value) && !field.disabled && field.getClientRects().length > 0 && field.offsetWidth >= 130;
   cross.hidden = !shown;
   // Room for it at the field's end, set here as each kind of field has a
   // padding of its own that a class would have to outrank.

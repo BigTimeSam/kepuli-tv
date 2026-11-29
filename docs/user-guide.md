@@ -872,7 +872,7 @@ the person; the original title shows when the provider gives one that differs,
 and the sound names its language when the file or the provider does
 (**AAC (5.1, Finnish)**). The subtitles are in sight, and so is a sound track
 the player cannot play; **Description** heads what the title is about. With
-**Show technical details of movies and episodes** on in **Settings › Viewing**
+**Show technical details of movies and episodes** on in **Settings › Playback**
 (it is off at first), the credits go on, a little apart, with how the file
 plays here (**Directly, without conversion**, **Audio decoded by the player**,
 **Without sound**, **Cannot be played here**), its format, the picture's size

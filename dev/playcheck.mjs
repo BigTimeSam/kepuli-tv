@@ -6863,6 +6863,11 @@ async function clearfields(page) {
     f.focus(); await new Promise((r) => setTimeout(r, 300)); const box = (n) => n.getBoundingClientRect(); const a = box(f), c = box(f.parentElement.querySelector('.field-clear')), e = box(document.getElementById('f-password-show'));
     return { cross: c.width > 0, apart: c.right <= e.left + 1, inside: c.left >= a.left && e.right <= a.right + 1 && c.top >= a.top - 1 && c.bottom <= a.bottom + 1, level: Math.abs((c.top + c.bottom) - (e.top + e.bottom)) <= 2, room: parseFloat(getComputedStyle(f).paddingRight) >= a.right - c.left }; })()`);
   assert(both === null || (both.cross && both.apart && both.inside && both.level && both.room), `the password's cross and its "show" button: ${JSON.stringify(both)}`);
+  // A field too short for its words and a cross has none: a phone's port
+  // field read "87…".
+  const short = await evaluate(page, `(async () => { const f = document.getElementById('f-port'); if (!f.getClientRects().length || !f.value) return null; f.style.width = '80px'; f.style.flex = 'none'; f.dispatchEvent(new Event('input', { bubbles: true }));
+    await new Promise((r) => setTimeout(r, 300)); const c = f.nextElementSibling; const said = { cross: c?.classList.contains('field-clear') && !c.hidden, room: parseFloat(getComputedStyle(f).paddingRight) }; f.style.width = ''; f.style.flex = ''; return said; })()`);
+  assert(short === null || (!short.cross && short.room < 20), `a short field's cross: ${JSON.stringify(short)}`);
   await evaluate(page, `document.getElementById('setup').close()`);
   return { ok: true, detail: `the sidebar's filter with "can": a cross inside its right end, named "${there.name}", the words ${there.room} px clear of it; pressed, the field was empty with the focus in it and the cross gone; #${filled} in Settings, filled by the app, has one too` };
 }
