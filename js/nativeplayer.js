@@ -177,7 +177,9 @@ function marks(box) {
   if (!remote) return [];
   return [...el.videowrap.querySelectorAll('#zap, #scrub, #overlay')].filter((mark) => !(/** @type {HTMLElement} */ (mark)).hidden && mark.getClientRects().length).map((mark) => {
     const r = mark.getBoundingClientRect();
-    return { x: r.left - box.left, y: r.top - box.top, width: r.width, height: r.height, radius: 0 };
+    // With the mark's own rounding: cut square, the app's view left the
+    // page's black in the corners a rounded banner does not fill.
+    return { x: r.left - box.left, y: r.top - box.top, width: r.width, height: r.height, radius: parseFloat(getComputedStyle(mark).borderTopLeftRadius) || 0 };
   });
 }
 
