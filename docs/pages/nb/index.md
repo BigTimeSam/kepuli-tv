@@ -34,8 +34,8 @@ tretti språk.
   og stilen du velger, og alle lydspor, også AC-3, E-AC-3 og DTS
 - **Opptak** av kanalen du ser på, eller av et program planlagt fra guiden,
   oppbevart i nettleseren og lagret som fil når du vil
-- **To kanaler side ved side**, når abonnementet tillater to strømmer eller
-  du har en konto til
+- **To kanaler side ved side**, når abonnementet tillater to strømmer eller du
+  har en konto til hos samme leverandør
 - **Favoritter** overalt, egne kanallister, og bare de landene og
   kategoriene du velger
 - **Flere kontoer** side om side, og synkronisering mellom datamaskiner

@@ -36,7 +36,7 @@ tiga puluh bahasa.
 - **Perekaman** saluran yang kamu tonton, atau acara yang dijadwalkan dari
   panduan, disimpan di browser dan dijadikan file kapan pun kamu mau
 - **Dua saluran berdampingan**, jika langgananmu mengizinkan dua siaran atau
-  kamu punya akun kedua
+  kamu punya akun kedua di penyedia yang sama
 - **Favorit** di mana-mana, daftar saluran pribadi, dan hanya negara serta
   kategori yang kamu pilih
 - **Beberapa akun** berdampingan, dan sinkronisasi antarkomputer lewat

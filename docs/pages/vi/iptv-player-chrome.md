@@ -36,8 +36,8 @@ chủ đó.
   tính năng truyền thẻ của chính Chrome.
 - **Hình trong hình** từ cùng menu đó, để kênh nằm ở một góc màn hình trong
   khi bạn làm việc.
-- **Hai kênh song song**, khi gói của bạn cho phép hai luồng cùng lúc hoặc
-  bạn có thêm một tài khoản thứ hai.
+- **Hai kênh song song**, khi gói của bạn cho phép hai luồng cùng lúc hoặc bạn
+  có thêm một tài khoản thứ hai của cùng nhà cung cấp.
 - **Đồng bộ giữa các máy tính** bằng chính tính năng đồng bộ của Chrome, tắt
   cho đến khi bạn bật.
 

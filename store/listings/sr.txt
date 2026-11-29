@@ -16,7 +16,7 @@ jednoj ideji: džinovski katalog treba da deluje mali.
 → Snimi kanal odmah ili emisiju iz vodiča i sačuvaj je kao datoteku
   (snimanje se uključuje u Podešavanjima)
 → Dva kanala uporedo, ako pretplata dozvoljava dva strima ili imate drugi
-  nalog
+  nalog kod istog provajdera
 
 
 ŠTA DOBIJAŠ

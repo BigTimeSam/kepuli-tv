@@ -36,8 +36,8 @@ ainult selle serveri kohta.
   Chrome'i enda kaardi edastamisega.
 - **Pilt pildis** samast menüüst, kui tahad, et kanal püsiks töö ajal
   ekraani nurgas.
-- **Kaks kanalit kõrvuti**, kui tellimus lubab korraga kahte voogu või sul
-  on teine konto.
+- **Kaks kanalit kõrvuti**, kui tellimus lubab korraga kahte voogu või sul on
+  teine konto sama pakkuja juures.
 - **Sünkroonimine arvutite vahel** Chrome'i enda sünkroonimise kaudu, välja
   lülitatud seni, kuni selle sisse lülitad.
 

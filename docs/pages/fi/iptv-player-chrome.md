@@ -37,7 +37,7 @@ koskee vain sitä palvelinta.
 - **Kuva kuvassa** samasta valikosta, kun haluat pitää kanavan näytön
   nurkassa työskennellessäsi.
 - **Kaksi kanavaa rinnakkain**, kun tilauksesi sallii kaksi yhteyttä yhtä
-  aikaa tai sinulla on toinen tili.
+  aikaa tai sinulla on toinen tili samalta palveluntarjoajalta.
 - **Synkronointi koneiden välillä** Chromen omalla synkronoinnilla; se on
   pois päältä, kunnes otat sen käyttöön.
 

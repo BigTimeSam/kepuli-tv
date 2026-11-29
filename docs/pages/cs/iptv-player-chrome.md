@@ -37,7 +37,7 @@ tohoto serveru.
 - **Obraz v obraze** ze stejné nabídky, pro kanál, který zůstane v rohu
   obrazovky, zatímco pracuješ.
 - **Dva kanály vedle sebe**, pokud předplatné povoluje dva streamy současně
-  nebo máš druhý účet.
+  nebo máš druhý účet u stejného poskytovatele.
 - **Synchronizace mezi počítači** přes vlastní synchronizaci Chromu,
   vypnutá, dokud ji nezapneš.
 

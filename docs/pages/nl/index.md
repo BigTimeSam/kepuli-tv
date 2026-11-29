@@ -36,8 +36,8 @@ in dertig talen.
 - **Opnemen** van de zender die je kijkt of van een programma dat je in de
   gids hebt ingepland; de opname blijft in de browser en je slaat haar als
   bestand op wanneer je wilt
-- **Twee zenders naast elkaar**, als je abonnement twee streams toestaat of
-  je een tweede account hebt
+- **Twee zenders naast elkaar**, als je abonnement twee streams toestaat of je
+  een tweede account bij dezelfde aanbieder hebt
 - **Favorieten** overal, eigen zenderlijsten en alleen de landen en
   categorieën die je kiest
 - **Meerdere accounts** naast elkaar, en synchronisatie tussen computers via

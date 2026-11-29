@@ -34,7 +34,7 @@ thirty languages.
 - **Recording** of the channel you watch, or a programme planned from the guide,
   kept in the browser and saved as a file when you like
 - **Two channels side by side**, when your subscription allows two streams or
-  you have a second account
+  you have a second account with the same provider
 - **Favourites** everywhere, personal channel lists, and only the countries and
   categories you choose
 - **Several accounts** side by side, and sync between computers through the

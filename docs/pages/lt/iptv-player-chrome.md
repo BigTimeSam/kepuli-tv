@@ -37,7 +37,7 @@ galioja tik tam serveriui.
 - **Vaizdas vaizde** iš to paties meniu: kanalas lieka ekrano kampe, kol
   dirbi.
 - **Du kanalai greta**, jei prenumerata leidžia du srautus vienu metu arba
-  turi antrą paskyrą.
+  turi antrą paskyrą pas tą patį tiekėją.
 - **Sinchronizavimas tarp kompiuterių** per pačios Chrome sinchronizavimą,
   išjungtas, kol jo neįjungi.
 

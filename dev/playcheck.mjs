@@ -444,7 +444,7 @@
 
 import { createServer } from 'node:net';
 import { decodePng } from './screenshot.mjs';
-import { startMockServer, connectionStats, liveCuts, MULTI_EPISODES, PORT as MOCK_PORT, STALKER_MAC, stalkerSeen, USER, PASS, T0 as MOCK_T0 } from './mock/server.mjs';
+import { startMockServer, connectionStats, liveCuts, MULTI_EPISODES, PORT as MOCK_PORT, STALKER_MAC, stalkerSeen, USER, PASS, TWIN, T0 as MOCK_T0 } from './mock/server.mjs';
 // Run the same scenarios in Firefox with KEPULI_BROWSER=firefox.
 const { ensureChrome, openPlayer, session, sleep, evaluate, waitFor, PORT: CHROME_PORT } = await import(
   process.env.KEPULI_BROWSER === 'firefox' ? '../firefox/playcheck-driver.mjs' : './screenshot.mjs');
@@ -1803,16 +1803,15 @@ async function liverewind(page) {
 }
 
 /**
- * The second picture (js/secondui.js). An account of one connection, alone,
- * offers none: the ☰ menu's item says another account is needed and leads
- * to adding one. Where one can be had, the first channel played says so
- * once. With two connections a channel's row menu plays it beside
- * the first, as a second stream of the provider's, muted until its speaker
- * is pressed, and the same channel started in the first picture closes it.
- * With one connection and two more accounts entered, the same row menu
- * asks which account and plays the channel of the same name from that
- * one's server; the ☰ menu asks which account and offers that one's own
- * favourite channels.
+ * The second picture (js/secondui.js). An account of one connection, alone
+ * or beside another provider's account, offers none, in neither menu.
+ * Where one can be had, the first channel played says so once. With two
+ * connections a channel's row menu plays it beside the first, as a second
+ * stream of the provider's, muted until its speaker is pressed, and the
+ * same channel started in the first picture closes it. With one
+ * connection and two more accounts of the same server entered, the same
+ * row menu asks which account and plays the channel through it; the ☰
+ * menu offers this account's favourite channels and asks the same.
  */
 async function secondpicture(page, { target, requests }) {
   const assert = (ok, message) => { if (!ok) throw new Error(message); };
@@ -2002,18 +2001,29 @@ async function secondpicture(page, { target, requests }) {
     await sleep(800);
     assert(connectionStats().open === 1, `streams open after closing: ${connectionStats().open}`);
 
-    // One connection, another account: its favourites through the ☰ menu.
+    // One connection and another provider's account: still nothing to
+    // offer. Its channels are others, and the same name was looked for
+    // there once; two real providers' lists had none in common.
     process.env.KEPULI_MOCK_CONNECTIONS = '';
-    await evaluate(page, `chrome.storage.local.get('config').then(({ config }) => chrome.storage.local.set({
-      accounts: [{ ...config, id: 'first', name: 'First' }, { ...config, id: 'second', name: 'Second', port: '${OTHER_PORT}' }, { ...config, id: 'third', name: 'Third', port: '${OTHER_PORT + 1}' }],
+    const accounts = (list) => evaluate(page, `chrome.storage.local.get('config').then(({ config }) => chrome.storage.local.set({
+      accounts: [{ ...config, id: 'first', name: 'First' }, ...${JSON.stringify(list)}.map((more) => ({ ...config, ...more }))],
       config: { ...config, id: 'first', name: 'First' },
-      'favorites:http://127.0.0.1:${OTHER_PORT + 1}/demo': [{ k: 0, id: '1005', n: 'Third One' }],
-      'favorites:http://127.0.0.1:${OTHER_PORT}/demo': [{ k: 0, id: '1003', n: 'Elsewhere One' }, { k: 1, id: '5000', n: 'A film, not a channel' }] }))`);
-    await reload('the first of two accounts');
-    // The row's menu is the way in here too: it asks which account, and
-    // the channel of the same name plays from that account's server.
+      'favorites:http://127.0.0.1:${MOCK_PORT}/demo': [{ k: 0, id: '1003', n: 'Starred One' }, { k: 1, id: '5000', n: 'A film, not a channel' }] }))`);
+    const elsewhereOnly = [{ id: 'other', name: 'Elsewhere', port: String(OTHER_PORT) }];
+    await accounts(elsewhereOnly);
+    await reload('the first account beside another provider\'s');
+    const apart = { row: await rowMenu(1), more: await moreItem() };
+    assert(!apart.row.includes('Play alongside') && apart.more === null, `with another provider's account: ${JSON.stringify(apart)}`);
+    await evaluate(page, `document.getElementById('more-pop').hidden || document.getElementById('btn-more').click()`);
+
+    // One connection, and two more accounts of the same server: the row's
+    // menu asks which, and the channel plays through that account, the
+    // same one by its id. The other provider's account is not asked about.
+    process.env.KEPULI_MOCK_TWIN = '1';
+    await accounts([...elsewhereOnly, { id: 'second', name: 'Second', username: TWIN }, { id: 'third', name: 'Third', username: `${TWIN}2` }]);
+    await reload('the first of three accounts of one server');
     const elsewhere = { row: await rowMenu(1), more: null };
-    assert(elsewhere.row.includes('Play alongside'), `the row's menu with other accounts: ${JSON.stringify(elsewhere)}`);
+    assert(elsewhere.row.includes('Play alongside'), `the row's menu with accounts of the same server: ${JSON.stringify(elsewhere)}`);
     await choose('Play alongside');
     await waitFor(page, `document.querySelector('.row-menu-head')`, 'the question of the account');
     const asked = await evaluate(page, `[document.querySelector('.row-menu-head').textContent, ...[...document.querySelectorAll('.row-menu button')].map((b) => b.textContent)]`);
@@ -2021,33 +2031,35 @@ async function secondpicture(page, { target, requests }) {
     await choose('Second');
     await waitFor(page, SECOND, 'the same channel through the other account', 40000);
     const through = await evaluate(page, `document.getElementById('second-name').textContent`);
-    const fromOther = otherRequests.filter((r) => /^\/live\//.test(r)).length;
-    assert(through === split.name && fromOther > 0 && connectionStats().refused.length === before.refused.length, `through the other account: ${through}, ${fromOther} stream request(s) there, refused ${connectionStats().refused.slice(-2).join(' | ')}`);
+    const asTwin = requests.filter((r) => r.startsWith(`/live/${TWIN}/`)).length;
+    assert(through === split.name && asTwin > 0 && connectionStats().open === 2 && connectionStats().refused.length === before.refused.length, `through the other account: ${through}, ${asTwin} stream request(s) as it, ${JSON.stringify(connectionStats())}`);
+    assert(!otherRequests.some((r) => /^\/live\//.test(r)), `the other provider was asked for a stream: ${otherRequests.slice(-3).join(' ')}`);
     await evaluate(page, `document.getElementById('second-close').click()`);
     await waitFor(page, `document.getElementById('second').hidden`, 'the second picture closed');
+    // The ☰ menu reaches what the list on screen does not hold: this
+    // account's favourite channels, and then the same question.
     elsewhere.more = await moreItem();
-    assert(elsewhere.more === 'Side by side', `the ☰ menu with other accounts: ${JSON.stringify(elsewhere)}`);
+    assert(elsewhere.more === 'Side by side', `the ☰ menu with accounts of the same server: ${JSON.stringify(elsewhere)}`);
     await evaluate(page, `document.getElementById('btn-second').click()`, { gesture: true });
-    // Two accounts to take the connection from: the account first, by name.
-    await waitFor(page, `document.querySelector('.row-menu button')`, 'the accounts to choose from');
-    const named = await evaluate(page, `[document.querySelector('.row-menu-head')?.textContent, ...[...document.querySelectorAll('.row-menu button')].map((b) => b.textContent)]`);
-    assert(JSON.stringify(named) === JSON.stringify(['Side by side', 'Second', 'Third']), `the accounts offered: ${JSON.stringify(named)}`);
-    await evaluate(page, `[...document.querySelectorAll('.row-menu button')].find((b) => b.textContent === 'Second').click()`);
-    await waitFor(page, `document.querySelector('.row-menu-head')?.textContent === 'Second'`, 'the chosen account\'s channels');
+    await waitFor(page, `document.querySelector('.row-menu-head')?.textContent === 'Side by side'`, 'the favourite channels to choose from');
     const offered = await evaluate(page, `[...document.querySelectorAll('.row-menu button')].map((b) => b.textContent)`);
-    assert(offered.length === 1 && offered[0] === 'Elsewhere One', `the other account's channels: ${JSON.stringify(offered)}`);
-    await choose('Elsewhere One');
-    await waitFor(page, SECOND, 'the other account\'s channel', 40000).catch(async (err) => { throw new Error(`${err.message}: ${await evaluate(page, `document.getElementById('second-note').textContent`)}; ${JSON.stringify(connectionStats())}; ${otherRequests.filter((r) => !/player_api|img/.test(r)).slice(-4).join(' ')}`); });
-    assert(otherRequests.some((r) => r.includes('/1003.')), `the other server's requests: ${otherRequests.slice(-3).join(' ')}`);
+    // The favourite first, then what the scenario has played; no film.
+    assert(offered[0] === 'Starred One' && !offered.includes('A film, not a channel'), `the channels offered: ${JSON.stringify(offered)}`);
+    await choose('Starred One');
+    await waitFor(page, `document.querySelector('.row-menu-head')?.textContent === 'Play through which account?'`, 'the question of the account again');
+    await choose('Third');
+    await waitFor(page, SECOND, 'the favourite channel through the third account', 40000).catch(async (err) => { throw new Error(`${err.message}: ${await evaluate(page, `document.getElementById('second-note').textContent`)}; ${JSON.stringify(connectionStats())}`); });
+    assert(requests.some((r) => r.startsWith(`/live/${TWIN}2/`) && r.includes('/1003.')), `the third account's requests: ${requests.filter((r) => /^\/live\//.test(r)).slice(-3).join(' ')}`);
     assert(await moreItem() === 'Close side by side', 'the ☰ menu while the second picture is on');
     await evaluate(page, `document.getElementById('btn-second').click()`);
     await waitFor(page, `document.getElementById('second').hidden`, 'the second picture closed from the menu');
-    return { ok: true, detail: `on one connection neither menu offers it; on two a hint once; on two, ${split.name} beside the first as a second stream, sound moved and back, sides swapped and back without a new stream, both full screen from its button, closed by the same channel; on one connection and three accounts the row's menu asks which (${asked.slice(1).join(', ')}) and plays ${through} through the one chosen, and the ☰ menu plays its own ${offered[0]}${ciNote}` };
+    return { ok: true, detail: `on one connection neither menu offers it; on two a hint once; on two, ${split.name} beside the first as a second stream, sound moved and back, sides swapped and back without a new stream, both full screen from its button, closed by the same channel; beside another provider's account neither menu offers it; on one connection and two more accounts of the same server the row's menu asks which (${asked.slice(1).join(', ')}) and plays ${through} through the one chosen, and the ☰ menu plays this account's ${offered[0]} through the other${ciNote}` };
   } finally {
     process.env.KEPULI_MOCK_LIVE_TS = '';
     process.env.KEPULI_MOCK_LIMIT = '';
     process.env.KEPULI_MOCK_CONNECTIONS = '';
-    await evaluate(page, `chrome.storage.local.remove(['accounts', 'favorites:http://127.0.0.1:${OTHER_PORT}/demo', 'favorites:http://127.0.0.1:${OTHER_PORT + 1}/demo'])`).catch(() => {});
+    process.env.KEPULI_MOCK_TWIN = '';
+    await evaluate(page, `chrome.storage.local.remove(['accounts', 'favorites:http://127.0.0.1:${MOCK_PORT}/demo'])`).catch(() => {});
     other.closeAllConnections();
     await new Promise((resolve) => other.close(resolve));
   }

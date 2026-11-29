@@ -35,7 +35,7 @@ trisdešimčia kalbų.
 - **Įrašymas**: žiūrimo kanalo arba gide suplanuotos laidos; įrašas laikomas
   naršyklėje ir išsaugomas kaip failas, kai panorėsi
 - **Du kanalai greta**, jei prenumerata leidžia du srautus arba turi antrą
-  paskyrą
+  paskyrą pas tą patį tiekėją
 - **Mėgstami** visur, asmeniniai kanalų sąrašai ir tik tos šalys bei
   kategorijos, kurias pasirenki
 - **Kelios paskyros** greta ir sinchronizavimas tarp kompiuterių per pačios

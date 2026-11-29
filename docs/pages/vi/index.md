@@ -35,8 +35,8 @@ ngữ.
   bạn chọn và mọi rãnh âm thanh, kể cả AC-3, E-AC-3 và DTS
 - **Ghi hình** kênh đang xem hoặc một chương trình hẹn trước từ lịch phát
   sóng, giữ trong trình duyệt và lưu thành tệp khi bạn muốn
-- **Hai kênh song song**, khi gói của bạn cho phép hai luồng hoặc bạn có
-  thêm một tài khoản thứ hai
+- **Hai kênh song song**, khi gói của bạn cho phép hai luồng hoặc bạn có thêm
+  một tài khoản thứ hai của cùng nhà cung cấp
 - **Yêu thích** ở mọi nơi, danh sách kênh riêng, và chỉ những quốc gia và
   danh mục bạn chọn
 - **Nhiều tài khoản** cạnh nhau, và đồng bộ giữa các máy tính bằng chính

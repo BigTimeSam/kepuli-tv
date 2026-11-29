@@ -31,7 +31,7 @@ as the hosted demo for store reviewers.
   scenario sets it, runs and clears it. The current set: `BAD_GATEWAY`,
   `LIVE_BAD_GATEWAY`, `CHANNEL_REFUSED`, `REFUSED_FILE`, `NO_ANSWER`,
   `FAIL_LISTS`, `EXPIRED`, `SLOW_LIST`, `HANG_AT`, `CUT_AT`, `HOLE`, `THROTTLE`,
-  `RELEASE_MS`, `LIMIT` (connections per account), `CONNECTIONS` (how many the account allows and reports, one unless set; two for the second picture), `LIVE_TS` (live as one
+  `RELEASE_MS`, `LIMIT` (connections per account), `TWIN` (two more users of the same server, `twin` and `twin2`, each with its own connections), `CONNECTIONS` (how many the account allows and reports, one unless set; two for the second picture), `LIVE_TS` (live as one
   endless MPEG-TS connection, as a provider's, the loop sent again with its clocks moved on; recording needs it), `LIVE_CUT`
   (seconds: live MPEG-TS from where the broadcast is now, after a burst, and
   each connection closed by the server after that long), `TS_PACE`,
@@ -45,7 +45,7 @@ as the hosted demo for store reviewers.
   sound, so that a store's reviewer meets nothing that is there to fail.
   `dev/unitcheck.mjs` holds both catalogues, and `node ios/release.mjs
   status` refuses a demo that still serves an AVI.
-- **Exports for tests**: `startMockServer`, `PORT`, `USER`, `PASS`,
+- **Exports for tests**: `startMockServer`, `PORT`, `USER`, `PASS`, `TWIN`,
   `STALKER_MAC`, `MULTI_EPISODES`, `connectionStats`, `stalkerSeen`. Tests
   assert on `connectionStats()` (open and refused connections) rather than
   guessing.

@@ -586,15 +586,15 @@ interrupted channel-list load restores the previous list.
   there only when one is to be had. When the subscription's details say the
   account allows two or more streams at once (**Settings › Account & data**
   shows the figure), the channel plays at once. When it allows one and you
-  have entered another account, the channel plays through that account;
-  with several, the menu asks **Play through which account?**, by the names
-  you gave them. On the same server under another user name the channel is
-  the same one; on another server it is the channel of the same name in
-  that account's list, and when it has none the player says so.
+  have entered another account with the same provider (an Xtream Codes
+  account of the same server and port under another user name), the
+  channel plays through that account; with several, the menu asks **Play
+  through which account?**, by the names you gave them. Another provider's
+  account gives no second picture: its channels are others, under other
+  names, and none of them is known to be the one you asked for.
   **Side by side** in the player's `☰` menu, there only when a second
-  picture can be had (the account allows two streams, or there is another
-  account), reaches what the list on screen does not hold: another account's own favourite and recently
-  watched channels, the account asked first when there are several. The
+  picture can be had, reaches what the list on screen does not hold: the
+  account's favourite and recently watched channels. The
   second picture is silent until the speaker in its corner is pressed,
   which moves the sound to it and mutes the first; unmuting the first moves
   it back, and the second picture's own controls (volume, pause, picture in
@@ -616,10 +616,9 @@ interrupted channel-list load restores the previous list.
   no recording. The player says that it is there in three places, and
   nowhere else: once, in the message strip, the first time a channel
   plays where a second picture can be had; in the `☰` menu, whose **Side
-  by side** is there whenever something plays and, where no connection is
-  to be had, says that another account is needed, with **Add account**
-  beside it; and in **Settings › Account & data**, where **Two channels
-  side by side** reads **Available** or **Takes another account**
+  by side** is there only then; and in **Settings › Account & data**,
+  where **Two channels side by side** reads **Available** or **Takes
+  another account with the same provider**
 - **Programme reminders** from the guide: a minute before the programme starts,
   a notification of the system's names it where notifications are allowed,
   the player open or not, and an open player says it too, with **Watch**

@@ -39,8 +39,8 @@ only.
   casting does it.
 - **Picture in picture** from the same menu, for a channel that stays in a
   corner of the screen while you work.
-- **Two channels side by side**, when your subscription allows two streams
-  at once or you have a second account.
+- **Two channels side by side**, when your subscription allows two streams at
+  once or you have a second account with the same provider.
 - **Sync between computers** through Chrome's own sync, off until you turn
   it on.
 

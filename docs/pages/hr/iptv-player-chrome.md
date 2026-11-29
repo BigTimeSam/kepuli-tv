@@ -37,7 +37,7 @@ za taj poslužitelj.
 - **Slika u slici** iz istog izbornika, za kanal koji ostaje u kutu zaslona
   dok radiš.
 - **Dva kanala jedno uz drugo**, ako pretplata dopušta dva toka odjednom ili
-  imaš drugi račun.
+  imaš drugi račun kod istog pružatelja.
 - **Sinkronizacija između računala** putem Chromeove vlastite
   sinkronizacije, isključena dok je ne uključiš.
 

@@ -37,7 +37,7 @@ untuk server itu saja.
 - **Picture-in-picture** dari menu yang sama, untuk saluran yang tetap
   tampil di sudut layar selagi kamu bekerja.
 - **Dua saluran berdampingan**, jika langgananmu mengizinkan dua siaran
-  sekaligus atau kamu punya akun kedua.
+  sekaligus atau kamu punya akun kedua di penyedia yang sama.
 - **Sinkronisasi antarkomputer** lewat sinkronisasi milik Chrome, mati
   sampai kamu menyalakannya.
 

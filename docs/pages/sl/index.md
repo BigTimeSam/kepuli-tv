@@ -36,7 +36,7 @@ tridesetih jezikih.
 - **Snemanje** kanala, ki ga gledaš, ali oddaje, načrtovane iz vodiča;
   posnetek ostane v brskalniku in ga shraniš kot datoteko, ko želiš
 - **Dva kanala vzporedno**, če naročnina dovoljuje dva pretoka ali imaš drug
-  račun
+  račun pri istem ponudniku
 - **Priljubljeni** povsod, lastni seznami kanalov ter samo države in
   kategorije, ki jih izbereš
 - **Več računov** drug ob drugem in sinhronizacija med računalniki prek

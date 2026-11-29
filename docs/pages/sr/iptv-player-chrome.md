@@ -37,7 +37,7 @@ za taj server.
 - **Slika u slici** iz istog menija, za kanal koji ostaje u uglu ekrana dok
   radiš.
 - **Dva kanala uporedo**, ako tvoja pretplata dozvoljava dva strima
-  istovremeno ili imaš drugi nalog.
+  istovremeno ili imaš drugi nalog kod istog provajdera.
 - **Sinhronizacija između računara** preko Chrome-ove sopstvene
   sinhronizacije, isključena dok je ne uključiš.
 

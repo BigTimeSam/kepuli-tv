@@ -38,7 +38,7 @@ d’abonnement, en trente langues.
   programmée depuis le guide, conservé dans le navigateur et sauvegardé dans
   un fichier quand vous le voulez
 - **Deux chaînes côte à côte**, si votre abonnement autorise deux flux ou si
-  vous avez un second compte
+  vous avez un second compte chez le même fournisseur
 - **Des favoris** partout, des listes de chaînes personnelles, et seulement
   les pays et les catégories que vous choisissez
 - **Plusieurs comptes** côte à côte, et la synchronisation entre ordinateurs

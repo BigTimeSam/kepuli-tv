@@ -36,7 +36,7 @@ tridsiatich jazykoch.
 - **Nahrávanie** kanála, ktorý sleduješ, alebo relácie naplánovanej zo
   sprievodcu; záznam zostáva v prehliadači a ako súbor ho uložíš, keď chceš
 - **Dva kanály vedľa seba**, ak tvoje predplatné povoľuje dva streamy alebo
-  máš druhý účet
+  máš druhý účet u toho istého poskytovateľa
 - **Obľúbené** všade, vlastné zoznamy kanálov a len tie krajiny a kategórie,
   ktoré si vyberieš
 - **Viac účtov** vedľa seba a synchronizácia medzi počítačmi cez vlastnú

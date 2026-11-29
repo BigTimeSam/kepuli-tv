@@ -36,8 +36,8 @@ sunucuyu kapsar.
   yayınlama özelliğiyle bunun nasıl yapılacağını anlatır.
 - Aynı menüden **Resim içinde resim**; sen çalışırken ekranın bir köşesinde
   duran bir kanal için.
-- **İki kanal yan yana**, aboneliğin aynı anda iki yayına izin veriyorsa ya
-  da ikinci bir hesabın varsa.
+- **İki kanal yan yana**, aboneliğin aynı anda iki yayına izin veriyorsa ya da
+  aynı sağlayıcıda ikinci bir hesabın varsa.
 - Chrome’un kendi eşitlemesiyle **bilgisayarlar arasında eşitleme**; sen
   açana kadar kapalıdır.
 

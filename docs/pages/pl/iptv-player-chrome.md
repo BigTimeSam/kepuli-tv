@@ -36,8 +36,8 @@ dotyczy tylko tego serwera.
   przesyłaniem karty w samym Chrome.
 - **Obraz w obrazie** z tego samego menu, dla kanału, który zostaje w rogu
   ekranu, gdy pracujesz.
-- **Dwa kanały obok siebie**, gdy subskrypcja pozwala na dwa strumienie
-  naraz lub masz drugie konto.
+- **Dwa kanały obok siebie**, gdy subskrypcja pozwala na dwa strumienie naraz
+  lub masz drugie konto u tego samego dostawcy.
 - **Synchronizacja między komputerami** przez synchronizację samego
   Chrome, wyłączona, dopóki jej nie włączysz.
 

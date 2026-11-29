@@ -36,8 +36,8 @@ acel server.
   face transmiterea filei din Chrome.
 - **Imagine în imagine** din același meniu, pentru un canal care rămâne
   într-un colț al ecranului cât lucrezi.
-- **Două canale alăturat**, dacă abonamentul permite două fluxuri deodată
-  sau ai un al doilea cont.
+- **Două canale alăturat**, dacă abonamentul permite două fluxuri deodată sau
+  ai un al doilea cont la același furnizor.
 - **Sincronizare între calculatoare** prin sincronizarea proprie a Chrome,
   oprită până o pornești tu.
 

@@ -34,6 +34,13 @@ export const PORT = Number(process.env.KEPULI_MOCK_PORT || 8790);
 export const HOST = process.env.KEPULI_MOCK_HOST || '127.0.0.1';
 export const USER = 'demo';
 export const PASS = 'demo';
+// KEPULI_MOCK_TWIN: the server knows two more users, `twin` and `twin2`,
+// with the same password and the same catalogue and each a connection
+// count of its own — a viewer's other subscriptions with one provider,
+// for the second picture.
+export const TWIN = 'twin';
+const twins = () => (process.env.KEPULI_MOCK_TWIN ? [TWIN, `${TWIN}2`] : []);
+const knows = (user, pass) => pass === PASS && (user === USER || twins().includes(user));
 const TZ = 'Europe/Helsinki';
 
 /* ------------------------------------------------------------- randomness */
@@ -537,9 +544,11 @@ async function admit(req, res) {
   const range = req.headers.range || 'whole';
   if (connections.open.size) connections.overlaps.push(`${req.url} ${range} over ${[...connections.open].join(', ')}`);
   // The limit is an account's, and a second server started beside this one
-  // (the accounts scenarios, port + 1) is another account: its streams are
-  // told apart by the port they arrived at and do not fill this one.
-  const port = req.socket.localPort;
+  // (the accounts scenarios, port + 1) is another account, as is this
+  // one's second user (KEPULI_MOCK_TWIN): its streams are told apart by
+  // the port they arrived at and the user in their address, and do not
+  // fill this one.
+  const port = `${req.socket.localPort}/${/^\/[a-z]+\/([^/]+)\//.exec(req.url)?.[1] || ''}`;
   const elsewhere = [...connections.ports.values()].filter((p) => p !== port).length;
   if (counted() - elsewhere >= max) {
     const full = process.env.KEPULI_MOCK_FULL;
@@ -755,12 +764,12 @@ async function sendLiveCut(req, res, seconds) {
 // playlist of get.php) a bare 451 with nothing in it.
 const expired = () => Boolean(process.env.KEPULI_MOCK_EXPIRED);
 
-function account(req) {
+function account(req, user = USER) {
   const proto = req.headers['x-forwarded-proto'] || 'http';
   const [host, port] = String(req.headers.host).split(':');
   return {
     user_info: {
-      username: USER, password: PASS, message: 'Demo server — nothing here is real', auth: 1, status: expired() ? 'Expired' : 'Active',
+      username: user, password: PASS, message: 'Demo server — nothing here is real', auth: 1, status: expired() ? 'Expired' : 'Active',
       exp_date: secs(T0 + (expired() ? -1 : 200) * 86400e3), is_trial: '0', active_cons: String(counted()), created_at: secs(T0 - 120 * 86400e3),
       max_connections: String(maxConnections()), allowed_output_formats: ['ts', 'm3u8'],
     },
@@ -814,7 +823,7 @@ function moviesWithBulk() {
 
 function api(req, res, url) {
   const q = url.searchParams;
-  if (q.get('username') !== USER || q.get('password') !== PASS) return send(res, 512, { user_info: { auth: 0 } });
+  if (!knows(q.get('username'), q.get('password'))) return send(res, 512, { user_info: { auth: 0 } });
   if (expired() && q.get('action')) return send(res, 451, '', 'text/html');
   const origin = originOf(req);
   const withCategory = (list) => (q.get('category_id') ? list.filter((x) => x.category_id === q.get('category_id')) : list);
@@ -873,7 +882,7 @@ function api(req, res, url) {
       const c = live.channels.find((x) => String(x.stream_id) === q.get('stream_id'));
       return send(res, 200, { epg_listings: c ? programmes(c) : [] });
     }
-    default: return send(res, 200, account(req));   // like the real thing: an unknown action returns the account
+    default: return send(res, 200, account(req, q.get('username')));   // like the real thing: an unknown action returns the account
   }
 }
 
@@ -1091,8 +1100,7 @@ function handle(req, res) {
   }
 
   // Streams. The credentials sit in the path, as in the real URL scheme.
-  const auth = `/${USER}/${PASS}/`;
-  if (!path.includes(auth)) return send(res, 401, 'wrong credentials', 'text/plain');
+  if (![USER, ...twins()].some((user) => path.includes(`/${user}/${PASS}/`))) return send(res, 401, 'wrong credentials', 'text/plain');
   if (!SEGMENTS.length && (path.startsWith('/live/') || path.startsWith('/timeshift/'))) {
     return send(res, 404, 'the live channel is missing: run sh dev/mock/media.sh', 'text/plain');
   }

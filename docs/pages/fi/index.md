@@ -36,7 +36,7 @@ kolmellakymmenellä kielellä.
 - **Tallennus** katsomaltasi kanavalta tai oppaasta ajastetusta ohjelmasta.
   Tallenne säilyy selaimessa, ja tallennat sen tiedostoksi, kun haluat
 - **Kaksi kanavaa rinnakkain**, kun tilauksesi sallii kaksi yhteyttä tai
-  sinulla on toinen tili
+  sinulla on toinen tili samalta palveluntarjoajalta
 - **Suosikit** kaikkialla, omat kanavalistat ja vain ne maat ja kategoriat,
   jotka valitset
 - **Useita tilejä** rinnakkain ja synkronointi koneiden välillä selaimen

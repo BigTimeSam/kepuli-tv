@@ -37,7 +37,7 @@ ese servidor.
 - **Imagen en imagen** desde el mismo menú, para un canal que se queda en una
   esquina de la pantalla mientras trabajas.
 - **Dos canales lado a lado**, si tu suscripción permite dos transmisiones a
-  la vez o tienes una segunda cuenta.
+  la vez o tienes una segunda cuenta con el mismo proveedor.
 - **Sincronización entre ordenadores** mediante la sincronización del propio
   Chrome, desactivada hasta que la actives.
 

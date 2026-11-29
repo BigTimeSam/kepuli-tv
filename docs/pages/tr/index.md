@@ -33,8 +33,8 @@ dilde.
   altyazılar ve her ses parçasıyla, AC-3, E-AC-3 ve DTS de
 - **Kayıt**: izlediğin kanal ya da rehberden planlanan bir program tarayıcıda
   tutulur, istediğinde dosya olarak kaydedilir
-- **İki kanal yan yana**, aboneliğin iki yayına izin veriyorsa ya da ikinci
-  bir hesabın varsa
+- **İki kanal yan yana**, aboneliğin iki yayına izin veriyorsa ya da aynı
+  sağlayıcıda ikinci bir hesabın varsa
 - **Favoriler** her yerde, kişisel kanal listeleri ve yalnızca seçtiğin
   ülkeler ve kategoriler
 - **Birden çok hesap** yan yana ve tarayıcının kendi eşitlemesiyle

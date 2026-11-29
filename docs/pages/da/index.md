@@ -34,7 +34,7 @@ tredive sprog.
 - **Optagelse** af den kanal, du ser, eller af et program planlagt fra
   guiden, gemt i browseren og som fil, når du vil
 - **To kanaler side om side**, når dit abonnement tillader to streams, eller
-  du har en konto mere
+  du har en konto mere hos samme udbyder
 - **Favoritter** overalt, personlige kanallister, og kun de lande og
   kategorier, du vælger
 - **Flere konti** side om side, og synkronisering mellem computere gennem

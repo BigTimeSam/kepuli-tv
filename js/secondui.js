@@ -3,13 +3,14 @@
 // A football match and the other one, the news while the film's adverts
 // run. It takes a connection of its own, so it is offered only where one
 // is to be had (secondAccounts in js/config.js): the account allows two
-// streams at once, or the viewer has entered another account. From this
-// It is opened the same way either way, from a channel's row menu: with
-// two streams on this account the channel plays at once; otherwise it
-// plays through another account, the viewer's choice when there are
-// several, where the same channel is looked up by name (secondFor). The
-// ☰ menu's item reaches what the list on screen does not hold: another
-// account's own favourite and lately watched channels.
+// streams at once, or the viewer has entered another account of the same
+// server, where the channels are the same ones by their ids. Another
+// provider's account gives none: its channels are others, under other
+// names. It is opened the same way either way, from a channel's row menu:
+// with two streams on this account the channel plays at once; otherwise
+// it plays through the other account, the viewer's choice when there are
+// several (secondFor). The ☰ menu's item reaches what the list on screen
+// does not hold: this account's favourite and lately watched channels.
 //
 // It is a player of its own (Playback in js/playback.js) on a video of
 // its own, in the right half of the picture's box, so that full screen
@@ -36,9 +37,6 @@ import { sourceFor, state } from './state.js';
 import { Epg } from './epg.js';
 import { poster } from './poster.js';
 import { renderInfoStrip } from './infostrip.js';
-import { openSetup } from './setupui.js';
-import { Library } from './library.js';
-import { matchChannel } from './name.js';
 import { onSecondPicture, sayPictureSound, secondLeft, secondOrPlay } from './nativeplayer.js';
 
 const pane = $('second');
@@ -60,14 +58,12 @@ let run = 0;
 export const secondShowing = () => Boolean(showing);
 
 /**
- * Whether the item is the channel the second picture shows: of this
- * account, or played through another account of the same server, where
- * the same id is the same channel (playThrough). Measured on a real
- * provider: the second picture's channel started in the first went on in
- * both, one through each account.
+ * Whether the item is the channel the second picture shows, through this
+ * account or another of the same server: the same id is the same channel
+ * either way. Measured on a real provider: the second picture's channel
+ * started in the first went on in both, one through each account.
  */
-const isShown = (item) => Boolean(showing && item && item.k === 0 && String(item.id) === String(showing.item.id)
-  && (store.accountKey(showing.config) === store.accountKey(state.config) || store.sameServer(showing.config, state.config)));
+const isShown = (item) => Boolean(showing && item && item.k === 0 && String(item.id) === String(showing.item.id));
 
 // A phone has no room for two pictures: side by side each would be a
 // stamp, and its one pane is the player or the list, not both. So there
@@ -89,43 +85,22 @@ export function secondOffered(item) {
 }
 
 /**
- * A channel of the list into the second picture: the row menu's item, the
- * same whatever gives the connection. This account does when it allows
- * two streams, without a question. Otherwise another account has to, and
- * with several of them the viewer says which.
+ * A channel into the second picture: the row menu's item and the ☰ menu's
+ * channels, the same whatever gives the connection. This account does
+ * when it allows two streams, without a question. Otherwise another
+ * account of the same server has to, where the same id is the same
+ * channel, and with several of them the viewer says which.
  * @param {any} item
- * @param {{ x: number, y: number } | Element} at where the row's menu was opened
+ * @param {{ x: number, y: number } | Element} at where the menu was opened
+ * @param {HTMLElement} [returnFocus] what has the focus after the question
  */
-export function secondFor(item, at) {
+export function secondFor(item, at, returnFocus = el.list) {
   const from = sources();
   const here = store.accountKey(state.config);
   if (from.some((config) => store.accountKey(config) === here)) { playSecond(item); return; }
-  if (from.length === 1) { playThrough(item, from[0]); return; }
-  const items = from.map((config) => ({ label: store.accountLabel(config), onClick: () => playThrough(item, config) }));
-  openRowMenu(at, items, { heading: t('second.account'), returnFocus: el.list });
-}
-
-/**
- * The channel played with another account's connection. On the same
- * server under another user it is the same channel by its id. On another
- * server it is looked up in that account's own channels — its list from
- * this browser's cache, or asked of its server — by name, and when it is
- * not there the viewer is told so rather than shown something else.
- */
-async function playThrough(item, config) {
-  if (store.sameServer(config, state.config)) { playSecond(item, config); return; }
-  const mine = ++run;
-  let channels;
-  try {
-    channels = await new Library(sourceFor(config), store.accountKey(config)).ensureFull('live');
-  } catch (err) {
-    if (mine === run) toast(err instanceof ApiError ? err.message : t('player.nourl'), { kind: 'error', long: true });
-    return;
-  }
-  if (mine !== run) return;
-  const found = matchChannel(item, channels);
-  if (found) playSecond(found, config);
-  else toast(t('second.missing', { name: item.displayName || item.n || '', account: store.accountLabel(config) }), { long: true });
+  if (from.length === 1) { playSecond(item, from[0]); return; }
+  const items = from.map((config) => ({ label: store.accountLabel(config), onClick: () => playSecond(item, config) }));
+  openRowMenu(at, items, { heading: t('second.account'), returnFocus });
 }
 
 function onState(s) {
@@ -348,8 +323,7 @@ pane.addEventListener('click', (e) => {
 
 // The pictures change sides. Only where they are drawn: each stream plays
 // on untouched, which a real exchange of the two channels would not allow
-// — both would connect again, and a channel of another account cannot be
-// the first picture at all. Each half of the title bar and of the details
+// — both would connect again. Each half of the title bar and of the details
 // goes with its picture (.swapped in css/playback.css).
 $('second-swap').addEventListener('click', () => setSwapped(!el.videowrap.classList.contains('swapped')));
 function setSwapped(on) {
@@ -369,9 +343,9 @@ retry.addEventListener('click', () => {
 /**
  * The item as the menu opens: there while something plays and a second
  * picture can be had, from this account where it allows more than one
- * connection or from another account. It used to stand there without
- * either, and say at a press what it would take; the owner found a line
- * that cannot be used worse than no line.
+ * connection or from another account of its server. It used to stand
+ * there without either, and say at a press what it would take; the owner
+ * found a line that cannot be used worse than no line.
  */
 export function renderSecondItem() {
   menuItem.hidden = !showing && !(state.playing && sources().length > 0);
@@ -382,30 +356,16 @@ export function renderSecondItem() {
 }
 
 /**
- * The choice the ☰ menu's item opens. The connection is an account's, so
- * with several accounts to take it from the account is chosen first, by
- * the name the viewer gave it, and then one of its channels; with one,
- * its channels come at once.
+ * The choice the ☰ menu's item opens: this account's favourites and the
+ * channels watched lately, whichever account gives the connection.
  */
-function offerSecond() {
-  const from = sources();
-  if (from.length === 1) { offerChannels(from[0]); return; }
-  const items = from.map((config) => ({ label: store.accountLabel(config), onClick: () => offerChannels(config) }));
-  openRowMenu(el.more, items, { heading: t('second.open'), returnFocus: el.more });
-}
-
-/**
- * An account's channels to choose from: its favourites and the ones
- * watched lately, under the account's name.
- */
-async function offerChannels(config) {
-  const own = store.accountKey(config) === store.accountKey(state.config);
-  const items = (await store.loadChannelsOf(config))
-    .filter((item) => !own || !(state.playing?.k === 0 && String(state.playing.id) === String(item.id)))
+async function offerSecond() {
+  const items = (await store.loadChannelsOf(state.config))
+    .filter((item) => !(state.playing?.k === 0 && String(state.playing.id) === String(item.id)))
     .slice(0, OFFERED)
-    .map((item) => ({ label: item.displayName || item.n || '', onClick: () => playSecond(item, config) }));
+    .map((item) => ({ label: item.displayName || item.n || '', onClick: () => secondFor(item, el.more, el.more) }));
   if (!items.length) { toast(t('second.none'), { long: true }); return; }
-  openRowMenu(el.more, items, { heading: store.accountLabel(config), returnFocus: el.more });
+  openRowMenu(el.more, items, { heading: t('second.open'), returnFocus: el.more });
 }
 
 // After the ☰ menu has closed itself on the same click and taken the focus
@@ -413,25 +373,12 @@ async function offerChannels(config) {
 menuItem.addEventListener('click', () => {
   if (showing) closeSecond();
   else if (sources().length) setTimeout(offerSecond);
-  else explainNeed();
 });
 
 /* Telling the viewer about it. */
 
 /** Whether a second picture can be had now: for the subscription's details in Settings. */
 export const secondAvailable = () => sources().length > 0;
-
-/**
- * No connection for a second picture: what it takes, and the way there.
- * An account that says it allows one is told so; one that says nothing of
- * its connections (a playlist, a portal) is not claimed to.
- */
-function explainNeed() {
-  toast(t(state.account?.maxConnections ? 'second.need' : 'second.need.unknown'), {
-    long: true,
-    action: { label: t('accounts.add'), onClick: () => openSetup({ section: 'connection', adding: true }) },
-  });
-}
 
 // Once, the first time a channel plays where a second picture can be had:
 // nothing on the screen says the row's menu holds it. Kept with the

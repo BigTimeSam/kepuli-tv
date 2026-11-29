@@ -36,7 +36,7 @@ får nå den servern: välj **Tillåt**, vilket bara gäller just den servern.
 - **Bild i bild** från samma meny, för en kanal som ligger kvar i ett hörn
   av skärmen medan du arbetar.
 - **Två kanaler sida vid sida**, när ditt abonnemang tillåter två strömmar
-  samtidigt eller du har ett konto till.
+  samtidigt eller du har ett konto till hos samma leverantör.
 - **Synkronisering mellan datorer** genom Chromes egen synkronisering,
   avstängd tills du slår på den.
 

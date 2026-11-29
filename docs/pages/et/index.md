@@ -35,7 +35,7 @@ kolmekümnes keeles.
 - **Salvestamine**: kanal, mida vaatad, või saatekavast plaanitud saade;
   salvestis püsib brauseris ja selle saab failina salvestada, kui soovid
 - **Kaks kanalit kõrvuti**, kui tellimus lubab kahte voogu või sul on teine
-  konto
+  konto sama pakkuja juures
 - **Lemmikud** igal pool, oma kanaliloendid ning ainult need riigid ja
   kategooriad, mille valid
 - **Mitu kontot** kõrvuti ning sünkroonimine arvutite vahel brauseri enda

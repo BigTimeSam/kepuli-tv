@@ -35,7 +35,7 @@ trīsdesmit valodās.
 - **Ierakstīšana**: kanāls, ko skaties, vai ceļvedī ieplānots raidījums;
   ieraksts glabājas pārlūkā, un to var saglabāt kā failu, kad vēlies
 - **Divi kanāli blakus**, ja abonements ļauj divas straumes vai tev ir otrs
-  konts
+  konts pie tā paša sniedzēja
 - **Izlase** visur, pašu veidoti kanālu saraksti un tikai tās valstis un
   kategorijas, kuras izvēlies
 - **Vairāki konti** līdzās un sinhronizācija starp datoriem ar paša pārlūka

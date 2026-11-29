@@ -16,7 +16,7 @@ valikoiman pitää tuntua pieneltä.
 → Tallenna kanava heti tai ohjelma oppaasta, ja säilytä se tiedostona
   (tallennus otetaan käyttöön asetuksista)
 → Kaksi kanavaa rinnakkain, kun tilauksesi sallii kaksi yhteyttä tai sinulla
-  on toinen tili
+  on toinen tili samalta palveluntarjoajalta
 
 
 MITÄ SAAT

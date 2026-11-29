@@ -826,9 +826,15 @@ export function setFavorite(key, item) {
 /**
  * The accounts a second picture may play from beside the first: this
  * account when its subscription allows two streams at once, and every
- * other account the viewer has entered, which has a connection of its
- * own. An account that says nothing of its connections (a playlist, a
- * portal) is taken to allow one, as most do.
+ * other account the viewer has entered on the same server (sameServer),
+ * which has a connection of its own to the same channels. An account
+ * that says nothing of its connections (a playlist, a portal) is taken
+ * to allow one, as most do.
+ *
+ * Another provider's account used to give one too, the channel looked up
+ * there by its name. Two real providers' lists had no name in common, so
+ * the item was there and could play nothing; the owner chose one rule a
+ * viewer can be told over a second way in for what the first could not do.
  * @param {Partial<Config>} config the account in use
  * @param {number|null|undefined} maxConnections what its subscription allows
  * @param {Config[]} accounts every account entered
@@ -839,7 +845,7 @@ export function secondAccounts(config, maxConnections, accounts) {
   const out = Number(maxConnections) >= 2 ? [config] : [];
   for (const other of accounts) {
     const key = accountKey(other);
-    if (!isConfigured(other) || seen.has(key)) continue;
+    if (!isConfigured(other) || seen.has(key) || !sameServer(other, config)) continue;
     seen.add(key);
     out.push(other);
   }
@@ -860,8 +866,8 @@ export function sameServer(a, b) {
 
 /**
  * An account's favourite channels and the ones watched lately, favourites
- * first and each once: what the second picture is chosen from, also for
- * an account this tab is not connected to, whose catalogue is not here.
+ * first and each once: what the second picture is chosen from in the ☰
+ * menu.
  * @param {Partial<Config>} config
  * @returns {Promise<ListItem[]>}
  */

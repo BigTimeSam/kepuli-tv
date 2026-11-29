@@ -38,7 +38,7 @@ vaut que pour ce serveur.
 - **Image dans l’image**, depuis le même menu, pour une chaîne qui reste
   dans un coin de l’écran pendant que vous travaillez.
 - **Deux chaînes côte à côte**, si votre abonnement autorise deux flux à la
-  fois ou si vous avez un second compte.
+  fois ou si vous avez un second compte chez le même fournisseur.
 - **La synchronisation entre ordinateurs** par celle de Chrome, désactivée
   tant que vous ne l’activez pas.
 

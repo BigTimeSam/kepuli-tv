@@ -37,7 +37,7 @@ lingue.
   pianificato dalla guida, conservata nel browser e salvata come file quando
   vuoi
 - **Due canali affiancati**, se il tuo abbonamento consente due flussi o se
-  hai un secondo account
+  hai un secondo account con lo stesso provider
 - **Preferiti** ovunque, elenchi di canali personali, e solo i paesi e le
   categorie che scegli
 - **Più account** uno accanto all'altro, e sincronizzazione tra computer

@@ -36,8 +36,8 @@ attiecas tikai uz šo serveri.
   paša Chrome cilnes pārraidi.
 - **Attēls attēlā** no tās pašas izvēlnes – kanālam, kas paliek ekrāna
   stūrī, kamēr strādā.
-- **Divi kanāli blakus**, ja abonements ļauj divas straumes vienlaikus vai
-  tev ir otrs konts.
+- **Divi kanāli blakus**, ja abonements ļauj divas straumes vienlaikus vai tev
+  ir otrs konts pie tā paša sniedzēja.
 - **Sinhronizācija starp datoriem** ar paša Chrome sinhronizāciju,
   izslēgta, līdz to ieslēdz.
 

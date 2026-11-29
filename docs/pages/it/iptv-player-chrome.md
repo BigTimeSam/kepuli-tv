@@ -37,7 +37,7 @@ server.
 - **Picture in picture** dallo stesso menu, per un canale che resta in un
   angolo dello schermo mentre lavori.
 - **Due canali affiancati**, se il tuo abbonamento consente due flussi
-  contemporanei o se hai un secondo account.
+  contemporanei o se hai un secondo account con lo stesso provider.
 - **Sincronizzazione tra computer** tramite quella di Chrome, disattivata
   finché non la attivi.
 

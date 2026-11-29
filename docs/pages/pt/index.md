@@ -37,7 +37,7 @@ idiomas.
 - **Gravação** do canal que você está assistindo ou de um programa agendado
   pelo guia, guardada no navegador e salva como arquivo quando você quiser
 - **Dois canais lado a lado**, se a sua assinatura permitir duas transmissões
-  ou se você tiver outra conta
+  ou se você tiver outra conta no mesmo provedor
 - **Favoritos** em toda parte, listas de canais pessoais e só os países e as
   categorias que você escolher
 - **Várias contas** lado a lado, e sincronização entre computadores pela

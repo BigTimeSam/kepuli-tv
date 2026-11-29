@@ -36,8 +36,8 @@ ta strežnik.
   lastno predvajanje zavihka.
 - **Slika v sliki** iz istega menija, za kanal, ki ostane v kotu zaslona,
   medtem ko delaš.
-- **Dva kanala vzporedno**, če naročnina dovoljuje dva pretoka hkrati ali
-  imaš drug račun.
+- **Dva kanala vzporedno**, če naročnina dovoljuje dva pretoka hkrati ali imaš
+  drug račun pri istem ponudniku.
 - **Sinhronizacija med računalniki** prek Chromove lastne sinhronizacije,
   izklopljena, dokler je ne vklopiš.
 

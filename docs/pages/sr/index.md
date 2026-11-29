@@ -35,7 +35,7 @@ jezika.
 - **Snimanje** kanala koji gledaš ili emisije zakazane iz vodiča; snimak se
   čuva u pregledaču, a kao datoteku ga sačuvaš kad poželiš
 - **Dva kanala uporedo**, ako tvoja pretplata dozvoljava dva strima ili imaš
-  drugi nalog
+  drugi nalog kod istog provajdera
 - **Omiljeno** svuda, lične liste kanala i samo one zemlje i kategorije koje
   izabereš
 - **Više naloga** jedan pored drugog i sinhronizacija između računara preko

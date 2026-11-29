@@ -36,8 +36,8 @@ server.
   transmetimi i skedës i vetë Chrome-it.
 - **Figurë në figurë** nga e njëjta meny, për një kanal që rri në një qoshe
   të ekranit ndërsa ti punon.
-- **Dy kanale krah për krah**, kur abonimi lejon dy transmetime njëherësh
-  ose ke një llogari të dytë.
+- **Dy kanale krah për krah**, kur abonimi lejon dy transmetime njëherësh ose
+  ke një llogari të dytë te i njëjti ofrues.
 - **Sinkronizim mes kompjuterëve** përmes sinkronizimit të vetë Chrome-it,
   i fikur derisa ta ndezësh.
 

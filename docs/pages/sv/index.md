@@ -37,7 +37,7 @@ trettio språk.
   från guiden; den ligger kvar i webbläsaren och sparas som en fil när du
   vill
 - **Två kanaler sida vid sida**, när ditt abonnemang tillåter två strömmar
-  eller du har ett konto till
+  eller du har ett konto till hos samma leverantör
 - **Favoriter** överallt, egna kanallistor, och bara de länder och
   kategorier du väljer
 - **Flera konton** sida vid sida, och synkronisering mellan datorer genom

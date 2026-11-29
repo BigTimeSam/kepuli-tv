@@ -38,7 +38,7 @@ trzydziestu językach.
   przewodniku; nagranie zostaje w przeglądarce i zapisujesz je jako plik,
   kiedy chcesz
 - **Dwa kanały obok siebie**, gdy subskrypcja pozwala na dwa strumienie lub
-  masz drugie konto
+  masz drugie konto u tego samego dostawcy
 - **Ulubione** wszędzie, własne listy kanałów i tylko te kraje i kategorie,
   które wybierzesz
 - **Kilka kont** obok siebie i synchronizacja między komputerami przez

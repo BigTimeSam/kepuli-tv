@@ -34,8 +34,8 @@ trideset jezika.
   koje odabereš i sa svim zvučnim zapisima, pa i AC-3, E-AC-3 i DTS
 - **Snimanje** kanala koji gledaš ili emisije zakazane iz vodiča; snimka se
   čuva u pregledniku i sprema kao datoteka kad poželiš
-- **Dva kanala jedno uz drugo**, ako pretplata dopušta dva toka ili imaš
-  drugi račun
+- **Dva kanala jedno uz drugo**, ako pretplata dopušta dva toka ili imaš drugi
+  račun kod istog pružatelja
 - **Favoriti** posvuda, osobni popisi kanala i samo one zemlje i kategorije
   koje odabereš
 - **Više računa** jedan uz drugi i sinkronizacija između računala putem

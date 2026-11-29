@@ -35,7 +35,7 @@ limbi.
 - **Înregistrarea** canalului pe care îl urmărești sau a unei emisiuni
   programate din ghid, păstrată în browser și salvată ca fișier când vrei
 - **Două canale alăturat**, dacă abonamentul permite două fluxuri sau ai un al
-  doilea cont
+  doilea cont la același furnizor
 - **Favorite** peste tot, liste de canale personale și doar țările și
   categoriile pe care le alegi
 - **Mai multe conturi** unul lângă altul și sincronizare între calculatoare

@@ -38,7 +38,7 @@ Server.
 - **Bild-in-Bild** aus demselben Menü, für einen Kanal, der in einer Ecke
   des Bildschirms bleibt, während du arbeitest.
 - **Zwei Kanäle nebeneinander**, wenn dein Abo zwei Streams gleichzeitig
-  erlaubt oder du ein zweites Konto hast.
+  erlaubt oder du ein zweites Konto beim selben Anbieter hast.
 - **Synchronisierung zwischen Computern** über Chromes eigene
   Synchronisierung, aus, bis du sie einschaltest.
 

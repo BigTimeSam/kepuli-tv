@@ -16,7 +16,7 @@ Stalker-portaler och bygger på en enda idé: ett enormt utbud ska kännas litet
 → Spela in en kanal nu eller ett program från guiden, och spara det som en fil
   (inspelning slås på i Inställningar)
 → Två kanaler sida vid sida: med två strömmar i abonnemanget, annars med ett
-  konto till
+  konto till hos samma leverantör
 
 
 VAD DU FÅR

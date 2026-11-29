@@ -16,7 +16,7 @@ ide: një katalog i stërmadh duhet të të duket i vogël.
 → Incizo një kanal tani ose një program nga udhëzuesi dhe ruaje si skedar
   (incizimi aktivizohet te Cilësimet)
 → Dy kanale krah për krah, nëse abonimi lejon dy transmetime ose keni një
-  abonim të dytë
+  abonim të dytë te i njëjti ofrues
 
 PSE E KAM BËRË
 

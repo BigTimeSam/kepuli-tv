@@ -38,7 +38,7 @@ jede Art von Abo, in dreißig Sprachen.
   Programmübersicht einplanst; sie bleiben im Browser und werden als Datei
   gespeichert, wann du willst
 - **Zwei Kanäle nebeneinander**, wenn dein Abo zwei Streams erlaubt oder du
-  ein zweites Konto hast
+  ein zweites Konto beim selben Anbieter hast
 - **Favoriten** überall, eigene Kanallisten und nur die Länder und
   Kategorien, die du auswählst
 - **Mehrere Konten** nebeneinander und Synchronisierung zwischen Computern

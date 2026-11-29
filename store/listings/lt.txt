@@ -16,7 +16,7 @@ sukurtas vienos minties pagrindu: didžiulis katalogas turi atrodyti mažas.
 → Įrašyk kanalą dabar arba laidą iš gido ir pasilik ją kaip failą
   (įrašymas įjungiamas Nustatymuose)
 → Du kanalai greta, jei prenumerata leidžia du srautus arba turite antrą
-  paskyrą
+  paskyrą pas tą patį tiekėją
 
 
 KĄ GAUSI

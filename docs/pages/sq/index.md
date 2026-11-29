@@ -35,7 +35,7 @@ pas hapi për çdo shfletues, telefon dhe lloj abonimi, në tridhjetë gjuhë.
 - **Incizim** i kanalit që po shikon, ose i një programi të planifikuar nga
   udhëzuesi, i mbajtur në shfletues dhe i ruajtur si skedar kur të duash
 - **Dy kanale krah për krah**, kur abonimi lejon dy transmetime ose ke një
-  llogari të dytë
+  llogari të dytë te i njëjti ofrues
 - **Të preferuarat** kudo, lista vetjake kanalesh dhe vetëm vendet e
   kategoritë që zgjedh
 - **Disa llogari** krah për krah, dhe sinkronizim mes kompjuterëve përmes

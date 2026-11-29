@@ -37,7 +37,7 @@ amely csak arra a szerverre vonatkozik.
 - **Kép a képben** ugyanabból a menüből, ha azt szeretnéd, hogy a csatorna a
   képernyő sarkában maradjon, amíg dolgozol.
 - **Két csatorna egymás mellett**, ha az előfizetésed egyszerre két
-  adatfolyamot enged, vagy van egy második fiókod.
+  adatfolyamot enged, vagy van egy második fiókod ugyanannál a szolgáltatónál.
 - **Szinkronizálás a számítógépek között** a Chrome saját szinkronizálásával,
   amely kikapcsolva marad, amíg be nem kapcsolod.
 

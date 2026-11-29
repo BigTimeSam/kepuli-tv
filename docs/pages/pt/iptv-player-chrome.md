@@ -36,8 +36,8 @@ para esse servidor.
   isso com a transmissão de aba do próprio Chrome.
 - **Imagem em imagem**, no mesmo menu, para um canal que fica em um canto da
   tela enquanto você trabalha.
-- **Dois canais lado a lado**, se a sua assinatura permitir duas
-  transmissões ao mesmo tempo ou se você tiver outra conta.
+- **Dois canais lado a lado**, se a sua assinatura permitir duas transmissões
+  ao mesmo tempo ou se você tiver outra conta no mesmo provedor.
 - **Sincronização entre computadores** pela sincronização do próprio Chrome,
   desativada até você ativá-la.
 

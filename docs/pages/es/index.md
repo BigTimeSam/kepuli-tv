@@ -37,7 +37,7 @@ en treinta idiomas.
   la guía, que se conserva en el navegador y se guarda como archivo cuando
   quieras
 - **Dos canales lado a lado**, si tu suscripción permite dos transmisiones o
-  tienes una segunda cuenta
+  tienes una segunda cuenta con el mismo proveedor
 - **Favoritos** en todas partes, listas de canales personales, y solo los
   países y las categorías que elijas
 - **Varias cuentas** a la vez, y sincronización entre ordenadores mediante la

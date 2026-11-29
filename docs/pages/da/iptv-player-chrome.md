@@ -36,7 +36,7 @@ Kepuli-TV må nå den server: vælg **Tillad**, som kun gælder den server.
 - **Billede i billede** fra samme menu, til en kanal, der bliver i et hjørne
   af skærmen, mens du arbejder.
 - **To kanaler side om side**, når dit abonnement tillader to streams på én
-  gang, eller du har en konto mere.
+  gang, eller du har en konto mere hos samme udbyder.
 - **Synkronisering mellem computere** gennem Chromes egen synkronisering,
   slået fra, indtil du slår den til.
 

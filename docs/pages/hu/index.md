@@ -36,7 +36,7 @@ előfizetésfajtához, harminc nyelven.
 - **Felvétel** az éppen nézett csatornáról vagy a műsorfüzetből ütemezett
   műsorról; a böngészőben marad, és akkor mented fájlba, amikor szeretnéd
 - **Két csatorna egymás mellett**, ha az előfizetésed két adatfolyamot enged,
-  vagy van egy második fiókod
+  vagy van egy második fiókod ugyanannál a szolgáltatónál
 - **Kedvencek** mindenhol, saját csatornalisták, és csak azok az országok és
   kategóriák, amelyeket kiválasztasz
 - **Több fiók** egymás mellett, és szinkronizálás a számítógépek között a

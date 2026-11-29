@@ -16,7 +16,7 @@ pensado em torno de uma ideia: um catálogo enorme deve parecer pequeno.
 → Grava um canal agora ou um programa do guia e guarda-o num ficheiro
   (a gravação ativa-se nas Definições)
 → Um segundo canal ao lado do primeiro, se a sua subscrição permitir duas
-  transmissões ou se tiver outra conta
+  transmissões ou se tiver outra conta no mesmo serviço
 
 
 O QUE TENS

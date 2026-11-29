@@ -37,7 +37,7 @@ server geldt.
 - **Beeld-in-beeld** uit hetzelfde menu, voor een zender die in een hoek
   van het scherm blijft staan terwijl je werkt.
 - **Twee zenders naast elkaar**, als je abonnement twee streams tegelijk
-  toestaat of je een tweede account hebt.
+  toestaat of je een tweede account bij dezelfde aanbieder hebt.
 - **Synchronisatie tussen computers** via de synchronisatie van Chrome
   zelf, uit totdat je ze aanzet.
 

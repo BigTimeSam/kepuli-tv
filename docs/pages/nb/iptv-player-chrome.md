@@ -35,8 +35,8 @@ nå den serveren: velg **Tillat**, som bare gjelder den serveren.
   casting av faner gjør det.
 - **Bilde-i-bilde** fra samme meny, for en kanal som blir liggende i et
   hjørne av skjermen mens du jobber.
-- **To kanaler side ved side**, når abonnementet tillater to strømmer
-  samtidig eller du har en konto til.
+- **To kanaler side ved side**, når abonnementet tillater to strømmer samtidig
+  eller du har en konto til hos samme leverandør.
 - **Synkronisering mellom datamaskiner** gjennom Chromes egen
   synkronisering, av til du slår den på.
 
