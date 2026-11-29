@@ -17,7 +17,8 @@
 // provider: it is all read from the list.
 
 import { filedTag, regionOf, searchKey } from './name.js';
-import { present } from './display.js';
+import { present, presentTopic } from './display.js';
+import { genreName } from './genres.js';
 
 const fold = (/** @type {string} */ text) => searchKey(text).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
@@ -60,6 +61,30 @@ const TERMS = {
   // A series of tournaments goes by its English name in every language.
   worldtour: { en: 'World Tour' },
   relax: { en: 'Relaxation', fi: 'Rentoutuminen', sv: 'Avkoppling', nb: 'Avslapning', da: 'Afslapning', de: 'Entspannung', nl: 'Ontspanning', fr: 'Détente', es: 'Relajación', pt: 'Relaxamento', it: 'Relax', pl: 'Relaks', tr: 'Rahatlama', cs: 'Relaxace', hu: 'Relaxáció', ro: 'Relaxare', hr: 'Opuštanje', sq: 'Relaksim', el: 'Χαλάρωση', ru: 'Релакс', uk: 'Релакс', bg: 'Релакс', sk: 'Relax', sl: 'Sprostitev', sr: 'Opuštanje', lt: 'Atsipalaidavimas', lv: 'Relaksācija', et: 'Lõõgastus', id: 'Relaksasi', vi: 'Thư giãn' },
+  // What a channel is about, as lists that file by subject write it (a
+  // public list's thirty tags, 2026-11-29). "General", "Movies" and
+  // "Series" are the interface's own words for the chip and the tabs. The
+  // rest of such words are genres, and come from js/genres.js (said).
+  auto: { en: 'Auto', fi: 'Autot', sv: 'Motor', nb: 'Motor', da: 'Motor', de: 'Auto', nl: 'Auto', fr: 'Auto', es: 'Motor', pt: 'Automóveis', it: 'Motori', pl: 'Motoryzacja', tr: 'Otomobil', cs: 'Auto-moto', hu: 'Autó', ro: 'Auto', hr: 'Auto-moto', sq: 'Auto', el: 'Αυτοκίνητο', ru: 'Авто', uk: 'Авто', bg: 'Авто', sk: 'Auto-moto', sl: 'Avto-moto', sr: 'Auto-moto', lt: 'Automobiliai', lv: 'Auto', et: 'Auto', id: 'Otomotif', vi: 'Ô tô' },
+  business: { en: 'Business', fi: 'Talous', sv: 'Ekonomi', nb: 'Økonomi', da: 'Erhverv', de: 'Wirtschaft', nl: 'Zakelijk', fr: 'Économie', es: 'Negocios', pt: 'Negócios', it: 'Economia', pl: 'Biznes', tr: 'İş dünyası', cs: 'Byznys', hu: 'Üzlet', ro: 'Afaceri', hr: 'Poslovanje', sq: 'Biznes', el: 'Επιχειρήσεις', ru: 'Бизнес', uk: 'Бізнес', bg: 'Бизнес', sk: 'Biznis', sl: 'Posel', sr: 'Biznis', lt: 'Verslas', lv: 'Bizness', et: 'Äri', id: 'Bisnis', vi: 'Kinh doanh' },
+  classic: { en: 'Classic', fi: 'Klassikot', sv: 'Klassiker', nb: 'Klassikere', da: 'Klassikere', de: 'Klassiker', nl: 'Klassiekers', fr: 'Classiques', es: 'Clásicos', pt: 'Clássicos', it: 'Classici', pl: 'Klasyka', tr: 'Klasikler', cs: 'Klasika', hu: 'Klasszikusok', ro: 'Clasice', hr: 'Klasici', sq: 'Klasikë', el: 'Κλασικά', ru: 'Классика', uk: 'Класика', bg: 'Класика', sk: 'Klasika', sl: 'Klasika', sr: 'Klasici', lt: 'Klasika', lv: 'Klasika', et: 'Klassika', id: 'Klasik', vi: 'Kinh điển' },
+  cooking: { en: 'Cooking', fi: 'Ruoka', sv: 'Matlagning', nb: 'Mat', da: 'Mad', de: 'Kochen', nl: 'Koken', fr: 'Cuisine', es: 'Cocina', pt: 'Culinária', it: 'Cucina', pl: 'Kulinaria', tr: 'Yemek', cs: 'Vaření', hu: 'Főzés', ro: 'Gastronomie', hr: 'Kulinarstvo', sq: 'Gatim', el: 'Μαγειρική', ru: 'Кулинария', uk: 'Кулінарія', bg: 'Кулинария', sk: 'Varenie', sl: 'Kulinarika', sr: 'Kulinarstvo', lt: 'Kulinarija', lv: 'Kulinārija', et: 'Kokandus', id: 'Kuliner', vi: 'Ẩm thực' },
+  culture: { en: 'Culture', fi: 'Kulttuuri', sv: 'Kultur', nb: 'Kultur', da: 'Kultur', de: 'Kultur', nl: 'Cultuur', fr: 'Culture', es: 'Cultura', pt: 'Cultura', it: 'Cultura', pl: 'Kultura', tr: 'Kültür', cs: 'Kultura', hu: 'Kultúra', ro: 'Cultură', hr: 'Kultura', sq: 'Kulturë', el: 'Πολιτισμός', ru: 'Культура', uk: 'Культура', bg: 'Култура', sk: 'Kultúra', sl: 'Kultura', sr: 'Kultura', lt: 'Kultūra', lv: 'Kultūra', et: 'Kultuur', id: 'Budaya', vi: 'Văn hóa' },
+  education: { en: 'Education', fi: 'Opetus', sv: 'Utbildning', nb: 'Utdanning', da: 'Uddannelse', de: 'Bildung', nl: 'Educatie', fr: 'Éducation', es: 'Educación', pt: 'Educação', it: 'Istruzione', pl: 'Edukacja', tr: 'Eğitim', cs: 'Vzdělávání', hu: 'Oktatás', ro: 'Educație', hr: 'Obrazovanje', sq: 'Arsim', el: 'Εκπαίδευση', ru: 'Образование', uk: 'Освіта', bg: 'Образование', sk: 'Vzdelávanie', sl: 'Izobraževanje', sr: 'Obrazovanje', lt: 'Švietimas', lv: 'Izglītība', et: 'Haridus', id: 'Pendidikan', vi: 'Giáo dục' },
+  entertainment: { en: 'Entertainment', fi: 'Viihde', sv: 'Underhållning', nb: 'Underholdning', da: 'Underholdning', de: 'Unterhaltung', nl: 'Amusement', fr: 'Divertissement', es: 'Entretenimiento', pt: 'Entretenimento', it: 'Intrattenimento', pl: 'Rozrywka', tr: 'Eğlence', cs: 'Zábava', hu: 'Szórakozás', ro: 'Divertisment', hr: 'Zabava', sq: 'Argëtim', el: 'Ψυχαγωγία', ru: 'Развлечения', uk: 'Розваги', bg: 'Развлечения', sk: 'Zábava', sl: 'Zabava', sr: 'Zabava', lt: 'Pramogos', lv: 'Izklaide', et: 'Meelelahutus', id: 'Hiburan', vi: 'Giải trí' },
+  general: { en: 'General', fi: 'Yleiset', sv: 'Allmänt', nb: 'Generelt', da: 'Generelt', de: 'Allgemein', nl: 'Algemeen', fr: 'Général', es: 'General', pt: 'Geral', it: 'Generale', pl: 'Ogólne', tr: 'Genel', cs: 'Obecné', hu: 'Általános', ro: 'General', hr: 'Općenito', sq: 'Të përgjithshme', el: 'Γενικά', ru: 'Общее', uk: 'Загальні', bg: 'Общи', sk: 'Všeobecné', sl: 'Splošno', sr: 'Opšte', lt: 'Bendra', lv: 'Vispārīgi', et: 'Üldine', id: 'Umum', vi: 'Chung' },
+  interactive: { en: 'Interactive', fi: 'Interaktiiviset', sv: 'Interaktivt', nb: 'Interaktivt', da: 'Interaktivt', de: 'Interaktiv', nl: 'Interactief', fr: 'Interactif', es: 'Interactivo', pt: 'Interativo', it: 'Interattivi', pl: 'Interaktywne', tr: 'İnteraktif', cs: 'Interaktivní', hu: 'Interaktív', ro: 'Interactiv', hr: 'Interaktivno', sq: 'Interaktive', el: 'Διαδραστικά', ru: 'Интерактив', uk: 'Інтерактив', bg: 'Интерактивни', sk: 'Interaktívne', sl: 'Interaktivno', sr: 'Interaktivno', lt: 'Interaktyvūs', lv: 'Interaktīvi', et: 'Interaktiivne', id: 'Interaktif', vi: 'Tương tác' },
+  legislative: { en: 'Legislative', fi: 'Parlamentti', sv: 'Parlament', nb: 'Parlament', da: 'Parlament', de: 'Parlament', nl: 'Parlement', fr: 'Parlement', es: 'Parlamento', pt: 'Parlamento', it: 'Parlamento', pl: 'Parlament', tr: 'Meclis', cs: 'Parlament', hu: 'Parlament', ro: 'Parlament', hr: 'Parlament', sq: 'Parlament', el: 'Κοινοβούλιο', ru: 'Парламент', uk: 'Парламент', bg: 'Парламент', sk: 'Parlament', sl: 'Parlament', sr: 'Parlament', lt: 'Parlamentas', lv: 'Parlaments', et: 'Parlament', id: 'Parlemen', vi: 'Nghị viện' },
+  lifestyle: { en: 'Lifestyle', fi: 'Elämäntyyli', sv: 'Livsstil', nb: 'Livsstil', da: 'Livsstil', de: 'Lifestyle', nl: 'Lifestyle', fr: 'Art de vivre', es: 'Estilo de vida', pt: 'Estilo de vida', it: 'Lifestyle', pl: 'Styl życia', tr: 'Yaşam tarzı', cs: 'Životní styl', hu: 'Életmód', ro: 'Stil de viață', hr: 'Životni stil', sq: 'Stil jetese', el: 'Τρόπος ζωής', ru: 'Стиль жизни', uk: 'Стиль життя', bg: 'Начин на живот', sk: 'Životný štýl', sl: 'Življenjski slog', sr: 'Životni stil', lt: 'Gyvenimo būdas', lv: 'Dzīvesstils', et: 'Elustiil', id: 'Gaya hidup', vi: 'Phong cách sống' },
+  movies: { en: 'Movies', fi: 'Elokuvat', sv: 'Filmer', nb: 'Filmer', da: 'Film', de: 'Filme', nl: 'Films', fr: 'Films', es: 'Películas', pt: 'Filmes', it: 'Film', pl: 'Filmy', tr: 'Filmler', cs: 'Filmy', hu: 'Filmek', ro: 'Filme', hr: 'Filmovi', sq: 'Filma', el: 'Ταινίες', ru: 'Фильмы', uk: 'Фільми', bg: 'Филми', sk: 'Filmy', sl: 'Filmi', sr: 'Filmovi', lt: 'Filmai', lv: 'Filmas', et: 'Filmid', id: 'Film', vi: 'Phim' },
+  outdoor: { en: 'Outdoor', fi: 'Ulkoilu', sv: 'Friluftsliv', nb: 'Friluftsliv', da: 'Friluftsliv', de: 'Outdoor', nl: 'Outdoor', fr: 'Plein air', es: 'Aire libre', pt: 'Ar livre', it: 'Outdoor', pl: 'Outdoor', tr: 'Açık hava', cs: 'Outdoor', hu: 'Szabadtéri', ro: 'Aer liber', hr: 'Na otvorenom', sq: 'Në natyrë', el: 'Υπαίθρια', ru: 'Активный отдых', uk: 'Активний відпочинок', bg: 'На открито', sk: 'Outdoor', sl: 'Na prostem', sr: 'Na otvorenom', lt: 'Lauke', lv: 'Brīvā dabā', et: 'Vabas õhus', id: 'Luar ruang', vi: 'Ngoài trời' },
+  public: { en: 'Public', fi: 'Julkinen palvelu', sv: 'Public service', nb: 'Allmennkringkasting', da: 'Public service', de: 'Öffentlich-rechtlich', nl: 'Publieke omroep', fr: 'Service public', es: 'Públicos', pt: 'Públicos', it: 'Pubblici', pl: 'Publiczne', tr: 'Kamu', cs: 'Veřejnoprávní', hu: 'Közszolgálati', ro: 'Publice', hr: 'Javni', sq: 'Publike', el: 'Δημόσια', ru: 'Общественные', uk: 'Суспільні', bg: 'Обществени', sk: 'Verejnoprávne', sl: 'Javni', sr: 'Javni', lt: 'Visuomeniniai', lv: 'Sabiedriskie', et: 'Avalik-õiguslik', id: 'Publik', vi: 'Công cộng' },
+  religious: { en: 'Religious', fi: 'Uskonto', sv: 'Religion', nb: 'Religion', da: 'Religion', de: 'Religion', nl: 'Religie', fr: 'Religion', es: 'Religión', pt: 'Religião', it: 'Religione', pl: 'Religia', tr: 'Din', cs: 'Náboženství', hu: 'Vallás', ro: 'Religie', hr: 'Religija', sq: 'Fe', el: 'Θρησκεία', ru: 'Религия', uk: 'Релігія', bg: 'Религия', sk: 'Náboženstvo', sl: 'Religija', sr: 'Religija', lt: 'Religija', lv: 'Reliģija', et: 'Religioon', id: 'Religi', vi: 'Tôn giáo' },
+  science: { en: 'Science', fi: 'Tiede', sv: 'Vetenskap', nb: 'Vitenskap', da: 'Videnskab', de: 'Wissenschaft', nl: 'Wetenschap', fr: 'Science', es: 'Ciencia', pt: 'Ciência', it: 'Scienza', pl: 'Nauka', tr: 'Bilim', cs: 'Věda', hu: 'Tudomány', ro: 'Știință', hr: 'Znanost', sq: 'Shkencë', el: 'Επιστήμη', ru: 'Наука', uk: 'Наука', bg: 'Наука', sk: 'Veda', sl: 'Znanost', sr: 'Nauka', lt: 'Mokslas', lv: 'Zinātne', et: 'Teadus', id: 'Sains', vi: 'Khoa học' },
+  series: { en: 'Series', fi: 'Sarjat', sv: 'Serier', nb: 'Serier', da: 'Serier', de: 'Serien', nl: 'Series', fr: 'Séries', es: 'Series', pt: 'Séries', it: 'Serie', pl: 'Seriale', tr: 'Diziler', cs: 'Seriály', hu: 'Sorozatok', ro: 'Seriale', hr: 'Serije', sq: 'Seriale', el: 'Σειρές', ru: 'Сериалы', uk: 'Серіали', bg: 'Сериали', sk: 'Seriály', sl: 'Serije', sr: 'Serije', lt: 'Serialai', lv: 'Seriāli', et: 'Sarjad', id: 'Serial', vi: 'Phim bộ' },
+  shop: { en: 'Shop', fi: 'Ostoskanavat', sv: 'Shopping', nb: 'Shopping', da: 'Shopping', de: 'Shopping', nl: 'Winkelen', fr: 'Téléachat', es: 'Compras', pt: 'Compras', it: 'Shopping', pl: 'Zakupy', tr: 'Alışveriş', cs: 'Nákupy', hu: 'Vásárlás', ro: 'Cumpărături', hr: 'Kupovina', sq: 'Blerje', el: 'Αγορές', ru: 'Покупки', uk: 'Покупки', bg: 'Пазаруване', sk: 'Nákupy', sl: 'Nakupovanje', sr: 'Kupovina', lt: 'Apsipirkimas', lv: 'Iepirkšanās', et: 'Ostlemine', id: 'Belanja', vi: 'Mua sắm' },
+  travel: { en: 'Travel', fi: 'Matkailu', sv: 'Resor', nb: 'Reise', da: 'Rejser', de: 'Reisen', nl: 'Reizen', fr: 'Voyage', es: 'Viajes', pt: 'Viagens', it: 'Viaggi', pl: 'Podróże', tr: 'Seyahat', cs: 'Cestování', hu: 'Utazás', ro: 'Călătorii', hr: 'Putovanja', sq: 'Udhëtime', el: 'Ταξίδια', ru: 'Путешествия', uk: 'Подорожі', bg: 'Пътувания', sk: 'Cestovanie', sl: 'Potovanja', sr: 'Putovanja', lt: 'Kelionės', lv: 'Ceļojumi', et: 'Reisimine', id: 'Perjalanan', vi: 'Du lịch' },
+  weather: { en: 'Weather', fi: 'Sää', sv: 'Väder', nb: 'Vær', da: 'Vejr', de: 'Wetter', nl: 'Weer', fr: 'Météo', es: 'Tiempo', pt: 'Clima', it: 'Meteo', pl: 'Pogoda', tr: 'Hava durumu', cs: 'Počasí', hu: 'Időjárás', ro: 'Meteo', hr: 'Vrijeme', sq: 'Moti', el: 'Καιρός', ru: 'Погода', uk: 'Погода', bg: 'Времето', sk: 'Počasie', sl: 'Vreme', sr: 'Vreme', lt: 'Orai', lv: 'Laikapstākļi', et: 'Ilm', id: 'Cuaca', vi: 'Thời tiết' },
 };
 // The ways each is written, folded: "EX-YU", "EXYU", "For Adults", "XXX".
 const TERM_OF = {
@@ -69,6 +94,8 @@ const TERM_OF = {
   quebec: 'quebec', qc: 'quebec',
   caribbean: 'caribbean', tennis: 'tennis', ts: 'tennis', 'world tour': 'worldtour', wt: 'worldtour',
   nordic: 'nordic', nordics: 'nordic', norden: 'nordic', 'nordic countries': 'nordic',
+  sports: 'sports',
+  auto: 'auto', business: 'business', classic: 'classic', cooking: 'cooking', culture: 'culture', education: 'education', entertainment: 'entertainment', general: 'general', interactive: 'interactive', legislative: 'legislative', lifestyle: 'lifestyle', movies: 'movies', outdoor: 'outdoor', public: 'public', religious: 'religious', science: 'science', series: 'series', shop: 'shop', travel: 'travel', weather: 'weather',
 };
 
 // The sports a topic may begin with. A group whose topics are several of
@@ -282,7 +309,44 @@ export function groupLabels(groups, tag) {
       if (label !== group.name) out.set(group.name, label);
     }
   }
+  // And a genre, of the groups that are none of those: "Kids", "Comedy".
+  for (const { group, reading } of readings) {
+    const label = reading ? null : said(group.name.trim(), tag);
+    if (!label || taken.has(label)) continue;
+    taken.add(label);
+    out.set(group.name, label);
+  }
   return out;
+}
+
+/**
+ * A genre's English name in the interface's language (js/genres.js), or
+ * null: for a name that is no genre, one written another way than the
+ * table's English ("Documentaries", "Sci-Fi" stay as their list has them,
+ * in English too), and where the language says it the same.
+ * @param {string} name
+ * @param {string} tag
+ */
+function said(name, tag) {
+  const english = genreName(name, 'en');
+  if (english.toLowerCase() !== name.toLowerCase()) return null;
+  const label = genreName(name, tag.split('-')[0]);
+  return label !== english ? label : null;
+}
+
+/**
+ * A topic's name as its chip says it: in the interface's language where
+ * it is one of the words above or a genre ("Kids" under "Animation",
+ * "Sports" under a country), and otherwise the provider's own, tidied. A
+ * word of two letters is a code, which only a group's topics can tell.
+ * @param {string} name the topic, as buildGroups cut it from its category
+ * @param {'live'|'movie'|'series'} type
+ * @param {string} tag the interface's language
+ */
+export function topicName(name, type, tag) {
+  const raw = String(name ?? '').trim();
+  const term = raw.length > 2 ? TERM_OF[fold(raw)] : null;
+  return (term ? shown({ term }, tag) : raw && said(raw, tag)) || presentTopic(raw, type);
 }
 
 /* ---------------------------------------------------------- adult content */

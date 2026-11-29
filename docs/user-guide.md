@@ -652,7 +652,9 @@ interrupted channel-list load restores the previous list.
   write them) is each of its tags: the channel is under **Animation** and
   under **Kids**, and where five channels or more share two tags, one is
   a topic to narrow the other by. A group named "Undefined" is the
-  channels with no group. A playlist file read before this takes the new
+  channels with no group. A group or a topic that is a common subject in
+  English ("News", "Kids", "Weather", "Shop") is named in the interface's
+  language, in any list. A playlist file read before this takes the new
   grouping when it is chosen again
 - **Stalker portals** by portal address and MAC address, as a MAG box sees
   them — see [Stalker portals](#stalker-portals)

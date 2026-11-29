@@ -15,8 +15,8 @@ import { cacheGet, cacheEntry, cachePut, cacheClear } from './db.js';
 import { localeTag } from './i18n.js';
 import { channelLogo } from './logos.js';
 import { internationalChannels } from './international.js';
-import { groupLabels } from './grouplabel.js';
-import { presentGroup, presentTopic } from './display.js';
+import { groupLabels, topicName } from './grouplabel.js';
+import { presentGroup } from './display.js';
 import { labelCodes, searchKey, searchTerms } from './name.js';
 
 /** @typedef {import('./api.js').CatalogueType} CatalogueType */
@@ -242,7 +242,7 @@ export class Library {
     for (const group of this.groups[type] || []) {
       const cat = group.cats.find((c) => c.id === id);
       if (!cat) continue;
-      const topic = cat.sub ? presentTopic(cat.sub, type) : '';
+      const topic = cat.sub ? topicName(cat.sub, type, localeTag()) : '';
       return topic ? `${this.label(type, group.name)} › ${topic}` : this.label(type, group.name);
     }
     return presentGroup(this.categoryName(type, id), type);

@@ -18,7 +18,7 @@ import { spaced, nameCleaner, labelCodes, countryCodes, searchKey, searchTerms, 
 import { Library, buildGroups, cacheTtl } from '../js/library.js';
 import { channelKey, internationalChannels, isNationalTopic } from '../js/international.js';
 import { present, presentGroup, presentTopic, nameParts, splitTags } from '../js/display.js';
-import { ageMark, isAdultGroup, codeLabel, codeTopics, groupLabels, tagCode, tagTopics, topicCode, topicTag } from '../js/grouplabel.js';
+import { ageMark, isAdultGroup, codeLabel, codeTopics, groupLabels, tagCode, tagTopics, topicCode, topicName, topicTag } from '../js/grouplabel.js';
 import { unwrap, repeats, check as checkListings, readListings, CHROME_UNSUPPORTED } from './listings.mjs';
 import { edgeDescription, otherBrowsers, certificationNotes, operationId, outcome, LANGUAGE_NAMES } from './edge-publish.mjs';
 import { holds } from './glossarycheck.mjs';
@@ -1270,7 +1270,20 @@ check('a name is kept with one space between its words: two put "PIER  SPORT 5" 
     ['Suomi', 'Ruotsi', 'Turkki', 'Iso-Britannia', 'Norja']);
   check('and in another language', labels('de', group('FI'), group('Sweden'), group('Suomi')), ['Finnland', 'Schweden', null]);
   check('a name that is already the language\'s, or no country at all, stays as written',
-    labels('fi', group('Albania'), group('Music'), group('4K', 'Relax'), group('Streamly', 'Kids')), [null, null, null, null]);
+    labels('fi', group('Albania'), group('Harbour'), group('4K', 'Relax'), group('Streamly', 'Kids')), [null, null, null, null]);
+  // What a channel is about, as lists filed by subject write it: the
+  // thirty tags of a public list, of which twenty are words of this
+  // table, two were here already and the rest are genres (js/genres.js).
+  const SUBJECTS = ['Animation', 'Auto', 'Business', 'Classic', 'Comedy', 'Cooking', 'Culture', 'Documentary', 'Education', 'Entertainment', 'Family', 'General',
+    'Interactive', 'Kids', 'Legislative', 'Lifestyle', 'Movies', 'Music', 'News', 'Outdoor', 'Public', 'Relax', 'Religious', 'Science', 'Series', 'Shop', 'Sports', 'Travel', 'Weather'];
+  check('a subject is named in the language', labels('fi', group('Kids'), group('NEWS'), group('Weather'), group('Shop'), group('Legislative'), group('Sports'), group('Movies')),
+    ['Lapset', 'Uutiset', 'Sää', 'Ostoskanavat', 'Parlamentti', 'Urheilu', 'Elokuvat']);
+  check('and stays as written in English, but for the one that is cut short', labels('en', ...SUBJECTS.map((name) => group(name))).filter(Boolean), ['Relaxation']);
+  check('every subject has a name in every language of the interface: none is left empty, and few are the English word',
+    Object.keys(LANGUAGES).filter((lang) => lang !== 'en' && labels(lang, ...SUBJECTS.map((name) => group(name))).filter(Boolean).length < 23), []);
+  check('a genre written another way than the table\'s English stays its list\'s own', labels('fi', group('Documentaries'), group('Sci-Fi')), [null, null]);
+  check('a topic is named the same way; a code of two letters and a provider\'s own word are not',
+    ['Kids', 'Sports', 'General', 'TS', 'Viaplay', 'SPORT VIP'].map((name) => topicName(name, 'live', 'fi')), ['Lapset', 'Urheilu', 'Yleiset', 'TS', 'Viaplay', 'Sport VIP']);
   check('the topics overrule a code that is another country\'s by ISO',
     labels('en', group('SR', 'Serbia HD', 'Serbia VIP'), group('TN', 'Taiwan HD'), group('MA', 'Malta HD', 'Malta VIP', 'Malaysia')),
     ['Serbia', 'Taiwan', 'Malta']);
@@ -1847,19 +1860,6 @@ check('m3u: a playlist address is any http(s) address', [playlistAddress(' http:
     check('catalogue: a series counts once for its code, whatever its episodes', coded.categories.series.map((x) => x.name), ['Other']);
   }
   check('m3u: a heading row\'s words', ['===== Sweden ======', '##### SPORTS #####', '-----', '== UK | News =='].map(dividerTitle), ['Sweden', 'SPORTS', '', 'UK | News']);
-  check('catalogue: the ids do not depend on the address', buildCatalogue(parseM3u('#EXTINF:-1,Yle TV1\nhttp://p/a?token=1\n').entries).items.live[0].id,
-    buildCatalogue(parseM3u('#EXTINF:-1,Yle TV1\nhttp://p/a?token=2\n').entries).items.live[0].id);
-}
-
-/* --------------------------------------------------------- XMLTV guides */
-
-check('xmltv: times with and without an offset or seconds', [
-  parseXmltvTime('20261101200800 +0100'),
-  parseXmltvTime('20261101200800+01:00'),
-  parseXmltvTime('202611011908'),
-  parseXmltvTime('20261101190800 Z'),
-  parseXmltvTime('20261101143800 -0430'),
-  Number.isNaN(parseXmltvTime('soon')),
   {
     // Tags joined by semicolons are a set, not a path: the channel is
     // under each, and one tag is a topic of another when enough channels
@@ -1880,6 +1880,19 @@ check('xmltv: times with and without an offset or seconds', [
     check('catalogue: the ids of such channels are made of the group as written', c.items.live[2].id,
       buildCatalogue(parseM3u('#EXTM3U\n#EXTINF:-1 group-title="Animation;Kids",Animation;Kids 0\nhttp://p/x\n').entries).items.live[0].id);
   }
+  check('catalogue: the ids do not depend on the address', buildCatalogue(parseM3u('#EXTINF:-1,Yle TV1\nhttp://p/a?token=1\n').entries).items.live[0].id,
+    buildCatalogue(parseM3u('#EXTINF:-1,Yle TV1\nhttp://p/a?token=2\n').entries).items.live[0].id);
+}
+
+/* --------------------------------------------------------- XMLTV guides */
+
+check('xmltv: times with and without an offset or seconds', [
+  parseXmltvTime('20261101200800 +0100'),
+  parseXmltvTime('20261101200800+01:00'),
+  parseXmltvTime('202611011908'),
+  parseXmltvTime('20261101190800 Z'),
+  parseXmltvTime('20261101143800 -0430'),
+  Number.isNaN(parseXmltvTime('soon')),
 ], [Date.UTC(2026, 10, 1, 19, 8), Date.UTC(2026, 10, 1, 19, 8), Date.UTC(2026, 10, 1, 19, 8), Date.UTC(2026, 10, 1, 19, 8), Date.UTC(2026, 10, 1, 19, 8), true]);
 check('xmltv: entities, references and CDATA', decodeXml('L&apos;equipe &amp; A&#38;E &#x263A; <![CDATA[a & b]]>'), 'L\'equipe & A&E ☺ a & b');
 {

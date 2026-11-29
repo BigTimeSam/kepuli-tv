@@ -12,8 +12,8 @@ import { dayLabel, nf } from './format.js';
 import { el } from './dom.js';
 import { renderDetail } from './seriesui.js';
 import { localeTag, t } from './i18n.js';
-import { nameParts, present, presentTopic } from './display.js';
-import { codeLabel, codeTopics, tagCode, tagTopics, topicCode, topicTag } from './grouplabel.js';
+import { nameParts, present } from './display.js';
+import { codeLabel, codeTopics, tagCode, tagTopics, topicCode, topicName, topicTag } from './grouplabel.js';
 import { filedTag } from './name.js';
 import * as store from './config.js';
 import { reminders, toggleReminder } from './remindersui.js';
@@ -125,7 +125,7 @@ export function favCategoryEntry(type, groupName, cat) {
 export const isFavorite = (entry) => state.favorites.has(`${entry.k}:${entry.id}`);
 
 /** A topic's name on its chip and wherever it is named: its part after the country, or General. */
-export const topicLabel = (cat, type = 'live') => (cat.sub && presentTopic(cat.sub, type)) || t('subcats.general');
+export const topicLabel = (cat, type = 'live') => (cat.sub && topicName(cat.sub, type, localeTag())) || t('subcats.general');
 
 // Several categories behind one chip: the topics that read alike once the
 // picture's quality is off them ("Finland HD", "Finland VIP", "Finland
@@ -170,7 +170,7 @@ export function underTopic(items, topic) {
 /** A starred category's group as it is shown: a country in the viewer's language. */
 export const favGroupLabel = (entry) => state.lib?.label(entry.t, entry.g) ?? entry.g;
 /** A starred category's own name: its topic, or the whole group's label. */
-export const favCategoryName = (entry) => (entry.c == null ? favGroupLabel(entry) : presentTopic(entry.n, entry.t) || present(entry.n));
+export const favCategoryName = (entry) => (entry.c == null ? favGroupLabel(entry) : topicName(entry.n, entry.t, localeTag()) || present(entry.n));
 
 /**
  * A row's subtitle: what and from where. The type is needed because a
