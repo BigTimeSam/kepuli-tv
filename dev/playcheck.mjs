@@ -3043,7 +3043,12 @@ async function topmenu(page) {
     return { compact: document.querySelector('.topbar').classList.contains('compact'), rows: Math.max(...parts) - Math.min(...parts) > 8 ? 2 : 1,
       menu: shown('btn-topmenu'), settings: shown('btn-settings'), screen: shown('btn-screen'), search: Math.round(box(document.querySelector('.search')).width),
       fits: Math.round(box(document.querySelector('.topbar-end')).right) <= innerWidth }; })()`;
-  const width = async (w) => { await page.call('Emulation.setDeviceMetricsOverride', { width: w, height: 1000, deviceScaleFactor: 1, mobile: false }); await sleep(400); return evaluate(page, bar); };
+  const width = async (w) => { await page.call('Emulation.setDeviceMetricsOverride', { width: w, height: 1000, deviceScaleFactor: 1, mobile: false }); await sleep(400);
+    // Read until two looks agree: as a run's first scenario on the CI's
+    // runner the bar had not yet folded 400 ms after the width changed.
+    let said = await evaluate(page, bar);
+    for (let i = 0; i < 8; i++) { await sleep(300); const again = await evaluate(page, bar); if (JSON.stringify(again) === JSON.stringify(said)) break; said = again; }
+    return said; };
   const seen = [];
   try {
     // Over the channels, where the bar has the guide's button too: over
@@ -6420,6 +6425,11 @@ async function picks(page, { target }) {
   assert(cards[0].text.includes(later.replace(/\s*[·:].*$/, '')) && /Watched before/.test(cards[0].text), `the first pick is not the one watched before: ${JSON.stringify(cards)}`);
   assert(cards.some((c) => c.on && /On now/.test(c.text)), `no pick on now: ${JSON.stringify(cards)}`);
   await evaluate(page, `document.querySelector('.idle-pick:not(.on)').click()`, { gesture: true });
+  // A first reminder asks for notifications, as the reminders scenario
+  // does: nothing went full screen in the CI's Chrome after this one
+  // either, once the two new scenarios before it had moved it into the
+  // part that remote and appturn are in (2026-11-29).
+  newWindowAfter = true;
   await waitFor(page, `document.querySelectorAll('.idle-pick.reminded').length === 1`, 'the reminder from a pick');
   // The card is marked as soon as the click lands; the stored list follows a
   // moment later, which on the CI runner was after a single look.
