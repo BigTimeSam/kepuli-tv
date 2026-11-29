@@ -64,6 +64,9 @@
 //                                     not shown under another
 //   node dev/playcheck.mjs listerror  a group that cannot be fetched while a
 //                                     channel plays: a toast, not the overlay
+//   node dev/playcheck.mjs expired    a subscription that has run out is said
+//                                     to have, for a server and a playlist,
+//                                     rather than the status of the refusal
 //   node dev/playcheck.mjs a11y       roles and names for assistive technology,
 //                                     the cursor announced and marked; rows
 //                                     named by their text, not their star;
@@ -2125,6 +2128,45 @@ async function listerror(page) {
   } finally {
     process.env.KEPULI_MOCK_FAIL_LISTS = '';
   }
+}
+
+/**
+ * A subscription that has run out: the panel still answers the account's
+ * question and refuses the lists and the playlist with a bare 451. The
+ * connection error is the account's own explanation, for the server and
+ * for the playlist of its get.php alike; it used to be "error 451, try
+ * again in a few minutes".
+ */
+async function expired(page, { target }) {
+  const playlist = { ...M3U_ACCOUNT, url: `http://127.0.0.1:${MOCK_PORT}/get.php?username=demo&password=demo&type=m3u_plus`, name: 'Panel playlist', id: 'pget' };
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const said = [];
+  const origin = target.url.match(/^(?:chrome|moz)-extension:\/\/[^/]+/)[0];
+  process.env.KEPULI_MOCK_EXPIRED = '1';
+  try {
+    for (const account of [XTREAM_ACCOUNT, playlist]) {
+      // Without the catalogue kept from before: with it the server's
+      // account connects from the cache and says the same in a toast.
+      await page.call('Page.navigate', { url: `${origin}/css/player.css` });
+      await sleep(500);
+      await evaluate(page, `chrome.storage.local.set({ config: ${JSON.stringify(account)}, accounts: ${JSON.stringify([account])}, ui: { tab: 'live' } })`);
+      await evaluate(page, `indexedDB.databases().then((dbs) => Promise.all(dbs.map((d) => new Promise((resolve) => {
+        const req = indexedDB.deleteDatabase(d.name); req.onsuccess = req.onerror = req.onblocked = () => resolve(d.name); }))))`);
+      await page.call('Page.navigate', { url: bare(target.url) });
+      await sleep(1000);
+      await waitFor(page, `!document.getElementById('overlay').hidden && document.getElementById('overlay-title').textContent === 'Connection failed'`, `the connection error of the ${account.type} account`, 20000);
+      const text = await evaluate(page, `document.getElementById('overlay-text').textContent`);
+      assert(/^The subscription ran out on \S.*\d{4}/.test(text) && !/451/.test(text), `the expired ${account.type} account said "${text}"`);
+      said.push(text);
+    }
+  } finally {
+    process.env.KEPULI_MOCK_EXPIRED = '';
+  }
+  // The same playlist address with the subscription running: it connects.
+  await page.call('Page.navigate', { url: bare(target.url) });
+  await sleep(1000);
+  await waitFor(page, CONNECTED, 'the playlist of get.php', 30000);
+  return { ok: true, detail: `server: "${said[0]}"; playlist: "${said[1]}"; the same playlist connects when the subscription runs` };
 }
 
 /** What assistive technology is told: roles, names, the cursor, the tabs. */
@@ -11219,7 +11261,7 @@ async function appplayer(page, { target }) {
   }
 }
 
-const SCENARIOS = { buffering, livebuffering, filmbuffering, emptyfile, tsasmp4, refusedfile, badgateway, livebadgateway, channelrefused, noanswer, longfilm, catalogUi, setupClarity, welcome, fullscreenControl, blockedplay, clickpause, pickers, touchcaret, touchsizes, screenbutton, topmenu, scrollbars, channelorder, lengthfilter, nowlogo, channels, home, resumemkv, restore, programmes, catchup, seek, death, cancel, timeout, search, paste, keys, switching, resume, connections, livezap, livequiet, reconnect, accounts, listerror, a11y, subtitles, audio, wasmaudio, settings,
+const SCENARIOS = { buffering, livebuffering, filmbuffering, emptyfile, tsasmp4, refusedfile, badgateway, livebadgateway, channelrefused, noanswer, longfilm, catalogUi, setupClarity, welcome, fullscreenControl, blockedplay, clickpause, pickers, touchcaret, touchsizes, screenbutton, topmenu, scrollbars, channelorder, lengthfilter, nowlogo, channels, home, resumemkv, restore, programmes, catchup, seek, death, cancel, timeout, search, paste, keys, switching, resume, connections, livezap, livequiet, reconnect, accounts, listerror, expired, a11y, subtitles, audio, wasmaudio, settings,
   lastchannel, nextepisode, continuewatching, reminders, update, seeklag, cuesretry, quota, catchupfreeze, catchupfull, twotabs, switchstop, resettabs,
   refresh, restorenav, guidekeep, removeaccount, m3u, sync, holes, picks, flakyserver, accountform, stalker, record, guidefavs, guidenames, categories, chosengroup, clearfields, homecountry, noleak, perf, pseudo, startup, soak, phone, headline, accountnow, onerow, nowbarfit, subsize, arrowmiddle, idlelight, iossubs, starquiet, phonestar, pickertouch, pickerkeyboard, phonescroll, menutap, wakelock, livecut, episodenames, gotochannel, filmdetails, favorder, countryfilter, tilekeys, routes, programmekeys, searchlimit, filterfolds, focusrings, xtreamoffer, guideclick, filmaddress, filmfacts, playlistfile, perflive, perfplaylist, remoteimages, phoneguide, handoff, closedplan, secondpicture, liverewind, upcoming,
   polish, iosapp,

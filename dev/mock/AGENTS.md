@@ -30,7 +30,7 @@ as the hosted demo for store reviewers.
   `KEPULI_MOCK_*` environment variable read when the request arrives, so a
   scenario sets it, runs and clears it. The current set: `BAD_GATEWAY`,
   `LIVE_BAD_GATEWAY`, `CHANNEL_REFUSED`, `REFUSED_FILE`, `NO_ANSWER`,
-  `FAIL_LISTS`, `SLOW_LIST`, `HANG_AT`, `CUT_AT`, `HOLE`, `THROTTLE`,
+  `FAIL_LISTS`, `EXPIRED`, `SLOW_LIST`, `HANG_AT`, `CUT_AT`, `HOLE`, `THROTTLE`,
   `RELEASE_MS`, `LIMIT` (connections per account), `CONNECTIONS` (how many the account allows and reports, one unless set; two for the second picture), `LIVE_TS` (live as one
   endless MPEG-TS connection, as a provider's, the loop sent again with its clocks moved on; recording needs it), `LIVE_CUT`
   (seconds: live MPEG-TS from where the broadcast is now, after a burst, and

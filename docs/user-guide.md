@@ -488,7 +488,10 @@ interrupted channel-list load restores the previous list.
   port, the user name and password (copied rather than typed), the
   provider's server being down or overloaded, or the account itself. When
   the browser has not allowed Kepuli-TV to reach the server, it says that
-  too, and **Allow access** comes first among the buttons.
+  too, and **Allow access** comes first among the buttons. When the server
+  refuses the connection and the account says why (the subscription has run
+  out, or the provider has shut it), the message is that reason with its
+  date, for a playlist fetched from a provider's `get.php` address as well.
 - When a stream does not start, the message names the controls as they read
   on screen: **Playback mode: Automatic** under the picture can be set to **TS** or **HLS**, and
   the ☰ menu opens the stream in an external player. When the account turns

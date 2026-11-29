@@ -25,7 +25,7 @@ import { openRowMenu } from './rowmenu.js';
 import { channelPreferences, visibilityFilter, sortChannels } from './channelprefs.js';
 
 import { cachePurge } from './db.js';
-import { baseUrl } from './xtream.js';
+import { baseUrl, parsePlaylistUrl } from './xtream.js';
 import { formatRoute, parseRoute } from './route.js';
 
 import { requestAccess, hasAccess, hasAccessEverywhere, requestAccessEverywhere, redirects } from './permissions.js';
@@ -120,6 +120,7 @@ async function connect({ silent = false } = {}) {
   // and the new one gets a strip of its own to cancel.
   if (connecting && progressCtrl) { progressCtrl.abort(); hideProgress(); }
   const config = state.config;
+  let account = null;
   try {
     if (!store.isConfigured(config)) { setConnecting(false); openSetup(); return false; }
     setConnecting(true);
@@ -134,7 +135,7 @@ async function connect({ silent = false } = {}) {
 
     if (!silent) showProgress(t(playlist ? 'progress.playlist' : 'progress.connecting'), store.accountLabel(config));
     if (playlist && !silent) source.onProgress = (received, total) => { if (!stale()) updateProgress(received, total); };
-    const account = await source.account({ signal: progressSignal() });
+    account = await source.account({ signal: progressSignal() });
     if (stale()) return false;
     state.account = account;
     const lib = new Library(source, store.accountKey(config));
@@ -182,12 +183,14 @@ async function connect({ silent = false } = {}) {
     return true;
   } catch (err) {
     if (stale()) return false;
+    const problem = isAbort(err) ? null : await accountBehind(err, config, account);
+    if (stale()) return false;
     setConnecting(false);
     hideProgress();
     // The list was emptied for a connection that never arrived: it must not
     // be left spinning for one.
     showRows([]);
-    if (isAbort(err)) showCancelled(); else showConnectionError(err);
+    if (isAbort(err)) showCancelled(); else showConnectionError(err, problem);
     return false;
   }
 }
@@ -326,14 +329,43 @@ function showCancelled() {
   ]);
 }
 
-function showConnectionError(err) {
+/**
+ * What the account says about a connection the server refused. A panel
+ * goes on answering the account's own question for a subscription that has
+ * run out ("Expired", with the date) and refuses everything after it with
+ * a bare status: 451 for every list and for the playlist, measured on a
+ * real one. The status alone read as the provider's fault and advised
+ * trying again in a few minutes, which could never help.
+ *
+ * An Xtream connection has the account's answer already. A playlist has
+ * none, but one fetched from a panel's get.php carries the same
+ * credentials, and the same server is asked with them: one small request,
+ * only after a failure, to a host the playlist was allowed to reach. A
+ * server that was not reached at all has nothing to say about an account.
+ */
+async function accountBehind(err, config, account) {
+  if (!(err instanceof ApiError) || err.kind === 'network') return null;
+  const panel = !account && config.type === 'm3u' && config.url ? parsePlaylistUrl(config.url) : null;
+  if (panel) {
+    const signal = AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined;
+    account = await new XtreamApi(panel).account({ signal }).catch(() => null);
+  }
+  return accountProblem(account);
+}
+
+/**
+ * @param {Error} err
+ * @param {string|null} [problem] the account's own explanation (accountBehind),
+ *        said in place of the failed request's
+ */
+function showConnectionError(err, problem = null) {
   const apiError = err instanceof ApiError;
   el.overlay.hidden = false;
   el.overlay.classList.remove('loading');
   el.overlayTitle.textContent = t('error.connect.title');
-  el.overlayText.textContent = apiError
+  el.overlayText.textContent = problem || (apiError
     ? err.message
-    : t('error.unexpected', { message: err.message });
+    : t('error.unexpected', { message: err.message }));
   const actions = [
     { label: t('player.retry'), onClick: () => connect() },
     { label: t('btn.settings'), onClick: openSetup },

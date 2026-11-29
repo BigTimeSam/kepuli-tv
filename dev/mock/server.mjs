@@ -749,13 +749,19 @@ async function sendLiveCut(req, res, seconds) {
   }
 }
 
+// KEPULI_MOCK_EXPIRED: the subscription ran out a day ago, as a real panel
+// answers it: the account's own question still gets its answer, with the
+// status "Expired" and the date, and everything else (every list, and the
+// playlist of get.php) a bare 451 with nothing in it.
+const expired = () => Boolean(process.env.KEPULI_MOCK_EXPIRED);
+
 function account(req) {
   const proto = req.headers['x-forwarded-proto'] || 'http';
   const [host, port] = String(req.headers.host).split(':');
   return {
     user_info: {
-      username: USER, password: PASS, message: 'Demo server — nothing here is real', auth: 1, status: 'Active',
-      exp_date: secs(T0 + 200 * 86400e3), is_trial: '0', active_cons: String(counted()), created_at: secs(T0 - 120 * 86400e3),
+      username: USER, password: PASS, message: 'Demo server — nothing here is real', auth: 1, status: expired() ? 'Expired' : 'Active',
+      exp_date: secs(T0 + (expired() ? -1 : 200) * 86400e3), is_trial: '0', active_cons: String(counted()), created_at: secs(T0 - 120 * 86400e3),
       max_connections: String(maxConnections()), allowed_output_formats: ['ts', 'm3u8'],
     },
     server_info: {
@@ -809,6 +815,7 @@ function moviesWithBulk() {
 function api(req, res, url) {
   const q = url.searchParams;
   if (q.get('username') !== USER || q.get('password') !== PASS) return send(res, 512, { user_info: { auth: 0 } });
+  if (expired() && q.get('action')) return send(res, 451, '', 'text/html');
   const origin = originOf(req);
   const withCategory = (list) => (q.get('category_id') ? list.filter((x) => x.category_id === q.get('category_id')) : list);
   // KEPULI_MOCK_SLOW_LIST, milliseconds: the whole list of a type arrives
@@ -1057,6 +1064,12 @@ function handle(req, res) {
     if (!token || !stalkerSeen.tokens.delete(token) || !mag) return send(res, 403, 'forbidden', 'text/plain');
     stalkerSeen.streams++;
     return admit(req, res).then((ok) => ok && sendTimeshift(req, res));
+  }
+  // A panel's own address for the playlist, with the account in its query.
+  if (path === '/get.php') {
+    if (url.searchParams.get('username') !== USER || url.searchParams.get('password') !== PASS) return send(res, 401, '', 'text/html');
+    if (expired()) return send(res, 451, '', 'text/html');
+    return send(res, 200, playlistM3u(originOf(req)), 'audio/x-mpegurl; charset=utf-8');
   }
   if (path === '/playlist.m3u') return send(res, 200, playlistM3u(originOf(req)), 'audio/x-mpegurl; charset=utf-8');
   if (path === '/playlist-plain.m3u') return send(res, 200, playlistPlain(originOf(req)), 'audio/x-mpegurl; charset=utf-8');
