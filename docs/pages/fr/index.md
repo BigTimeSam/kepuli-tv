@@ -166,7 +166,9 @@ fournisseur.
 > usage personnel.
 
 L’auteur ne vend, ne fournit et ne recommande ni abonnements ni fournisseurs
-IPTV, et les tickets GitHub qui en demandent sont fermés.
+IPTV, et les tickets GitHub qui en demandent sont fermés. Kepuli-TV n’a de
+lien avec aucun fournisseur, et son nom et son logo ne peuvent pas servir à en
+promouvoir ou en recommander un.
 
 Vos identifiants sont conservés dans le stockage du navigateur, sur votre
 ordinateur, et n’atteignent d’autres ordinateurs que si vous activez la

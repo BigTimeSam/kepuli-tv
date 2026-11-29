@@ -156,7 +156,9 @@ finché non aggiungi un account o una playlist del tuo provider.
 > abbonamento, e tieni le registrazioni per uso personale.
 
 L'autore non vende, fornisce né consiglia abbonamenti o provider IPTV, e le
-segnalazioni su GitHub che li chiedono vengono chiuse.
+segnalazioni su GitHub che li chiedono vengono chiuse. Kepuli-TV non ha legami
+con alcun fornitore, e il suo nome e il suo logo non possono essere usati per
+pubblicizzarne o raccomandarne uno.
 
 Le tue credenziali sono conservate nell'archivio del browser sul tuo
 computer, e raggiungono altri computer solo se attivi la sincronizzazione e

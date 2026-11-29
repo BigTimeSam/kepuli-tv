@@ -155,7 +155,9 @@ nào, không lưu trữ hay dẫn liên kết đến nội dung nào, và không
 > chỉ giữ bản ghi để dùng cho riêng mình.
 
 Tác giả không bán, không cung cấp và không giới thiệu gói hay nhà cung cấp
-IPTV nào, và các issue trên GitHub hỏi về chúng sẽ bị đóng.
+IPTV nào, và các issue trên GitHub hỏi về chúng sẽ bị đóng. Kepuli-TV không
+liên kết với bất kỳ nhà cung cấp nào, và tên cùng logo của nó không được dùng
+để quảng cáo hay giới thiệu nhà cung cấp nào.
 
 Thông tin đăng nhập của bạn được giữ trong bộ nhớ của chính trình duyệt trên
 máy tính của bạn, và chỉ đến các máy tính khác nếu bạn bật đồng bộ và chọn

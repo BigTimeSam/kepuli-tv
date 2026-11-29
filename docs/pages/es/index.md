@@ -157,7 +157,9 @@ que añades una cuenta o una lista de tu propio proveedor.
 > suscripción, y conserva las grabaciones para tu uso personal.
 
 El autor no vende, ofrece ni recomienda suscripciones ni proveedores de IPTV,
-y las incidencias de GitHub que los piden se cierran.
+y las incidencias de GitHub que los piden se cierran. Kepuli-TV no tiene
+vínculo con ningún proveedor, y su nombre y su logotipo no pueden usarse para
+anunciar o recomendar ninguno.
 
 Tus credenciales se guardan en el almacenamiento del propio navegador, en tu
 ordenador, y solo llegan a otros ordenadores si activas la sincronización e

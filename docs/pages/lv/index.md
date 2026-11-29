@@ -155,7 +155,9 @@ atskaņošanas sarakstu.
 > abonementam, un ierakstus paturi tikai savām vajadzībām.
 
 Autors nepārdod, nepiedāvā un neiesaka IPTV abonementus vai sniedzējus, un
-GitHub pieteikumi, kuros tos lūdz, tiek slēgti.
+GitHub pieteikumi, kuros tos lūdz, tiek slēgti. Kepuli-TV nav saistīts ne ar
+vienu pakalpojumu sniedzēju, un tā nosaukumu un logotipu nedrīkst izmantot,
+lai kādu no tiem reklamētu vai ieteiktu.
 
 Tavi pieteikšanās dati glabājas paša pārlūka krātuvē tavā datorā un citus
 datorus sasniedz tikai tad, ja ieslēdz sinhronizāciju un iekļauj paroles.

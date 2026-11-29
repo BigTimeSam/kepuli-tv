@@ -154,7 +154,9 @@ derisa të shtosh një llogari ose një listë nga ofruesi yt.
 > dhe mbaji incizimet për përdorimin tënd.
 
 Autori nuk shet, nuk ofron dhe nuk rekomandon abonime apo ofrues IPTV, dhe
-çështjet në GitHub që kërkojnë të tilla mbyllen.
+çështjet në GitHub që kërkojnë të tilla mbyllen. Kepuli-TV nuk ka lidhje me
+asnjë ofrues, dhe emri e logoja e tij nuk mund të përdoren për të reklamuar
+ose rekomanduar ndonjë prej tyre.
 
 Kredencialet e tua mbahen në hapësirën e ruajtjes së vetë shfletuesit në
 kompjuterin tënd, dhe mbërrijnë në kompjuterë të tjerë vetëm nëse ndez

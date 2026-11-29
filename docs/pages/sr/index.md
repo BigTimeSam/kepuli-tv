@@ -151,8 +151,10 @@ plejlistu svog provajdera.
 > Koristi ga samo za sadržaj koji imaš pravo da gledaš, kao što je tvoja
 > sopstvena pretplata, a snimke čuvaj za ličnu upotrebu.
 
-Autor ne prodaje, ne obezbeđuje i ne preporučuje IPTV pretplate ni
-provajdere, a GitHub prijave koje ih traže se zatvaraju.
+Autor ne prodaje, ne obezbeđuje i ne preporučuje IPTV pretplate ni provajdere,
+a GitHub prijave koje ih traže se zatvaraju. Kepuli-TV nije povezan ni sa
+jednim provajderom, a njegovo ime i logotip ne smeju se koristiti za
+oglašavanje ili preporučivanje nekog od njih.
 
 Tvoji podaci za prijavu čuvaju se u sopstvenom skladištu pregledača na tvom
 računaru, a na druge računare stižu samo ako uključiš sinhronizaciju i u nju

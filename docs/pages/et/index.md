@@ -152,7 +152,9 @@ lisad oma pakkuja konto või esitusloendi.
 > tellimuse jaoks, ja hoia salvestisi vaid enda tarbeks.
 
 Autor ei müü, paku ega soovita IPTV-tellimusi ega teenusepakkujaid ning
-GitHubi teated, kus neid küsitakse, suletakse.
+GitHubi teated, kus neid küsitakse, suletakse. Kepuli-TV ei ole seotud ühegi
+teenusepakkujaga ning selle nime ja logo ei tohi kasutada ühegi pakkuja
+reklaamimiseks ega soovitamiseks.
 
 Sinu kasutajaandmeid hoitakse sinu arvutis brauseri enda salvestusruumis ja
 teistesse arvutitesse jõuavad need ainult siis, kui lülitad sisse

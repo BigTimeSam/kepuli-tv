@@ -156,7 +156,9 @@ nu adaugi un cont sau un playlist de la propriul tău furnizor.
 > propriul abonament, și păstrează înregistrările pentru uz personal.
 
 Autorul nu vinde, nu oferă și nu recomandă abonamente sau furnizori IPTV, iar
-sesizările de pe GitHub care le cer sunt închise.
+sesizările de pe GitHub care le cer sunt închise. Kepuli-TV nu are nicio
+legătură cu vreun furnizor, iar numele și sigla sa nu pot fi folosite pentru a
+promova sau a recomanda vreunul.
 
 Datele tale de autentificare sunt păstrate în stocarea proprie a browserului,
 pe calculatorul tău, și ajung pe alte calculatoare doar dacă pornești

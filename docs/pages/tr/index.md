@@ -154,7 +154,9 @@ oynatmaz.
 > için kullan ve kayıtları kendi kullanımın için sakla.
 
 Geliştirici IPTV aboneliği ya da sağlayıcısı satmaz, sunmaz ve önermez;
-bunları isteyen GitHub kayıtları kapatılır.
+bunları isteyen GitHub kayıtları kapatılır. Kepuli-TV’nin hiçbir sağlayıcıyla
+bağı yoktur; adı ve logosu bir sağlayıcının reklamını yapmak veya onu önermek
+için kullanılamaz.
 
 Giriş bilgilerin bilgisayarında, tarayıcının kendi depolama alanında tutulur
 ve başka bilgisayarlara ancak eşitlemeyi açıp parolaları dahil edersen

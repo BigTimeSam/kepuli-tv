@@ -155,7 +155,9 @@ dokler ne dodaš računa ali seznama predvajanja svojega ponudnika.
 > naročnino, posnetke pa hrani za lastno uporabo.
 
 Avtor ne prodaja, ne ponuja in ne priporoča naročnin IPTV ali ponudnikov,
-prijave na GitHubu, ki sprašujejo po njih, pa se zaprejo.
+prijave na GitHubu, ki sprašujejo po njih, pa se zaprejo. Kepuli-TV ni povezan
+z nobenim ponudnikom, njegovega imena in logotipa pa ni dovoljeno uporabljati
+za oglaševanje ali priporočanje katerega od njih.
 
 Tvoji prijavni podatki so shranjeni v lastni shrambi brskalnika na tvojem
 računalniku, do drugih računalnikov pa pridejo le, če vklopiš sinhronizacijo

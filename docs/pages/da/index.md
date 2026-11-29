@@ -154,7 +154,9 @@ udbyder.
 > og behold optagelser til eget brug.
 
 Udvikleren sælger, leverer eller anbefaler ikke IPTV-abonnementer eller
--udbydere, og GitHub-sager, der beder om dem, bliver lukket.
+-udbydere, og GitHub-sager, der beder om dem, bliver lukket. Kepuli-TV har
+ingen tilknytning til nogen udbyder, og dets navn og logo må ikke bruges til
+at markedsføre eller anbefale en.
 
 Dine loginoplysninger opbevares i browserens eget lager på din computer og
 når kun andre computere, hvis du slår synkronisering til og medtager

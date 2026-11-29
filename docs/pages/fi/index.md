@@ -154,8 +154,10 @@ kuin lisäät oman palveluntarjoajasi tilin tai soittolistan.
 > Käytä sitä vain sisältöön, jonka katsomiseen sinulla on oikeus, kuten omaan
 > tilaukseesi, ja pidä tallenteet omassa käytössäsi.
 
-Tekijä ei myy, tarjoa eikä suosittele IPTV-tilauksia tai palveluntarjoajia,
-ja niitä pyytävät GitHub-issuet suljetaan.
+Tekijä ei myy, tarjoa eikä suosittele IPTV-tilauksia tai palveluntarjoajia, ja
+niitä pyytävät GitHub-issuet suljetaan. Kepuli-TV:llä ei ole yhteyttä
+yhteenkään palveluntarjoajaan, eikä sen nimeä tai logoa saa käyttää
+palveluntarjoajan mainostamiseen tai suosittelemiseen.
 
 Tunnuksesi säilytetään selaimen omassa tallennustilassa tietokoneellasi, ja
 ne päätyvät muille koneille vain, jos otat synkronoinnin käyttöön ja valitset

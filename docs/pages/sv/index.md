@@ -159,7 +159,8 @@ förrän du lägger till ett konto eller en spellista från din egen leverantör
 
 Upphovspersonen varken säljer, tillhandahåller eller rekommenderar
 IPTV-abonnemang eller leverantörer, och ärenden på GitHub som ber om sådana
-stängs.
+stängs. Kepuli-TV har ingen koppling till någon leverantör, och dess namn och
+logotyp får inte användas för att marknadsföra eller rekommendera en sådan.
 
 Dina inloggningsuppgifter sparas i webbläsarens egen lagring på din dator
 och når andra datorer bara om du slår på synkronisering och tar med

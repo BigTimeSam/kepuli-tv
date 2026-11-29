@@ -155,7 +155,9 @@ penyediamu sendiri.
 > sendiri, dan simpan rekaman untuk keperluan pribadi.
 
 Pembuatnya tidak menjual, menyediakan, atau merekomendasikan langganan atau
-penyedia IPTV, dan isu GitHub yang memintanya akan ditutup.
+penyedia IPTV, dan isu GitHub yang memintanya akan ditutup. Kepuli-TV tidak
+terikat dengan penyedia mana pun, dan nama serta logonya tidak boleh digunakan
+untuk mengiklankan atau merekomendasikan penyedia.
 
 Data loginmu disimpan di penyimpanan milik browser di komputermu, dan baru
 sampai ke komputer lain jika kamu menyalakan sinkronisasi dan menyertakan

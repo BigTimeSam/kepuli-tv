@@ -152,7 +152,9 @@ nebo playlist od vlastního poskytovatele.
 > předplatné, a nahrávky si nech jen pro vlastní potřebu.
 
 Autor neprodává, neposkytuje ani nedoporučuje IPTV předplatné ani
-poskytovatele a hlášení na GitHubu, která o ně žádají, se zavírají.
+poskytovatele a hlášení na GitHubu, která o ně žádají, se zavírají. Kepuli-TV
+není spojen s žádným poskytovatelem a jeho název ani logo se nesmí používat k
+propagaci nebo doporučování žádného z nich.
 
 Tvoje přihlašovací údaje jsou uložené ve vlastním úložišti prohlížeče na
 tvém počítači a do jiných počítačů se dostanou jen tehdy, když zapneš

@@ -160,7 +160,9 @@ odtwarza, dopóki nie dodasz konta lub playlisty od własnego dostawcy.
 > przykład z własnej subskrypcji, a nagrania zachowuj na własny użytek.
 
 Autor nie sprzedaje, nie udostępnia ani nie poleca subskrypcji IPTV ani
-dostawców, a zgłoszenia na GitHubie z prośbą o nie są zamykane.
+dostawców, a zgłoszenia na GitHubie z prośbą o nie są zamykane. Kepuli-TV nie
+jest powiązany z żadnym dostawcą, a jego nazwy i logo nie wolno używać do
+reklamowania ani polecania żadnego z nich.
 
 Twoje dane logowania są przechowywane w pamięci samej przeglądarki na Twoim
 komputerze i trafiają na inne komputery tylko wtedy, gdy włączysz

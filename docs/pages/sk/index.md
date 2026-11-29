@@ -153,8 +153,10 @@ playlist od vlastného poskytovateľa.
 > Používaj ho len na obsah, ktorý smieš sledovať, napríklad na vlastné
 > predplatné, a záznamy si nechaj pre vlastnú potrebu.
 
-Autor nepredáva, neposkytuje ani neodporúča predplatné IPTV ani
-poskytovateľov a hlásenia na GitHube, ktoré o ne žiadajú, sa zatvárajú.
+Autor nepredáva, neposkytuje ani neodporúča predplatné IPTV ani poskytovateľov
+a hlásenia na GitHube, ktoré o ne žiadajú, sa zatvárajú. Kepuli-TV nie je
+spojený so žiadnym poskytovateľom a jeho názov ani logo sa nesmú používať na
+propagáciu alebo odporúčanie žiadneho z nich.
 
 Tvoje prihlasovacie údaje sú uložené vo vlastnom úložisku prehliadača na
 tvojom počítači a na iné počítače sa dostanú, len ak zapneš synchronizáciu

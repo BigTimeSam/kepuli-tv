@@ -154,7 +154,9 @@ før du legger til en konto eller en spilleliste fra din egen leverandør.
 > abonnement, og behold opptak til eget bruk.
 
 Utvikleren selger, tilbyr eller anbefaler ikke IPTV-abonnementer eller
-leverandører, og saker på GitHub som ber om det, blir lukket.
+leverandører, og saker på GitHub som ber om det, blir lukket. Kepuli-TV har
+ingen tilknytning til noen leverandør, og navnet og logoen kan ikke brukes til
+å markedsføre eller anbefale en.
 
 Innloggingsopplysningene dine oppbevares i nettleserens egen lagring på
 datamaskinen din, og når andre datamaskiner bare hvis du slår på

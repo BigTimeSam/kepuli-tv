@@ -162,8 +162,10 @@ eine Playlist deines eigenen Anbieters hinzufügst.
 > Nutze ihn nur für Inhalte, die du ansehen darfst, etwa dein eigenes Abo,
 > und behalte Aufnahmen für den eigenen Gebrauch.
 
-Der Autor verkauft, vermittelt oder empfiehlt keine IPTV-Abos oder
--Anbieter, und GitHub-Issues, die danach fragen, werden geschlossen.
+Der Autor verkauft, vermittelt oder empfiehlt keine IPTV-Abos oder -Anbieter,
+und GitHub-Issues, die danach fragen, werden geschlossen. Kepuli-TV steht mit
+keinem Anbieter in Verbindung, und sein Name und Logo dürfen nicht verwendet
+werden, um einen zu bewerben oder zu empfehlen.
 
 Deine Zugangsdaten liegen im eigenen Speicher des Browsers auf deinem
 Computer und gelangen nur dann auf andere Computer, wenn du die

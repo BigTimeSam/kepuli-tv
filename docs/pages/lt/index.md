@@ -153,8 +153,10 @@ grojaraščio iš savo tiekėjo.
 > Naudok jį tik turiniui, kurį turi teisę žiūrėti, pavyzdžiui, savo
 > prenumeratai, o įrašus laikyk tik sau.
 
-Autorius neparduoda, neteikia ir nerekomenduoja IPTV prenumeratų ar tiekėjų,
-o GitHub pranešimai, kuriuose jų prašoma, uždaromi.
+Autorius neparduoda, neteikia ir nerekomenduoja IPTV prenumeratų ar tiekėjų, o
+GitHub pranešimai, kuriuose jų prašoma, uždaromi. „Kepuli-TV“ nesusijęs su
+jokiu teikėju, o jo pavadinimo ir logotipo negalima naudoti jokiam teikėjui
+reklamuoti ar rekomenduoti.
 
 Tavo prisijungimo duomenys laikomi pačios naršyklės saugykloje tavo
 kompiuteryje, o kitus kompiuterius pasiekia tik tada, jei įjungi

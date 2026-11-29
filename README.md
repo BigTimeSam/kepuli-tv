@@ -148,7 +148,9 @@ playlist from your own provider.
 > subscription, and keep recordings for your own use.
 
 The author does not sell, provide or recommend IPTV subscriptions or
-providers, and GitHub issues asking for them are closed.
+providers, and GitHub issues asking for them are closed. Kepuli-TV has no
+ties to any provider, and its name and logo may not be used to advertise or
+recommend one.
 
 Your credentials are kept in the browser's own storage on your computer, and
 reach other computers only if you turn on sync and include passwords. See the

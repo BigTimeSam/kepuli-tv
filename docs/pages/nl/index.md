@@ -158,7 +158,9 @@ totdat je een account of een afspeellijst van je eigen aanbieder toevoegt.
 > abonnement, en houd opnames voor eigen gebruik.
 
 De maker verkoopt, levert of beveelt geen IPTV-abonnementen of -aanbieders
-aan, en GitHub-issues die erom vragen worden gesloten.
+aan, en GitHub-issues die erom vragen worden gesloten. Kepuli-TV heeft geen
+banden met welke aanbieder dan ook, en de naam en het logo mogen niet worden
+gebruikt om er een aan te prijzen of aan te bevelen.
 
 Je inloggegevens worden bewaard in de eigen opslag van de browser op je
 computer, en komen alleen op andere computers als je synchronisatie aanzet

@@ -152,7 +152,9 @@ ništa dok ne dodaš račun ili popis za reprodukciju vlastitog pružatelja.
 > vlastita pretplata, a snimke zadrži za vlastitu upotrebu.
 
 Autor ne prodaje, ne nudi i ne preporučuje IPTV pretplate ni pružatelje, a
-prijave na GitHubu koje ih traže zatvaraju se.
+prijave na GitHubu koje ih traže zatvaraju se. Kepuli-TV nije povezan ni s
+jednim pružateljem, a njegovo ime i logotip ne smiju se koristiti za
+oglašavanje ili preporučivanje nekog od njih.
 
 Tvoji podaci za prijavu čuvaju se u vlastitoj pohrani preglednika na tvom
 računalu, a do drugih računala stižu samo ako uključiš sinkronizaciju i

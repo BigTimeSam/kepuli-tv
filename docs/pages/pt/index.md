@@ -156,7 +156,9 @@ ou uma playlist do seu próprio provedor.
 > própria assinatura, e guarde as gravações para uso próprio.
 
 O autor não vende, não fornece nem recomenda assinaturas ou provedores de
-IPTV, e as issues no GitHub que pedem isso são fechadas.
+IPTV, e as issues no GitHub que pedem isso são fechadas. O Kepuli-TV não tem
+vínculo com nenhum provedor, e seu nome e logotipo não podem ser usados para
+anunciar ou recomendar nenhum.
 
 As suas credenciais ficam no armazenamento do próprio navegador, no seu
 computador, e só chegam a outros computadores se você ativar a sincronização

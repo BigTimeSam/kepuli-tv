@@ -163,7 +163,9 @@ a saját szolgáltatódtól.
 > előfizetésedhez, és a felvételeket tartsd meg saját használatra.
 
 A szerző nem árul, nem nyújt és nem ajánl IPTV-előfizetéseket vagy
-szolgáltatókat, és az ilyeneket kérő GitHub-hibajegyeket lezárja.
+szolgáltatókat, és az ilyeneket kérő GitHub-hibajegyeket lezárja. A Kepuli-TV
+egyetlen szolgáltatóhoz sem kötődik, és a neve és a logója nem használható
+szolgáltató reklámozására vagy ajánlására.
 
 A belépési adataidat a böngésző saját tárolója őrzi a számítógépeden, és
 csak akkor jutnak el más számítógépekre, ha bekapcsolod a szinkronizálást a
