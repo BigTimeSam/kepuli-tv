@@ -550,7 +550,7 @@ if (native || remote) {
     if (!showing || word.id !== showing.id) return;
     // The speaker beside a second picture: the sound is the page's to move.
     if (word.what === 'sound') { side?.command('sound', 1); return; }
-    // The Android app's full screen button and double tap: the page's
+    // The Android app's full screen button: the page's
     // full screen, which the picture's box and the app's view follow.
     if (word.what === 'full') { side?.command('full', 1); return; }
     if (word.what === 'next' || word.what === 'previous') playRelative(word.what === 'previous' ? -1 : 1);

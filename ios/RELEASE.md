@@ -241,7 +241,8 @@ no line is ticked; what the iPhone showed:
   the ring switch on silent; the home gesture and the lock leave the
   sound on, the lock screen names the series and the episode with its
   picture, and its Pause holds and its Play starts; turning the phone;
-  full screen by the corner button, a double tap and a swipe down;
+  full screen by the corner button and left by a swipe down; a double
+  tap on a film's left and right half seeking thirty seconds;
   picture in picture from the menu, over the home screen and back;
   Chromecast's first use (Google's note, the local-network question, the
   list), an MP4 film taken over from its place, the phone's volume
@@ -349,8 +350,9 @@ and it is a gate: nothing is submitted with a line open.
   device's settings: back in the app the reminder already set arrives,
   and the switch in Settings is on.
 - [ ] A link pressed while the picture is in full screen opens over it.
-- [ ] Full screen under a finger, on both devices: the corner button, a
-  double tap and a swipe down enter and leave it; the swipe does not fight
+- [ ] Full screen under a finger, on both devices: the corner button
+  enters and leaves it and a swipe down leaves it; a double tap seeks a
+  film thirty seconds and does nothing on a live channel; the swipe does not fight
   the system's edge gestures; the home indicator fades; a message shown in
   full screen on an upright iPhone is readable above the indicator's strip
   (it stands 18 px from the bottom).

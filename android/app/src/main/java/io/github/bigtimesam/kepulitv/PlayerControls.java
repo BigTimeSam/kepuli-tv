@@ -75,6 +75,8 @@ final class PlayerControls extends FrameLayout {
 
     private Map<String, String> labels = new java.util.HashMap<>();
     private boolean live;
+    /** How far a double tap on either half of the picture seeks. */
+    private static final int DOUBLE_TAP_S = 30;
     private boolean paused;
     private boolean scrubbing;
     private boolean waiting;
@@ -186,8 +188,11 @@ final class PlayerControls extends FrameLayout {
         atFoot.setMargins(px(16), 0, px(16), px(12));
         bars.addView(foot, atFoot);
 
-        // As on the page's own picture: a tap shows or hides the controls
-        // and a double tap is full screen and back.
+        // A tap shows or hides the controls. A double tap is a finger's
+        // seek, thirty seconds back on the picture's left half and on on its
+        // right: full screen, a mouse's double click, has its own button
+        // here, and a thumb on a film wants the seek. A live channel has
+        // nowhere to go, and its double tap does nothing.
         GestureDetector taps = new GestureDetector(context, new GestureDetector.SimpleOnGestureListener() {
             @Override
             public boolean onDown(MotionEvent event) {
@@ -202,7 +207,7 @@ final class PlayerControls extends FrameLayout {
 
             @Override
             public boolean onDoubleTap(MotionEvent event) {
-                presses.press("full", 0);
+                if (!live && length > 0) skipBy(event.getX() < getWidth() / 2f ? -DOUBLE_TAP_S : DOUBLE_TAP_S);
                 return true;
             }
         });
@@ -248,10 +253,7 @@ final class PlayerControls extends FrameLayout {
     private View skip(int mark, int by) {
         FrameLayout box = new FrameLayout(getContext());
         ImageButton button = button(mark, 48, "");
-        button.setOnClickListener((view) -> {
-            seek(Math.max(0, Math.min(now + by, length > 0 ? length : Double.MAX_VALUE)));
-            show();
-        });
+        button.setOnClickListener((view) -> skipBy(by));
         box.addView(button, new LayoutParams(px(48), px(48)));
         TextView number = text(9, true);
         number.setText("10");
@@ -260,6 +262,11 @@ final class PlayerControls extends FrameLayout {
         box.addView(number, at);
         box.setLayoutParams(new LinearLayout.LayoutParams(px(48), px(48)));
         return box;
+    }
+
+    private void skipBy(int by) {
+        seek(Math.max(0, Math.min(now + by, length > 0 ? length : Double.MAX_VALUE)));
+        show();
     }
 
     /** A dark capsule around a row of controls, as the iPhone's app groups them in glass. */

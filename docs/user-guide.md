@@ -163,10 +163,11 @@ What differs:
   browser window gets the same.
 - **Full screen** gives the picture the whole screen, without the
   system's bars and with the subtitles and the controls in it: the button
-  in the picture's corner, which shows with the controls after a tap, a
-  double tap on the picture, or `f` on a keyboard. The same button, a
-  double tap, a swipe down over the picture or `Esc` leaves it. The
-  picture keeps clear of the camera island and the rounded corners, so
+  in the picture's corner, which shows with the controls after a tap,
+  or `f` on a keyboard. The same button, a swipe down over the picture
+  or `Esc` leaves it. A double tap seeks instead: thirty seconds back on
+  the picture's left half and on on its right, in a film, an episode or
+  a recording. The picture keeps clear of the camera island and the rounded corners, so
   that its controls stay in reach. The full-screen mark among the
   system's own video controls opens the system's player instead, which
   shows the track's subtitles in the system's style and not the player's

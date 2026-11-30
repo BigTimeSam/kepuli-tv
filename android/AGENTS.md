@@ -167,16 +167,17 @@ listed at the head of `ios/App/Player/NativePlayer.swift`.
   Cast mark; on the second picture the swap and the close), the transport
   in the middle, the time line or the live mark with full screen at the
   foot, each group in a dark capsule. A tap shows and hides them, four
-  seconds put them away, a paused picture keeps them, a double tap is
-  full screen, and the transport is away while the waiting wheel turns.
+  seconds put them away, a paused picture keeps them, a double tap seeks
+  thirty seconds back on the picture's left half and on on its right
+  (nothing on a live channel), and the transport is away while the waiting wheel turns.
   The marks are vectors in `src/main/res/drawable/player_*.xml`.
 - **The page's own picture has the same controls.** `player.load` with
   `page: true` and no address lays the controls alone over the page's
   `<video>` (the layer draws nothing else); `player.page` says where that
   picture is, and play, pause, seek and the small window go back as
   `player.command` for the page to do.
-- **Full screen is the page's**, whichever picture it is: the button and
-  the double tap say `player.command {what: "full"}`, the page asks the
+- **Full screen is the page's**, whichever picture it is: the button
+  says `player.command {what: "full"}`, the page asks the
   engine for full screen, and the box it then says (`full: true` in
   `player.frame`) is the whole window. The press is made in the app, so
   the engine does not see it as the viewer's: the one preference in

@@ -91,12 +91,15 @@ final class NativePlayerView: UIView, AVPictureInPictureControllerDelegate, UIGe
         playerLayer.videoGravity = .resizeAspect
         player.allowsExternalPlayback = true
         build()
-        // As on the page's own picture: a tap shows or hides the
-        // controls, a double tap is full screen and back, and a swipe
-        // down leaves full screen. The tap waits for the double tap to
-        // fail, a third of a second, as the page's click does.
+        // A tap shows or hides the controls, and a swipe down leaves
+        // full screen. A double tap is a finger's seek, thirty seconds
+        // back on the picture's left half and on on its right: full
+        // screen, a mouse's double click, has its own button here. A
+        // live channel has nowhere to go, and its double tap does
+        // nothing. The tap waits for the double tap to fail, a third of
+        // a second, as the page's click does.
         let tap = UITapGestureRecognizer(target: self, action: #selector(tapped))
-        let double = UITapGestureRecognizer(target: self, action: #selector(doubleTapped))
+        let double = UITapGestureRecognizer(target: self, action: #selector(doubleTapped(_:)))
         double.numberOfTapsRequired = 2
         tap.require(toFail: double)
         let swipe = UISwipeGestureRecognizer(target: self, action: #selector(swipedDown))
@@ -565,7 +568,10 @@ final class NativePlayerView: UIView, AVPictureInPictureControllerDelegate, UIGe
     /// Whether the controls are in sight (the debug bridge's state).
     var controlsShown: Bool { controls.alpha > 0.5 }
 
-    @objc private func doubleTapped() { onFull?() }
+    @objc private func doubleTapped(_ gesture: UITapGestureRecognizer) {
+        guard !live, lengthSeconds != nil else { return }
+        skip(gesture.location(in: self).x < bounds.midX ? -30 : 30)
+    }
     @objc private func swipedDown() { if full { onFull?() } }
 
     /// Not on a control: a button's own press, and the time line under a finger, are theirs.
