@@ -2298,6 +2298,12 @@ check('accounts: what it takes to connect', [isConfigured({ type: 'm3u', url: 'h
     check('dash: segments named by a timeline\'s times, against the manifest\'s base address', [timed.refresh, timed.tracks[0].mime, timed.tracks[0].init, timed.tracks[0].segments.map((x) => [x.url.slice(20), x.start, x.duration])],
       [2.661, 'video/mp4; codecs="avc1.42c01f"', 'http://edge.tv/live/v_hd_init.m4s', [['v_hd_900000.m4s', 10, 2], ['v_hd_1080000.m4s', 12, 2], ['v_hd_1260000.m4s', 14, 2], ['v_hd_1440000.m4s', 16, 1]]]);
     check('dash: and by numbers counted along it', timed.tracks[1].segments.map((x) => [x.url, x.key, x.start]), [['http://edge.tv/live/a-700.m4s', 480000, 10], ['http://edge.tv/live/a-701.m4s', 576000, 12]]);
+    // A provider's manifest may say anything: a repeat count of a thousand
+    // million, a segment a millionth of a second long.
+    const hostile = (template) => parseMpd(`<MPD type="dynamic" availabilityStartTime="2020-01-01T00:00:00Z"><Period><AdaptationSet mimeType="video/mp4"><Representation id="1" codecs="avc1.640029">${template}</Representation></AdaptationSet></Period></MPD>`, 'http://a.tv/x.mpd', Date.parse('2026-12-15T10:00:00Z')).tracks[0].segments.length;
+    check('dash: a manifest cannot keep the reader counting',
+      [hostile('<SegmentTemplate timescale="1" media="$Time$.m4s" initialization="i.mp4"><SegmentTimeline><S t="0" d="1" r="1000000000"/><S d="1" r="5"/></SegmentTimeline></SegmentTemplate>'),
+        hostile('<SegmentTemplate timescale="1000000" duration="1" media="$Number$.m4s" initialization="i.mp4"/>')], [2000, 2000]);
     check('dash: what is no manifest', [parseMpd('<html><body>404</body></html>', 'http://a.tv/'), parseMpd('#EXTM3U', 'http://a.tv/')], [null, null]);
   }
   const at = new Date(2026, 10, 3, 20, 5).getTime();

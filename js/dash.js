@@ -41,6 +41,11 @@ const CLOCK_WINDOW = 60;
 // A segment the server does not have yet is asked again on the next
 // rounds; after this many it is passed over.
 const SEGMENT_TRIES = 5;
+// A manifest is the provider's word, and a repeat count or a segment
+// length in it is a number anyone can write: no track is read past this
+// many segments, hours of a live window, so that a manifest cannot keep
+// the page counting.
+const MAX_SEGMENTS = 2000;
 
 /**
  * The elements of an XML text as a tree, names without their prefix.
@@ -128,7 +133,7 @@ export function parseMpd(text, base, now = Date.now()) {
         for (const s of kids(timeline, 'S')) {
           if (s.attrs.t !== undefined) time = Number(s.attrs.t);
           const length = Number(s.attrs.d) || 0;
-          for (let again = Math.max(0, Number(s.attrs.r) || 0); again >= 0; again--) {
+          for (let again = Math.max(0, Number(s.attrs.r) || 0); again >= 0 && segments.length < MAX_SEGMENTS; again--) {
             segments.push({ url: fill(tpl.media, number, time), key: time, start: (time - shift) / scale + periodStart, duration: length / scale });
             time += length;
             number++;
@@ -138,7 +143,8 @@ export function parseMpd(text, base, now = Date.now()) {
         // By the clock: every segment whose end has passed is there.
         const length = Number(tpl.duration) / scale;
         const last = live ? Math.floor(elapsed / length) - 1 : Math.ceil(elapsed / length) - 1;
-        for (let i = Math.max(0, live ? last - Math.ceil(CLOCK_WINDOW / length) : 0); i <= last; i++) {
+        const from = Math.max(0, live ? last - Math.min(MAX_SEGMENTS, Math.ceil(CLOCK_WINDOW / length)) : 0);
+        for (let i = from; i <= last && segments.length < MAX_SEGMENTS; i++) {
           segments.push({ url: fill(tpl.media, first + i, i * Number(tpl.duration)), key: first + i, start: i * length + periodStart, duration: length });
         }
       }
