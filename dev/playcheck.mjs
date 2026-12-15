@@ -123,6 +123,12 @@
 //   node dev/playcheck.mjs phonestar  390 px: the country chosen in the menu is
 //                                     starred by the star beside it, and the
 //                                     menu lists the favourites first
+//   node dev/playcheck.mjs relinker  a playlist channel whose address has no
+//                                     ".m3u8" and redirects to an HLS playlist
+//                                     plays, by the HLS engine
+//   node dev/playcheck.mjs dash  a playlist channel that is an MPEG-DASH
+//                                     manifest plays, picture and sound, and
+//                                     goes on past the manifest's first answer
 //   node dev/playcheck.mjs xtreamoffer  an Xtream panel's plain list as a
 //                                     playlist: its headings the channels'
 //                                     groups, the server offered once and,
@@ -6326,6 +6332,60 @@ async function xtreamoffer(page, { target, requests }) {
 }
 
 /**
+ * A playlist whose channels are a relinker's addresses: nothing in one says
+ * HLS, and it redirects to the channel's playlist. Such a channel was tried
+ * as MPEG-TS alone and never played (a public list's national channels).
+ */
+async function relinker(page, { target, requests }) {
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const account = { ...M3U_ACCOUNT, url: `http://127.0.0.1:${MOCK_PORT}/playlist-relinker.m3u`, name: 'Relinker list', id: 'prelink' };
+  await evaluate(page, `chrome.storage.local.set({ config: ${JSON.stringify(account)}, accounts: ${JSON.stringify([account])}, ui: { tab: 'live' } })`);
+  requests.length = 0;
+  await page.call('Page.navigate', { url: bare(target.url) });
+  await sleep(1000);
+  await waitFor(page, CONNECTED, 'the relinker list');
+  await openLiveList(page, 2);
+  await evaluate(page, `document.querySelector('#list .row').click()`, { gesture: true });
+  await waitFor(page, PLAYING, 'a channel behind a relinker');
+  const asked = requests.filter((r) => r.startsWith('/relinker/')).length;
+  assert(asked >= 2 && requests.some((r) => /^\/live\/demo\/demo\/seg2?\/\d+\.ts/.test(r)), `the relinker was asked ${asked} times, the segments ${requests.filter((r) => /\/seg/.test(r)).length}`);
+  return { ok: true, detail: `an address without ".m3u8" that redirects to a playlist plays as HLS (the relinker asked ${asked} times)` };
+}
+
+/**
+ * A playlist channel whose address is a DASH manifest (.mpd): no engine
+ * played one, and the channel failed as a stream of MPEG-TS that never
+ * came. The player's own reader (js/dash.js) plays it, both tracks, and
+ * asks the manifest again for what follows.
+ */
+async function dash(page, { target, requests }) {
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const account = { ...M3U_ACCOUNT, url: `http://127.0.0.1:${MOCK_PORT}/playlist-dash.m3u`, name: 'DASH list', id: 'pdash' };
+  await evaluate(page, `chrome.storage.local.set({ config: ${JSON.stringify(account)}, accounts: ${JSON.stringify([account])}, ui: { tab: 'live' } })`);
+  requests.length = 0;
+  await page.call('Page.navigate', { url: bare(target.url) });
+  await sleep(1000);
+  await waitFor(page, CONNECTED, 'the DASH list');
+  await openLiveList(page, 2);
+  const video = `document.getElementById('video')`;
+  await evaluate(page, `(window.__w = [], ['warn', 'error'].forEach((k) => { const o = console[k]; console[k] = (...a) => { window.__w.push(a.map((x) => String(x?.stack || x)).join(' ')); o.apply(console, a); }; }), true)`);
+  await evaluate(page, `document.querySelector('#list .row').click()`, { gesture: true });
+  // Said with what the player made of it: the overlay's words and the console's.
+  await waitFor(page, PLAYING, 'a DASH channel').catch(async (err) => {
+    throw new Error(`${err.message}: ${await evaluate(page, `JSON.stringify({ said: document.getElementById('overlay-text').textContent, log: window.__w.slice(-6), t: ${video}.currentTime, ready: ${video}.readyState, held: [...Array(${video}.buffered.length)].map((_, i) => [${video}.buffered.start(i), ${video}.buffered.end(i)]) })`)}}`);
+  });
+  const from = await evaluate(page, `${video}.currentTime`);
+  // Nine seconds on is the third segment of four seconds at the least: more
+  // than a channel just started names in its first manifest.
+  await waitFor(page, `${video}.currentTime > ${from} + 9 && !${video}.paused`, 'the picture going on', 40000);
+  const seen = await evaluate(page, `({ w: ${video}.videoWidth, sound: ${video}.webkitAudioDecodedByteCount ?? -1, ahead: ${video}.buffered.end(${video}.buffered.length - 1) - ${video}.currentTime })`);
+  const asked = (pattern) => requests.filter((r) => pattern.test(r)).length;
+  assert(seen.w === 1280 && seen.sound !== 0, `the picture and its sound: ${JSON.stringify(seen)}`);
+  assert(asked(/^\/dash\/live\.mpd/) >= 3 && asked(/^\/dash\/0\/\d+\.m4s/) >= 3 && asked(/^\/dash\/1\/\d+\.m4s/) >= 3, `asked: manifest ${asked(/live\.mpd/)}, picture ${asked(/\/dash\/0\/\d/)}, sound ${asked(/\/dash\/1\/\d/)}`);
+  return { ok: true, detail: `a DASH channel plays at ${seen.w} px with sound, ${asked(/^\/dash\/0\/\d+\.m4s/)} picture and ${asked(/^\/dash\/1\/\d+\.m4s/)} sound segments over ${asked(/live\.mpd/)} manifests` };
+}
+
+/**
  * The mock's catalogue as an M3U playlist with its gzipped XMLTV guide: the
  * channels with their programmes from the guide, a channel playing from its
  * own address, start-over through the playlist's catch-up (catchup="xc"),
@@ -11297,7 +11357,7 @@ async function appplayer(page, { target }) {
 
 const SCENARIOS = { buffering, livebuffering, filmbuffering, emptyfile, tsasmp4, refusedfile, badgateway, livebadgateway, channelrefused, noanswer, longfilm, catalogUi, setupClarity, welcome, fullscreenControl, blockedplay, clickpause, pickers, touchcaret, touchsizes, screenbutton, topmenu, scrollbars, channelorder, lengthfilter, nowlogo, channels, home, resumemkv, restore, programmes, catchup, seek, death, cancel, timeout, search, paste, keys, switching, resume, connections, livezap, livequiet, reconnect, accounts, listerror, expired, a11y, subtitles, audio, wasmaudio, settings,
   lastchannel, nextepisode, continuewatching, reminders, update, seeklag, cuesretry, quota, catchupfreeze, catchupfull, twotabs, switchstop, resettabs,
-  refresh, restorenav, guidekeep, removeaccount, m3u, sync, holes, picks, flakyserver, accountform, stalker, record, guidefavs, guidenames, categories, chosengroup, clearfields, homecountry, noleak, perf, pseudo, startup, soak, phone, headline, accountnow, onerow, nowbarfit, subsize, arrowmiddle, idlelight, iossubs, starquiet, phonestar, pickertouch, pickerkeyboard, phonescroll, menutap, wakelock, livecut, episodenames, gotochannel, filmdetails, favorder, countryfilter, tilekeys, routes, programmekeys, searchlimit, filterfolds, focusrings, xtreamoffer, guideclick, filmaddress, filmfacts, playlistfile, perflive, perfplaylist, remoteimages, phoneguide, handoff, closedplan, secondpicture, liverewind, upcoming,
+  refresh, restorenav, guidekeep, removeaccount, m3u, relinker, dash, sync, holes, picks, flakyserver, accountform, stalker, record, guidefavs, guidenames, categories, chosengroup, clearfields, homecountry, noleak, perf, pseudo, startup, soak, phone, headline, accountnow, onerow, nowbarfit, subsize, arrowmiddle, idlelight, iossubs, starquiet, phonestar, pickertouch, pickerkeyboard, phonescroll, menutap, wakelock, livecut, episodenames, gotochannel, filmdetails, favorder, countryfilter, tilekeys, routes, programmekeys, searchlimit, filterfolds, focusrings, xtreamoffer, guideclick, filmaddress, filmfacts, playlistfile, perflive, perfplaylist, remoteimages, phoneguide, handoff, closedplan, secondpicture, liverewind, upcoming,
   polish, iosapp,
   remote, remotescrub, appback, appturn, appcast, appplayer, androidplayer };
 

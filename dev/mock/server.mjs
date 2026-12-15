@@ -22,7 +22,7 @@
 // back to back, played out at real time.
 
 import { createServer } from 'node:http';
-import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { Transform } from 'node:stream';
 import { gzipSync } from 'node:zlib';
 import { dirname, join } from 'node:path';
@@ -604,6 +604,63 @@ const LOOP_SECONDS = SEGMENTS.reduce((sum, s) => sum + s.dur, 0);
  * sequence that wraps around the loop, with a discontinuity marked at each
  * wrap so that the player accepts the timestamps starting over.
  */
+// The first channel as MPEG-DASH (media.sh's dash/): a live manifest that
+// names the last whole segments of each track by their times
+// (SegmentTimeline, $Time$), the picture as track 0 and the sound as track
+// 1, each in its own time scale. The segments loop as the HLS ones do, and
+// a segment served says the time it was asked by (its tfdt), so that the
+// loop's second round follows its first.
+const DASH = join(MEDIA, 'dash');
+const tfdtAt = (buf) => buf.indexOf('tfdt', 0, 'latin1') + 4;
+const dashTrack = (id) => {
+  try {
+    const init = readFileSync(join(DASH, `init-${id}.m4s`));
+    const mdhd = init.indexOf('mdhd', 0, 'latin1');
+    const scale = init.readUInt32BE(mdhd + (init[mdhd + 4] === 1 ? 24 : 16));
+    const files = readdirSync(DASH).filter((f) => f.startsWith(`seg-${id}-`)).sort();
+    const times = files.map((f) => { const b = readFileSync(join(DASH, f)); const at = tfdtAt(b); return b[at] === 1 ? Number(b.readBigUInt64BE(at + 4)) : b.readUInt32BE(at + 4); });
+    const manifest = readFileSync(join(DASH, 'manifest.mpd'), 'utf8');
+    const said = new RegExp(`<Representation id="${id}" mimeType="([^"]+)" codecs="([^"]+)"`).exec(manifest);
+    return files.length && said ? { id, init, scale, files, times, mime: said[1], codecs: said[2] } : null;
+  } catch { return null; }
+};
+const DASH_TRACKS = [dashTrack(0), dashTrack(1)].filter(Boolean);
+
+function dashManifest() {
+  const elapsed = (Date.now() - T0) / 1000;
+  const round = Math.floor(elapsed / LOOP_SECONDS);
+  const sets = DASH_TRACKS.map((track) => {
+    const loop = LOOP_SECONDS * track.scale;
+    const whole = [];
+    for (let k = Math.max(0, round - 1); k <= round; k++) {
+      track.times.forEach((t, i) => {
+        const d = (i + 1 < track.times.length ? track.times[i + 1] : loop) - t;
+        if ((k * loop + t + d) / track.scale <= elapsed) whole.push(`<S t="${k * loop + t}" d="${d}"/>`);
+      });
+    }
+    return `<AdaptationSet mimeType="${track.mime}" segmentAlignment="true" startWithSAP="1">`
+      + `<SegmentTemplate timescale="${track.scale}" media="${track.id}/$Time$.m4s" initialization="${track.id}/init.m4s"><SegmentTimeline>${whole.slice(-6).join('')}</SegmentTimeline></SegmentTemplate>`
+      + `<Representation id="${track.id}" codecs="${track.codecs}" bandwidth="${track.id ? 96000 : 1500000}"/></AdaptationSet>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" minimumUpdatePeriod="PT2S" suggestedPresentationDelay="PT8S" `
+    + `availabilityStartTime="${new Date(T0).toISOString()}" publishTime="${new Date().toISOString()}"><Period id="0" start="PT0S">${sets.join('')}</Period></MPD>\n`;
+}
+
+/** A track's initialisation section, or the segment of a time with that time written in it; null for neither. */
+function dashFile(id, name) {
+  const track = DASH_TRACKS.find((t) => String(t.id) === id);
+  if (!track) return null;
+  if (name === 'init') return track.init;
+  const loop = LOOP_SECONDS * track.scale;
+  const time = Number(name);
+  const i = track.times.indexOf(time % loop);
+  if (i < 0) return null;
+  const data = readFileSync(join(DASH, track.files[i]));
+  const at = tfdtAt(data);
+  if (data[at] === 1) data.writeBigUInt64BE(BigInt(time), at + 4); else data.writeUInt32BE(time, at + 4);
+  return data;
+}
+
 function livePlaylist(id) {
   const { dir } = pictureOf(id);
   const n = SEGMENTS.length;
@@ -899,6 +956,10 @@ function api(req, res, url) {
 //                     attributes at all, a "===== Category =====" row
 //                     before each category's channels, films and series
 //                     after them with no heading
+//   /playlist-relinker.m3u  the same with each channel's address a
+//                     relinker's, which redirects to the HLS playlist
+//   /playlist-dash.m3u  the same with each channel's address the DASH
+//                     channel's manifest, /dash/live.mpd
 //   /guide.xml        the guide
 //   /guide.xml.gz     the guide, gzipped
 
@@ -1081,6 +1142,29 @@ function handle(req, res) {
     return send(res, 200, playlistM3u(originOf(req)), 'audio/x-mpegurl; charset=utf-8');
   }
   if (path === '/playlist.m3u') return send(res, 200, playlistM3u(originOf(req)), 'audio/x-mpegurl; charset=utf-8');
+  // A playlist whose channels are addresses that say nothing of what they
+  // give and redirect to the channel's HLS playlist, as a broadcaster's
+  // relinker does ("/relinker/relink.htm?cont=1").
+  if (path === '/playlist-relinker.m3u') {
+    return send(res, 200, playlistM3u(originOf(req)).replace(/\/live\/[^/\n]+\/[^/\n]+\/(\d+)\.m3u8/g, '/relinker/relink.htm?cont=$1'), 'audio/x-mpegurl; charset=utf-8');
+  }
+  if (path === '/relinker/relink.htm') {
+    res.writeHead(302, { ...CORS, Location: `/live/${USER}/${PASS}/${url.searchParams.get('cont')}.m3u8` });
+    return res.end();
+  }
+  // A playlist whose channels are all the one DASH channel, and the channel.
+  if (path === '/playlist-dash.m3u') {
+    return send(res, 200, playlistM3u(originOf(req)).replace(/\/live\/[^/\n]+\/[^/\n]+\/(\d+)\.m3u8/g, '/dash/live.mpd?c=$1'), 'audio/x-mpegurl; charset=utf-8');
+  }
+  if (path === '/dash/live.mpd') {
+    if (!DASH_TRACKS.length) return send(res, 404, 'the DASH channel is missing: run sh dev/mock/media.sh', 'text/plain');
+    return send(res, 200, dashManifest(), 'application/dash+xml');
+  }
+  const dashPart = /^\/dash\/(\d)\/(init|\d+)\.m4s$/.exec(path);
+  if (dashPart) {
+    const data = dashFile(dashPart[1], dashPart[2]);
+    return data ? send(res, 200, data, 'video/mp4') : send(res, 404, '', 'text/plain');
+  }
   if (path === '/playlist-plain.m3u') return send(res, 200, playlistPlain(originOf(req)), 'audio/x-mpegurl; charset=utf-8');
   if (path === '/guide.xml') return send(res, 200, guideXml(), 'application/xml; charset=utf-8');
   if (path === '/guide.xml.gz') return send(res, 200, gzipSync(guideXml()), 'application/octet-stream');

@@ -48,6 +48,17 @@ live hls 'Aurora One' 'c0=0x1b1040:c1=0x0b3b57:c2=0x7c5cff'
 # side (the second picture) are two pictures; same length, same encoding.
 live hls2 'Harbour Two' 'c0=0x3a1410:c1=0x8a4b12:c2=0xffc857'
 
+# The first channel once more as MPEG-DASH: the same picture and sound,
+# not encoded again, as fragmented MP4 segments of four seconds, a track
+# each (0 the picture, 1 the sound). The server writes the live manifest
+# and loops the segments (see /dash/ in server.mjs).
+echo "dash/ (the live channel as DASH)"
+mkdir -p "$DIR/dash"; rm -f "$DIR/dash"/*
+ffmpeg -y -hide_banner -loglevel error -i "$DIR/hls/index.m3u8" -c copy -tag:v avc1 -tag:a mp4a \
+  -f dash -seg_duration 4 -use_template 1 -use_timeline 0 \
+  -init_seg_name 'init-$RepresentationID$.m4s' -media_seg_name 'seg-$RepresentationID$-$Number%05d$.m4s' \
+  "$DIR/dash/manifest.mpd"
+
 echo "movie.mp4"
 # shellcheck disable=SC2046
 ffmpeg -y -hide_banner -loglevel error $(src 'Northern Lights' 'c0=0x10233a:c1=0x0f6b5c:c2=0x22d3ee' "$SECS") \

@@ -340,7 +340,8 @@ the guide, so one spelling works everywhere a name is typed.
 | Source | Engine |
 | --- | --- |
 | Live (MPEG-TS) | mpegts.js → MediaSource |
-| Live (`.m3u8`), or the fallback from TS | hls.js |
+| Live (`.m3u8`), or the fallback from TS, or an address that answers with a playlist whatever its name (a relinker's redirect) | hls.js |
+| Live (`.mpd`) | MPEG-DASH read by `js/dash.js` → MediaSource: one picture track and one sound track of a live `SegmentTemplate` manifest; protected tracks are not played |
 | VOD `.mp4` `.m4v` `.mov` | the browser's own player; in Firefox over `http://`, the file read in parts into MediaSource (see FIREFOX.md) |
 | VOD `.webm` | the browser's own player |
 | VOD `.ts` `.flv` | the header decides — the extension does not hold |

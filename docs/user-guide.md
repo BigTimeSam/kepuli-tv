@@ -110,7 +110,12 @@ file (an `.mp4` for an fMP4 HLS channel) or deleted.
 A recording is the stream as the provider sends it, written to the browser's own
 storage (`js/recorder.js`, the origin private file system) in parts of a few
 megabytes, so a closed tab keeps all but the last seconds. Nothing is
-re-encoded. A recording of the channel being watched shares the player's
+re-encoded. An HLS channel that sends its sound apart from the picture is
+recorded with the sound beside the picture in the one file
+(`js/hlssound.js`), and one whose segments are enciphered (AES-128) is
+written as it plays. A playlist's MPEG-DASH channel (an address ending in
+`.mpd`) plays and is recorded the same way, as an `.mp4`; one with protected
+tracks does not play. A recording of the channel being watched shares the player's
 connection (`js/streamhub.js`): an account that allows one connection can
 record what it shows, though not another channel at the same time — the player
 says so. A dropped connection is opened again until the recording's end.

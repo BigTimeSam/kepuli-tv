@@ -694,7 +694,9 @@ export async function playItem(item, { startAt, allowSilent } = {}) {
   // A live channel's stream is read once for the player and a recording
   // of it alike: the account's one connection does for both.
   const shared = live ? channelKey(state.config, item) : null;
-  if (shared) shareAs(url, shared);
+  // Not a DASH manifest: it is asked again every few seconds, and each
+  // asking would be taken for the channel's one connection.
+  if (shared && !/\.mpd($|\?)/i.test(url)) shareAs(url, shared);
   const config = state.config;
   const spec = {
     url,

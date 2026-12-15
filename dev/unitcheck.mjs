@@ -2204,6 +2204,102 @@ check('accounts: what it takes to connect', [isConfigured({ type: 'm3u', url: 'h
   const media = parseHlsPlaylist('#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXT-X-MEDIA-SEQUENCE:120\n#EXT-X-MAP:URI="init.mp4"\n#EXTINF:4.0,\nseg120.m4s\n#EXTINF:4.0,\nhttp://cdn.tv/seg121.m4s\n#EXT-X-ENDLIST\n', 'http://a.tv/live/1.m3u8');
   check('recorder: a media playlist\'s segments, numbered', [media.target, media.map, media.ended, media.segments.map((x) => `${x.seq}:${x.uri}`)],
     [4, 'http://a.tv/live/init.mp4', true, ['120:http://a.tv/live/seg120.m4s', '121:http://cdn.tv/seg121.m4s']]);
+  {
+    // Sound with a playlist of its own: recordings of such channels were
+    // silent, the variant's segments holding the picture alone.
+    const { soundOf } = await import('../js/recorder.js');
+    const { SoundJoiner, tsProgram, packedAac } = await import('../js/hlssound.js');
+    const apart = parseHlsPlaylist('#EXTM3U\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aac",NAME="English",URI="en.m3u8"\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aac",NAME="Italiano",DEFAULT=YES,URI="it.m3u8"\n'
+      + '#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",DEFAULT=YES,URI="subs.m3u8"\n#EXT-X-STREAM-INF:BANDWIDTH=3000000,AUDIO="aac"\nvideo.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=900000\nwhole.m3u8\n', 'http://a.tv/live/master.m3u8');
+    check('recorder: the sound a variant names apart, the default of its group; none for a variant that names none',
+      apart.variants.map((v) => soundOf(apart, v)), ['http://a.tv/live/it.m3u8', null]);
+    const within = parseHlsPlaylist('#EXTM3U\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aac",NAME="Italiano",DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=3000000,AUDIO="aac"\nvideo.m3u8\n', 'http://a.tv/master.m3u8');
+    check('recorder: a rendition without an address is in the picture\'s segments', soundOf(within, within.variants[0]), null);
+    const keyed = parseHlsPlaylist('#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:7\n#EXT-X-KEY:METHOD=AES-128,URI="k1",IV=0x000102030405060708090A0B0C0D0E0F\n#EXTINF:4,\na.ts\n#EXT-X-KEY:METHOD=AES-128,URI="k2"\n#EXTINF:4,\nb.ts\n#EXT-X-KEY:METHOD=NONE\n#EXTINF:4,\nc.ts\n', 'http://a.tv/x.m3u8');
+    check('recorder: each segment with the key it is enciphered with', keyed.segments.map((x) => x.key && `${x.key.uri} ${x.key.iv}`),
+      ['http://a.tv/k1 000102030405060708090A0B0C0D0E0F', 'http://a.tv/k2 ', null]);
+
+    // MPEG-TS built by hand: a PAT, a PMT naming the streams, and a packet of each.
+    const packet = (pid, payload, start = true) => { const p = new Uint8Array(188).fill(0xff); p.set([0x47, (start ? 0x40 : 0) | (pid >> 8), pid & 0xff, 0x10]); p.set(payload, 4); return p; };
+    const pat = packet(0, [0, 0x00, 0xb0, 13, 0, 1, 0xc1, 0, 0, 0, 1, 0xf0, 0x00, 0, 0, 0, 0]);
+    const pmt = (streams) => packet(0x1000, [0, 0x02, 0xb0, 13 + 5 * streams.length, 0, 1, 0xc1, 0, 0, 0xe1, 0x00, 0xf0, 0, ...streams.flatMap(([type, pid]) => [type, 0xe0 | (pid >> 8), pid & 0xff, 0xf0, 0]), 0, 0, 0, 0]);
+    const ts = (streams, pids) => { const all = [pat, pmt(streams), ...pids.map((pid) => packet(pid, [0, 0, 1], false))]; const out = new Uint8Array(all.length * 188); all.forEach((p, i) => out.set(p, i * 188)); return out; };
+    const pidsOf = (bytes) => Array.from({ length: bytes.length / 188 }, (_, i) => ((bytes[i * 188 + 1] & 0x1f) << 8) | bytes[i * 188 + 2]);
+    const picture = ts([[0x1b, 0x100]], [0x100, 0x100, 0x100, 0x100]);
+    const voice = ts([[0x0f, 0x100]], [0x100, 0x100]);
+    const joined = new SoundJoiner().segment(picture, [voice])[0];
+    check('hlssound: MPEG-TS sound goes between the picture\'s packets under an identifier the picture does not use, without its own tables',
+      [pidsOf(joined), tsProgram(joined).streams.map((x) => [x.type, x.pid])],
+      [[0, 0x1000, 0x100, 0x101, 0x100, 0x100, 0x100, 0x101], [[0x1b, 0x100], [0x0f, 0x101]]]);
+    const whole = ts([[0x1b, 0x100], [0x0f, 0x101]], [0x100, 0x101]);
+    check('hlssound: a picture that carries its sound is written as it came', new SoundJoiner().segment(whole, [voice])[0], whole);
+
+    // Packed audio: an ID3 tag with the time, then two AAC frames of 48 kHz.
+    const owner = [...'com.apple.streaming.transportStreamTimestamp'].map((c) => c.charCodeAt(0));
+    const frame = (size) => { const f = new Uint8Array(size).fill(0x55); f.set([0xff, 0xf1, 0x4c, 0x80 | (size >> 11), (size >> 3) & 0xff, ((size & 7) << 5) | 0x1f, 0xfc]); return f; };
+    const tag = [0x49, 0x44, 0x33, 4, 0, 0, 0, 0, 0, 10 + owner.length + 9, 0x50, 0x52, 0x49, 0x56, 0, 0, 0, owner.length + 9, 0, 0, ...owner, 0, 0, 0, 0, 1, 0, 0, 0x23, 0x28];
+    const packed = new Uint8Array([...tag, ...frame(200), ...frame(300)]);
+    const read = packedAac(packed);
+    check('hlssound: packed audio\'s time, frames and rate', [read.pts, read.frames.map((f) => f.length), read.rate], [2 ** 32 + 9000, [200, 300], 48000]);
+    const wrapped = new SoundJoiner().segment(picture, [packed])[0];
+    const first = pidsOf(wrapped).indexOf(0x101) * 188;
+    check('hlssound: packed AAC is wrapped into packets of its own with the tag\'s time, and the map names it',
+      [pidsOf(wrapped).filter((pid) => pid === 0x101).length, tsProgram(wrapped).streams.map((x) => [x.type, x.pid]), [...wrapped.slice(first + 4, first + 18)]],
+      [3, [[0x1b, 0x100], [0x0f, 0x101]], [0, 0, 1, 0xc0, 0x01, 0xfc, 0x80, 0x80, 5, 0x29, 0x00, 0x01, 0x46, 0x51]]);
+    check('hlssound: packed sound that is not AAC leaves the picture as it came', new SoundJoiner().segment(picture, [new Uint8Array([0x0b, 0x77, 1, 2, 3, 4, 5, 6])])[0], picture);
+
+    // Fragmented MP4: both files number their track 1.
+    const u32 = (n) => [n >>> 24, (n >> 16) & 255, (n >> 8) & 255, n & 255];
+    const box = (type, ...parts) => { const body = parts.flat(); return [...u32(8 + body.length), ...[...type].map((c) => c.charCodeAt(0)), ...body]; };
+    const init = (mark) => new Uint8Array([...box('ftyp', [mark]), ...box('moov', box('mvhd', u32(0), Array(92).fill(0), u32(2)), box('trak', box('tkhd', u32(0), u32(0), u32(0), u32(1), [mark])), box('mvex', box('trex', u32(0), u32(1), [mark])))]);
+    const mp4 = new SoundJoiner();
+    const both = mp4.init(init(1), init(2));
+    const { children } = await import('../js/mp4file.js');
+    const moov = children(both, 0, both.length).find((c) => c.type === 'moov');
+    const inside = children(both, moov.body, moov.end);
+    const numbers = inside.filter((c) => c.type === 'trak').map((c) => new DataView(both.buffer).getUint32(c.body + 8 + 12));
+    const mvex = inside.find((c) => c.type === 'mvex');
+    check('hlssound: two initialisation sections become one with the sound as track 2',
+      [moov.end, inside.map((c) => c.type), numbers, children(both, mvex.body, mvex.end).map((c) => new DataView(both.buffer).getUint32(c.body + 4)), new DataView(both.buffer).getUint32(inside[0].end - 4)],
+      [both.length, ['mvhd', 'trak', 'trak', 'mvex'], [1, 2], [1, 2], 3]);
+    const fragment = new Uint8Array([...box('styp', [0]), ...box('moof', box('mfhd', u32(0), u32(5)), box('traf', box('tfhd', u32(0x020000), u32(1)))), ...box('mdat', [9, 9])]);
+    const [, sounded] = mp4.segment(new Uint8Array([1]), [fragment]);
+    const moof = children(sounded, 0, sounded.length);
+    const traf = children(sounded, moof[0].body, moof[0].end).find((c) => c.type === 'traf');
+    check('hlssound: the sound\'s fragments take the new track number and leave their other boxes behind',
+      [moof.map((c) => c.type), new DataView(sounded.buffer).getUint32(children(sounded, traf.body, traf.end)[0].body + 4)], [['moof', 'mdat'], 2]);
+    check('hlssound: a file with two tracks of its own is not joined', new SoundJoiner().init(new Uint8Array([...box('moov', box('trak', box('tkhd', u32(0), u32(0), u32(0), u32(1))), box('trak', box('tkhd', u32(0), u32(0), u32(0), u32(2))), box('mvex'))]), init(2)), null);
+  }
+  {
+    // MPEG-DASH manifests, in the two ways the live channels of a public
+    // playlist named their segments.
+    const { parseMpd, trackOf, joinKey } = await import('../js/dash.js');
+    const clocked = parseMpd(`<?xml version="1.0"?><!-- by the clock --><MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" availabilityStartTime="2026-12-15T10:00:00Z" minimumUpdatePeriod="PT4S" suggestedPresentationDelay="PT32S">
+      <Period start="PT0S"><AdaptationSet mimeType="video/mp4"><SegmentTemplate timescale="90000" duration="360000" startNumber="1"/>
+        <Representation id="1" bandwidth="2400000" codecs="avc1.640029"><SegmentTemplate duration="360000" startNumber="1" media="Live-720-_$Number%09d$.mp4" initialization="Live-720-init.mp4?a=1&amp;b=2"/></Representation>
+        <Representation id="2" bandwidth="660000" codecs="avc1.4d401f"><SegmentTemplate media="Live-360-_$Number%09d$.mp4" initialization="Live-360-init.mp4"/></Representation></AdaptationSet>
+      <AdaptationSet mimeType="audio/mp4"><SegmentTemplate timescale="44100" media="Audio-_$Number$.mp4" initialization="Audio-init.mp4" duration="176400" startNumber="1"/><Representation id="3" bandwidth="96000" codecs="mp4a.40.2"/></AdaptationSet>
+      <AdaptationSet mimeType="video/mp4"><ContentProtection schemeIdUri="urn:mpeg:dash:mp4protection:2011"/><SegmentTemplate duration="4" media="p$Number$.mp4" initialization="p.mp4"/><Representation id="9" bandwidth="9000000" codecs="avc1.640029"/></AdaptationSet>
+      </Period></MPD>`, 'http://cdn.tv/ch/Live.mpd', Date.parse('2026-12-15T10:01:41Z'));
+    const best = trackOf(clocked, 'video');
+    check('dash: the tracks of a manifest, the protected one left out, the best picture taken', [clocked.live, clocked.refresh, clocked.delay, clocked.tracks.map((x) => x.id), best.id, best.mime, best.init],
+      [true, 4, 32, ['video:1', 'video:2', 'audio:3'], 'video:1', 'video/mp4; codecs="avc1.640029"', 'http://cdn.tv/ch/Live-720-init.mp4?a=1&b=2']);
+    // 101 seconds on, segments of four: the 25th is whole, the 26th is being made.
+    check('dash: segments counted from the clock end at the last whole one', [best.segments.length, best.segments.at(-1), trackOf(clocked, 'audio').segments.at(-1).url],
+      [16, { url: 'http://cdn.tv/ch/Live-720-_000000025.mp4', key: 25, start: 96, duration: 4 }, 'http://cdn.tv/ch/Audio-_25.mp4']);
+    check('dash: a track is joined as far behind as the manifest suggests, half a minute at the most', [joinKey(best, clocked.delay), joinKey(best, 0)], [18, 22]);
+    check('dash: the track taken before is kept; what the browser does not play is passed over',
+      [trackOf(clocked, 'video', { id: 'video:2' }).id, trackOf(clocked, 'video', { plays: (mime) => !mime.includes('640029') }).id, trackOf(clocked, 'audio', { plays: () => false })], ['video:2', 'video:2', null]);
+    const timed = parseMpd(`<MPD type="dynamic" minimumUpdatePeriod="PT2.661S"><BaseURL>http://edge.tv/live/</BaseURL><Period id="0" start="PT0.0S">
+      <AdaptationSet id="0" mimeType="video/mp4" codecs="avc1.42c01f"><SegmentTemplate timescale="90000" media="v_$RepresentationID$_$Time$.m4s" initialization="v_$RepresentationID$_init.m4s">
+        <SegmentTimeline><S t="900000" d="180000" r="2"/><S d="90000"/></SegmentTimeline></SegmentTemplate><Representation id="hd" bandwidth="2363925" /></AdaptationSet>
+      <AdaptationSet mimeType="audio/mp4"><Representation id="6" bandwidth="128000" codecs="mp4a.40.2"><SegmentTemplate startNumber="700" timescale="48000" media="a-$Number$.m4s" initialization="a.mp4">
+        <SegmentTimeline><S t="480000" d="96000" r="1"/></SegmentTimeline></SegmentTemplate></Representation></AdaptationSet></Period></MPD>`, 'http://a.tv/x/manifest.mpd');
+    check('dash: segments named by a timeline\'s times, against the manifest\'s base address', [timed.refresh, timed.tracks[0].mime, timed.tracks[0].init, timed.tracks[0].segments.map((x) => [x.url.slice(20), x.start, x.duration])],
+      [2.661, 'video/mp4; codecs="avc1.42c01f"', 'http://edge.tv/live/v_hd_init.m4s', [['v_hd_900000.m4s', 10, 2], ['v_hd_1080000.m4s', 12, 2], ['v_hd_1260000.m4s', 14, 2], ['v_hd_1440000.m4s', 16, 1]]]);
+    check('dash: and by numbers counted along it', timed.tracks[1].segments.map((x) => [x.url, x.key, x.start]), [['http://edge.tv/live/a-700.m4s', 480000, 10], ['http://edge.tv/live/a-701.m4s', 576000, 12]]);
+    check('dash: what is no manifest', [parseMpd('<html><body>404</body></html>', 'http://a.tv/'), parseMpd('#EXTM3U', 'http://a.tv/')], [null, null]);
+  }
   const at = new Date(2026, 10, 3, 20, 5).getTime();
   check('recorder: the file name says what, where and when, and nothing a disk refuses',
     recordingFileName({ title: 'Uutiset: "Ilta"/Sää', channel: { displayName: 'Yle TV1' }, startedAt: at, ext: 'ts' }), 'Uutiset Ilta Sää – Yle TV1 2026-11-03 20.05.ts');

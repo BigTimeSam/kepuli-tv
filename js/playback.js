@@ -19,8 +19,9 @@ import { t } from './i18n.js';
 import { probe, verdict, serverFault, providerError, answerOf } from './probe.js';
 import { Remuxer } from './remux.js';
 import { Mp4Player } from './mp4play.js';
+import { DashPlayer } from './dash.js';
 import { isGecko, nativeHls } from './browser.js';
-import { ReconnectingLiveLoader } from './liveloader.js';
+import { ReconnectingLiveLoader, PLAYLIST_ANSWER } from './liveloader.js';
 
 /**
  * What is to be played, as app.js asks for it. The fields after `relink`
@@ -29,6 +30,7 @@ import { ReconnectingLiveLoader } from './liveloader.js';
  * @typedef {object} PlaySpec
  * @property {string} url
  * @property {string} [hlsUrl] a live channel's HLS address, the fallback for MPEG-TS
+ * @property {boolean} [playlist] the address, whatever its name, answered with an HLS playlist (runAttempt)
  * @property {boolean} [arrived] the server has been sending this stream's bytes (runAttempt)
  * @property {boolean} [live]
  * @property {boolean} [catchup] an archive programme
@@ -68,6 +70,7 @@ import { ReconnectingLiveLoader } from './liveloader.js';
  * @property {boolean} [empty]
  * @property {number} [unavailable]
  * @property {number|boolean} [channel]
+ * @property {boolean} [playlist]
  */
 
 /**
@@ -143,7 +146,7 @@ const HLS_CONFIG = {
 // when the account's concurrent-connection limit is full — in which case no
 // error event ever arrives.
 /** @type {Record<string, number>} */
-const TIMEOUT_MS = { mpegts: 20000, hls: 20000, native: 30000, remux: 30000, mp4: 30000 };
+const TIMEOUT_MS = { mpegts: 20000, hls: 20000, native: 30000, remux: 30000, mp4: 30000, dash: 30000 };
 // A source from which nothing at all has come by this time — no answer to
 // the request, not one byte of a stream — is given up rather than waited on
 // for the whole start timeout. Measured against a real provider, every
@@ -171,7 +174,7 @@ const CHANNEL_REFUSED = { mpegts: new Set([407]), hls: new Set([404, 407, 410]) 
 // the MKV unpacking get a translated label, resolved when read so that a
 // language switch mid-playback shows in the badge too.
 /** @param {string} name */
-const engineLabel = (name) => ({ mpegts: 'mpegts.js', hls: 'hls.js' })[name] || t(`engine.${name}`);
+const engineLabel = (name) => ({ mpegts: 'mpegts.js', hls: 'hls.js', dash: 'DASH' })[name] || t(`engine.${name}`);
 
 const STALL_CHECK_MS = 4000;
 const STALL_LIMIT_MS = 14000;
@@ -682,7 +685,7 @@ export class Playback {
     this.blocked = false;
 
     /** @type {Finish} */
-    const finish = (ok, why, { refused = false, empty = false, unavailable = 0, channel = 0 } = {}) => {
+    const finish = (ok, why, { refused = false, empty = false, unavailable = 0, channel = 0, playlist = false } = {}) => {
       if (token !== this.token) return;
       // The engine keeps reporting after the start has been settled, and a
       // failure then is a different event from a failed start.
@@ -715,6 +718,13 @@ export class Playback {
       // The server answered OK with nothing in it: no other engine gets a
       // picture out of that, see emptyAnswer() in js/probe.js.
       if (empty) return void this.nothingThere(spec);
+      // A live address without ".m3u8" in it that gave a playlist all the
+      // same: a broadcaster's relinker redirects to one, and such channels
+      // of a public list never played, MPEG-TS being all that was tried.
+      if (playlist && !spec.playlist) {
+        spec.playlist = true;
+        return void this.runChain(buildChain(spec), spec, token);
+      }
       if (unavailable) return void this.fileRefused(spec, unavailable);
       if (channel) return void this.channelRefused(spec, channel === true ? 0 : channel);
       // The server answered and said no. For a live channel that is the
@@ -807,6 +817,7 @@ export class Playback {
       else if (name === 'hls') this.startHls(spec.hlsUrl || spec.url, finish, { live: spec.live, onData: answered });
       else if (name === 'remux') this.startRemux(spec, finish, answered);
       else if (name === 'mp4') this.startMp4(spec, finish, answered);
+      else if (name === 'dash') this.startDash(spec, finish, answered);
       else this.startNative(spec);
     } catch (err) {
       finish(false, String(err && err.message));
@@ -883,6 +894,7 @@ export class Playback {
     player.on(mpegts.Events.ERROR, (type, detail, info) => {
       const status = Number(info && info.code);
       const why = `${type}/${detail}${status ? ` ${status}` : ''}`;
+      if (detail === PLAYLIST_ANSWER) return finish(false, why, { playlist: true });
       // The provider's server failing, or a film it says is not there: said
       // as it is, and the account is not asked — see providerError().
       if (serverFault(status) || (!isLive && providerError(status))) return finish(false, why, { unavailable: status });
@@ -995,6 +1007,26 @@ export class Playback {
 
   /**
    * MP4 through MediaSource, see nativeChain() and js/mp4play.js.
+   * @param {PlaySpec} spec
+   * @param {Finish} finish
+   * @param {() => void} [onAnswer]
+   */
+  startDash(spec, finish, onAnswer = () => {}) {
+    const player = new DashPlayer(this.video, spec.url, {
+      onAnswer,
+      onFirstAppend: () => this.tryPlay(),
+      // A manifest the server refuses is the channel's own answer, as a
+      // refused playlist is; anything else is data that could not be read.
+      onError: (err) => {
+        const status = Number(/** @type {{status?: number}} */ (err)?.status) || 0;
+        finish(false, engineReason(err), status ? { channel: status } : {});
+      },
+    });
+    this.engine = player;
+    player.start();
+  }
+
+  /**
    * @param {PlaySpec} spec
    * @param {Finish} finish
    * @param {() => void} [onAnswer]
@@ -1623,7 +1655,9 @@ function nativeChain(spec) {
 export function buildChain(spec) {
   // A recording from the disk (js/recorder.js) is what it was recorded as.
   if (spec.recording) return spec.ext === 'mp4' ? ['native'] : ['mpegts'];
-  if (/\.m3u8($|\?)/i.test(spec.url)) return nativeHls() ? ['native'] : ['hls'];
+  // A DASH manifest, read by the player's own engine (js/dash.js).
+  if (/\.mpd($|\?)/i.test(spec.url)) return ['dash'];
+  if (/\.m3u8($|\?)/i.test(spec.url) || spec.playlist) return nativeHls() ? ['native'] : ['hls'];
   // The iPhone: its own player takes the channel's HLS address, see
   // startNative; mpegts.js stays as the second try.
   if (spec.live && spec.hlsUrl && nativeHls()) return ['native', 'mpegts'];

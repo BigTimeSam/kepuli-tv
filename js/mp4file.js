@@ -35,7 +35,7 @@ export function boxHeader(bytes, at) {
 }
 
 /** The child boxes of a container, as { type, start, end, body } with body the payload offset. */
-function children(bytes, start, end) {
+export function children(bytes, start, end) {
   const out = [];
   let at = start;
   while (at + 8 <= end) {

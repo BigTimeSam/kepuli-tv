@@ -30,6 +30,8 @@
 
 import { api } from './browser.js';
 import { tap } from './streamhub.js';
+import { SoundJoiner } from './hlssound.js';
+import { loadMpd, trackOf, joinKey } from './dash.js';
 
 const KEY = 'recordings';
 const PART_BYTES = 4 * 1024 * 1024;
@@ -152,14 +154,22 @@ export function recordingFileName(entry) {
 export function parseHlsPlaylist(text, base) {
   const lines = String(text || '').split(/\r?\n/).map((l) => l.trim());
   const abs = (uri) => { try { return new URL(uri, base).href; } catch { return uri; } };
-  const out = { variants: [], segments: [], target: 6, map: null, ended: false };
+  /** @type {{variants: {bandwidth: number, audio: string, uri: string}[], audio: {group: string, uri: string|null, chosen: boolean}[], segments: {uri: string, seq: number, key: {uri: string, iv: string}|null}[], target: number, map: string|null, ended: boolean}} */
+  const out = { variants: [], audio: [], segments: [], target: 6, map: null, ended: false };
   let sequence = 0;
   let pendingVariant = null;
   let segmentSeen = false;
+  /** @type {{uri: string, iv: string}|null} */
+  let key = null;
   for (const line of lines) {
     if (!line) continue;
     if (line.startsWith('#EXT-X-STREAM-INF:')) {
-      pendingVariant = { bandwidth: Number(/BANDWIDTH=(\d+)/i.exec(line)?.[1]) || 0 };
+      pendingVariant = { bandwidth: Number(/BANDWIDTH=(\d+)/i.exec(line)?.[1]) || 0, audio: /[:,]AUDIO="([^"]+)"/.exec(line)?.[1] || '' };
+    } else if (line.startsWith('#EXT-X-MEDIA:') && /[:,]TYPE=AUDIO(,|$)/.test(line)) {
+      // The sound as a rendition of its own; one without an address is
+      // in the variant's own segments.
+      const uri = /[:,]URI="([^"]+)"/.exec(line)?.[1];
+      out.audio.push({ group: /[:,]GROUP-ID="([^"]+)"/.exec(line)?.[1] || '', uri: uri ? abs(uri) : null, chosen: /[:,]DEFAULT=YES(,|$)/.test(line) });
     } else if (line.startsWith('#EXT-X-TARGETDURATION:')) {
       out.target = Number(line.slice(22)) || 6;
     } else if (line.startsWith('#EXT-X-MEDIA-SEQUENCE:')) {
@@ -167,20 +177,44 @@ export function parseHlsPlaylist(text, base) {
     } else if (line.startsWith('#EXT-X-MAP:')) {
       const uri = /URI="([^"]+)"/i.exec(line)?.[1];
       if (uri) out.map = abs(uri);
+    } else if (line.startsWith('#EXT-X-KEY:')) {
+      // The segments that follow are whole files enciphered with a key
+      // the playlist names (AES-128); any other method is not read here.
+      const uri = /[:,]URI="([^"]+)"/.exec(line)?.[1];
+      key = /[:,]METHOD=AES-128(,|$)/.test(line) && uri ? { uri: abs(uri), iv: /[:,]IV=0x([0-9a-f]{32})/i.exec(line)?.[1] || '' } : null;
     } else if (line.startsWith('#EXT-X-ENDLIST')) {
       out.ended = true;
     } else if (line.startsWith('#EXTINF:')) {
       segmentSeen = true;
     } else if (!line.startsWith('#')) {
       if (pendingVariant) { out.variants.push({ ...pendingVariant, uri: abs(line) }); pendingVariant = null; }
-      else if (segmentSeen) { out.segments.push({ uri: abs(line), seq: sequence++ }); segmentSeen = false; }
+      else if (segmentSeen) { out.segments.push({ uri: abs(line), seq: sequence++, key }); segmentSeen = false; }
     }
   }
   out.variants.sort((a, b) => b.bandwidth - a.bandwidth);
   return out;
 }
 
+/**
+ * The playlist of a variant's sound when it comes apart from the picture:
+ * the rendition its group marks as the default, or the group's first.
+ * @param {ReturnType<typeof parseHlsPlaylist>} master
+ * @param {{audio: string}} variant
+ * @returns {string|null}
+ */
+export function soundOf(master, variant) {
+  const group = master.audio.filter((a) => variant.audio && a.group === variant.audio);
+  return (group.find((a) => a.chosen) || group[0])?.uri || null;
+}
+
 const looksHls = (url, type = '') => /\.m3u8?($|\?)/i.test(url) || /mpegurl/i.test(type);
+const looksDash = (url, type = '') => /\.mpd($|\?)/i.test(url) || /dash\+xml/i.test(type);
+
+/** What an address gives, or null when the server does not have it. */
+async function bytesOf(address, signal) {
+  const res = await fetch(address, { signal, credentials: 'omit' });
+  return res.ok ? new Uint8Array(await res.arrayBuffer()) : null;
+}
 
 /* ------------------------------------------------------------ recording */
 
@@ -207,6 +241,7 @@ class Job {
     this.ext = 'ts';
     this.stopped = false;
     this.finishedBy = null;      // 'user' | 'end' | 'error'
+    this.dash = false;           // the channel is a DASH manifest (readTs)
     /** @type {(() => void)|null} the shared connection's tap, closed on stop */
     this.closeTap = null;
   }
@@ -303,7 +338,7 @@ export class Recorder {
     const timer = setTimeout(() => job.stop('end'), Math.max(0, stopAt - Date.now()));
     let failures = 0;
     // TS through the shared connection first; the address tells when the
-    // channel is HLS (readTs).
+    // channel is HLS or DASH (readTs).
     let mode = 'ts';
     let hlsUrl = null;
     while (!job.stopped && Date.now() < stopAt) {
@@ -311,7 +346,9 @@ export class Recorder {
       try {
         if (mode === 'ts') {
           const switched = await this.readTs(job);
-          if (switched) { mode = 'hls'; hlsUrl = switched; continue; }
+          if (switched) { mode = job.dash ? 'dash' : 'hls'; hlsUrl = switched; continue; }
+        } else if (mode === 'dash') {
+          await this.readDash(job, hlsUrl || (await job.openUrl()), stopAt);
         } else {
           await this.readHls(job, hlsUrl || (await job.openUrl()), stopAt);
         }
@@ -355,7 +392,8 @@ export class Recorder {
     });
     job.closeTap = handle.close;
     if (job.stopped) { handle.close(); return null; }
-    if (looksHls(handle.url, handle.head.type)) { handle.close(); return handle.url; }
+    job.dash = looksDash(handle.url, handle.head.type);
+    if (job.dash || looksHls(handle.url, handle.head.type)) { handle.close(); return handle.url; }
     if (!handle.head.ok) {
       throw Object.assign(new Error(`HTTP ${handle.head.status}`), { status: handle.head.status });
     }
@@ -367,32 +405,131 @@ export class Recorder {
     return null;
   }
 
-  /** An HLS stream, segment by segment, until it ends or the recording does. */
+  /**
+   * A DASH channel (js/dash.js): the picture's best track and the sound's,
+   * joined into one fragmented MP4 as an HLS channel's are, from a little
+   * behind the newest segment on.
+   */
+  async readDash(job, url, stopAt) {
+    const signal = job.ctrl.signal;
+    const joiner = new SoundJoiner();
+    /** @type {{id: string, last: number}|null} */
+    let picture = null;
+    /** @type {{id: string, last: number}|null} */
+    let sound = null;
+    while (!job.stopped && Date.now() < stopAt) {
+      const manifest = await loadMpd(url, signal);
+      const video = trackOf(manifest, 'video', { id: picture?.id });
+      if (!video) throw new Error('the manifest names no picture');
+      const audio = picture && !sound ? null : trackOf(manifest, 'audio', { id: sound?.id });
+      if (!picture) {
+        const init = await bytesOf(video.init, signal);
+        if (!init) throw new Error('HTTP');
+        const other = audio && await bytesOf(audio.init, signal);
+        const joined = other && joiner.init(init, other);
+        job.ext = 'mp4';
+        job.add(joined || init);
+        picture = { id: video.id, last: joinKey(video, manifest.delay) };
+        if (audio && joined) sound = { id: audio.id, last: joinKey(audio, manifest.delay) };
+      }
+      const spoken = sound && audio ? audio.segments.filter((s) => s.key > /** @type {{last: number}} */ (sound).last) : [];
+      for (const segment of video.segments) {
+        if (segment.key <= picture.last || job.stopped) continue;
+        const data = await bytesOf(segment.url, signal);
+        // Not there yet: asked again when the manifest is.
+        if (!data) break;
+        job.add(data);
+        picture.last = segment.key;
+        // The sound up to this segment's end follows it.
+        while (sound && spoken.length && spoken[0].start < segment.start + segment.duration) {
+          const part = /** @type {import('./dash.js').DashSegment} */ (spoken.shift());
+          const got = await bytesOf(part.url, signal);
+          if (!got) { spoken.length = 0; break; }
+          job.add(joiner.fragments(got));
+          sound.last = part.key;
+        }
+      }
+      await sleep(Math.max(1000, Math.min(10000, (manifest.refresh || 2) * 1000)), signal);
+    }
+  }
+
+  /**
+   * An HLS stream, segment by segment, until it ends or the recording
+   * does. Sound that has a playlist of its own is read beside the picture
+   * and joined to it (js/hlssound.js).
+   */
   async readHls(job, url, stopAt) {
     const signal = job.ctrl.signal;
-    let last = -1;
+    const playlist = async (/** @type {string} */ address) => {
+      const res = await fetch(address, { signal, cache: 'no-store', credentials: 'omit' });
+      if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
+      return parseHlsPlaylist(await res.text(), res.url || address);
+    };
+    const bytes = (/** @type {string} */ address) => bytesOf(address, signal);
+    /** @type {Map<string, Promise<CryptoKey|null>>} */
+    const keys = new Map();
+    // A segment as it plays: one the playlist says is enciphered was
+    // written as it came, and the recording opened in no player. Its
+    // vector, when the playlist gives none, is its sequence number.
+    const segment = async (/** @type {{uri: string, seq: number, key: {uri: string, iv: string}|null}} */ part) => {
+      const data = await bytes(part.uri);
+      if (!data || !part.key) return data;
+      const { uri, iv } = part.key;
+      if (!keys.has(uri)) keys.set(uri, bytes(uri).then((raw) => raw && crypto.subtle.importKey('raw', raw, 'AES-CBC', false, ['decrypt'])));
+      const secret = await keys.get(uri);
+      if (!secret) return null;
+      const vector = new Uint8Array(16);
+      if (iv) for (let i = 0; i < 16; i++) vector[i] = parseInt(iv.slice(2 * i, 2 * i + 2), 16);
+      else new DataView(vector.buffer).setUint32(12, part.seq);
+      return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-CBC', iv: vector }, secret, data));
+    };
+    // The segments of a playlist not yet read. A sequence that starts
+    // again from below is a new stream: all of it is new.
+    const fresh = (/** @type {ReturnType<typeof parseHlsPlaylist>} */ list, /** @type {{last: number}} */ seen) => {
+      if (list.segments.length && list.segments[list.segments.length - 1].seq < seen.last) seen.last = -1;
+      return list.segments.filter((s) => s.seq > seen.last);
+    };
+    const picture = { last: -1 };
+    const sound = { last: -1 };
+    const joiner = new SoundJoiner();
     let mapped = false;
     let playlistUrl = url;
+    /** @type {string|null} */
+    let soundUrl = null;
     while (!job.stopped && Date.now() < stopAt) {
-      const res = await fetch(playlistUrl, { signal, cache: 'no-store', credentials: 'omit' });
-      if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
-      const list = parseHlsPlaylist(await res.text(), res.url || playlistUrl);
-      if (list.variants.length) { playlistUrl = list.variants[0].uri; continue; }
+      const list = await playlist(playlistUrl);
+      if (list.variants.length) { playlistUrl = list.variants[0].uri; soundUrl = soundOf(list, list.variants[0]); continue; }
+      const voices = soundUrl ? await playlist(soundUrl) : null;
       if (list.map && !mapped) {
-        const init = await fetch(list.map, { signal, credentials: 'omit' });
-        if (!init.ok) throw new Error(`HTTP ${init.status}`);
+        const init = await bytes(list.map);
+        if (!init) throw new Error('HTTP');
+        const other = voices?.map ? await bytes(voices.map) : null;
+        const joined = other && joiner.init(init, other);
+        // Sound this cannot join to the picture is left out, as before.
+        if (!joined) soundUrl = null;
         job.ext = 'mp4';
-        job.add(new Uint8Array(await init.arrayBuffer()));
+        job.add(joined || init);
         mapped = true;
+      } else if (voices && Boolean(voices.map) !== Boolean(list.map)) {
+        soundUrl = null;
       }
-      // A sequence that starts again from below is a new stream: all of it is new.
-      if (list.segments.length && list.segments[list.segments.length - 1].seq < last) last = -1;
-      for (const segment of list.segments) {
-        if (segment.seq <= last || job.stopped) continue;
-        const seg = await fetch(segment.uri, { signal, credentials: 'omit' });
-        if (!seg.ok) { last = segment.seq; continue; }
-        job.add(new Uint8Array(await seg.arrayBuffer()));
-        last = segment.seq;
+      const segments = fresh(list, picture);
+      // The sound waits for its picture: each of the picture's new
+      // segments takes its share of the sound's new ones, in order, so
+      // that the two stay side by side however each playlist cuts its own.
+      const spoken = soundUrl && voices && segments.length ? fresh(voices, sound) : [];
+      for (let i = 0; i < segments.length && !job.stopped; i++) {
+        const data = await segment(segments[i]);
+        picture.last = segments[i].seq;
+        const share = spoken.slice(Math.floor(i * spoken.length / segments.length), Math.floor((i + 1) * spoken.length / segments.length));
+        const heard = [];
+        for (const part of share) {
+          const got = await segment(part);
+          sound.last = part.seq;
+          if (got) heard.push(got);
+        }
+        if (!data) continue;
+        for (const chunk of soundUrl ? joiner.segment(data, heard) : [data]) job.add(chunk);
       }
       if (list.ended) return;
       await sleep(Math.max(1000, list.target * 500), signal);

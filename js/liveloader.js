@@ -33,7 +33,15 @@ const PACKET = 188;
 const SYNC = 0x47;
 // mpegts.js's LoaderStatus and LoaderErrors, which it does not export.
 const STATUS = { idle: 0, connecting: 1, buffering: 2, error: 3, complete: 4 };
-const ERRORS = { exception: 'Exception', httpStatus: 'HttpStatusCodeInvalid' };
+// What the loader calls a stream that turned out to be an HLS playlist.
+export const PLAYLIST_ANSWER = 'PlaylistAnswer';
+const ERRORS = { exception: 'Exception', httpStatus: 'HttpStatusCodeInvalid', playlist: PLAYLIST_ANSWER };
+
+/** Whether a stream's first bytes are a playlist's first line, a byte order mark or not. */
+export const isPlaylist = (/** @type {Uint8Array} */ bytes) => {
+  const at = bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf ? 3 : 0;
+  return bytes.length >= at + 7 && String.fromCharCode(...bytes.subarray(at, at + 7)) === '#EXTM3U';
+};
 // The waits before each new attempt in a row that brings no data. The
 // first is next to nothing: the server closed the connection itself, so it
 // no longer counts it against the account. Together they span about as
@@ -207,6 +215,13 @@ export class ReconnectingLiveLoader {
           if (this._aborted || controller.signal.aborted) { reader.cancel().catch(() => {}); return; }
           if (done) break;
           if (!value || !value.length) continue;
+          // An address that says nothing of what it gives (a broadcaster's
+          // relinker, a short link) may answer with an HLS playlist: said
+          // at its first bytes, for the player to hand it to that engine.
+          if (!this._everData && !gotData && isPlaylist(value)) {
+            reader.cancel().catch(() => {});
+            return this._fail(ERRORS.playlist, { code: -1, msg: 'the address gave an HLS playlist' });
+          }
           gotData = true;
           this._failures = 0;
           this._status = STATUS.buffering;
