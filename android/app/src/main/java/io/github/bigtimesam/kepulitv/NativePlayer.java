@@ -339,11 +339,23 @@ final class NativePlayer {
                     chosen(tracks);
                 }
             });
-            player.setMediaItem(MediaItem.fromUri(Uri.parse(url)));
-            double startAt = word.optDouble("startAt", 0);
-            if (!live && startAt > 0) player.seekTo(Math.round(startAt * 1000));
-            player.setPlayWhenReady(true);
-            player.prepare();
+            try {
+                player.setMediaItem(MediaItem.fromUri(Uri.parse(url)));
+                double startAt = word.optDouble("startAt", 0);
+                if (!live && startAt > 0) player.seekTo(Math.round(startAt * 1000));
+                player.setPlayWhenReady(true);
+                player.prepare();
+            } catch (RuntimeException e) {
+                // An address Media3 will not even begin with is thrown here
+                // and not said to the listener: a DASH manifest (.mpd) ended
+                // the whole app while the DASH part was not among its
+                // libraries. The page's own player takes the address, as
+                // after any other failure; said once the view is in place,
+                // which load() is still putting there.
+                Log.w(TAG, "the app's player did not take the address: " + e.getClass().getSimpleName());
+                final int mine = id;
+                main.post(() -> { if (on && id == mine) finish("error"); });
+            }
         }
 
         /**

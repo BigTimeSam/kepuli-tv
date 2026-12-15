@@ -131,9 +131,15 @@ one player to the viewer on every device. The page's side is
 listed at the head of `ios/App/Player/NativePlayer.swift`.
 
 - **What it plays.** Every address `js/nativeplayer.js` can hand it
-  (`playable`): HLS, the MP4 family, and whatever else Media3 reads from
+  (`playable`): HLS, MPEG-DASH (Media3's DASH part is among the
+  libraries for it: without it a manifest's address ended the app, the
+  refusal being thrown from `setMediaItem` and not said to the listener,
+  which is why that call is now caught), the MP4 family, and whatever
+  else Media3 reads from
   the stream itself, Matroska, AVI and MPEG-TS with no HLS address among
-  them, and the archive (catch-up), which is MPEG-TS. A recording, a
+  them, and the archive (catch-up), which is MPEG-TS. An address that
+  says nothing of what it gives and answers with an HLS playlist (a
+  broadcaster's relinker) fails here and plays in the page. A recording, a
   Stalker link and WebM stay in the
   page, and so does whatever the app's player fails on, from where it had
   got to: an address it cannot read, and a picture or a sound the device
@@ -220,8 +226,9 @@ listed at the head of `ios/App/Player/NativePlayer.swift`.
   before: the page tells the app what is on from the app's own
   `player.state`.
 - **The libraries.** `media3-exoplayer` and `media3-exoplayer-hls` are
-  the ones the engine brings already (1.11.1); `media3-ui` is the one
-  more, for the picture's view. Neither package asks Android for anything
+  the ones the engine brings already (1.11.1); `media3-ui` is one more,
+  for the picture's view, and `media3-exoplayer-dash` another (about
+  70 KB in a package). Neither package asks Android for anything
   new (`node android/permissions.mjs`).
 - **Seen** (2026-11-20, the mock): on the phone's emulator (Android 16) a
   channel and an MP4 film in the app's player and a Matroska film in the

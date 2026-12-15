@@ -197,9 +197,12 @@ dependencies {
     // The app's own player (NativePlayer), in both apps. The player and
     // its HLS part are the ones the engine brings already, named here at
     // the engine's version so that the two stay one; the view that shows
-    // the picture and its subtitles is the one library more.
+    // the picture and its subtitles is one library more, and the DASH
+    // part another: without it a channel whose address is a manifest
+    // (.mpd) was refused before the player had begun.
     implementation 'androidx.media3:media3-exoplayer:1.11.1'
     implementation 'androidx.media3:media3-exoplayer-hls:1.11.1'
+    implementation 'androidx.media3:media3-exoplayer-dash:1.11.1'
     implementation 'androidx.media3:media3-ui:1.11.1'
     // Not used here by name: the engine's media libraries (AndroidX
     // Media3) bring Guava into both packages, and brought 33.3.1, which
