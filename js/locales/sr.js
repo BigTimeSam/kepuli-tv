@@ -333,6 +333,7 @@ export default {
  "playback.live.notplayed": "Prenos kanala stiže, ali su njegova slika ili zvuk u formatu koji se ovde ne može reprodukovati.",
  "playback.nosource.next": "Pokušaj ponovo, ispod slike promeni režim reprodukcije u TS ili HLS, ili ga otvori u spoljnom plejeru iz menija ☰.",
  "playback.empty": "Server provajdera nije poslao ništa za ovaj naslov. Pokušaj ponovo kasnije.",
+ "playback.channelfile": "Kanal je umesto emitovanja poslao video-datoteku. Emiteri to čine tamo ili onda kada kanal nije dostupan, najčešće izvan sopstvene zemlje.",
  "playback.servererror": "Server provajdera je odgovorio greškom {status}. Pokušaj ponovo kasnije.",
  "playback.channelrefused": "Server provajdera je na zahtev za strim kanala odgovorio greškom {status}. Pokušaj ponovo kasnije.",
  "playback.channelunreached": "Server provajdera nije odgovorio na zahtev za ovaj kanal. Kanal možda ne emituje ili je server zauzet: pokušaj kasnije ili izaberi drugi kanal.",

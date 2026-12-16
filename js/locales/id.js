@@ -317,6 +317,7 @@ export default {
  "playback.live.notplayed": "Siaran saluran sampai, tetapi gambar atau suaranya dalam format yang tidak dapat diputar di sini.",
  "playback.nosource.next": "Coba lagi, ganti mode pemutaran menjadi TS atau HLS di bawah gambar, atau buka di pemutar eksternal dari menu ☰.",
  "playback.empty": "Server penyedia tidak mengirim apa pun untuk judul ini. Coba lagi nanti.",
+ "playback.channelfile": "Saluran ini mengirim berkas video sebagai pengganti siarannya. Lembaga penyiaran melakukannya di tempat atau saat saluran tidak tersedia, paling sering di luar negaranya sendiri.",
  "playback.servererror": "Server penyedia membalas dengan kesalahan {status}. Coba lagi nanti.",
  "playback.channelrefused": "Server penyedia menjawab permintaan siaran saluran dengan galat {status}. Coba lagi nanti.",
  "playback.channelunreached": "Server penyedia tidak menjawab permintaan untuk saluran ini. Saluran mungkin sedang tidak mengudara atau server sibuk: coba lagi nanti, atau pilih saluran lain.",

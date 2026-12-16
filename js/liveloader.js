@@ -35,7 +35,12 @@ const SYNC = 0x47;
 const STATUS = { idle: 0, connecting: 1, buffering: 2, error: 3, complete: 4 };
 // What the loader calls a stream that turned out to be an HLS playlist.
 export const PLAYLIST_ANSWER = 'PlaylistAnswer';
-const ERRORS = { exception: 'Exception', httpStatus: 'HttpStatusCodeInvalid', playlist: PLAYLIST_ANSWER };
+// And one that turned out to be a video file.
+export const FILE_ANSWER = 'FileAnswer';
+const ERRORS = { exception: 'Exception', httpStatus: 'HttpStatusCodeInvalid', playlist: PLAYLIST_ANSWER, file: FILE_ANSWER };
+
+/** Whether a stream's first bytes open an MP4 file (the "ftyp" box every one begins with). */
+export const isFile = (/** @type {Uint8Array} */ bytes) => bytes.length >= 8 && String.fromCharCode(...bytes.subarray(4, 8)) === 'ftyp';
 
 /** Whether a stream's first bytes are a playlist's first line, a byte order mark or not. */
 export const isPlaylist = (/** @type {Uint8Array} */ bytes) => {
@@ -221,6 +226,13 @@ export class ReconnectingLiveLoader {
           if (!this._everData && !gotData && isPlaylist(value)) {
             reader.cancel().catch(() => {});
             return this._fail(ERRORS.playlist, { code: -1, msg: 'the address gave an HLS playlist' });
+          }
+          // A channel that answers with a file is the broadcaster's clip
+          // for where the channel is not shown (a relinker asked from
+          // another country): no broadcast will follow it.
+          if (!this._everData && !gotData && isFile(value)) {
+            reader.cancel().catch(() => {});
+            return this._fail(ERRORS.file, { code: -1, msg: 'the address gave a video file' });
           }
           gotData = true;
           this._failures = 0;

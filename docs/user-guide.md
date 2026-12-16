@@ -511,6 +511,10 @@ interrupted channel-list load restores the previous list.
   does not say which server it was sent to, so only every address covers
   it. Once allowed, the channel starts and the question does not come
   again.
+- A channel that answers with a video file in place of its broadcast has
+  that file played once, as it is usually the broadcaster's own notice (the
+  channel is not available in your country, say), and the message after it
+  says what happened: no other try or format brings the broadcast.
 - A playlist address that
   answers with a web page or an error message rather than a playlist — a
   login page, an expired-account notice — says **The address did not return

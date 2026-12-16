@@ -1150,7 +1150,11 @@ function handle(req, res) {
   if (path === '/playlist-relinker.m3u') {
     return send(res, 200, playlistM3u(originOf(req)).replace(/\/live\/[^/\n]+\/[^/\n]+\/(\d+)\.m3u8/g, '/relinker/relink.htm?cont=$1'), 'audio/x-mpegurl; charset=utf-8');
   }
+  // KEPULI_MOCK_RELINK_FILE: the relinker sends every channel on to a
+  // video file, as a broadcaster's does when asked from a country where
+  // the channel is not shown.
   if (path === '/relinker/relink.htm') {
+    if (process.env.KEPULI_MOCK_RELINK_FILE) { res.writeHead(302, { ...CORS, Location: `/movie/${USER}/${PASS}/1.mp4` }); return res.end(); }
     res.writeHead(302, { ...CORS, Location: `/live/${USER}/${PASS}/${url.searchParams.get('cont')}.m3u8` });
     return res.end();
   }

@@ -325,6 +325,7 @@ export default {
  "playback.live.notplayed": "Kanalens strøm kommer fram, men bildet eller lyden har et format som ikke kan spilles av her.",
  "playback.nosource.next": "Prøv igjen, bytt avspillingsmodus til TS eller HLS under bildet, eller åpne den i en ekstern spiller fra ☰-menyen.",
  "playback.empty": "Leverandørens server sendte ingenting for denne tittelen. Prøv igjen senere.",
+ "playback.channelfile": "Kanalen sendte en videofil i stedet for sendingen. Det gjør kringkastere der eller når kanalen ikke er tilgjengelig, oftest utenfor sitt eget land.",
  "playback.servererror": "Leverandørens server svarte med feil {status}. Prøv igjen senere.",
  "playback.channelrefused": "Leverandørens server svarte på kanalens strømforespørsel med feil {status}. Prøv igjen senere.",
  "playback.channelunreached": "Leverandørens server svarte ikke på forespørselen for denne kanalen. Kanalen sender kanskje ikke, eller serveren er opptatt: prøv igjen senere, eller velg en annen kanal.",

@@ -341,6 +341,7 @@ export default {
  "playback.live.notplayed": "Strumień kanału dociera, ale jego obraz lub dźwięk ma format, którego nie można tu odtworzyć.",
  "playback.nosource.next": "Spróbuj ponownie, zmień tryb odtwarzania na TS lub HLS pod obrazem albo otwórz go w zewnętrznym odtwarzaczu z menu ☰.",
  "playback.empty": "Serwer dostawcy nic nie wysłał dla tego tytułu. Spróbuj ponownie później.",
+ "playback.channelfile": "Kanał wysłał plik wideo zamiast swojej transmisji. Nadawcy robią tak tam lub wtedy, gdy kanał nie jest dostępny, najczęściej poza własnym krajem.",
  "playback.servererror": "Serwer dostawcy odpowiedział błędem {status}. Spróbuj ponownie później.",
  "playback.channelrefused": "Serwer dostawcy odpowiedział na żądanie strumienia kanału błędem {status}. Spróbuj później.",
  "playback.channelunreached": "Serwer dostawcy nie odpowiedział na żądanie tego kanału. Kanał może nie nadawać albo serwer jest zajęty: spróbuj później albo wybierz inny kanał.",

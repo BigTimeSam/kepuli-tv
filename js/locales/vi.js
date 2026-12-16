@@ -317,6 +317,7 @@ export default {
  "playback.live.notplayed": "Luồng của kênh đã đến, nhưng hình hoặc tiếng của nó ở định dạng không thể phát tại đây.",
  "playback.nosource.next": "Hãy thử lại, đổi chế độ phát thành TS hoặc HLS dưới hình, hoặc mở bằng trình phát ngoài từ menu ☰.",
  "playback.empty": "Máy chủ của nhà cung cấp không gửi gì cho nội dung này. Hãy thử lại sau.",
+ "playback.channelfile": "Kênh này đã gửi một tệp video thay cho chương trình phát sóng. Các đài làm vậy ở nơi hoặc vào lúc kênh không khả dụng, thường là bên ngoài quốc gia của họ.",
  "playback.servererror": "Máy chủ của nhà cung cấp báo lỗi {status}. Hãy thử lại sau.",
  "playback.channelrefused": "Máy chủ của nhà cung cấp đã trả lời yêu cầu phát luồng của kênh bằng lỗi {status}. Hãy thử lại sau.",
  "playback.channelunreached": "Máy chủ của nhà cung cấp không trả lời yêu cầu cho kênh này. Kênh có thể đang không phát sóng hoặc máy chủ đang bận: hãy thử lại sau, hoặc chọn kênh khác.",

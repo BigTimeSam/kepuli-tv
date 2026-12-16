@@ -341,6 +341,7 @@ export default {
  "playback.live.notplayed": "Tok kanala prihaja, vendar je njegova slika ali zvok v obliki, ki je tukaj ni mogoče predvajati.",
  "playback.nosource.next": "Poskusi znova, pod sliko nastavi način predvajanja na TS ali HLS ali ga odpri v zunanjem predvajalniku iz menija ☰.",
  "playback.empty": "Strežnik ponudnika za ta naslov ni poslal ničesar. Poskusi znova pozneje.",
+ "playback.channelfile": "Kanal je namesto oddajanja poslal videodatoteko. Izdajatelji to storijo tam ali takrat, ko kanal ni na voljo, najpogosteje zunaj svoje države.",
  "playback.servererror": "Strežnik ponudnika je odgovoril z napako {status}. Poskusi znova pozneje.",
  "playback.channelrefused": "Strežnik ponudnika je na zahtevo za pretok kanala odgovoril z napako {status}. Poskusi pozneje.",
  "playback.channelunreached": "Strežnik ponudnika se ni odzval na zahtevo za ta kanal. Kanal morda ne oddaja ali je strežnik zaseden: poskusi pozneje ali izberi drug kanal.",

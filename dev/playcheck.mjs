@@ -6407,7 +6407,25 @@ async function relinker(page, { target, requests }) {
   await waitFor(page, PLAYING, 'a channel behind a relinker');
   const asked = requests.filter((r) => r.startsWith('/relinker/')).length;
   assert(asked >= 2 && requests.some((r) => /^\/live\/demo\/demo\/seg2?\/\d+\.ts/.test(r)), `the relinker was asked ${asked} times, the segments ${requests.filter((r) => /\/seg/.test(r)).length}`);
-  return { ok: true, detail: `an address without ".m3u8" that redirects to a playlist plays as HLS (the relinker asked ${asked} times)` };
+  // Asked from where the channel is not shown, a relinker redirects to a
+  // video file, the broadcaster's own word on it: played once as the
+  // picture it is, and at its end said as that, with nothing to try again.
+  process.env.KEPULI_MOCK_RELINK_FILE = '1';
+  try {
+    await evaluate(page, `document.querySelectorAll('#list .row')[1].click()`, { gesture: true });
+    await waitFor(page, `(() => { const v = document.getElementById('video'); return /\\/relinker\\//.test(v.currentSrc) && v.currentTime > 0.3 && Number.isFinite(v.duration); })()`, 'the file a channel answered with, playing', 20000);
+    const before = requests.filter((r) => r.startsWith('/relinker/')).length;
+    await evaluate(page, `(() => { const v = document.getElementById('video'); v.currentTime = v.duration - 0.5; })()`);
+    await waitFor(page, `!document.getElementById('overlay').hidden && /video file in place of its broadcast/.test(document.getElementById('overlay-text').textContent)`, 'the end of the file said as one', 20000);
+    await sleep(2500);
+    const offered = await evaluate(page, `document.getElementById('overlay-actions').textContent.trim()`);
+    assert(!offered, `a channel that is a file offers "${offered}"`);
+    const again = requests.filter((r) => r.startsWith('/relinker/')).length - before;
+    assert(again === 0, `the channel was asked for ${again} times more after its file ended`);
+  } finally {
+    process.env.KEPULI_MOCK_RELINK_FILE = '';
+  }
+  return { ok: true, detail: `an address without ".m3u8" that redirects to a playlist plays as HLS (the relinker asked ${asked} times); one that redirects to a video file plays it once and then says so` };
 }
 
 /**

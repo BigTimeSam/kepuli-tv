@@ -13,7 +13,7 @@ globalThis.MediaSource = { isTypeSupported: (type) => /mp4a\.40/.test(type) };
 
 import { parseServer, parsePlaylistUrl, pastedKind, directSource, serverStamp, timeshiftUrl, streamUrl } from '../js/xtream.js';
 import { safeUrl, decodeField, XtreamApi, ApiError } from '../js/api.js';
-import { syncOffset, afterTail, ReconnectingLiveLoader } from '../js/liveloader.js';
+import { syncOffset, afterTail, isFile, ReconnectingLiveLoader } from '../js/liveloader.js';
 import { spaced, nameCleaner, labelCodes, countryCodes, searchKey, searchTerms, matchesTerms, homeCountryCodes, homeGroup, viewerTags, episodeTitle, genericEpisode } from '../js/name.js';
 import { Library, buildGroups, cacheTtl } from '../js/library.js';
 import { channelKey, internationalChannels, isNationalTopic } from '../js/international.js';
@@ -2662,6 +2662,8 @@ check('VLC for iOS is handed the stream address, encoded whole',
   const run = (from, to) => join(...Array.from({ length: to - from }, (_, i) => packet(from + i)));
   check('a stream is read from its first packet boundary', syncOffset(join(new Uint8Array([1, 2, 0x47, 9, 9]), run(0, 3))), 5);
   check('no boundary in a stray answer', syncOffset(new Uint8Array(600).fill(7)), -1);
+  check('a channel that answers with an MP4 file is known by its first box', isFile(new Uint8Array([0, 0, 0, 32, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d])), true);
+  check('a packet of a stream is no file', isFile(run(0, 1)), false);
   check('the burst of a new connection is read from after what was had', afterTail(run(0, 40), run(22, 30)), 30 * 188);
   check('a new connection that starts at the present is not cut', afterTail(run(50, 60), run(22, 30)), -1);
 

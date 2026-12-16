@@ -325,6 +325,7 @@ export default {
  "playback.live.notplayed": "Le flux de la chaîne arrive, mais son image ou son audio est dans un format qui ne peut pas être lu ici.",
  "playback.nosource.next": "Réessayez, passez le mode de lecture à TS ou HLS sous l’image, ou ouvrez-le dans un lecteur externe depuis le menu ☰.",
  "playback.empty": "Le serveur du fournisseur n’a rien envoyé pour ce titre. Réessayez plus tard.",
+ "playback.channelfile": "La chaîne a envoyé un fichier vidéo à la place de sa diffusion. Les diffuseurs font cela là où, ou lorsque, la chaîne n’est pas disponible, le plus souvent hors de leur propre pays.",
  "playback.servererror": "Le serveur du fournisseur a répondu par l’erreur {status}. Réessayez plus tard.",
  "playback.channelrefused": "Le serveur du fournisseur a répondu à la demande de flux de la chaîne par l’erreur {status}. Réessayez plus tard.",
  "playback.channelunreached": "Le serveur du fournisseur n’a pas répondu à la demande pour cette chaîne. La chaîne n’émet peut-être pas ou le serveur est occupé : réessayez plus tard, ou choisissez une autre chaîne.",

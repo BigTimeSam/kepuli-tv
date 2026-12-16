@@ -333,6 +333,7 @@ export default {
  "playback.live.notplayed": "Prijenos kanala stiže, ali njegova slika ili zvuk u formatu su koji se ovdje ne može reproducirati.",
  "playback.nosource.next": "Pokušaj ponovno, ispod slike promijeni način reprodukcije u TS ili HLS, ili ga otvori u vanjskom playeru iz izbornika ☰.",
  "playback.empty": "Poslužitelj pružatelja nije poslao ništa za ovaj naslov. Pokušaj ponovno kasnije.",
+ "playback.channelfile": "Kanal je umjesto emitiranja poslao videodatoteku. Televizijske kuće to čine ondje ili onda kada kanal nije dostupan, najčešće izvan vlastite zemlje.",
  "playback.servererror": "Poslužitelj pružatelja odgovorio je greškom {status}. Pokušaj ponovno kasnije.",
  "playback.channelrefused": "Poslužitelj pružatelja odgovorio je na zahtjev za stream kanala pogreškom {status}. Pokušaj ponovno kasnije.",
  "playback.channelunreached": "Pružateljev poslužitelj nije odgovorio na zahtjev za ovaj kanal. Kanal možda ne emitira ili je poslužitelj zauzet: pokušaj kasnije ili odaberi drugi kanal.",

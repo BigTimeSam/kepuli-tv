@@ -325,6 +325,7 @@ export default {
  "playback.live.notplayed": "Il flusso del canale arriva, ma l’immagine o l’audio è in un formato che non può essere riprodotto qui.",
  "playback.nosource.next": "Riprova, imposta la modalità di riproduzione su TS o HLS sotto l’immagine, o aprilo in un player esterno dal menu ☰.",
  "playback.empty": "Il server del provider non ha inviato nulla per questo titolo. Riprova più tardi.",
+ "playback.channelfile": "Il canale ha inviato un file video al posto della trasmissione. Le emittenti lo fanno dove o quando il canale non è disponibile, il più delle volte fuori dal proprio Paese.",
  "playback.servererror": "Il server del provider ha risposto con l’errore {status}. Riprova più tardi.",
  "playback.channelrefused": "Il server del fornitore ha risposto alla richiesta di flusso del canale con l’errore {status}. Riprova più tardi.",
  "playback.channelunreached": "Il server del provider non ha risposto alla richiesta per questo canale. Il canale potrebbe non trasmettere o il server essere occupato: riprova più tardi o scegli un altro canale.",

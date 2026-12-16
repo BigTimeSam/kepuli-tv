@@ -333,6 +333,7 @@ export default {
  "playback.live.notplayed": "Fluxul canalului ajunge, dar imaginea sau sunetul său este într-un format care nu poate fi redat aici.",
  "playback.nosource.next": "Încearcă din nou, schimbă modul de redare în TS sau HLS sub imagine, sau deschide-l într-un player extern din meniul ☰.",
  "playback.empty": "Serverul furnizorului nu a trimis nimic pentru acest titlu. Încearcă din nou mai târziu.",
+ "playback.channelfile": "Canalul a trimis un fișier video în locul emisiei sale. Posturile fac asta acolo unde sau atunci când canalul nu este disponibil, cel mai adesea în afara propriei țări.",
  "playback.servererror": "Serverul furnizorului a răspuns cu eroarea {status}. Încearcă din nou mai târziu.",
  "playback.channelrefused": "Serverul furnizorului a răspuns la cererea de flux a canalului cu eroarea {status}. Încearcă mai târziu.",
  "playback.channelunreached": "Serverul furnizorului nu a răspuns la cererea pentru acest canal. Canalul poate fi oprit sau serverul ocupat: încearcă mai târziu sau alege alt canal.",

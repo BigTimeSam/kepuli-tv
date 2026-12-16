@@ -341,6 +341,7 @@ export default {
  "playback.live.notplayed": "Kanalo srautas ateina, bet jo vaizdas arba garsas yra formato, kurio čia negalima atkurti.",
  "playback.nosource.next": "Bandyk dar kartą, po vaizdu pakeisk atkūrimo režimą į TS arba HLS arba atidaryk jį išoriniame grotuve iš meniu ☰.",
  "playback.empty": "Tiekėjo serveris šiam pavadinimui nieko nesiuntė. Pabandyk vėliau.",
+ "playback.channelfile": "Kanalas vietoj transliacijos atsiuntė vaizdo failą. Transliuotojai taip daro ten arba tada, kai kanalas nepasiekiamas, dažniausiai už savo šalies ribų.",
  "playback.servererror": "Tiekėjo serveris atsakė klaida {status}. Pabandyk vėliau.",
  "playback.channelrefused": "Tiekėjo serveris į kanalo srauto užklausą atsakė klaida {status}. Bandyk vėliau.",
  "playback.channelunreached": "Tiekėjo serveris neatsakė į šio kanalo užklausą. Kanalas gal netransliuoja arba serveris užimtas: bandyk vėliau arba pasirink kitą kanalą.",

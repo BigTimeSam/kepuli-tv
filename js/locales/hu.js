@@ -325,6 +325,7 @@ export default {
  "playback.live.notplayed": "A csatorna adása megérkezik, de a képe vagy a hangja olyan formátumú, amely itt nem játszható le.",
  "playback.nosource.next": "Próbáld újra, a kép alatt állítsd a lejátszási módot TS-re vagy HLS-re, vagy nyisd meg külső lejátszóban a ☰ menüből.",
  "playback.empty": "A szolgáltató szervere nem küldött semmit ehhez a címhez. Próbáld újra később.",
+ "playback.channelfile": "A csatorna az adása helyett egy videófájlt küldött. A műsorszolgáltatók ott vagy akkor tesznek így, ahol a csatorna nem érhető el, leggyakrabban a saját országukon kívül.",
  "playback.servererror": "A szolgáltató szervere {status} hibával válaszolt. Próbáld újra később.",
  "playback.channelrefused": "A szolgáltató szervere {status} hibával válaszolt a csatorna adáskérésére. Próbáld újra később.",
  "playback.channelunreached": "A szolgáltató szervere nem válaszolt a csatorna kérésére. Lehet, hogy a csatorna nem sugároz, vagy a szerver foglalt: próbáld újra később, vagy válassz másik csatornát.",

@@ -325,6 +325,7 @@ export default {
  "playback.live.notplayed": "Kanali voog jõuab kohale, kuid selle pilt või heli on vormingus, mida siin ei saa esitada.",
  "playback.nosource.next": "Proovi uuesti, muuda pildi all esitusrežiimiks TS või HLS või ava see menüüst ☰ välises pleieris.",
  "playback.empty": "Pakkuja server ei saatnud selle pealkirja kohta midagi. Proovi hiljem uuesti.",
+ "playback.channelfile": "Kanal saatis oma saate asemel videofaili. Ringhäälingud teevad nii seal või siis, kui kanal pole saadaval, enamasti väljaspool oma riiki.",
  "playback.servererror": "Pakkuja server vastas veaga {status}. Proovi hiljem uuesti.",
  "playback.channelrefused": "Teenusepakkuja server vastas kanali voo päringule veaga {status}. Proovi hiljem uuesti.",
  "playback.channelunreached": "Pakkuja server ei vastanud selle kanali päringule. Kanal ei pruugi praegu eetris olla või server on hõivatud: proovi hiljem uuesti või vali teine kanal.",

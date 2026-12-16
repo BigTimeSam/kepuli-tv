@@ -325,6 +325,7 @@ export default {
  "playback.live.notplayed": "Transmetimi i kanalit mbërrin, por figura ose zëri i tij është në një format që nuk mund të luhet këtu.",
  "playback.nosource.next": "Provo sërish, ndrysho mënyrën e luajtjes në TS ose HLS poshtë figurës, ose hape në një luajtës të jashtëm nga menyja ☰.",
  "playback.empty": "Serveri i ofruesit nuk dërgoi asgjë për këtë titull. Provo më vonë.",
+ "playback.channelfile": "Kanali dërgoi një skedar video në vend të transmetimit të tij. Transmetuesit e bëjnë këtë aty ku ose kur kanali nuk është i disponueshëm, më shpesh jashtë vendit të tyre.",
  "playback.servererror": "Serveri i ofruesit u përgjigj me gabimin {status}. Provo më vonë.",
  "playback.channelrefused": "Serveri i ofruesit iu përgjigj kërkesës për transmetimin e kanalit me gabimin {status}. Provo më vonë.",
  "playback.channelunreached": "Serveri i ofruesit nuk iu përgjigj kërkesës për këtë kanal. Kanali mund të mos jetë në transmetim ose serveri i zënë: provo më vonë ose zgjidh një kanal tjetër.",

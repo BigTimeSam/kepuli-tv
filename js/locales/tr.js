@@ -325,6 +325,7 @@ export default {
  "playback.live.notplayed": "Kanalın yayını geliyor, ancak görüntüsü veya sesi burada oynatılamayan bir biçimde.",
  "playback.nosource.next": "Yeniden deneyin, görüntünün altında oynatma modunu TS ya da HLS yapın veya ☰ menüsünden harici bir oynatıcıda açın.",
  "playback.empty": "Sağlayıcının sunucusu bu içerik için hiçbir şey göndermedi. Daha sonra tekrar deneyin.",
+ "playback.channelfile": "Kanal, yayını yerine bir video dosyası gönderdi. Yayıncılar bunu kanalın kullanılamadığı yerde veya zamanda, çoğunlukla kendi ülkeleri dışında yapar.",
  "playback.servererror": "Sağlayıcının sunucusu {status} hatasıyla yanıt verdi. Daha sonra tekrar deneyin.",
  "playback.channelrefused": "Sağlayıcının sunucusu kanalın yayın isteğine {status} hatasıyla yanıt verdi. Daha sonra tekrar deneyin.",
  "playback.channelunreached": "Sağlayıcının sunucusu bu kanalın isteğine yanıt vermedi. Kanal yayında olmayabilir ya da sunucu meşgul olabilir: daha sonra yeniden deneyin ya da başka bir kanal seçin.",

@@ -341,6 +341,7 @@ export default {
  "playback.live.notplayed": "Stream kanála prichádza, ale jeho obraz alebo zvuk je vo formáte, ktorý sa tu nedá prehrať.",
  "playback.nosource.next": "Skús to znova, zmeň pod obrazom režim prehrávania na TS alebo HLS, alebo ho otvor v externom prehrávači z ponuky ☰.",
  "playback.empty": "Server poskytovateľa pre tento titul nič neposlal. Skús to neskôr.",
+ "playback.channelfile": "Kanál poslal namiesto vysielania videosúbor. Vysielatelia to robia tam alebo vtedy, keď kanál nie je dostupný, najčastejšie mimo vlastnej krajiny.",
  "playback.servererror": "Server poskytovateľa odpovedal chybou {status}. Skús to neskôr.",
  "playback.channelrefused": "Server poskytovateľa odpovedal na požiadavku na stream kanála chybou {status}. Skús to neskôr.",
  "playback.channelunreached": "Server poskytovateľa neodpovedal na požiadavku tohto kanála. Kanál možno nevysiela alebo je server vyťažený: skús to neskôr alebo vyber iný kanál.",

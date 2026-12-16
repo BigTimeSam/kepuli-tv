@@ -21,7 +21,7 @@ import { Remuxer } from './remux.js';
 import { Mp4Player } from './mp4play.js';
 import { DashPlayer } from './dash.js';
 import { isGecko, nativeHls } from './browser.js';
-import { ReconnectingLiveLoader, PLAYLIST_ANSWER } from './liveloader.js';
+import { ReconnectingLiveLoader, PLAYLIST_ANSWER, FILE_ANSWER } from './liveloader.js';
 
 /**
  * What is to be played, as app.js asks for it. The fields after `relink`
@@ -31,6 +31,7 @@ import { ReconnectingLiveLoader, PLAYLIST_ANSWER } from './liveloader.js';
  * @property {string} url
  * @property {string} [hlsUrl] a live channel's HLS address, the fallback for MPEG-TS
  * @property {boolean} [playlist] the address, whatever its name, answered with an HLS playlist (runAttempt)
+ * @property {boolean} [file] a live address answered with a video file, which is played once (channelFile)
  * @property {boolean} [arrived] the server has been sending this stream's bytes (runAttempt)
  * @property {boolean} [live]
  * @property {boolean} [catchup] an archive programme
@@ -71,6 +72,7 @@ import { ReconnectingLiveLoader, PLAYLIST_ANSWER } from './liveloader.js';
  * @property {number} [unavailable]
  * @property {number|boolean} [channel]
  * @property {boolean} [playlist]
+ * @property {boolean} [file]
  */
 
 /**
@@ -583,6 +585,23 @@ export class Playback {
   }
 
   /**
+   * A live channel that answered with a video file: what a broadcaster
+   * sends where the channel is not shown, most often to another country
+   * (a national broadcaster's relinker redirects there to a clip that
+   * says so). It was tried as a stream by every engine and said to be "a
+   * format that cannot be played here", with Try again under it. The
+   * clip is played once (spec.file), and this is said when it ends, or
+   * at once where the browser cannot play it.
+   * @param {PlaySpec} spec
+   */
+  channelFile(spec) {
+    const message = t('playback.channelfile');
+    const verdict = { path: 'unavailable', reason: message };
+    spec.verdict = verdict;
+    this.onState({ status: 'error', message, verdict, content: true });
+  }
+
+  /**
    * @param {{ reason: string }} known
    * @param {Record<string, any>} [extra]
    */
@@ -687,7 +706,7 @@ export class Playback {
     this.blocked = false;
 
     /** @type {Finish} */
-    const finish = (ok, why, { refused = false, empty = false, unavailable = 0, channel = 0, playlist = false } = {}) => {
+    const finish = (ok, why, { refused = false, empty = false, unavailable = 0, channel = 0, playlist = false, file = false } = {}) => {
       if (token !== this.token) return;
       // The engine keeps reporting after the start has been settled, and a
       // failure then is a different event from a failed start.
@@ -727,6 +746,14 @@ export class Playback {
         spec.playlist = true;
         return void this.runChain(buildChain(spec), spec, token);
       }
+      // A live address that gave a video file: the broadcaster's own word
+      // on why there is no broadcast, shown as the picture it is by the
+      // browser's player. One it cannot play is said in words at once.
+      if (file && !spec.file) {
+        spec.file = true;
+        return void this.runChain(['native'], spec, token);
+      }
+      if (spec.file) return void this.channelFile(spec);
       if (unavailable) return void this.fileRefused(spec, unavailable);
       if (channel) return void this.channelRefused(spec, channel === true ? 0 : channel);
       // The server answered and said no. For a live channel that is the
@@ -897,6 +924,7 @@ export class Playback {
       const status = Number(info && info.code);
       const why = `${type}/${detail}${status ? ` ${status}` : ''}`;
       if (detail === PLAYLIST_ANSWER) return finish(false, why, { playlist: true });
+      if (detail === FILE_ANSWER) return finish(false, why, { file: true });
       // The provider's server failing, or a film it says is not there: said
       // as it is, and the account is not asked — see providerError().
       if (serverFault(status) || (!isLive && providerError(status))) return finish(false, why, { unavailable: status });
@@ -1170,7 +1198,18 @@ export class Playback {
     this.detachGuards();
     if (!this.spec || !this.spec.live) return;
     const video = this.video;
-    const onEnded = () => { if (token === this.token) this.recover(t('playback.reason.ended')); };
+    const onEnded = () => {
+      if (token !== this.token) return;
+      // The broadcaster's clip has been seen: connecting again would only
+      // show it again, so its end is said as what it was.
+      if (this.spec?.file) {
+        this.stopMeter();
+        this.stopWatchdog();
+        this.detachGuards();
+        return void this.channelFile(this.spec);
+      }
+      this.recover(t('playback.reason.ended'));
+    };
     const onPause = () => { if (token === this.token && !video.ended) this.wantPlaying = false; };
     const onPlay = () => {
       if (token !== this.token) return;
@@ -1242,7 +1281,7 @@ export class Playback {
    */
   toLiveEdge() {
     const video = this.video;
-    if (!this.spec?.live || this.engineKey !== 'native' || !video.seekable.length) return;
+    if (!this.spec?.live || this.spec.file || this.engineKey !== 'native' || !video.seekable.length) return;
     const at = video.currentTime;
     for (let i = 0; i < video.buffered.length; i++) {
       if (video.buffered.start(i) <= at && at < video.buffered.end(i) - 0.5) return;

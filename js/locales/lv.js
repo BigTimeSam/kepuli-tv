@@ -333,6 +333,7 @@ export default {
  "playback.live.notplayed": "Kanāla straume pienāk, taču tās attēls vai skaņa ir formātā, ko šeit nevar atskaņot.",
  "playback.nosource.next": "Mēģini vēlreiz, zem attēla nomaini atskaņošanas režīmu uz TS vai HLS vai atver to ārējā atskaņotājā no izvēlnes ☰.",
  "playback.empty": "Sniedzēja serveris šim nosaukumam neko nenosūtīja. Mēģini vēlāk.",
+ "playback.channelfile": "Kanāls pārraides vietā nosūtīja video failu. Raidorganizācijas tā rīkojas tur vai tad, kad kanāls nav pieejams, visbiežāk ārpus savas valsts.",
  "playback.servererror": "Sniedzēja serveris atbildēja ar kļūdu {status}. Mēģini vēlāk.",
  "playback.channelrefused": "Pakalpojuma sniedzēja serveris uz kanāla straumes pieprasījumu atbildēja ar kļūdu {status}. Mēģini vēlāk.",
  "playback.channelunreached": "Sniedzēja serveris neatbildēja uz pieprasījumu pēc šī kanāla. Kanāls varbūt nav ēterā vai serveris ir aizņemts: mēģini vēlāk vai izvēlies citu kanālu.",
