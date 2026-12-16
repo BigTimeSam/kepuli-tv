@@ -249,6 +249,7 @@ export default {
  "toast.refreshed": "Listy odświeżone",
  "error.connect.title": "Połączenie nie powiodło się",
  "error.unexpected": "W odtwarzaczu coś poszło nie tak ({message}). Spróbuj ponownie, a jeśli to się powtórzy, otwórz odtwarzacz od nowa.",
+ "error.grant.title": "Wymagane uprawnienie",
  "error.grant": "Zezwól na dostęp: {origin}",
  "error.grant.denied": "Nie zezwolono na dostęp. Naciśnij przycisk ponownie i wybierz „Zezwól”, gdy przeglądarka zapyta.",
  "error.grant.why": "Przeglądarka nie pozwoliła jeszcze Kepuli-TV łączyć się z {origin}.",

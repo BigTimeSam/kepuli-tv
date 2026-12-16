@@ -249,6 +249,7 @@ export default {
  "toast.refreshed": "Sąrašai atnaujinti",
  "error.connect.title": "Prisijungti nepavyko",
  "error.unexpected": "Grotuve kažkas nepavyko ({message}). Bandyk dar kartą, o jei pasikartos, iš naujo atidaryk grotuvą.",
+ "error.grant.title": "Reikia leidimo",
  "error.grant": "Leisk prieigą: {origin}",
  "error.grant.denied": "Prieiga nebuvo leista. Dar kartą paspausk mygtuką ir pasirink „Leisti“, kai naršyklė paklaus.",
  "error.grant.why": "Naršyklė dar neleido Kepuli-TV pasiekti {origin}.",

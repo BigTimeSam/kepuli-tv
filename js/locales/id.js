@@ -225,6 +225,7 @@ export default {
  "toast.refreshed": "Daftar disegarkan",
  "error.connect.title": "Koneksi gagal",
  "error.unexpected": "Terjadi masalah di pemutar ({message}). Coba lagi, dan buka kembali pemutar jika terjadi lagi.",
+ "error.grant.title": "Izin diperlukan",
  "error.grant": "Izinkan akses ke {origin}",
  "error.grant.denied": "Akses tidak diizinkan. Tekan tombolnya lagi dan pilih Izinkan saat browser bertanya.",
  "error.grant.why": "Browser belum mengizinkan Kepuli-TV menjangkau {origin}.",

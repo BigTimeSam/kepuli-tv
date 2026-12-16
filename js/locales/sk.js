@@ -249,6 +249,7 @@ export default {
  "toast.refreshed": "Zoznamy boli obnovené",
  "error.connect.title": "Pripojenie zlyhalo",
  "error.unexpected": "V prehrávači sa niečo pokazilo ({message}). Skús to znova, a ak sa to zopakuje, otvor prehrávač znova.",
+ "error.grant.title": "Je potrebné povolenie",
  "error.grant": "Povoliť prístup: {origin}",
  "error.grant.denied": "Prístup nebol povolený. Stlač tlačidlo znova a zvoľ Povoliť, keď sa prehliadač opýta.",
  "error.grant.why": "Prehliadač zatiaľ nepovolil Kepuli-TV prístup k {origin}.",

@@ -503,6 +503,14 @@ interrupted channel-list load restores the previous list.
   the ☰ menu opens the stream in an external player. When the account turns
   out to be the reason (run out, shut, or every connection in use), the
   message says that instead, since another try or format would not help.
+- A channel on a server the browser has not yet allowed Kepuli-TV to reach
+  says **Permission needed** instead of a failure, with **Allow access**
+  for that server and **Allow all addresses** beside it. An address that
+  sends the request on to another server (a short link, a broadcaster's
+  own relinker, as in many public playlists) needs the second: the browser
+  does not say which server it was sent to, so only every address covers
+  it. Once allowed, the channel starts and the question does not come
+  again.
 - A playlist address that
   answers with a web page or an error message rather than a playlist — a
   login page, an expired-account notice — says **The address did not return

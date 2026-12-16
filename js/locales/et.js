@@ -233,6 +233,7 @@ export default {
  "toast.refreshed": "Loendid värskendatud",
  "error.connect.title": "Ühendamine ebaõnnestus",
  "error.unexpected": "Pleieris läks midagi valesti ({message}). Proovi uuesti ja ava pleier uuesti, kui see kordub.",
+ "error.grant.title": "Vaja on luba",
  "error.grant": "Luba juurdepääs: {origin}",
  "error.grant.denied": "Juurdepääsu ei lubatud. Vajuta nuppu uuesti ja vali Luba, kui brauser küsib.",
  "error.grant.why": "Brauser pole veel lubanud Kepuli-TV-l ühendust võtta aadressiga {origin}.",

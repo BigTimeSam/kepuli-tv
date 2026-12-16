@@ -958,6 +958,8 @@ function api(req, res, url) {
 //                     after them with no heading
 //   /playlist-relinker.m3u  the same with each channel's address a
 //                     relinker's, which redirects to the HLS playlist
+//   /playlist-away.m3u  the same, the relinker redirecting to another host
+//                     ("localhost") that lets no other origin read it
 //   /playlist-dash.m3u  the same with each channel's address the DASH
 //                     channel's manifest, /dash/live.mpd
 //   /guide.xml        the guide
@@ -1151,6 +1153,23 @@ function handle(req, res) {
   if (path === '/relinker/relink.htm') {
     res.writeHead(302, { ...CORS, Location: `/live/${USER}/${PASS}/${url.searchParams.get('cont')}.m3u8` });
     return res.end();
+  }
+  // The same, the relinker sending the channel on to another host that
+  // allows no other origin to read it, as a short link to a broadcaster's
+  // own player does: "localhost" is that host, and the browser fails the
+  // request there unless every address has been allowed. "?as=m3u8" gives
+  // the addresses the ending of a playlist, for the HLS engine's own start.
+  if (path === '/playlist-away.m3u') {
+    const name = url.searchParams.get('as') === 'm3u8' ? 'away.m3u8' : 'away.htm';
+    return send(res, 200, playlistM3u(originOf(req)).replace(/\/live\/[^/\n]+\/[^/\n]+\/(\d+)\.m3u8/g, `/relinker/${name}?cont=$1`), 'audio/x-mpegurl; charset=utf-8');
+  }
+  if (path === '/relinker/away.htm' || path === '/relinker/away.m3u8') {
+    res.writeHead(302, { ...CORS, Location: `http://localhost:${req.socket.localPort}/elsewhere/${url.searchParams.get('cont')}.m3u8` });
+    return res.end();
+  }
+  if (path.startsWith('/elsewhere/')) {
+    res.writeHead(200, { 'Content-Type': 'application/vnd.apple.mpegurl', 'Cache-Control': 'no-store' });
+    return res.end(req.method === 'HEAD' ? undefined : '#EXTM3U\n');
   }
   // A playlist whose channels are all the one DASH channel, and the channel.
   if (path === '/playlist-dash.m3u') {

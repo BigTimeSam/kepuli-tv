@@ -241,6 +241,7 @@ export default {
  "toast.refreshed": "Liste reîmprospătate",
  "error.connect.title": "Conectare eșuată",
  "error.unexpected": "Ceva n-a mers bine în player ({message}). Încearcă din nou și redeschide playerul dacă se repetă.",
+ "error.grant.title": "Este necesară permisiunea",
  "error.grant": "Permite accesul: {origin}",
  "error.grant.denied": "Accesul nu a fost permis. Apasă din nou butonul și alege Permite când browserul întreabă.",
  "error.grant.why": "Browserul nu a permis încă lui Kepuli-TV să acceseze {origin}.",

@@ -241,6 +241,7 @@ export default {
  "toast.refreshed": "Liste su osvežene",
  "error.connect.title": "Povezivanje nije uspelo",
  "error.unexpected": "Nešto je pošlo naopako u plejeru ({message}). Pokušaj ponovo i ponovo otvori plejer ako se ponovi.",
+ "error.grant.title": "Potrebna je dozvola",
  "error.grant": "Dozvoli pristup: {origin}",
  "error.grant.denied": "Pristup nije dozvoljen. Ponovo pritisni dugme i izaberi Dozvoli kada pregledač pita.",
  "error.grant.why": "Pregledač još nije dozvolio Kepuli-TV-u pristup {origin}.",

@@ -577,7 +577,9 @@ export class Playback {
     const message = status ? t('playback.channelrefused', { status }) : t('playback.channelunreached');
     const verdict = { path: 'unavailable', reason: message };
     spec.verdict = verdict;
-    this.onState({ status: 'error', message, verdict, content: true });
+    // No answer to read is also what a redirect to a host the browser has
+    // not allowed looks like: the overlay asks about that (unreached).
+    this.onState({ status: 'error', message, verdict, content: true, unreached: !status });
   }
 
   /**

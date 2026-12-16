@@ -241,6 +241,7 @@ export default {
  "toast.refreshed": "Saraksti atjaunoti",
  "error.connect.title": "Savienojums neizdevās",
  "error.unexpected": "Atskaņotājā kaut kas nogāja greizi ({message}). Mēģini vēlreiz un atver atskaņotāju no jauna, ja tas atkārtojas.",
+ "error.grant.title": "Nepieciešama atļauja",
  "error.grant": "Atļaut piekļuvi: {origin}",
  "error.grant.denied": "Piekļuve netika atļauta. Vēlreiz nospied pogu un izvēlies “Atļaut”, kad pārlūks jautā.",
  "error.grant.why": "Pārlūks vēl nav atļāvis Kepuli-TV piekļūt {origin}.",

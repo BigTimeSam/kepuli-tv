@@ -233,6 +233,7 @@ export default {
  "toast.refreshed": "Elenchi aggiornati",
  "error.connect.title": "Connessione non riuscita",
  "error.unexpected": "Qualcosa è andato storto nel player ({message}). Riprova, e riapri il player se succede di nuovo.",
+ "error.grant.title": "Autorizzazione necessaria",
  "error.grant": "Consenti accesso: {origin}",
  "error.grant.denied": "L’accesso non è stato consentito. Premi di nuovo il pulsante e scegli Consenti quando il browser lo chiede.",
  "error.grant.why": "Il browser non ha ancora consentito a Kepuli-TV di raggiungere {origin}.",

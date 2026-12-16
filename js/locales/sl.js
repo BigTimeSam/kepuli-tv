@@ -249,6 +249,7 @@ export default {
  "toast.refreshed": "Seznami osveženi",
  "error.connect.title": "Povezava ni uspela",
  "error.unexpected": "V predvajalniku je šlo nekaj narobe ({message}). Poskusi znova in znova odpri predvajalnik, če se ponovi.",
+ "error.grant.title": "Potrebno je dovoljenje",
  "error.grant": "Dovoli dostop: {origin}",
  "error.grant.denied": "Dostop ni bil dovoljen. Znova pritisni gumb in izberi Dovoli, ko brskalnik vpraša.",
  "error.grant.why": "Brskalnik Kepuli-TV še ni dovolil dostopa do {origin}.",

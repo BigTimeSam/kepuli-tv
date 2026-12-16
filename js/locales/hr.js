@@ -241,6 +241,7 @@ export default {
  "toast.refreshed": "Popisi su osvježeni",
  "error.connect.title": "Povezivanje nije uspjelo",
  "error.unexpected": "U playeru je nešto pošlo po zlu ({message}). Pokušaj ponovno i ponovno otvori player ako se ponovi.",
+ "error.grant.title": "Potrebno je dopuštenje",
  "error.grant": "Dopusti pristup: {origin}",
  "error.grant.denied": "Pristup nije dopušten. Ponovno pritisni gumb i odaberi Dopusti kad preglednik pita.",
  "error.grant.why": "Preglednik još nije dopustio Kepuli-TV-u pristup {origin}.",

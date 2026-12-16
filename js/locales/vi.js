@@ -225,6 +225,7 @@ export default {
  "toast.refreshed": "Đã làm mới danh sách",
  "error.connect.title": "Kết nối không thành công",
  "error.unexpected": "Đã có lỗi trong trình phát ({message}). Hãy thử lại, và mở lại trình phát nếu lỗi lặp lại.",
+ "error.grant.title": "Cần cấp quyền",
  "error.grant": "Cấp quyền truy cập: {origin}",
  "error.grant.denied": "Quyền truy cập chưa được cấp. Hãy nhấn nút lần nữa và chọn Cho phép khi trình duyệt hỏi.",
  "error.grant.why": "Trình duyệt chưa cho phép Kepuli-TV truy cập {origin}.",

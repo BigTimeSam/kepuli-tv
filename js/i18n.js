@@ -252,6 +252,7 @@ const STRINGS = {
     /* ------------------------------------------------------ connection */
     'error.connect.title': 'Connection failed',
     'error.unexpected': 'Something went wrong in the player ({message}). Try again, and reopen the player if it happens again.',
+    'error.grant.title': 'Permission needed',
     'error.grant': 'Allow access: {origin}',
     'error.grant.denied': 'Access was not allowed. Press the button again and choose Allow when the browser asks.',
     'error.grant.why': 'The browser has not yet allowed Kepuli-TV to reach {origin}.',
@@ -1079,6 +1080,7 @@ const STRINGS = {
     /* ------------------------------------------------------ connection */
     'error.connect.title': 'Yhteys epäonnistui',
     'error.unexpected': 'Soittimessa tapahtui virhe ({message}). Yritä uudelleen, ja avaa soitin uudelleen, jos virhe toistuu.',
+    'error.grant.title': 'Lupa tarvitaan',
     'error.grant': 'Salli pääsy: {origin}',
     'error.grant.denied': 'Lupaa ei annettu. Paina painiketta uudelleen ja valitse Salli, kun selain kysyy.',
     'error.grant.why': 'Selain ei ole vielä antanut Kepuli-TV:lle lupaa käyttää osoitetta {origin}.',

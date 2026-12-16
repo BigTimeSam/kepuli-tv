@@ -19,6 +19,7 @@ import { StalkerSource } from './stalker.js';
 import { TYPE_OF_KIND, listName, stripItem, withCurrentAddress } from './coversui.js';
 import { amount, clock, dateFmt, episodeCode, mbits, percent, seconds as secondsText, speed as speedText } from './format.js';
 import { toast } from './toast.js';
+import { hasAccess, hasAccessEverywhere, redirects, requestAccess, requestAccessEverywhere } from './permissions.js';
 import { grid, guideOpen } from './guideui.js';
 import { hasDetails, loadVodDetails, renderInfoStrip } from './infostrip.js';
 import { externalLabel, playExternal } from './externalui.js';
@@ -159,6 +160,13 @@ function onPlaybackState(s) {
       tryAgainOnce();
       return;
     }
+    // A channel that gave no answer the browser could read may be one the
+    // browser has not allowed the player to reach: found out before a word
+    // of failure is shown, see askBeforeFailing().
+    if (s.unreached && !s.asked && state.playingSpec) {
+      askBeforeFailing(s);
+      return;
+    }
     // Shown: the viewer's own Try again gets a second try of its own.
     triedAgain = null;
     state.playbackInfoLoading = false;
@@ -167,6 +175,31 @@ function onPlaybackState(s) {
     el.overlay.classList.remove('loading');
     el.overlayTitle.textContent = t('player.failed');
     el.overlayText.textContent = s.message;
+    // Nothing failed that the viewer's permission does not mend: said as
+    // that, with the one button, and not as a server that did not answer.
+    if (s.need) {
+      const url = state.playingSpec.url;
+      const origin = new URL(url).host;
+      el.overlayTitle.textContent = t('error.grant.title');
+      el.overlayText.textContent = s.need === 'all' ? t('error.grant.all.why') : t('error.grant.why', { origin });
+      // The request comes before any await: the gesture is spent by one.
+      const ask = (label, request, title) => ({
+        label, title,
+        onClick: async () => {
+          if (!(await request())) return void toast(t('error.grant.denied'), { kind: 'error' });
+          granted = { at: Date.now(), tries: 0 };
+          retryPlayback();
+        },
+      });
+      // A host not allowed may send the request on once it is, and that
+      // would be a second question: every address is offered beside it
+      // from the start, for the viewer of a list of many servers.
+      showOverlayActions([
+        ...(s.need === 'host' ? [ask(t('error.grant', { origin }), () => requestAccess(url))] : []),
+        ask(t('error.grant.all'), requestAccessEverywhere, t('error.grant.all.why')),
+      ]);
+      return;
+    }
     // Only what this failure can use, so that the row fits a tablet. Try
     // again starts from where it stopped, which choosing the title again
     // does not do for an archive programme; right after it an external
@@ -355,6 +388,39 @@ const TRY_AGAIN_MS = 1500;
 /** The title tried again by itself since it last played or failed in sight, as its kind and id. */
 let triedAgain = null;
 const titleKey = () => (state.playing ? `${state.playing.k}:${state.playing.id}` : null);
+
+// A permission just given reaches the page's requests a moment after the
+// browser says it is given: the stream started at once failed as before,
+// and played when chosen again. For this long after a grant a channel that
+// still gets no answer is asked for again, quietly, this many times.
+const GRANT_SETTLES_MS = 6000;
+const GRANT_TRIES = 4;
+const GRANT_TRY_MS = 700;
+let granted = { at: 0, tries: 0 };
+
+/**
+ * A live channel got no answer the browser could read. That is a server
+ * that is down, and it is also a request the browser stopped: the stream's
+ * host not allowed, or the address sending the request on to another host
+ * that is not (a short link, a broadcaster's relinker; the browser does
+ * not say which host, so only every address covers it). Such channels said
+ * "the server did not answer, try again later" and nothing helped. Which
+ * it is is found out first, the wait still on screen, and the failure is
+ * then shown with what it needs (need: 'all', 'host' or nothing).
+ * @param {Record<string, any>} failure
+ */
+async function askBeforeFailing(failure) {
+  const spec = state.playingSpec;
+  let need = null;
+  if (!(await hasAccessEverywhere())) need = (await redirects(spec.url)) ? 'all' : (await hasAccess(spec.url)) ? null : 'host';
+  if (state.playingSpec !== spec) return;
+  if (!need && Date.now() - granted.at < GRANT_SETTLES_MS && granted.tries++ < GRANT_TRIES) {
+    console.warn('[iptv] no answer right after a permission was given: asking again (%d)', granted.tries);
+    setTimeout(() => { if (state.playingSpec === spec) retryPlayback(); }, GRANT_TRY_MS);
+    return;
+  }
+  onPlaybackState({ ...failure, asked: true, need });
+}
 
 /**
  * The same thing once more after a moment, the wait still on screen; a

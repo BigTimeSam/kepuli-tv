@@ -233,6 +233,7 @@ export default {
  "toast.refreshed": "Lijsten vernieuwd",
  "error.connect.title": "Verbinding mislukt",
  "error.unexpected": "Er ging iets mis in de speler ({message}). Probeer het opnieuw, en open de speler opnieuw als het weer gebeurt.",
+ "error.grant.title": "Toestemming nodig",
  "error.grant": "Toegang toestaan: {origin}",
  "error.grant.denied": "Toegang is niet toegestaan. Druk opnieuw op de knop en kies Toestaan als de browser het vraagt.",
  "error.grant.why": "De browser heeft Kepuli-TV nog geen toestemming gegeven om {origin} te bereiken.",

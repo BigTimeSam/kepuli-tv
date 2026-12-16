@@ -233,6 +233,7 @@ export default {
  "toast.refreshed": "Listene er oppdatert",
  "error.connect.title": "Tilkoblingen mislyktes",
  "error.unexpected": "Noe gikk galt i spilleren ({message}). Prøv igjen, og åpne spilleren på nytt hvis det skjer igjen.",
+ "error.grant.title": "Tillatelse kreves",
  "error.grant": "Gi tilgang: {origin}",
  "error.grant.denied": "Tilgang ble ikke gitt. Trykk på knappen igjen og velg Tillat når nettleseren spør.",
  "error.grant.why": "Nettleseren har ennå ikke gitt Kepuli-TV lov til å nå {origin}.",

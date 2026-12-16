@@ -233,6 +233,7 @@ export default {
  "toast.refreshed": "Listák frissítve",
  "error.connect.title": "A csatlakozás nem sikerült",
  "error.unexpected": "Hiba történt a lejátszóban ({message}). Próbáld újra, és nyisd meg újra a lejátszót, ha megint előfordul.",
+ "error.grant.title": "Engedély szükséges",
  "error.grant": "Hozzáférés engedélyezése: {origin}",
  "error.grant.denied": "A hozzáférést nem engedélyezted. Nyomd meg újra a gombot, és válaszd az „Engedélyezés” lehetőséget, amikor a böngésző kérdezi.",
  "error.grant.why": "A böngésző még nem engedte meg a Kepuli-TV-nek, hogy elérje ezt: {origin}.",

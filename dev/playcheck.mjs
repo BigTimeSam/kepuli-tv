@@ -126,6 +126,9 @@
 //   node dev/playcheck.mjs relinker  a playlist channel whose address has no
 //                                     ".m3u8" and redirects to an HLS playlist
 //                                     plays, by the HLS engine
+//   node dev/playcheck.mjs redirectaway  a channel whose address redirects to
+//                                     a host not allowed says a permission is
+//                                     needed and offers it for every address
 //   node dev/playcheck.mjs dash  a playlist channel that is an MPEG-DASH
 //                                     manifest plays, picture and sound, and
 //                                     goes on past the manifest's first answer
@@ -957,14 +960,31 @@ async function livebadgateway(page) {
 
 async function channelrefused(page) {
   process.env.KEPULI_MOCK_CHANNEL_REFUSED = '1';
+  // The provider's server allowed, as a viewer's is (in Firefox the page
+  // reads browser.permissions, another object than chrome.permissions): without that a
+  // channel with no answer is first taken for one the browser stopped
+  // (askBeforeFailing in js/playing.js), and a test profile holds no grant.
+  await evaluate(page, `window.perms = (globalThis.browser || chrome).permissions; window.realContains = perms.contains; perms.contains = async () => true;`);
   try {
     const got = await failureAfterClick(page, clickFirstChannel(page), 20000);
     await sleep(3000);
     const after = await evaluate(page, `document.getElementById('overlay-text').textContent`);
     const ok = /(stream request with error 407|did not answer the request for this channel)/i.test(after) && !/in use/i.test(after) && got.secs < 5;
-    return { ok, detail: `after ${got.secs.toFixed(1)} s "${got.title}": "${after}"` };
+    // The same with the server not allowed: no failure is spoken of, and
+    // the permission is offered for the server and for every address.
+    // Where the browser hands the page the 407 itself (Firefox) the server
+    // has answered, and there is nothing a permission would change.
+    let asked = 'the 407 was read';
+    if (/did not answer/.test(after)) {
+      await evaluate(page, `perms.contains = async () => false; document.querySelectorAll('#list .row')[1].click()`, { gesture: true });
+      await waitFor(page, `document.getElementById('overlay-title').textContent === 'Permission needed'`, 'the permission asked for');
+      asked = await evaluate(page, `[...document.querySelectorAll('#overlay-actions button')].map((b) => b.textContent.trim()).join(' | ')`);
+      if (!/^Allow access: 127\.0\.0\.1:\d+ \| Allow all addresses$/.test(asked)) throw new Error(`a server not allowed offers "${asked}"`);
+    }
+    return { ok, detail: `after ${got.secs.toFixed(1)} s "${got.title}": "${after}"; not allowed: ${asked}` };
   } finally {
     process.env.KEPULI_MOCK_CHANNEL_REFUSED = '';
+    await evaluate(page, `if (window.realContains) { perms.contains = window.realContains; delete window.realContains; }`).catch(() => {});
   }
 }
 
@@ -6332,6 +6352,44 @@ async function xtreamoffer(page, { target, requests }) {
 }
 
 /**
+ * A channel whose address redirects to a host the browser has not allowed:
+ * the request fails there with nothing to read, which was said as "the
+ * server did not answer" and left at that. Now nothing is said to have
+ * failed: the overlay says a permission is needed and offers the one for
+ * every address, the only one that covers a host the browser does not
+ * name; by both engines' starts, an address that says nothing and one
+ * that ends in ".m3u8".
+ */
+async function redirectaway(page, { target, requests }) {
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  // The mock's own host allowed and nothing else, whatever the profile
+  // holds; the grant itself is Chrome's dialog, which no script answers.
+  const allowed = `window.perms = (globalThis.browser || chrome).permissions; window.realContains = window.realContains || perms.contains;
+    perms.contains = async (p) => (p.origins || []).every((o) => o.includes('127.0.0.1'));`;
+  try {
+    for (const as of ['htm', 'm3u8']) {
+      const account = { ...M3U_ACCOUNT, url: `http://127.0.0.1:${MOCK_PORT}/playlist-away.m3u?as=${as}`, name: 'Away list', id: `paway${as}` };
+      await evaluate(page, `chrome.storage.local.set({ config: ${JSON.stringify(account)}, accounts: ${JSON.stringify([account])}, ui: { tab: 'live' } })`);
+      requests.length = 0;
+      await page.call('Page.navigate', { url: bare(target.url) });
+      await sleep(1000);
+      await waitFor(page, CONNECTED, `the list of redirecting channels (${as})`);
+      await evaluate(page, allowed);
+      await openLiveList(page, 2);
+      await evaluate(page, `document.querySelector('#list .row').click()`, { gesture: true });
+      await waitFor(page, `[...document.querySelectorAll('#overlay-actions button')].some((b) => b.textContent.trim() === 'Allow all addresses')`,
+        `the offer to allow every address (${as})`, 20000);
+      const said = await evaluate(page, `document.getElementById('overlay-title').textContent + ': ' + document.getElementById('overlay-text').textContent + ' [' + document.getElementById('overlay-actions').textContent.trim() + ']'`);
+      assert(/^Permission needed: .*another address/.test(said) && !/did not answer/.test(said) && /\[Allow all addresses\]$/.test(said), `the overlay says "${said}"`);
+      assert(requests.some((r) => r.startsWith(`/relinker/away.${as}`)), `the relinker was not asked (${as})`);
+    }
+  } finally {
+    await evaluate(page, `if (window.realContains) { perms.contains = window.realContains; delete window.realContains; }`).catch(() => {});
+  }
+  return { ok: true, detail: 'a channel redirected to a host not allowed says a permission is needed and offers "Allow all addresses", as MPEG-TS and as HLS' };
+}
+
+/**
  * A playlist whose channels are a relinker's addresses: nothing in one says
  * HLS, and it redirects to the channel's playlist. Such a channel was tried
  * as MPEG-TS alone and never played (a public list's national channels).
@@ -11357,7 +11415,7 @@ async function appplayer(page, { target }) {
 
 const SCENARIOS = { buffering, livebuffering, filmbuffering, emptyfile, tsasmp4, refusedfile, badgateway, livebadgateway, channelrefused, noanswer, longfilm, catalogUi, setupClarity, welcome, fullscreenControl, blockedplay, clickpause, pickers, touchcaret, touchsizes, screenbutton, topmenu, scrollbars, channelorder, lengthfilter, nowlogo, channels, home, resumemkv, restore, programmes, catchup, seek, death, cancel, timeout, search, paste, keys, switching, resume, connections, livezap, livequiet, reconnect, accounts, listerror, expired, a11y, subtitles, audio, wasmaudio, settings,
   lastchannel, nextepisode, continuewatching, reminders, update, seeklag, cuesretry, quota, catchupfreeze, catchupfull, twotabs, switchstop, resettabs,
-  refresh, restorenav, guidekeep, removeaccount, m3u, relinker, dash, sync, holes, picks, flakyserver, accountform, stalker, record, guidefavs, guidenames, categories, chosengroup, clearfields, homecountry, noleak, perf, pseudo, startup, soak, phone, headline, accountnow, onerow, nowbarfit, subsize, arrowmiddle, idlelight, iossubs, starquiet, phonestar, pickertouch, pickerkeyboard, phonescroll, menutap, wakelock, livecut, episodenames, gotochannel, filmdetails, favorder, countryfilter, tilekeys, routes, programmekeys, searchlimit, filterfolds, focusrings, xtreamoffer, guideclick, filmaddress, filmfacts, playlistfile, perflive, perfplaylist, remoteimages, phoneguide, handoff, closedplan, secondpicture, liverewind, upcoming,
+  refresh, restorenav, guidekeep, removeaccount, m3u, relinker, redirectaway, dash, sync, holes, picks, flakyserver, accountform, stalker, record, guidefavs, guidenames, categories, chosengroup, clearfields, homecountry, noleak, perf, pseudo, startup, soak, phone, headline, accountnow, onerow, nowbarfit, subsize, arrowmiddle, idlelight, iossubs, starquiet, phonestar, pickertouch, pickerkeyboard, phonescroll, menutap, wakelock, livecut, episodenames, gotochannel, filmdetails, favorder, countryfilter, tilekeys, routes, programmekeys, searchlimit, filterfolds, focusrings, xtreamoffer, guideclick, filmaddress, filmfacts, playlistfile, perflive, perfplaylist, remoteimages, phoneguide, handoff, closedplan, secondpicture, liverewind, upcoming,
   polish, iosapp,
   remote, remotescrub, appback, appturn, appcast, appplayer, androidplayer };
 

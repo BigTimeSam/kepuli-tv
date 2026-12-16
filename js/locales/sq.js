@@ -233,6 +233,7 @@ export default {
  "toast.refreshed": "Listat u rifreskuan",
  "error.connect.title": "Lidhja dështoi",
  "error.unexpected": "Diçka shkoi keq në luajtës ({message}). Provo sërish dhe rihape luajtësin nëse ndodh përsëri.",
+ "error.grant.title": "Nevojitet leje",
  "error.grant": "Lejo qasjen në: {origin}",
  "error.grant.denied": "Qasja nuk u lejua. Shtyp sërish butonin dhe zgjidh Lejo kur shfletuesi pyet.",
  "error.grant.why": "Shfletuesi ende nuk e ka lejuar Kepuli-TV të arrijë {origin}.",

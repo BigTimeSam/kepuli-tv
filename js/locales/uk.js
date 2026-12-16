@@ -249,6 +249,7 @@ export default {
  "toast.refreshed": "Списки оновлено",
  "error.connect.title": "Не вдалося підключитися",
  "error.unexpected": "У плеєрі щось пішло не так ({message}). Спробуй знову й відкрий плеєр наново, якщо це повториться.",
+ "error.grant.title": "Потрібен дозвіл",
  "error.grant": "Дозволь доступ: {origin}",
  "error.grant.denied": "Доступ не дозволено. Знову натисни кнопку й вибери «Дозволити», коли браузер спитає.",
  "error.grant.why": "Браузер ще не дозволив Kepuli-TV звертатися до {origin}.",

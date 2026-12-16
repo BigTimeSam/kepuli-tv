@@ -233,6 +233,7 @@ export default {
  "toast.refreshed": "Listeler yenilendi",
  "error.connect.title": "Bağlantı başarısız",
  "error.unexpected": "Oynatıcıda bir sorun oluştu ({message}). Yeniden deneyin, tekrarlanırsa oynatıcıyı yeniden açın.",
+ "error.grant.title": "İzin gerekli",
  "error.grant": "Erişime izin ver: {origin}",
  "error.grant.denied": "Erişime izin verilmedi. Düğmeye yeniden basın ve tarayıcı sorduğunda “İzin ver”i seçin.",
  "error.grant.why": "Tarayıcı henüz Kepuli-TV’nin {origin} adresine erişmesine izin vermedi.",
