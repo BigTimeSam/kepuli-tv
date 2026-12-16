@@ -325,7 +325,7 @@ export default {
  "playback.live.notplayed": "Der Stream des Kanals kommt an, aber sein Bild oder Ton hat ein Format, das sich hier nicht abspielen lässt.",
  "playback.nosource.next": "Erneut versuchen, unter dem Bild den Wiedergabemodus auf TS oder HLS umstellen oder ihn über das ☰-Menü in einem externen Player öffnen.",
  "playback.empty": "Der Server des Anbieters hat für diesen Titel nichts gesendet. Später erneut versuchen.",
- "playback.channelfile": "Der Sender hat statt seiner Sendung eine Videodatei geschickt. Das tun Sendeanstalten dort oder dann, wo der Sender nicht verfügbar ist, meist außerhalb des eigenen Landes.",
+ "playback.channelfile": "Der Kanal hat statt seiner Sendung eine Videodatei geschickt. Das tun Sendeanstalten dort oder dann, wo der Kanal nicht verfügbar ist, meist außerhalb des eigenen Landes.",
  "playback.servererror": "Der Server des Anbieters antwortete mit Fehler {status}. Später erneut versuchen.",
  "playback.channelrefused": "Der Server des Anbieters hat die Stream-Anfrage des Kanals mit Fehler {status} beantwortet. Später erneut versuchen.",
  "playback.channelunreached": "Der Server des Anbieters hat auf die Anfrage für diesen Kanal nicht geantwortet. Der Kanal sendet vielleicht gerade nicht oder der Server ist ausgelastet: später erneut versuchen oder einen anderen Kanal wählen.",
