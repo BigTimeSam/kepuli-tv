@@ -84,6 +84,11 @@ android {
             enable = true
             reset()
             include 'arm64-v8a', 'armeabi-v7a'
+            // An emulator on an Intel machine (the CI's runner) runs
+            // x86_64 alone at any speed: -PemulatorAbi adds a debug APK
+            // for it (android/emucheck.mjs). No device has it, and the
+            // bundles for Play are not made with it.
+            if (project.hasProperty('emulatorAbi')) include 'x86_64'
             universalApk = false
         }
     }

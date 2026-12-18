@@ -250,6 +250,7 @@ The jobs of CI:
 | `chrome` | `uicheck`, and `playcheck` in Chrome for Testing (a pinned build, cached): a smoke set on a push (the general views and each app's page: `iosapp`, `appback`, `appcast`, `remote`, `touchsizes`, `phone`); nightly and on demand every scenario, as three parts side by side (`KEPULI_SHARD=2/3` is every third scenario from the second) |
 | `firefox` | `playcheck` in the runner's Firefox through `firefox/marionette.mjs`: a smoke set on a push; the whole suite in two parts, but the six scenarios named in the workflow, which are red in that Firefox and green in a laptop's (`KEPULI_SKIP` leaves scenarios out of a run, and says so) |
 | `android` | both Android packages built, the phone's JUnit tests, the packages' permissions |
+| `android-emulator` | the phone's app in an emulator with its own player against the mock (`android/emucheck.mjs`): only with the whole suite on demand, not nightly, and not among what `passed` waits for |
 | `ios` | the iPhone and iPad app built for the simulator and its XCTest target, on a macOS runner (the app's scenarios, `ios/simcheck.mjs`, stay a laptop's) |
 | `passed` ("CI passed") | green only when every job above is: the one check main's branch rule requires, as the browser jobs' parts change name with the kind of run |
 | `report` | an issue opened, or added to, when the nightly run is red |

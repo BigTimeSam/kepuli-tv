@@ -237,6 +237,59 @@ jobs:
   # The iPhone and iPad app: the project generated, the app built for the
   # simulator and its XCTest target run. The app's scenarios (ios/simcheck.mjs,
   # a quarter of an hour on two simulators) stay a laptop's.
+  # The phone's app in an emulator, with Media3 itself playing the mock's
+  # channel and film (android/emucheck.mjs): what the page's scenarios
+  # cannot see of the app's own player. Twenty minutes of an emulator
+  # every night would be for nothing, so it runs with the whole suite on
+  # demand, which is asked for before every release (gh workflow run CI),
+  # and is not among what "CI passed" waits for: an emulator's software
+  # decoders fail by themselves often enough that a red run here is read,
+  # not obeyed.
+  android-emulator:
+    name: Android (emulator)
+    if: github.event_name == 'workflow_dispatch' && inputs.scenarios == ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      IMAGE: system-images;android-34;google_apis;x86_64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      # The emulator is as slow as a decoder in software without the
+      # machine's own virtualisation, which a runner's user may not use
+      # until this rule says so.
+      - name: Let the emulator use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: The emulator and its system image
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" emulator platform-tools "$IMAGE" > /dev/null
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n kepuli-ci -k "$IMAGE" -d pixel_6
+      - name: Build the phone's debug package for the emulator's processor
+        working-directory: android
+        run: ./gradlew --no-daemon assembleMobileDebug -PemulatorAbi
+      - name: Start the emulator and install the app
+        run: |
+          nohup "$ANDROID_HOME/emulator/emulator" -avd kepuli-ci -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /tmp/emulator.log 2>&1 &
+          "$ANDROID_HOME/platform-tools/adb" wait-for-device
+          timeout 600 bash -c 'until [ "$("$ANDROID_HOME/platform-tools/adb" shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 5; done'
+          "$ANDROID_HOME/platform-tools/adb" install -r android/app/build/outputs/apk/mobile/debug/app-mobile-x86_64-debug.apk
+      - name: The app's own player against the mock
+        run: node android/emucheck.mjs
+      - name: The emulator's last words, when it failed
+        if: failure()
+        run: tail -n 40 /tmp/emulator.log; "$ANDROID_HOME/platform-tools/adb" logcat -d -t 300 | grep -i 'kepuli\|ExoPlayer\|GeckoConsole' | tail -n 80 || true
+
   ios:
     name: iOS
     runs-on: macos-26

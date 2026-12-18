@@ -21,6 +21,7 @@ is not needed, and a Chromebook without one may have the app.)
 | --- | --- |
 | `app/build.gradle` | the two packages (`productFlavors`), the version from `../manifest.json`, `node firefox/build.mjs` run and `firefox/dist/` synced into the assets before every build, the extension's manifest written for each package (the phone's with the two permissions its line to the app takes), the icon from `../icons/`, GeckoView from Mozilla's Maven |
 | `enginecheck.mjs` | whether the pinned GeckoView is Mozilla's latest (see [The engine's version](#the-engines-version)) |
+| `emucheck.mjs` | the phone's app in an emulator against the mock: a channel, a channel wound back, a film and a recording, with Media3 itself playing (see [Checks](#checks)) |
 | `permissions.mjs` | what each built package asks Android to allow, against the approved lists in the file |
 | `strings.mjs` | the words Android shows of the phone's app outside the page (the two notification channels' names, the playback notification's button), written into Android's resources in the player's thirty languages from `../js/i18n.js` and `../js/locales/`; run by Gradle |
 | `app/src/main/…/EngineActivity.java` | what both share: the engine, the session and the extension; Back sent to the page as Escape (as a key, and as Android 16's callback); `onCloseRequest` (the page's `window.close()`) steps back to the launcher; optional host permissions granted without a prompt |
@@ -269,6 +270,25 @@ pure rules (`Rules.java`: a saved file's name, which links leave the app,
 the small window's shape; `src/testMobile/`). A rule that needs nothing of
 Android goes there with its test, not into the activity: Android's own
 classes are stubs on the build machine.
+
+`node android/emucheck.mjs`, with an emulator running and the phone's
+debug build installed, plays the mock's channel and film in the app's own
+player and reads from the page where the app's picture has got to: `live`,
+`wound` (a channel whose playlist lists five minutes, wound back and
+taken to the present), `film` and `record`. It is the one test in which
+Media3 itself runs; run it after a change to `NativePlayer`,
+`PlayerControls` or `js/nativeplayer.js`. The place of a live picture is a
+place in the playlist's few segments and does not grow with time. A
+recording takes a connection of its own, which the app's player cannot
+share as the page's does: on a provider that allows one, the app's player
+loses its own and the page plays the channel on beside the recording
+(seen with the mock, 2026-12-18). An emulator's decoders are software:
+the one for H.264 failed once on a seek in a real channel
+(`c2.goldfish.h264.decoder`), so a scenario is tried twice. The CI's
+`android-emulator` job runs it with the whole suite on demand, on an
+x86_64 emulator, from a debug package built with `-PemulatorAbi`; it has
+not yet been seen to run on the runner, and "CI passed" does not wait for
+it.
 
 The CI's `android` job (`.github/workflows/ci.yml`) builds both
 packages and runs both, and the Freshness workflow runs
