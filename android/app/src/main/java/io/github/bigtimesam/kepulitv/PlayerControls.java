@@ -75,6 +75,8 @@ final class PlayerControls extends FrameLayout {
 
     private Map<String, String> labels = new java.util.HashMap<>();
     private boolean live;
+    /** A live channel whose playlist reaches far back: it has the time line too. */
+    private boolean wound;
     /** How far a double tap on either half of the picture seeks. */
     private static final int DOUBLE_TAP_S = 30;
     private boolean paused;
@@ -207,7 +209,7 @@ final class PlayerControls extends FrameLayout {
 
             @Override
             public boolean onDoubleTap(MotionEvent event) {
-                if (!live && length > 0) skipBy(event.getX() < getWidth() / 2f ? -DOUBLE_TAP_S : DOUBLE_TAP_S);
+                if ((!live || wound) && length > 0) skipBy(event.getX() < getWidth() / 2f ? -DOUBLE_TAP_S : DOUBLE_TAP_S);
                 return true;
             }
         });
@@ -316,10 +318,27 @@ final class PlayerControls extends FrameLayout {
 
     /** A time line, or the mark of a live channel in its place. */
     void setLive(boolean live) {
+        setLive(live, false);
+    }
+
+    /**
+     * A live channel that can be wound back has both: the mark, and a
+     * time line of what its playlist reaches, whose right end is the
+     * present. Its one clock says how far behind the present the picture
+     * is; a place in a window that moves on has no time to show.
+     */
+    void setLive(boolean live, boolean wound) {
         this.live = live;
-        for (View view : new View[] { elapsed, line, remaining, back, forward }) view.setVisibility(live ? GONE : VISIBLE);
+        this.wound = live && wound;
+        boolean lined = !live || this.wound;
+        for (View view : new View[] { line, remaining, back, forward }) view.setVisibility(lined ? VISIBLE : GONE);
+        elapsed.setVisibility(live ? GONE : VISIBLE);
         liveBadge.setVisibility(live ? VISIBLE : GONE);
-        liveSpace.setVisibility(live ? VISIBLE : GONE);
+        liveSpace.setVisibility(live && !this.wound ? VISIBLE : GONE);
+    }
+
+    boolean wound() {
+        return wound;
     }
 
     boolean live() {
@@ -340,7 +359,7 @@ final class PlayerControls extends FrameLayout {
     private void draw() {
         play.setImageResource(paused ? R.drawable.player_play : R.drawable.player_pause);
         play.setContentDescription(labels.get(paused ? "play" : "pause"));
-        if (live || scrubbing || !(length > 0)) return;
+        if ((live && !wound) || scrubbing || !(length > 0)) return;
         line.setProgress((int) Math.round(now / length * 1000));
         clocks(now);
     }

@@ -81,6 +81,10 @@ final class NativePlayer {
     /** How often the controls follow the picture, and how many of those go by between two words to the page. */
     private static final long EVERY_MS = 500;
     private static final int SAID_EVERY = 4;
+    /** A live channel is one that can be wound back when its playlist reaches further than this: twice what the page keeps of any channel (js/playback.js). */
+    private static final long WOUND_MS = 110_000;
+    /** A seek this close to the end of what the playlist reaches is a seek to the present. */
+    private static final double LIVE_EDGE_S = 30;
 
     /** What the player asks of the activity around it. */
     interface Host {
@@ -212,8 +216,8 @@ final class NativePlayer {
                 case "player.play": if (player != null) { player.play(); controls.show(); } break;
                 case "player.pause": if (player != null) { player.pause(); controls.show(); } break;
                 case "player.seek":
-                    if (player != null && !live) {
-                        player.seekTo(Math.max(0, Math.round(word.optDouble("to", 0) * 1000)));
+                    if (player != null && (!live || window() > 0)) {
+                        seek(word.optDouble("to", 0));
                         controls.show();
                     }
                     break;
@@ -367,8 +371,11 @@ final class NativePlayer {
             if (!page || controls == null || word.optInt("id") != id) return;
             pagePaused = "paused".equals(word.optString("state"));
             double duration = word.optDouble("duration", Double.NaN);
-            boolean none = !(duration > 0);
-            if (controls.live() != none) controls.setLive(none);
+            // A channel that can be wound back says the length of what its
+            // playlist reaches, and that it is live all the same.
+            boolean wound = word.optBoolean("wound");
+            boolean none = !(duration > 0) || wound;
+            if (controls.live() != none || controls.wound() != wound) controls.setLive(none, wound);
             controls.place(pagePaused, word.optDouble("position", 0), duration);
         }
 
@@ -378,7 +385,28 @@ final class NativePlayer {
             long duration = player.getDuration();
             boolean waits = player.getPlaybackState() != Player.STATE_READY;
             controls.setWaiting(waits);
-            controls.place(!player.getPlayWhenReady(), position(), !live && duration != C.TIME_UNSET && duration > 0 ? duration / 1000.0 : Double.NaN);
+            double wound = window();
+            if (live && controls.wound() != wound > 0) controls.setLive(true, wound > 0);
+            controls.place(!player.getPlayWhenReady(), position(), wound > 0 ? wound : !live && duration != C.TIME_UNSET && duration > 0 ? duration / 1000.0 : Double.NaN);
+        }
+
+        /**
+         * How many seconds a live channel can be wound back, or 0: an HLS
+         * channel whose playlist lists hours of what was sent has them as
+         * its length here, and the place in them is the picture's. A
+         * channel that keeps a minute or two has nowhere to go.
+         */
+        private double window() {
+            if (!live || player == null || !player.isCurrentMediaItemSeekable()) return 0;
+            long duration = player.getDuration();
+            return duration != C.TIME_UNSET && duration > WOUND_MS ? duration / 1000.0 : 0;
+        }
+
+        /** To a second of the film, or of what a live channel's playlist reaches: its end is the present, which the player knows best. */
+        private void seek(double to) {
+            double wound = window();
+            if (wound > 0 && to > wound - LIVE_EDGE_S) player.seekToDefaultPosition();
+            else player.seekTo(Math.max(0, Math.round(to * 1000)));
         }
 
         /** Heard, or silent beside the picture that is; and whether the speaker shows. */
@@ -410,7 +438,7 @@ final class NativePlayer {
                     break;
                 case "seek":
                     if (page) command("seek", to);
-                    else if (player != null && !live) player.seekTo(Math.round(to * 1000));
+                    else if (player != null && (!live || window() > 0)) seek(to);
                     break;
                 case "pip":
                     if (page) command("pip", Double.NaN); else host.smallWindow(true);
@@ -578,7 +606,11 @@ final class NativePlayer {
             try {
                 JSONObject word = new JSONObject().put("type", "player.state").put("slot", number).put("id", id).put("state", now).put("position", position());
                 long duration = player.getDuration();
-                if (!live && duration != C.TIME_UNSET && duration > 0) word.put("duration", duration / 1000.0);
+                // A live channel that can be wound back has the length of
+                // what its playlist reaches: a television's remote winds
+                // by it (js/remote.js), as the controls here do.
+                if (window() > 0) word.put("duration", window()).put("wound", true);
+                else if (!live && duration != C.TIME_UNSET && duration > 0) word.put("duration", duration / 1000.0);
                 if (size.width > 0 && size.height > 0) word.put("width", size.width).put("height", size.height);
                 host.say(word);
             } catch (JSONException e) {

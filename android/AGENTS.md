@@ -175,7 +175,14 @@ listed at the head of `ios/App/Player/NativePlayer.swift`.
   foot, each group in a dark capsule. A tap shows and hides them, four
   seconds put them away, a paused picture keeps them, a double tap seeks
   thirty seconds back on the picture's left half and on on its right
-  (nothing on a live channel), and the transport is away while the waiting wheel turns.
+  (nothing on a live channel that keeps a minute or two), and the transport is away while the waiting wheel turns.
+  A live channel whose playlist reaches further back than 110 s (Media3
+  gives such a channel a length and takes a seek in it) has the live mark
+  and the time line both, with how far behind the present the picture is
+  in place of its two clocks; a seek within 30 s of the line's end is a
+  seek to the present (`seekToDefaultPosition`), and `player.state` then
+  carries that length with `wound: true`, by which a television's remote
+  winds. The page says the same of its own picture in `player.page`.
   The marks are vectors in `src/main/res/drawable/player_*.xml`.
 - **The page's own picture has the same controls.** `player.load` with
   `page: true` and no address lays the controls alone over the page's

@@ -35,6 +35,7 @@ import { scrubStep, towards } from './listnavigation.js';
 import { gridColumns } from './coversui.js';
 import { enterFullscreen, togglePause } from './playercontrols.js';
 import { nativePlace, nativePlaying, nativeRunning, nativeSeek } from './nativeplayer.js';
+import { playback } from './playing.js';
 import { remote } from './platform.js';
 import { dismissToast, toast } from './toast.js';
 import { t } from './i18n.js';
@@ -494,10 +495,16 @@ const stamp = (s) => {
   return `${Math.floor(whole / 3600)}:${two(Math.floor(whole / 60) % 60)}:${two(whole % 60)}`;
 };
 
-/** Where the picture is and how long it is: the app's own player's (js/nativeplayer.js), else the page's. */
+/**
+ * Where the picture is and how long it is: the app's own player's
+ * (js/nativeplayer.js), else the page's. A live channel that can be wound
+ * back has the length of what its playlist reaches, and its place in it.
+ */
 function place() {
   const held = nativePlace();
-  return held ? { now: held.position, length: held.duration ?? NaN } : { now: el.video.currentTime, length: el.video.duration };
+  if (held) return { now: held.position, length: held.duration ?? NaN };
+  const wound = playback.rewindWindow();
+  return wound ? { now: el.video.currentTime - wound.from, length: wound.live - wound.from } : { now: el.video.currentTime, length: el.video.duration };
 }
 
 function paintScrub() {
@@ -533,7 +540,10 @@ function endScrub(jump) {
   const { target } = scrub;
   scrub = null;
   $('scrub').hidden = true;
-  if (jump && !nativeSeek(target) && Number.isFinite(el.video.duration)) el.video.currentTime = target;
+  if (!jump || nativeSeek(target)) return;
+  const wound = playback.rewindWindow();
+  if (wound) el.video.currentTime = wound.from + target;
+  else if (Number.isFinite(el.video.duration)) el.video.currentTime = target;
 }
 
 export const swallow = (e) => { e.preventDefault(); e.stopPropagation(); };

@@ -11588,6 +11588,27 @@ async function androidplayer(page, { target }) {
     await say({ type: 'player.command', slot: 1, id: after.own.id, what: 'seek', to: 20 });
     await waitFor(page, `Math.abs(document.getElementById('video').currentTime - 20) < 3`, 'the controls\' seek done by the page', 10000);
 
+    // A live channel that can be wound back, played by the page under the
+    // app's controls (the app failed on it): the controls had only the
+    // mark of a live channel, with no time line to wind it back on. The
+    // page says the length of what the playlist reaches and the picture's
+    // place in it, and a seek from the controls is a place in the same.
+    process.env.KEPULI_MOCK_LIVE_WINDOW = '300';
+    try {
+      await evaluate(page, `(async () => { const { state } = await import('./js/state.js'); const { playItem } = await import('./js/playing.js');
+        playItem((await state.lib.ensureFull('live')).find((c) => c.k === 0)); return true; })()`, { gesture: true });
+      await waitFor(page, `window.__sent.filter((m) => m.type === 'player.load' && m.url).at(-1)?.live === true`, 'a live channel handed to the Android app', 15000);
+      const channel = (await sent('player.load')).filter((m) => m.url).at(-1);
+      await say({ type: 'player.state', id: channel.id, state: 'idle', reason: 'error', position: 0 });
+      await waitFor(page, `window.__sent.filter((m) => m.type === 'player.page').at(-1)?.wound === true`, 'the live channel\'s window said to the app\'s controls', 40000);
+      const lined = (await sent('player.page')).at(-1);
+      assert(lined.duration > 150 && lined.duration < 320 && lined.position > lined.duration - 60, `a live channel listing five minutes was said as ${JSON.stringify(lined)}`);
+      await say({ type: 'player.command', slot: 1, id: lined.id, what: 'seek', to: 60 });
+      await waitFor(page, `(() => { const m = window.__sent.filter((m) => m.type === 'player.page').at(-1); return m.wound && m.state === 'playing' && m.position > 55 && m.position < 100; })()`, 'the controls\' seek back on a live channel done by the page', 20000);
+    } finally {
+      delete process.env.KEPULI_MOCK_LIVE_WINDOW;
+    }
+
     // A film in Matroska is the app's too: its player reads the container
     // itself, and the page's own filled a television's memory with one.
     const matroska = await evaluate(page, `(async () => { const { state } = await import('./js/state.js'); const { playItem } = await import('./js/playing.js');

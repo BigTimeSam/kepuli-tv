@@ -305,9 +305,14 @@ function underControls(item, spec) {
 function sayPage() {
   if (!showing?.page) return;
   const { paused, readyState, currentTime, duration } = el.video;
+  // A channel that can be wound back has no length, but its playlist has:
+  // the controls get a time line of what the playlist reaches, whose end
+  // is the present, and the word that it is live all the same.
+  const wound = playback.rewindWindow();
   send('player.page', {
-    id: showing.id, state: paused ? 'paused' : readyState < 3 ? 'loading' : 'playing', position: currentTime || 0,
-    ...(Number.isFinite(duration) && duration > 0 ? { duration } : {}),
+    id: showing.id, state: paused ? 'paused' : readyState < 3 ? 'loading' : 'playing',
+    ...(wound ? { position: Math.max(0, (currentTime || 0) - wound.from), duration: wound.live - wound.from, wound: true }
+      : { position: currentTime || 0, ...(Number.isFinite(duration) && duration > 0 ? { duration } : {}) }),
   });
 }
 
@@ -557,7 +562,8 @@ if (native || remote) {
     else if (!showing.page) return;
     else if (word.what === 'play') el.video.play().catch(() => {});
     else if (word.what === 'pause') el.video.pause();
-    else if (word.what === 'seek' && Number.isFinite(word.to)) el.video.currentTime = word.to;
+    // A second of the time line the controls were given: of the film, or of what a live channel's playlist reaches.
+    else if (word.what === 'seek' && Number.isFinite(word.to)) el.video.currentTime = (playback.rewindWindow()?.from ?? 0) + word.to;
     // The menu's own item, with its answer when WebKit refuses.
     else if (word.what === 'pip') document.getElementById('btn-pip')?.click();
   });

@@ -601,7 +601,10 @@ interrupted channel-list load restores the previous list.
   hours of what was sent, as some broadcasters' own channels do (three and
   four hours): its seek bar reaches as far back as the playlist does, the
   picture goes on from wherever it is dragged, and from its right end at
-  the present. A recording of such a channel begins at the present
+  the present. In the apps the live mark then has a time line beside it,
+  with how far behind the present the picture is at its end, and on a
+  television the remote's Left and Right wind it. A recording of such a
+  channel begins at the present
 - **Side by side**: a second picture, another live channel beside the one playing, the two
   side by side in the picture's box and in full screen (`js/secondui.js`).
   Not on a phone, where two pictures would each be a stamp: in a window

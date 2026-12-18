@@ -404,38 +404,80 @@ final class NativePlayerView: UIView, AVPictureInPictureControllerDelegate, UIGe
         show()
     }
 
-    /// A time line, or the mark of a live channel in its place.
-    private func setLive(_ live: Bool) {
+    /// A time line, or the mark of a live channel in its place. A live
+    /// channel that can be wound back has both: the mark, and a time line
+    /// of what its playlist reaches, whose right end is the present. Its
+    /// one clock says how far behind the present the picture is; a place
+    /// in a window that moves on has no time to show.
+    private func setLive(_ live: Bool, wound: Bool = false) {
         self.live = live
-        for view in [elapsed, slider, remaining, backButton, forwardButton] as [UIView] { view.isHidden = live }
+        self.wound = live && wound
+        let lined = !live || self.wound
+        for view in [slider, remaining, backButton, forwardButton] as [UIView] { view.isHidden = !lined }
+        elapsed.isHidden = live
         liveBadge.isHidden = !live
-        liveSpace.isHidden = !live
+        liveSpace.isHidden = !live || self.wound
+    }
+
+    /// A live channel is one that can be wound back when its playlist
+    /// reaches further than this: twice what the page keeps of any
+    /// channel (js/playback.js).
+    private static let woundSeconds = 110.0
+    /// A seek this close to the end of what the playlist reaches is a seek to the present.
+    private static let liveEdgeSeconds = 30.0
+    private var wound = false
+    /// Whether the live channel on has the time line (the debug bridge's state).
+    var canWind: Bool { wound }
+    /// What AVPlayer can seek in of a live channel it plays itself, when
+    /// that is long enough to wind back in: an HLS channel whose playlist
+    /// lists hours of what was sent.
+    private var reach: CMTimeRange? {
+        guard live, !page, let range = player.currentItem?.seekableTimeRanges.last?.timeRangeValue,
+              range.duration.seconds.isFinite, range.duration.seconds > Self.woundSeconds else { return nil }
+        return range
     }
 
     /// Where the page's own picture is: the controls follow it as they
     /// follow AVPlayer. A picture with no length is live, whatever it was
     /// started as (a recording in the making, a channel's archive).
-    func setPage(paused: Bool, position: Double, duration: Double?) {
+    func setPage(paused: Bool, position: Double, duration: Double?, wound: Bool = false) {
         guard page else { return }
         let was = pagePaused
         pagePaused = paused
         pageNow = position
         pageDuration = duration
-        if live != (duration == nil) { setLive(duration == nil) }
+        // A channel that can be wound back says the length of what its
+        // playlist reaches, and that it is live all the same.
+        let none = duration == nil || wound
+        if live != none || self.wound != wound { setLive(none, wound: wound) }
         tick()
         // Paused from elsewhere (the page's key, the lock screen): the controls say so.
         if paused != was { show() }
     }
 
     private var isPaused: Bool { page ? pagePaused : player.timeControlStatus == .paused }
-    private var nowSeconds: Double { page ? pageNow : player.currentTime().seconds }
+    private var nowSeconds: Double {
+        if page { return pageNow }
+        if let reach { return max(0, player.currentTime().seconds - reach.start.seconds) }
+        return player.currentTime().seconds
+    }
     private var lengthSeconds: Double? {
-        let length = page ? pageDuration : player.currentItem?.duration.seconds
+        let length = page ? pageDuration : reach?.duration.seconds ?? player.currentItem?.duration.seconds
         guard let length, length.isFinite, length > 0 else { return nil }
         return length
     }
     private func seek(to seconds: Double) {
-        if page { pageNow = seconds; onPage?("seek", seconds) } else { player.seek(to: CMTime(seconds: seconds, preferredTimescale: 600)) }
+        if page { pageNow = seconds; onPage?("seek", seconds); return }
+        guard let reach else { player.seek(to: CMTime(seconds: seconds, preferredTimescale: 600)); return }
+        // The end of what the playlist reaches is the present, which AVPlayer knows best.
+        if seconds > reach.duration.seconds - Self.liveEdgeSeconds { player.seek(to: .positiveInfinity) }
+        else { player.seek(to: CMTime(seconds: reach.start.seconds + max(0, seconds), preferredTimescale: 600)) }
+    }
+    /// A seek at the page's word: of a film, or of a live channel that can be wound back.
+    func wind(to seconds: Double) {
+        guard !live || reach != nil else { return }
+        seek(to: seconds)
+        show()
     }
 
     private var labels: [String: String] = [:]
@@ -517,7 +559,9 @@ final class NativePlayerView: UIView, AVPictureInPictureControllerDelegate, UIGe
         let paused = isPaused
         symbol(playButton, paused ? "play.fill" : "pause.fill", size: 38, weight: .bold)
         playButton.accessibilityLabel = labels[paused ? "play" : "pause"]
-        guard !live, !scrubbing, let duration = lengthSeconds else { return }
+        // Whether a live channel can be wound back is known once its playlist has been read.
+        if live, !page, wound != (reach != nil) { setLive(true, wound: reach != nil) }
+        guard !live || wound, !scrubbing, let duration = lengthSeconds else { return }
         let now = nowSeconds
         slider.value = Float(now / duration)
         elapsed.text = Self.clock(now)
@@ -569,7 +613,7 @@ final class NativePlayerView: UIView, AVPictureInPictureControllerDelegate, UIGe
     var controlsShown: Bool { controls.alpha > 0.5 }
 
     @objc private func doubleTapped(_ gesture: UITapGestureRecognizer) {
-        guard !live, lengthSeconds != nil else { return }
+        guard !live || wound, lengthSeconds != nil else { return }
         skip(gesture.location(in: self).x < bounds.midX ? -30 : 30)
     }
     @objc private func swipedDown() { if full { onFull?() } }

@@ -1137,7 +1137,28 @@ async function player(d) {
   assert(film.kept >= 60 && film.ended && !film.placeAfter && !film.native, `the film in the app's player: ${JSON.stringify(film)}`);
   const off = await d.state();
   assert(off.player.on === false && off.idleTimerDisabled === false, `after the film's end the app's player is ${JSON.stringify(off.player)} and the idle timer ${off.idleTimerDisabled ? 'off' : 'on'}`);
-  return `${channel.title} advanced ${channel.advanced.toFixed(1)} s in 4.5 s in the app's player, in the page's box, with the page's own picture empty; a film's place was kept at ${Math.round(film.kept)} s and its end emptied the player`;
+  // A live channel whose playlist lists minutes of what was sent: the
+  // app's player had only the mark of a live channel for it, and nowhere
+  // to wind it back. It has a time line of what the playlist reaches, and
+  // a seek from the page (as the controls' own) lands in it.
+  process.env.KEPULI_MOCK_LIVE_WINDOW = '300';
+  let wound;
+  try {
+    wound = await d.page(`const n = await import('./js/nativeplayer.js');
+      $('btn-home').click(); await pause(400);
+      if (!await openTab('live', 2)) return null; rows()[0].click();
+      if (!await until(() => n.nativePlaying() && n.nativePlace().position > 1, 40000)) return { played: false };
+      await pause(3000);
+      const live = n.nativePlace().position; n.nativeSeek(40);
+      await until(() => n.nativePlace().position < live - 60 && n.nativeRunning(), 20000); await pause(3000);
+      return { played: true, live, back: n.nativePlace().position, running: n.nativeRunning() };`);
+    const lined = (await d.state()).player;
+    assert(wound?.played && wound.back < wound.live - 60 && wound.running && lined.live && lined.wound, `a live channel listing five minutes in the app's player: ${JSON.stringify(wound)}, ${JSON.stringify(lined)}`);
+    await d.shot('player-wound');
+  } finally {
+    process.env.KEPULI_MOCK_LIVE_WINDOW = '';
+  }
+  return `${channel.title} advanced ${channel.advanced.toFixed(1)} s in 4.5 s in the app's player, in the page's box, with the page's own picture empty; a film's place was kept at ${Math.round(film.kept)} s and its end emptied the player; a live channel listing five minutes was wound back ${Math.round(wound.live - wound.back)} s in the app's player`;
 }
 
 const SCENARIOS = {

@@ -25,7 +25,7 @@ import UIKit
 ///
 /// What the page plays itself has the same controls over it: the page
 /// sends player.load {id, page: true, live, title, subtitle, labels} with
-/// no address, and player.page {id, state, position, duration?} as its own
+/// no address, and player.page {id, state, position, duration?, wound?} as its own
 /// picture goes; the controls' presses come back as player.command
 /// {id, what: play | pause | seek | pip, to?}. Nothing plays here then, and
 /// the lock screen is WebKit's, as it was.
@@ -100,7 +100,7 @@ final class PlayerSlot: NSObject, AVPlayerItemLegibleOutputPushDelegate {
         let subtitle = legible.flatMap { chosen?.selectedMediaOption(in: $0) }.map(Self.language) ?? "off"
         let sound = audible.flatMap { chosen?.selectedMediaOption(in: $0) }.map(Self.language) ?? "none"
         return ["on": true, "page": page, "state": state, "subtitle": subtitle, "audio": sound,
-                "subtitles": legible.map { texts($0).count } ?? 0, "audios": audible?.options.count ?? 0, "live": live, "hidden": view.isHidden, "controls": view.controlsShown,
+                "subtitles": legible.map { texts($0).count } ?? 0, "audios": audible?.options.count ?? 0, "live": live, "wound": view.canWind, "hidden": view.isHidden, "controls": view.controlsShown,
                 "position": position, "frame": [view.frame.minX, view.frame.minY, view.frame.width, view.frame.height]]
     }
 
@@ -115,7 +115,7 @@ final class PlayerSlot: NSObject, AVPlayerItemLegibleOutputPushDelegate {
         case "player.page":
             if page, let said = body["id"] as? NSNumber, said == id {
                 view?.setPage(paused: body["state"] as? String == "paused", position: (body["position"] as? NSNumber)?.doubleValue ?? 0,
-                              duration: (body["duration"] as? NSNumber)?.doubleValue)
+                              duration: (body["duration"] as? NSNumber)?.doubleValue, wound: body["wound"] as? Bool ?? false)
             }
         case "player.frame": place(body)
         case "player.sound":
@@ -129,10 +129,7 @@ final class PlayerSlot: NSObject, AVPlayerItemLegibleOutputPushDelegate {
         case "player.pause": view?.player.pause(); view?.show()
         case "player.pip": view?.togglePip()
         case "player.seek":
-            if let to = (body["to"] as? NSNumber)?.doubleValue, !live {
-                view?.player.seek(to: CMTime(seconds: max(0, to), preferredTimescale: 600))
-                view?.show()
-            }
+            if let to = (body["to"] as? NSNumber)?.doubleValue { view?.wind(to: max(0, to)) }
         default: reply(["ok": false, "error": "unknown"]); return
         }
         reply([:])
