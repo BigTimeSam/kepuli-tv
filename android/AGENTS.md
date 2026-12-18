@@ -380,6 +380,11 @@ Only on the owner's go, as every release (root `AGENTS.md` rule 2).
   the television's a hundred million above.
 - The debug build is `io.github.bigtimesam.kepulitv.debug`, an app of its
   own beside the released one.
+- `node dev/play-api.mjs` does the whole of it through Play's API (both
+  bundles, the release on internal and closed testing, the testers' note)
+  once the owner has made a service account, as its header says; it has
+  not yet been run against Play. `node dev/stores.mjs release` uses it
+  when the key is there. Until then:
 - `node dev/play-publish.mjs login|status|upload [mobile|tv]` takes a bundle to a new
   internal testing release in the Play Console and leaves it a draft. It
   drives a Chrome of its own (port 9446, `~/.config/kepuli-tv/play-chrome`)

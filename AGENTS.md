@@ -109,6 +109,8 @@ Long-form documentation: [user guide](docs/user-guide.md),
 | Secrets in the staged changes | `node dev/secretcheck.mjs [--all]` |
 | Ready to release? | `node dev/release.mjs [--quick]` |
 | Release packages | `node dev/package.mjs --zip`, `node firefox/amo-source.mjs` |
+| Which version each store has | `node dev/stores.mjs` |
+| The release commit to every store, on the owner's go | `node dev/stores.mjs release --version X.Y.Z` (the steps 6 to 10 under [Release](#release), and the Android packages to Play) |
 | Who plays what, the page or an app's own player | `node dev/parity.mjs [--check\|--changed]` |
 | What Chrome serves | `node dev/cws-publish.mjs verify` |
 | The page as each app sees it, in desktop Chrome | `node dev/playcheck.mjs iosapp appplayer` (iPhone and iPad, and the app's own player), `appback appturn appcast androidplayer` (Android phone, and the Android apps' own player), `remote remotescrub` (Android TV) |
@@ -227,7 +229,11 @@ the store screenshots.
 
 ## Release
 
-Only on the owner's explicit go (rule 2). This section is the browsers'
+Only on the owner's explicit go (rule 2). `node dev/stores.mjs release
+--version X.Y.Z` does steps 6 to 10 and the Android packages in one run,
+skips a store that has the version, names one that failed and can be run
+again; the steps below are what it does, and the way by hand. `node
+dev/stores.mjs` alone is the table of what each store has. This section is the browsers'
 release; the apps have their own: `ios/RELEASE.md` for the App Store and
 "Release packages and Google Play" in `android/AGENTS.md`. `node dev/release.mjs` answers
 whether the commit may be released (clean and pushed, CI green on it, a new
