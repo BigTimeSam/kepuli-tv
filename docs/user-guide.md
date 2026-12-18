@@ -246,8 +246,11 @@ What differs:
   **Licences**.
 - **Not in the app:** recording and everything of it (the **Record**
   button, **Recordings**, planned recordings, its row in **Settings**), and
-  **Sync between computers**. Everything is kept on the device and is
-  deleted with the app.
+  **Sync between computers**. Recording is left out because Apple's rules
+  for the App Store do not let an app save video from a provider without
+  that provider's permission; it is not something a setting can turn on.
+  A channel's archive (catch-up) plays as usual. Everything is kept on the
+  device and is deleted with the app.
 - **Behind another app**, and with the screen locked, the sound of what
   is playing goes on. The lock screen and Control Centre name the
   programme and pause and resume it. What you had paused stays paused,

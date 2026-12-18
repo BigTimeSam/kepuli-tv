@@ -67,7 +67,11 @@ Stalker-portaalin, joka sinulla jo on.
 - **Linkit** elokuvan IMDb-sivulle, traileriin ja tähän oppaaseen avautuvat
   soittimen päälle ja sulkeutuvat takaisin siihen.
 - **Kaikki pysyy laitteessa**: tilisi, suosikkisi, historiasi ja asetuksesi.
-  Sovelluksessa ei ole tallennusta.
+- **Tallennusta ei ole sovelluksessa.** Applen App Storen säännöt eivät anna
+  sovelluksen tallentaa palveluntarjoajan videota ilman tämän lupaa, joten
+  **Tallenna**-painike, **Tallenteet** ja ajastetut tallennukset on jätetty
+  pois iPhonesta ja iPadista. Kanavan arkisto (jälkikatselu) toistuu
+  tavalliseen tapaan, ja Kepuli-TV tallentaa tietokoneen selaimessa.
 
 ## Hyvä tietää
 

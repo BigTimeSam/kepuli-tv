@@ -69,7 +69,13 @@ Codes-account of het Stalker-portal mee dat je al hebt.
 - **Links** naar de IMDb-pagina van een film, een trailer of deze
   handleiding openen over de speler en sluiten terug naar de speler.
 - **Alles blijft op het apparaat**: je accounts, favorieten, geschiedenis en
-  instellingen. De app heeft geen opname.
+  instellingen.
+- **Opnemen zit niet in de app.** De regels van Apple voor de App Store
+  staan niet toe dat een app video van een aanbieder opslaat zonder
+  toestemming van die aanbieder, dus de knop **Opnemen**, **Opnames** en
+  geplande opnames ontbreken op de iPhone en de iPad. Het archief van een
+  zender (terugkijken) speelt zoals altijd, en Kepuli-TV in een browser op
+  een computer neemt wel op.
 
 ## Goed om te weten
 

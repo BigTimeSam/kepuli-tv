@@ -66,7 +66,11 @@ hesabını ya da Stalker portalını sen getirirsin.
 - **Bağlantılar**, yani bir filmin IMDb sayfası, bir fragman ya da bu
   kılavuz, oynatıcının üzerinde açılır ve kapanınca oynatıcıya dönülür.
 - **Her şey cihazda kalır**: hesapların, favorilerin, geçmişin ve ayarların.
-  Uygulamada kayıt yoktur.
+- **Kayıt uygulamada yok.** Apple’ın App Store kuralları, bir uygulamanın
+  sağlayıcının izni olmadan o sağlayıcının videosunu kaydetmesine izin
+  vermez; bu yüzden **Kayda al** düğmesi, **Kayıtlar** ve planlanan kayıtlar
+  iPhone ve iPad’de yer almaz. Bir kanalın arşivi (geri izleme) her zamanki
+  gibi oynatılır ve bilgisayardaki bir tarayıcıda Kepuli-TV kayıt yapar.
 
 ## Bilmekte fayda var
 

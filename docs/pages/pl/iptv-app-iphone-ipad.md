@@ -67,7 +67,12 @@ portal Stalker, które już masz.
 - **Linki** do strony filmu w IMDb, do zwiastuna lub do tego poradnika
   otwierają się nad odtwarzaczem i zamykają z powrotem do niego.
 - **Wszystko zostaje na urządzeniu**: konta, ulubione, historia i
-  ustawienia. Aplikacja nie ma nagrywania.
+  ustawienia.
+- **Nagrywania w aplikacji nie ma.** Zasady Apple dla App Store nie
+  pozwalają aplikacji zapisywać wideo od dostawcy bez jego zgody, dlatego na
+  iPhonie i iPadzie nie ma przycisku **Nagraj**, sekcji **Nagrania** ani
+  zaplanowanych nagrań. Archiwum kanału (catch-up) odtwarza się jak zwykle,
+  a Kepuli-TV w przeglądarce na komputerze nagrywa.
 
 ## Warto wiedzieć
 

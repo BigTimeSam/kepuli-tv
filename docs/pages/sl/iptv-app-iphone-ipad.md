@@ -65,7 +65,12 @@ ali portal Stalker, ki ga že imaš.
 - **Povezave** do strani filma na IMDb, do napovednika ali do tega vodnika
   se odprejo nad predvajalnikom in se zaprejo nazaj vanj.
 - **Vse ostane v napravi**: tvoji računi, priljubljeni, zgodovina in
-  nastavitve. Aplikacija nima snemanja.
+  nastavitve.
+- **Snemanja v aplikaciji ni.** Applova pravila za App Store ne dovolijo, da
+  bi aplikacija shranjevala video ponudnika brez njegovega dovoljenja, zato
+  so gumb **Snemaj**, **Posnetki** in načrtovana snemanja v iPhonu in iPadu
+  izpuščeni. Arhiv kanala (catch-up) se predvaja kot običajno, Kepuli-TV v
+  brskalniku v računalniku pa snema.
 
 ## Dobro je vedeti
 

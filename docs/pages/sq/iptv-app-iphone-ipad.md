@@ -67,7 +67,12 @@ Stalker që e ke tashmë.
 - **Lidhjet** për te faqja IMDb e një filmi, te një trailer ose te ky
   udhëzues hapen mbi luajtësin dhe mbyllen duke u kthyer tek ai.
 - **Gjithçka mbetet në pajisje**: llogaritë, të preferuarat, historiku dhe
-  cilësimet e tua. Aplikacioni nuk ka incizim.
+  cilësimet e tua.
+- **Incizimi nuk është në aplikacion.** Rregullat e Apple për App Store nuk
+  lejojnë që një aplikacion të ruajë video nga një ofrues pa lejen e atij
+  ofruesi, prandaj butoni **Incizo**, **Incizimet** dhe incizimet e
+  planifikuara mungojnë në iPhone dhe iPad. Arkivi i një kanali (catch-up)
+  luhet si zakonisht, dhe Kepuli-TV në një shfletues në kompjuter incizon.
 
 ## Mirë të dihet
 

@@ -68,7 +68,13 @@ Stalker che hai già.
 - **I link** alla pagina IMDb di un film, a un trailer o a questa guida si
   aprono sopra il lettore e si richiudono su di esso.
 - **Tutto resta sul dispositivo**: i tuoi account, i preferiti, la
-  cronologia e le impostazioni. L'app non ha la registrazione.
+  cronologia e le impostazioni.
+- **La registrazione non è nell'app.** Le regole di Apple per l'App Store
+  non consentono a un'app di salvare il video di un provider senza il
+  permesso di quel provider, perciò il pulsante **Registra**, le
+  **Registrazioni** e le registrazioni pianificate mancano su iPhone e iPad.
+  L'archivio di un canale (catch-up) si riproduce come sempre, e Kepuli-TV
+  in un browser su un computer registra.
 
 ## Buono a sapersi
 

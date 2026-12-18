@@ -69,7 +69,13 @@ portal Stalker que já tem.
 - **Links** para a página de um filme no IMDb, um trailer ou este guia abrem
   por cima do player e fecham de volta para ele.
 - **Tudo fica no dispositivo**: suas contas, favoritos, histórico e
-  configurações. O app não tem gravação.
+  configurações.
+- **A gravação não está no app.** As regras da Apple para a App Store não
+  permitem que um app salve vídeo de um provedor sem a permissão desse
+  provedor, por isso o botão **Gravar**, as **Gravações** e as gravações
+  agendadas ficam de fora no iPhone e no iPad. O arquivo de um canal
+  (catch-up) é reproduzido normalmente, e o Kepuli-TV em um navegador no
+  computador grava.
 
 ## Bom saber
 

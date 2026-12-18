@@ -64,7 +64,11 @@ nebo portál Stalker, který už máš.
 - **Odkazy** na stránku filmu na IMDb, na trailer nebo na tento návod se
   otevírají nad přehrávačem a zavírají se zpět do něj.
 - **Všechno zůstává v zařízení**: tvé účty, oblíbené, historie a nastavení.
-  Aplikace nemá nahrávání.
+- **Nahrávání v aplikaci není.** Pravidla Applu pro App Store nedovolují,
+  aby aplikace ukládala video od poskytovatele bez jeho svolení, proto na
+  iPhonu a iPadu chybí tlačítko **Nahrát**, **Nahrávky** i naplánovaná
+  nahrávání. Archiv kanálu (catch-up) se přehrává jako obvykle a Kepuli-TV v
+  prohlížeči na počítači nahrává.
 
 ## Dobré vědět
 

@@ -63,7 +63,11 @@ Stalkeri portaali, mis sul juba on.
 - **Lingid** filmi IMDb-lehele, treilerile või sellele juhendile avanevad
   mängija peal ja sulguvad tagasi mängijasse.
 - **Kõik jääb seadmesse**: sinu kontod, lemmikud, ajalugu ja seaded.
-  Rakenduses salvestamist ei ole.
+- **Salvestamist rakenduses ei ole.** Apple’i reeglid App Store’i jaoks ei
+  luba rakendusel salvestada pakkuja videot ilma selle pakkuja loata,
+  seepärast on nupp **Salvesta**, **Salvestised** ja planeeritud salvestused
+  iPhone’is ja iPadis välja jäetud. Kanali arhiivi (järelvaatamist)
+  mängitakse nagu tavaliselt ja Kepuli-TV arvuti brauseris salvestab.
 
 ## Hea teada
 

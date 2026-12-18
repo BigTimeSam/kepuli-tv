@@ -64,7 +64,11 @@ Stalker portal koji već imaš.
 - **Poveznice** na IMDb stranicu filma, na trailer ili na ovaj vodič
   otvaraju se preko reproduktora i zatvaraju natrag u njega.
 - **Sve ostaje na uređaju**: tvoji računi, favoriti, povijest i postavke.
-  Aplikacija nema snimanje.
+- **Snimanja u aplikaciji nema.** Appleova pravila za App Store ne dopuštaju
+  da aplikacija sprema video pružatelja bez njegova dopuštenja, pa su gumb
+  **Snimaj**, **Snimke** i planirana snimanja izostavljeni na iPhoneu i
+  iPadu. Arhiva kanala (catch-up) reproducira se kao i obično, a Kepuli-TV u
+  pregledniku na računalu snima.
 
 ## Dobro je znati
 

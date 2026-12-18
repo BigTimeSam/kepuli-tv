@@ -67,7 +67,13 @@ Stalker pe care îl ai deja.
 - **Linkurile** către pagina IMDb a unui film, un trailer sau acest ghid se
   deschid peste player și se închid înapoi la el.
 - **Totul rămâne pe dispozitiv**: conturile, favoritele, istoricul și
-  setările tale. Aplicația nu are înregistrare.
+  setările tale.
+- **Înregistrarea nu este în aplicație.** Regulile Apple pentru App Store nu
+  permit unei aplicații să salveze video de la un furnizor fără permisiunea
+  acelui furnizor, așa că butonul **Înregistrează**, **Înregistrări** și
+  înregistrările programate lipsesc pe iPhone și iPad. Arhiva unui canal
+  (catch-up) se redă ca de obicei, iar Kepuli-TV într-un browser pe
+  calculator înregistrează.
 
 ## Bine de știut
 

@@ -72,7 +72,13 @@ Codes fiókot vagy a Stalker portált, amely már megvan.
   útmutatóra a lejátszó fölött nyílnak meg, és bezárva a lejátszóhoz térnek
   vissza.
 - **Minden az eszközön marad**: a fiókjaid, a kedvenceid, az előzményeid és
-  a beállításaid. Az alkalmazásban nincs felvétel.
+  a beállításaid.
+- **Felvétel nincs az alkalmazásban.** Az Apple App Store-ra vonatkozó
+  szabályai nem engedik, hogy egy alkalmazás a szolgáltató engedélye nélkül
+  mentse a szolgáltató videóját, ezért a **Rögzítés** gomb, a **Felvételek**
+  és a tervezett felvételek kimaradtak az iPhone-on és az iPaden. Egy
+  csatorna archívuma (visszanézés) a szokott módon játszható le, a
+  számítógépen, böngészőben futó Kepuli-TV pedig rögzít.
 
 ## Jó tudni
 

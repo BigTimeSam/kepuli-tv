@@ -63,7 +63,12 @@ Codes-konto eller den Stalker-portal du redan har.
 - **Länkar** till en films IMDb-sida, en trailer eller den här guiden öppnas
   ovanpå spelaren och stängs tillbaka till den.
 - **Allt stannar på enheten**: dina konton, favoriter, din historik och dina
-  inställningar. Appen har ingen inspelning.
+  inställningar.
+- **Inspelning finns inte i appen.** Apples regler för App Store låter inte
+  en app spara video från en leverantör utan leverantörens tillstånd, så
+  knappen **Spela in**, **Inspelningar** och planerade inspelningar är
+  utelämnade på iPhone och iPad. En kanals arkiv (uppspelning i efterhand)
+  spelas som vanligt, och Kepuli-TV i en webbläsare på en dator spelar in.
 
 ## Bra att veta
 

@@ -69,7 +69,13 @@ account or the Stalker portal you already have.
 - **Links** to a film's IMDb page, a trailer or this guide open over the
   player and close back to it.
 - **Everything stays on the device**: your accounts, favourites, history
-  and settings. The app has no recording.
+  and settings.
+- **Recording is not in the app.** Apple's rules for the App Store do not
+  let an app save video from a provider without that provider's
+  permission, so the **Record** button, **Recordings** and planned
+  recordings are left out on the iPhone and the iPad. A channel's archive
+  (catch-up) plays as usual, and Kepuli-TV in a browser on a computer
+  records.
 
 ## Good to know
 

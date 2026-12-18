@@ -65,7 +65,11 @@ vai Stalker portālu, kas tev jau ir.
 - **Saites** uz filmas IMDb lapu, treileri vai šo ceļvedi atveras virs
   atskaņotāja un aizveras atpakaļ uz to.
 - **Viss paliek ierīcē**: tavi konti, izlase, vēsture un iestatījumi.
-  Lietotnē nav ierakstīšanas.
+- **Ierakstīšanas lietotnē nav.** Apple noteikumi veikalam App Store neļauj
+  lietotnei saglabāt sniedzēja video bez šī sniedzēja atļaujas, tāpēc poga
+  **Ierakstīt**, **Ieraksti** un ieplānotie ieraksti iPhone un iPad ierīcēs
+  ir izlaisti. Kanāla arhīvs (catch-up) tiek atskaņots kā parasti, un
+  Kepuli-TV pārlūkā datorā ieraksta.
 
 ## Der zināt
 

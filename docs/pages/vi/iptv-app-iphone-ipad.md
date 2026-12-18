@@ -66,7 +66,13 @@ Xtream Codes hoặc cổng Stalker mà bạn đã có.
 - **Liên kết** tới trang IMDb của một phim, một đoạn giới thiệu hoặc hướng
   dẫn này mở phía trên trình phát và đóng lại là về trình phát.
 - **Mọi thứ nằm lại trên thiết bị**: tài khoản, mục yêu thích, lịch sử và
-  cài đặt của bạn. Ứng dụng không có ghi hình.
+  cài đặt của bạn.
+- **Ứng dụng không có ghi hình.** Quy định của Apple cho App Store không cho
+  phép một ứng dụng lưu video từ nhà cung cấp khi chưa có sự cho phép của
+  nhà cung cấp đó, nên nút **Ghi**, **Bản ghi** và các bản ghi đã lên lịch
+  không có trên iPhone và iPad. Phần lưu trữ của một kênh (catch-up) vẫn
+  phát như thường, và Kepuli-TV trong trình duyệt trên máy tính thì ghi
+  được.
 
 ## Nên biết
 

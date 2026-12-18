@@ -72,7 +72,13 @@ le compte Xtream Codes ou le portail Stalker que vous avez déjà.
 - **Les liens** vers la page IMDb d’un film, une bande-annonce ou ce guide
   s’ouvrent par-dessus le lecteur et se referment sur lui.
 - **Tout reste sur l’appareil** : vos comptes, vos favoris, votre historique
-  et vos réglages. L’app ne propose pas d’enregistrement.
+  et vos réglages.
+- **L’enregistrement n’est pas dans l’app.** Les règles d’Apple pour l’App
+  Store ne permettent pas à une app d’enregistrer la vidéo d’un fournisseur
+  sans l’autorisation de celui-ci, si bien que le bouton **Enregistrer**,
+  les **Enregistrements** et les enregistrements planifiés sont absents sur
+  l’iPhone et l’iPad. Les archives d’une chaîne (le replay) se lisent comme
+  d’habitude, et Kepuli-TV dans un navigateur sur un ordinateur enregistre.
 
 ## Bon à savoir
 

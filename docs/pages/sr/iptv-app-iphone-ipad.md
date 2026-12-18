@@ -64,7 +64,11 @@ portal koji već imaš.
 - **Linkovi** ka IMDb stranici filma, ka trejleru ili ka ovom uputstvu
   otvaraju se preko plejera i zatvaraju nazad u njega.
 - **Sve ostaje na uređaju**: tvoji nalozi, omiljeno, istorija i podešavanja.
-  Aplikacija nema snimanje.
+- **Snimanja u aplikaciji nema.** Appleova pravila za App Store ne
+  dozvoljavaju da aplikacija čuva video provajdera bez njegove dozvole, pa
+  su dugme **Snimi**, **Snimci** i planirana snimanja izostavljeni na
+  iPhoneu i iPadu. Arhiva kanala (catch-up) pušta se kao i obično, a
+  Kepuli-TV u pregledaču na računaru snima.
 
 ## Dobro je znati
 

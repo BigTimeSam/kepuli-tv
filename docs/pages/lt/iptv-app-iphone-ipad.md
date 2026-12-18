@@ -65,7 +65,12 @@ arba Stalker portalą, kurį jau turi.
 - **Nuorodos** į filmo IMDb puslapį, anonsą ar šį vadovą atsidaro virš
   grotuvo ir užsidaro atgal į jį.
 - **Viskas lieka įrenginyje**: tavo paskyros, mėgstami, istorija ir
-  nustatymai. Programėlėje įrašymo nėra.
+  nustatymai.
+- **Įrašymo programėlėje nėra.** Apple taisyklės, taikomos App Store,
+  neleidžia programėlei išsaugoti tiekėjo vaizdo be to tiekėjo leidimo,
+  todėl mygtuko **Įrašyti**, skilties **Įrašai** ir suplanuotų įrašų iPhone
+  ir iPad įrenginiuose nėra. Kanalo archyvas (catch-up) rodomas kaip
+  įprasta, o Kepuli-TV naršyklėje kompiuteryje įrašo.
 
 ## Verta žinoti
 

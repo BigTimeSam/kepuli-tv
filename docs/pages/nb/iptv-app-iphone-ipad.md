@@ -63,7 +63,12 @@ Stalker-portalen du allerede har.
 - **Lenker** til en films IMDb-side, en trailer eller denne veiledningen
   åpnes over spilleren og lukkes tilbake til den.
 - **Alt blir på enheten**: kontoene, favorittene, historikken og
-  innstillingene dine. Appen har ikke opptak.
+  innstillingene dine.
+- **Opptak er ikke med i appen.** Apples regler for App Store lar ikke en
+  app lagre video fra en leverandør uten leverandørens tillatelse, så
+  knappen **Ta opp**, **Opptak** og planlagte opptak er utelatt på iPhone og
+  iPad. En kanals arkiv (se i etterkant) spilles som vanlig, og Kepuli-TV i
+  en nettleser på en datamaskin tar opp.
 
 ## Greit å vite
 

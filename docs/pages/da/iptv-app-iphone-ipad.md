@@ -65,7 +65,12 @@ eller den Stalker-portal med, som du allerede har.
 - **Links** til en films IMDb-side, en trailer eller denne vejledning åbnes
   oven på afspilleren og lukkes tilbage til den.
 - **Alt bliver på enheden**: dine konti, favoritter, din historik og dine
-  indstillinger. Appen har ingen optagelse.
+  indstillinger.
+- **Optagelse er ikke med i appen.** Apples regler for App Store tillader
+  ikke, at en app gemmer video fra en udbyder uden udbyderens tilladelse, så
+  knappen **Optag**, **Optagelser** og planlagte optagelser er udeladt på
+  iPhone og iPad. En kanals arkiv (genafspilning) afspilles som sædvanligt,
+  og Kepuli-TV i en browser på en computer optager.
 
 ## Godt at vide
 

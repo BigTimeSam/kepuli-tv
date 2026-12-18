@@ -67,7 +67,11 @@ Xtream Codes, atau portal Stalker yang sudah kamu miliki.
 - **Tautan** ke halaman IMDb sebuah film, cuplikan, atau panduan ini terbuka
   di atas pemutar dan menutup kembali ke pemutar.
 - **Semuanya tetap di perangkat**: akun, favorit, riwayat, dan pengaturanmu.
-  Aplikasi ini tidak punya perekaman.
+- **Perekaman tidak ada di aplikasi ini.** Aturan Apple untuk App Store
+  tidak mengizinkan aplikasi menyimpan video dari penyedia tanpa izin
+  penyedia itu, sehingga tombol **Rekam**, **Rekaman**, dan rekaman
+  terjadwal ditiadakan di iPhone dan iPad. Arsip saluran (catch-up) diputar
+  seperti biasa, dan Kepuli-TV di browser pada komputer bisa merekam.
 
 ## Perlu diketahui
 

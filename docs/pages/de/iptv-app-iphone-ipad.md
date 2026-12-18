@@ -71,7 +71,13 @@ Xtream-Codes-Konto oder das Stalker-Portal mit, das du schon hast.
 - **Links** zur IMDb-Seite eines Films, zu einem Trailer oder zu dieser
   Anleitung öffnen sich über dem Player und schließen sich zu ihm zurück.
 - **Alles bleibt auf dem Gerät**: deine Konten, Favoriten, dein Verlauf und
-  deine Einstellungen. Die App hat keine Aufnahme.
+  deine Einstellungen.
+- **Die Aufnahme gibt es in der App nicht.** Apples Regeln für den App Store
+  erlauben einer App nicht, Videos eines Anbieters ohne dessen Erlaubnis zu
+  speichern, deshalb fehlen auf dem iPhone und dem iPad die Schaltfläche
+  **Aufnehmen**, die **Aufnahmen** und geplante Aufnahmen. Das Archiv eines
+  Kanals (Catch-up) läuft wie gewohnt, und Kepuli-TV in einem Browser auf
+  einem Computer nimmt auf.
 
 ## Gut zu wissen
 
