@@ -1257,6 +1257,15 @@ export class Playback {
     for (let i = 0; i < held.length; i++) {
       if (held.start(i) - 0.1 <= at && at < held.end(i) - 0.5) return;
     }
+    // A channel that can be wound back is played wherever its playlist
+    // still reaches: hls.js fetches the place asked for.
+    const wound = this.rewindWindow();
+    if (wound) {
+      if (at < wound.from || at > wound.live) video.currentTime = Math.min(Math.max(at, wound.from), wound.live);
+      this.lastTime = video.currentTime;
+      this.lastProgressAt = Date.now();
+      return;
+    }
     const start = held.start(0);
     const end = held.end(held.length - 1);
     const back = at < start;
@@ -1268,6 +1277,29 @@ export class Playback {
     this.lastTime = to;
     this.lastProgressAt = Date.now();
     if (back) this.onState({ status: 'notice', message: t('playback.live.rewind', { seconds: Math.round(end - to) }) });
+  }
+
+  /**
+   * Where a channel that can be wound back may be played. Some
+   * broadcasters' HLS playlists list hours of what was (three and four on
+   * a national one's channels), and every segment of them can still be
+   * asked for; taking a seek back into the last minute, as for a stream
+   * that has no past, left such a channel without the feature its other
+   * players have. From a few segments inside the playlist's start, which
+   * the server drops one by one, to where hls.js itself plays a live
+   * channel; null for a playlist of the usual few segments, and for
+   * every other engine.
+   * @returns {{from: number, live: number}|null}
+   */
+  rewindWindow() {
+    if (this.engineKey !== 'hls') return null;
+    const details = this.engine?.latestLevelDetails;
+    const first = details?.fragments?.[0];
+    if (!details?.live || !first) return null;
+    const margin = 3 * (details.targetduration || 10);
+    const from = first.start + margin;
+    const live = this.engine.liveSyncPosition ?? details.edge - margin;
+    return live - from > 2 * LIVE_REWIND_S ? { from, live } : null;
   }
 
   /**

@@ -83,7 +83,11 @@ class Upstream {
 
   start(fetcher) {
     this.head = fetcher(this.url, { signal: this.ctrl.signal, cache: 'no-store', credentials: 'omit' }).then((res) => {
-      const head = { ok: res.ok, status: res.status, statusText: res.statusText, type: res.headers.get('content-type') || '' };
+      // The address the answer came from: a relinker redirects to the
+      // channel's playlist, and what that playlist names is beside it,
+      // not beside the relinker (a recording asked the relinker's own
+      // host for the variant and was told 404).
+      const head = { ok: res.ok, status: res.status, statusText: res.statusText, type: res.headers.get('content-type') || '', url: res.url || this.url };
       if (!res.ok || !res.body) {
         res.body?.cancel().catch(() => {});
         this.finish(null);
@@ -179,12 +183,12 @@ async function sharedResponse(key, url, signal) {
   if (!head.ok) {
     up.remove(reader);
     const res = new Response(null, { status: head.status, statusText: head.statusText });
-    Object.defineProperty(res, 'url', { value: url });
+    Object.defineProperty(res, 'url', { value: head.url });
     return res;
   }
   // No Content-Length: the bytes a late reader gets are not the server's count.
   const res = new Response(body, { status: head.status, statusText: head.statusText, headers: head.type ? { 'Content-Type': head.type } : {} });
-  Object.defineProperty(res, 'url', { value: url });
+  Object.defineProperty(res, 'url', { value: head.url });
   return res;
 }
 
@@ -229,5 +233,5 @@ export async function tap(key, openUrl, { onData, onEnd }) {
   let head;
   try { head = await up.head; } catch (err) { close(); throw err; }
   if (!head.ok) close();
-  return { head, close, url: up.url };
+  return { head, close, url: head.url };
 }

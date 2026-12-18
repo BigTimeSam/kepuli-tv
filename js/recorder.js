@@ -207,6 +207,27 @@ export function soundOf(master, variant) {
   return (group.find((a) => a.chosen) || group[0])?.uri || null;
 }
 
+// How many of a live playlist's newest segments a recording begins with.
+const LIVE_JOIN = 3;
+
+/**
+ * The segments of a playlist not yet read. The first reading of a live
+ * playlist takes its newest few alone: a channel that can be wound back
+ * lists hours of what was (three and four on a national broadcaster's),
+ * and a recording is of what is sent from now on, not gigabytes of the
+ * afternoon first. A playlist that has ended is a whole programme and is
+ * read from its start. A sequence that starts again from below is a new
+ * stream, joined the same way.
+ * @param {ReturnType<typeof parseHlsPlaylist>} list
+ * @param {{last: number|null}} seen
+ */
+export function freshSegments(list, seen) {
+  const newest = list.segments.length ? list.segments[list.segments.length - 1].seq : -1;
+  if (seen.last === null || newest < seen.last) seen.last = list.ended ? -1 : newest - LIVE_JOIN;
+  const last = seen.last;
+  return list.segments.filter((s) => s.seq > last);
+}
+
 const looksHls = (url, type = '') => /\.m3u8?($|\?)/i.test(url) || /mpegurl/i.test(type);
 const looksDash = (url, type = '') => /\.mpd($|\?)/i.test(url) || /dash\+xml/i.test(type);
 
@@ -483,14 +504,11 @@ export class Recorder {
       else new DataView(vector.buffer).setUint32(12, part.seq);
       return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-CBC', iv: vector }, secret, data));
     };
-    // The segments of a playlist not yet read. A sequence that starts
-    // again from below is a new stream: all of it is new.
-    const fresh = (/** @type {ReturnType<typeof parseHlsPlaylist>} */ list, /** @type {{last: number}} */ seen) => {
-      if (list.segments.length && list.segments[list.segments.length - 1].seq < seen.last) seen.last = -1;
-      return list.segments.filter((s) => s.seq > seen.last);
-    };
-    const picture = { last: -1 };
-    const sound = { last: -1 };
+    const fresh = freshSegments;
+    /** @type {{last: number|null}} */
+    const picture = { last: null };
+    /** @type {{last: number|null}} */
+    const sound = { last: null };
     const joiner = new SoundJoiner();
     let mapped = false;
     let playlistUrl = url;

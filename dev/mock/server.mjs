@@ -661,16 +661,23 @@ function dashFile(id, name) {
   return data;
 }
 
+/**
+ * KEPULI_MOCK_LIVE_WINDOW, seconds: the live playlist lists that much of
+ * what was, as a broadcaster's that can be wound back does (hours, there),
+ * in place of its newest six segments; the broadcast is then that much
+ * older than the server.
+ */
 function livePlaylist(id) {
   const { dir } = pictureOf(id);
   const n = SEGMENTS.length;
-  const elapsed = (Date.now() - T0) / 1000;
+  const past = Number(process.env.KEPULI_MOCK_LIVE_WINDOW) || 0;
+  const elapsed = (Date.now() - T0) / 1000 + past;
   const loops = Math.floor(elapsed / LOOP_SECONDS);
   let t = elapsed - loops * LOOP_SECONDS;
   let i = 0;
   while (i < n - 1 && t >= SEGMENTS[i].dur) { t -= SEGMENTS[i].dur; i++; }
   const current = loops * n + i;
-  const first = Math.max(0, current - 5);
+  const first = Math.max(0, current - (past ? Math.ceil(past / (LOOP_SECONDS / n)) : 5));
   const lines = [
     '#EXTM3U', '#EXT-X-VERSION:3',
     `#EXT-X-TARGETDURATION:${Math.ceil(Math.max(...SEGMENTS.map((s) => s.dur)))}`,

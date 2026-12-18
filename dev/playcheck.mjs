@@ -125,7 +125,9 @@
 //                                     menu lists the favourites first
 //   node dev/playcheck.mjs relinker  a playlist channel whose address has no
 //                                     ".m3u8" and redirects to an HLS playlist
-//                                     plays, by the HLS engine
+//                                     plays, by the HLS engine; one listing
+//                                     minutes of the past is recorded from
+//                                     the present on and plays wound back
 //   node dev/playcheck.mjs redirectaway  a channel whose address redirects to
 //                                     a host not allowed says a permission is
 //                                     needed and offers it for every address
@@ -6397,7 +6399,8 @@ async function redirectaway(page, { target, requests }) {
 async function relinker(page, { target, requests }) {
   const assert = (ok, message) => { if (!ok) throw new Error(message); };
   const account = { ...M3U_ACCOUNT, url: `http://127.0.0.1:${MOCK_PORT}/playlist-relinker.m3u`, name: 'Relinker list', id: 'prelink' };
-  await evaluate(page, `chrome.storage.local.set({ config: ${JSON.stringify(account)}, accounts: ${JSON.stringify([account])}, ui: { tab: 'live' } })`);
+  await evaluate(page, `chrome.storage.local.set({ config: ${JSON.stringify(account)}, accounts: ${JSON.stringify([account])}, ui: { tab: 'live' }, recordings: [],
+    settings: { lang: 'en', epgEnabled: true, resumeEnabled: false, subtitleLang: 'eng', recordingEnabled: true } })`);
   requests.length = 0;
   await page.call('Page.navigate', { url: bare(target.url) });
   await sleep(1000);
@@ -6407,12 +6410,55 @@ async function relinker(page, { target, requests }) {
   await waitFor(page, PLAYING, 'a channel behind a relinker');
   const asked = requests.filter((r) => r.startsWith('/relinker/')).length;
   assert(asked >= 2 && requests.some((r) => /^\/live\/demo\/demo\/seg2?\/\d+\.ts/.test(r)), `the relinker was asked ${asked} times, the segments ${requests.filter((r) => /\/seg/.test(r)).length}`);
+  // A national broadcaster's channels: the playlist behind the relinker
+  // lists hours of what was. A recording asked the relinker's own host for
+  // what the playlist named (404, nothing recorded), and would have begun
+  // with the whole past; and a seek back was taken into the last minute,
+  // though every segment listed can be had.
+  let wound = '';
+  process.env.KEPULI_MOCK_LIVE_WINDOW = '300';
+  try {
+    await evaluate(page, `document.querySelectorAll('#list .row')[1].click()`, { gesture: true });
+    await waitFor(page, `(() => { const v = document.getElementById('video'); return v.readyState >= 2 && v.currentTime > 200 && !v.paused; })()`, 'a channel that can be wound back, at the present');
+    const segmentsAsked = () => requests.map((r) => Number(/\/seg2?\/(\d+)\.ts/.exec(r)?.[1])).filter(Number.isFinite);
+    const newest = Math.max(...segmentsAsked());
+    requests.length = 0;
+    await waitFor(page, `!document.getElementById('btn-record').hidden`, 'the Record button');
+    await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => d.recordings?.[0]?.bytes > 50000)`, 'the recording of a channel behind a relinker', 30000);
+    await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => d.recordings[0].state === 'done')`, 'the recording stopped');
+    const oldest = Math.min(...segmentsAsked());
+    assert(oldest >= newest - 8, `the recording began at segment ${oldest}, the picture being at ${newest}`);
+    const place = `(() => { const v = document.getElementById('video'); return { at: v.currentTime, ready: v.readyState, paused: v.paused, said: document.getElementById('toast').hidden ? '' : document.getElementById('toast-text').textContent }; })()`;
+    // The recording's own word has been said; the seek has none.
+    await evaluate(page, `document.getElementById('toast').hidden = true`);
+    const before = await evaluate(page, place);
+    await evaluate(page, `(() => { const v = document.getElementById('video'); v.currentTime -= 200; })()`);
+    await waitFor(page, `(() => { const v = document.getElementById('video'); return v.readyState >= 3 && !v.seeking; })()`, 'the picture of 200 seconds ago');
+    await sleep(2500);
+    const back = await evaluate(page, place);
+    assert(Math.abs(back.at - (before.at - 200)) < 15 && back.ready >= 3 && !back.paused && !back.said, `after a seek of 200 s back from ${before.at}: ${JSON.stringify(back)}`);
+    // Past the newest: to where a live channel is played, and on from there.
+    await evaluate(page, `(() => { const v = document.getElementById('video'); v.currentTime = v.duration + 600; })()`);
+    await sleep(3000);
+    const ahead = await evaluate(page, place);
+    assert(ahead.at > before.at - 5 && ahead.ready >= 3 && !ahead.paused, `after a seek past the end: ${JSON.stringify(ahead)} (was at ${before.at})`);
+    wound = `; a channel listing five minutes is recorded from the present on and plays ${Math.round(before.at - back.at)} s back`;
+  } finally {
+    process.env.KEPULI_MOCK_LIVE_WINDOW = '';
+    await evaluate(page, `(async () => {
+      const root = await navigator.storage.getDirectory();
+      await root.removeEntry('recordings', { recursive: true }).catch(() => {});
+      await chrome.storage.local.remove('recordings');
+    })()`).catch(() => {});
+  }
   // Asked from where the channel is not shown, a relinker redirects to a
   // video file, the broadcaster's own word on it: played once as the
   // picture it is, and at its end said as that, with nothing to try again.
   process.env.KEPULI_MOCK_RELINK_FILE = '1';
   try {
-    await evaluate(page, `document.querySelectorAll('#list .row')[1].click()`, { gesture: true });
+    await evaluate(page, `document.querySelectorAll('#list .row')[0].click()`, { gesture: true });
     await waitFor(page, `(() => { const v = document.getElementById('video'); return /\\/relinker\\//.test(v.currentSrc) && v.currentTime > 0.3 && Number.isFinite(v.duration); })()`, 'the file a channel answered with, playing', 20000);
     const before = requests.filter((r) => r.startsWith('/relinker/')).length;
     await evaluate(page, `(() => { const v = document.getElementById('video'); v.currentTime = v.duration - 0.5; })()`);
@@ -6425,7 +6471,7 @@ async function relinker(page, { target, requests }) {
   } finally {
     process.env.KEPULI_MOCK_RELINK_FILE = '';
   }
-  return { ok: true, detail: `an address without ".m3u8" that redirects to a playlist plays as HLS (the relinker asked ${asked} times); one that redirects to a video file plays it once and then says so` };
+  return { ok: true, detail: `an address without ".m3u8" that redirects to a playlist plays as HLS (the relinker asked ${asked} times); one that redirects to a video file plays it once and then says so${wound}` };
 }
 
 /**

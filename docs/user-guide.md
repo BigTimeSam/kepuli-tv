@@ -594,6 +594,11 @@ interrupted channel-list load restores the previous list.
   goes on at once from the earliest point there is and a message says how
   many seconds that is; dragged ahead, it goes to the present. A channel
   with an archive has the rest in the programme guide
+- **A channel that can be wound back** is one whose HLS playlist lists
+  hours of what was sent, as some broadcasters' own channels do (three and
+  four hours): its seek bar reaches as far back as the playlist does, the
+  picture goes on from wherever it is dragged, and from its right end at
+  the present. A recording of such a channel begins at the present
 - **Side by side**: a second picture, another live channel beside the one playing, the two
   side by side in the picture's box and in full screen (`js/secondui.js`).
   Not on a phone, where two pictures would each be a stamp: in a window

@@ -2155,7 +2155,7 @@ check('accounts: what it takes to connect', [isConfigured({ type: 'm3u', url: 'h
 {
   const { normalizeMac, normalizePortal, endpoints, cmdAddress, cmdIsDirect, stalkerChannel, stalkerMovie, stalkerProgramme } = await import('../js/stalker.js');
   const { syncOffset } = await import('../js/streamhub.js');
-  const { parseHlsPlaylist, recordingFileName } = await import('../js/recorder.js');
+  const { parseHlsPlaylist, recordingFileName, freshSegments } = await import('../js/recorder.js');
   const { isConfigured, accountKey, accountLabel } = await import('../js/config.js');
   {
     // One page that fails once is asked again rather than losing the list,
@@ -2204,6 +2204,29 @@ check('accounts: what it takes to connect', [isConfigured({ type: 'm3u', url: 'h
   const media = parseHlsPlaylist('#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXT-X-MEDIA-SEQUENCE:120\n#EXT-X-MAP:URI="init.mp4"\n#EXTINF:4.0,\nseg120.m4s\n#EXTINF:4.0,\nhttp://cdn.tv/seg121.m4s\n#EXT-X-ENDLIST\n', 'http://a.tv/live/1.m3u8');
   check('recorder: a media playlist\'s segments, numbered', [media.target, media.map, media.ended, media.segments.map((x) => `${x.seq}:${x.uri}`)],
     [4, 'http://a.tv/live/init.mp4', true, ['120:http://a.tv/live/seg120.m4s', '121:http://cdn.tv/seg121.m4s']]);
+  {
+    // A channel that can be wound back lists hours: a recording began
+    // with all of them. And a relinker's channel: the shared connection
+    // said the relinker's address for the playlist's, and what the
+    // playlist named was asked of the relinker's host (404).
+    const lines = (from, count, end = '') => `#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:${from}\n${Array.from({ length: count }, (_, i) => `#EXTINF:10,\n${from + i}.ts\n`).join('')}${end}`;
+    // The reader notes each segment it has taken, as readHls does.
+    const seen = { last: null };
+    const read = (text) => { const got = freshSegments(parseHlsPlaylist(text, 'http://a.tv/x.m3u8'), seen).map((x) => x.seq); if (got.length) seen.last = got[got.length - 1]; return got; };
+    const first = read(lines(100, 1080));
+    const next = read(lines(102, 1080));
+    const again = read(lines(0, 6));
+    const whole = freshSegments(parseHlsPlaylist(lines(7, 4, '#EXT-X-ENDLIST\n'), 'http://a.tv/x.m3u8'), { last: null }).map((x) => x.seq);
+    check('recorder: a live playlist is joined at its newest segments, an ended one read whole', [first, next, again, whole], [[1177, 1178, 1179], [1180, 1181], [3, 4, 5], [7, 8, 9, 10]]);
+    const { tap } = await import('../js/streamhub.js');
+    const real = globalThis.fetch;
+    globalThis.fetch = async () => Object.defineProperty(new Response('#EXTM3U\n', { headers: { 'content-type': 'application/x-mpegURL' } }), 'url', { value: 'http://cdn.tv/live/1/playlist.m3u8?token=1' });
+    try {
+      const handle = await tap('unit:relinker', async () => 'http://relinker.tv/relink.htm?cont=1', { onData() {}, onEnd() {} });
+      handle.close();
+      check('streamhub: a redirected channel is said by the address that answered', handle.url, 'http://cdn.tv/live/1/playlist.m3u8?token=1');
+    } finally { globalThis.fetch = real; }
+  }
   {
     // Sound with a playlist of its own: recordings of such channels were
     // silent, the variant's segments holding the picture alone.
