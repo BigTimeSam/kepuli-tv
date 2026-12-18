@@ -299,6 +299,16 @@ is settled by a run of it there.
   window for the player does help, and a scenario asks the runner for one
   with `newWindowAfter`. When a scenario fails only late in the full run,
   look for what an earlier one left in the browser, this way.
+- `livebuffering` showed "Playback failed" 37 ms after the press in CI's
+  full run of the 1.18.2 commit (Chrome, the first scenario of the second
+  part) and passed in the same job run again; three runs as the first
+  scenario of a new profile on a laptop passed. Not explained. A failure
+  now carries the failure's own sentence: read it before running again.
+- `secondpicture` timed out waiting for its first picture twice on
+  2026-12-18 (once after several scenarios, once alone) and passed at the
+  next try each time. Not explained; the account of one connection may
+  still have been counted as taken. A failure now says what the page said
+  and what the server counted and refused.
 - `record`'s plan step timed out twice around midnight (2026-11-04 00:05) and
   passed at 00:15 on the same code; not explained yet. If it fails, run it
   again, and if it fails away from midnight, it is a real failure.

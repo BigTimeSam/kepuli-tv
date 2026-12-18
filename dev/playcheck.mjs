@@ -749,7 +749,10 @@ async function livebuffering(page) {
       const how = await evaluate(page, `(async () => { const { state } = await import('./js/state.js'); const { playback } = await import('./js/playing.js'); const v = document.getElementById('video');
         return JSON.stringify({ engine: playback.engineKey, playing: Boolean(state.playing), kind: state.playing?.k, live: state.playingSpec?.live, mode: state.settings.streamMode, src: (v.currentSrc || '').slice(0, 5), paused: v.paused, t: Math.round(v.currentTime),
           rows: document.querySelectorAll('#list .row').length, tab: document.querySelector('#tabs .active')?.dataset.tab, native: document.getElementById('videowrap').className }); })()`).catch((e) => String(e));
-      problems.push(`seen: ${[...new Set(seen.map((v) => `${v.overlay ? '' : '(hidden) '}${v.title} | ${v.figures}`))].slice(0, 6).join(' / ')}; ${how}`);
+      // The failure's own sentence with it: CI's full run of 1.18.2
+      // showed "Playback failed" 37 ms after the press and nothing of
+      // why, and no run on a laptop showed it again.
+      problems.push(`seen: ${[...new Set(seen.map((v) => `${v.overlay ? '' : '(hidden) '}${v.title} | ${v.figures} | ${v.text.slice(0, 160)}`))].slice(0, 6).join(' / ')}; ${how}`);
     }
     return { ok: !problems.length, detail: problems.length ? problems.join('; ') : `start "${start.at(-1)?.figures}", ${stalled.length / 4} s stalled, said "${stalled.at(-1)?.slow}"` };
   } finally {
@@ -1877,7 +1880,15 @@ async function secondpicture(page, { target, requests }) {
     await click(page, '#groups', 'Finland');
     await waitFor(page, `document.querySelectorAll('#list .row').length > 5`, 'the channels');
     await evaluate(page, `document.querySelectorAll('#list .row')[0].click()`, { gesture: true });
-    await waitFor(page, PLAYING, 'the first picture', 40000);
+    // What the server refused and what the page said, when no picture
+    // came: the scenario timed out here twice (once in a run of several,
+    // once alone, 2026-12-18) and passed at the next try, and "timed out"
+    // alone does not say whether the one connection was still counted as
+    // taken by a stream of the scenario before.
+    try { await waitFor(page, PLAYING, 'the first picture', 40000); } catch (err) {
+      const said = await evaluate(page, `[document.getElementById('overlay-title').textContent, document.getElementById('overlay-text').textContent.slice(0, 160)].join(': ')`).catch(() => '');
+      throw new Error(`${err.message} (${what}); the page said "${said}"; the server: ${JSON.stringify(connectionStats())}`);
+    }
   };
   try {
     // One connection, one account: nothing to offer.
