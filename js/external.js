@@ -1,3 +1,4 @@
+// @ts-check
 // Handing the stream over to an external player.
 //
 // Wasm decoding covers AC-3, E-AC-3 and DTS, but not everything reaches

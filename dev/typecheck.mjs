@@ -51,7 +51,13 @@ const TYPED = ['js/config.js', 'js/dash.js', 'js/library.js', 'js/api.js', 'js/s
   'js/recorder.js', 'js/remux.js', 'js/route.js', 'js/stalker.js',
   'js/state.js', 'js/streamhub.js', 'js/subdisplay.js', 'js/subs.js',
   'js/sync.js', 'js/testclock.js', 'js/tilekeys.js', 'js/titleinfo.js',
-  'js/titlemeta.js', 'js/transcode.js', 'js/xmltv.js', 'js/xtream.js'];
+  'js/titlemeta.js', 'js/transcode.js', 'js/xmltv.js', 'js/xtream.js',
+  // The page's wiring, as it turns out to be clean (2026-12-18: these had
+  // no error at all when first checked, the five after them two or three
+  // each; the twelve left have 4 to 122, js/app.js 59 of them).
+  'js/idlehome.js', 'js/infostrip.js', 'js/playercontrols.js', 'js/remindersui.js', 'js/remote.js',
+  'js/accountsui.js', 'js/audio.js', 'js/caret.js', 'js/cast.js', 'js/castui.js', 'js/coversui.js', 'js/external.js', 'js/externalui.js', 'js/ffaudio.js', 'js/languageui.js', 'js/listnavigation.js', 'js/modal.js',
+  'js/picksui.js', 'js/progressdialog.js', 'js/rowmenu.js', 'js/rows.js', 'js/scrollhint.js', 'js/secondui.js', 'js/seriesui.js', 'js/theme.js', 'js/titlelinks.js', 'js/toast.js', 'js/topmenu.js', 'js/vlist.js'];
 
 const problems = [];
 for (const file of TYPED) {

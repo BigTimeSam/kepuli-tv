@@ -1,3 +1,4 @@
+// @ts-check
 // Films and series as covers or as rows: the grid's geometry, the switch
 // between the two views, a cover's card, and the favourite star on rows.
 //

@@ -1,3 +1,4 @@
+// @ts-check
 // Handing the stream to an external player (VLC and others) from the
 // player's menu or the x key, after a confirmation over the picture. The
 // hand-off itself is js/external.js.

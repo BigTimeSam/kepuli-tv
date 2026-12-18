@@ -1,3 +1,4 @@
+// @ts-check
 // The strip at the top of the list column while a list loads: what is being
 // fetched, how far it has come, and its own Cancel.
 //

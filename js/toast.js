@@ -1,3 +1,4 @@
+// @ts-check
 // The message strip at the bottom of the window (toast), with an optional
 // action button, and copying a stream address to the clipboard.
 //

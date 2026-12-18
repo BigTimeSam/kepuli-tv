@@ -1,3 +1,4 @@
+// @ts-check
 // Switching the interface language without a reload (the dictionary loaded,
 // the static text and the open views drawn again, the date formats along),
 // and the empty player's page: its title and text, and the watcher that

@@ -1,3 +1,4 @@
+// @ts-check
 // Only construct links to known public services; never navigate to a
 // provider-supplied URL or guess a title ID from the provider's own item ID.
 function webUrl(value) {

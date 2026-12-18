@@ -1,3 +1,4 @@
+// @ts-check
 // Chromecast: through the Remote Playback API in a browser, and through
 // Google's own sender in the apps: the iPhone's and the iPad's, and Android's
 // on a phone or a tablet.

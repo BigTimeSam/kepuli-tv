@@ -1,3 +1,4 @@
+// @ts-check
 // The empty player's page (continue watching, the viewer's channels, the
 // picks' carousel) and the note of programmes the viewer stays with, which
 // the picks learn from.
@@ -149,12 +150,12 @@ export function renderIdleHome() {
 export function fitIdleHome() {
   const home = el.idleHome;
   if (home.hidden || el.overlay.hidden) return;
-  const lists = [...home.querySelectorAll('.idle-picks, .idle-channels')];
-  for (const list of lists) for (const tile of list.children) tile.hidden = false;
+  const lists = [.../** @type {NodeListOf<HTMLElement>} */ (home.querySelectorAll('.idle-picks, .idle-channels'))];
+  for (const list of lists) for (const tile of /** @type {HTMLCollectionOf<HTMLElement>} */ (list.children)) tile.hidden = false;
   const style = getComputedStyle(el.overlay);
   const bottom = el.overlay.getBoundingClientRect().bottom - parseFloat(style.paddingBottom);
   for (const list of lists) {
-    const tiles = [...list.children];
+    const tiles = [.../** @type {HTMLCollectionOf<HTMLElement>} */ (list.children)];
     const columns = getComputedStyle(list).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
     // The picks get two rows: one row of two or three cards says little.
     let rows = list.classList.contains('idle-picks') ? 2 : 1;

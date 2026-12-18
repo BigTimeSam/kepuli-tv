@@ -1,3 +1,4 @@
+// @ts-check
 // The cast session on the page, in the apps: the iPhone's and the iPad's, and
 // Android's on a phone or a tablet
 // (js/host.js): the app carries Google's Cast sender, and a Chromecast

@@ -1,3 +1,4 @@
+// @ts-check
 // The colour theme: dark, light, or the system's, see :root[data-theme] in
 // player.css.
 //

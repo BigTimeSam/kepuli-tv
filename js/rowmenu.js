@@ -1,3 +1,4 @@
+// @ts-check
 // A small menu of actions for one row: a channel made a favourite or not,
 // or hidden.
 //

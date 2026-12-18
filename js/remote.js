@@ -1,3 +1,4 @@
+// @ts-check
 // The player driven by a television's remote control: four arrows, OK and
 // Back, and the media keys a remote may have.
 //
@@ -139,7 +140,7 @@ const focusList = () => { if (listShown()) el.list.focus({ preventScroll: true }
 export async function listChosen(listed, fold = false) {
   if (!remote) return;
   await listed;
-  if (fold) $('channel-filters').open = false;
+  if (fold) /** @type {HTMLDetailsElement} */ ($('channel-filters')).open = false;
   if (!listShown()) return;
   focusList();
   if (state.cursor < 0) hooks.first();
@@ -714,6 +715,6 @@ function onKeyUp(e) {
     if (item && playing && item.k === playing.k && String(item.id) === String(playing.id)) enterFullscreen();
     else if (state.cursor < 0) hooks.first();
     else hooks.open();
-  } else if (zone === 'groups') el.groups.children[state.groupCursor]?.click();
-  else active.click();
+  } else if (zone === 'groups') /** @type {HTMLElement | undefined} */ (el.groups.children[state.groupCursor])?.click();
+  else /** @type {HTMLElement} */ (active).click();
 }

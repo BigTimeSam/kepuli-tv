@@ -1,3 +1,4 @@
+// @ts-check
 // Which audio track is played, and what it is called.
 //
 // A file often carries more than one: the original and a dub, a director's

@@ -1,3 +1,4 @@
+// @ts-check
 // A scroll bar that stays in sight beside the player's details.
 //
 // Firefox draws overlay scroll bars on Android and, by the system's

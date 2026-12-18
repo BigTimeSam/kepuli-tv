@@ -1,3 +1,4 @@
+// @ts-check
 // A light virtualised list: only the visible rows are painted, so a list
 // of 55,000 movies scrolls as smoothly as a list of ten.
 //

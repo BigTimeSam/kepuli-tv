@@ -940,7 +940,7 @@ export async function loadReminders() { return readPersonal('reminders', []); }
 /** Where the account's reminders are stored, for background.js to say them from. */
 export const remindersStorageKey = () => personalKey('reminders');
 
-/** @param {Reminder} r */
+/** @param {Pick<Reminder, 'channel' | 'start'>} r What names a reminder: its channel and the programme's start. */
 export const reminderKey = (r) => `${r.channel.id}:${r.start}`;
 
 /**

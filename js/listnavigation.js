@@ -1,3 +1,4 @@
+// @ts-check
 // Selection and return positions belong to items, not to transient DOM rows.
 const keyOf = item => item ? `${item.k}:${item.id}` : null;
 export const rowDomId = index => `row-${index}`;

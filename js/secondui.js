@@ -1,3 +1,4 @@
+// @ts-check
 // The second picture: another live channel beside the one being watched.
 //
 // A football match and the other one, the news while the film's adverts

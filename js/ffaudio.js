@@ -1,3 +1,4 @@
+// @ts-check
 // AC-3, E-AC-3 and DTS decoding with wasm, and AAC encoding where the browser has no encoder.
 //
 // The decoder itself is vendor/ffaudio (built from FFmpeg, LGPL 2.1+); this

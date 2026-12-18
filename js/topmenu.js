@@ -1,3 +1,4 @@
+// @ts-check
 // The top bar's menu: where the bar's buttons go when they do not fit.
 //
 // A tablet held upright is some 900 CSS pixels wide, and there the bar

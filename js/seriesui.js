@@ -1,3 +1,4 @@
+// @ts-check
 // A series' page: its details, seasons and episodes, opened from the list
 // and kept in the address.
 //

@@ -1,3 +1,4 @@
+// @ts-check
 // Shared close control and dismissal gestures for the app's native dialogs.
 // Each caller owns what closing means: discard a draft, ask for confirmation,
 // abort a request, or simply close an image.

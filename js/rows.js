@@ -1,3 +1,4 @@
+// @ts-check
 // DOM builders for list rows. Kept apart from the application logic
 // because these run on every scroll frame and must stay light.
 

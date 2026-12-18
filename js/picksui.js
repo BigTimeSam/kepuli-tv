@@ -1,3 +1,4 @@
+// @ts-check
 // On your channels now and soon: the picks on the empty player's page
 // (chosen by js/picks.js), drawn as cards, with a reminder or playback a
 // click away, and the page drawn again every minute while it shows.

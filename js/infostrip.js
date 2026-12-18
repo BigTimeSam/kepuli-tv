@@ -1,3 +1,4 @@
+// @ts-check
 // The details strip under the picture: for a channel what is on now and
 // next, for a film or an episode its facts, credits, cover and the file's
 // format (js/titleinfo.js builds the parts), and the film's details fetched
@@ -206,7 +207,7 @@ function renderFirstDetails() {
   // arrows go from control to control, and above the titles alike there
   // was none: once the strip had scrolled down to them, nothing led back
   // up to the plot. The stop brings the strip to its top as it is reached.
-  const stop = remote ? body.querySelector('.plot') || body.firstElementChild : null;
+  const stop = /** @type {HTMLElement | null} */ (remote ? body.querySelector('.plot') || body.firstElementChild : null);
   if (stop) {
     stop.classList.add('info-stop');
     stop.tabIndex = 0;

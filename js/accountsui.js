@@ -1,3 +1,4 @@
+// @ts-check
 // The accounts in the player: the list under Settings › Connection with
 // Use and Remove, and switching from one account to another with its own
 // lists and cache. The accounts themselves

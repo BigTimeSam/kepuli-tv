@@ -1,3 +1,4 @@
+// @ts-check
 // Programme reminders: set from the guide, kept per account (js/config.js),
 // and said a minute before the programme starts: as the system's
 // notifications by background.js wherever the viewer allows them, the
@@ -122,7 +123,7 @@ export async function setNotifying(on) {
       // Under the switch where Settings is open, in the strip otherwise
       // (the guide's Remind me): see showRefusal.
       showRefusal();
-      if (refused && !$('setup').open) toast(t('setup.notify.denied'), { kind: 'warn', action: { label: t('setup.notify.open'), onClick: openAppSettings } });
+      if (refused && !/** @type {HTMLDialogElement} */ ($('setup')).open) toast(t('setup.notify.denied'), { kind: 'warn', action: { label: t('setup.notify.open'), onClick: openAppSettings } });
       notifying = appAllows(answer);
     } else notifying = on ? await api.permissions.request(NOTIFICATIONS) : !(await api.permissions.remove(NOTIFICATIONS));
   } catch {

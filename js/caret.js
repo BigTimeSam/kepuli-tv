@@ -1,3 +1,4 @@
+// @ts-check
 // Whether the page may put the caret in a field on its own.
 //
 // A module of its own, without the DOM's elements or the extension API, so
