@@ -109,6 +109,7 @@ Long-form documentation: [user guide](docs/user-guide.md),
 | Secrets in the staged changes | `node dev/secretcheck.mjs [--all]` |
 | Ready to release? | `node dev/release.mjs [--quick]` |
 | Release packages | `node dev/package.mjs --zip`, `node firefox/amo-source.mjs` |
+| Who plays what, the page or an app's own player | `node dev/parity.mjs [--check\|--changed]` |
 | What Chrome serves | `node dev/cws-publish.mjs verify` |
 | The page as each app sees it, in desktop Chrome | `node dev/playcheck.mjs iosapp appplayer` (iPhone and iPad, and the app's own player), `appback appturn appcast androidplayer` (Android phone, and the Android apps' own player), `remote remotescrub` (Android TV) |
 | The Android apps built, and what they ask Android to allow | `cd android && ./gradlew assembleMobileDebug assembleTvDebug` (needs `ANDROID_HOME`), then `node android/permissions.mjs` |

@@ -89,6 +89,7 @@ check('every name and import resolves', node('namecheck.mjs'));
 check('the typed modules type-check', node('typecheck.mjs'));
 check('markup only from constants', node('htmlcheck.mjs'));
 check('the guides name what exists', node('docscheck.mjs'));
+check('the table of who plays what, the page or an app\'s own player, holds', node('parity.mjs', ['--check']));
 check('no secrets in the repository', node('secretcheck.mjs', ['--all']));
 check('AMO has the screenshots in brand/', node('amo-screenshots.mjs', ['--check']));
 // The dashboard's sign-in lapses, and Google may then ask for a passkey on
@@ -98,6 +99,12 @@ check('AMO has the screenshots in brand/', node('amo-screenshots.mjs', ['--check
 if (!QUICK) check('the Chrome Web Store dashboard opens signed in', node('cws-listing-fill.mjs', ['--signed-in']));
 if (!QUICK) check('UI regressions', node('uicheck.mjs'));
 if (VISUAL) check('the store views, light and narrow ones too, match their references', node('visualcheck.mjs'));
+
+// A change to the page's player since the last release that an app's own
+// player did not follow: not a failure, as it may not belong there, but
+// it is looked at before the go (1.18.2's winding back reached no app).
+const followed = spawnSync(process.execPath, [join(ROOT, 'dev', 'parity.mjs'), '--changed'], { cwd: ROOT, encoding: 'utf8' });
+console.log(`\nThe apps' own players:\n${(followed.stdout + followed.stderr).trim().split('\n').map((line) => `  ${line}`).join('\n')}`);
 
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${failed.length ? `${failed.length} of ${results.length} checks failed: not ready.` : `All ${results.length} checks pass.`}`);

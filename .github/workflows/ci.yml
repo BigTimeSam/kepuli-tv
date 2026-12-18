@@ -84,6 +84,8 @@ jobs:
         run: node dev/htmlcheck.mjs
       - name: The guides name what exists
         run: node dev/docscheck.mjs
+      - name: The table of who plays what names what exists
+        run: node dev/parity.mjs --check
       - name: Area checks
         run: |
           for check in ratingcheck searchnamescheck titlelinkscheck mediafilterscheck moviedurationcheck demuxcheck audiofactscheck; do
