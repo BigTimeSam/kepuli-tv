@@ -283,8 +283,11 @@ jobs:
       - name: Start the emulator and install the app
         run: |
           nohup "$ANDROID_HOME/emulator/emulator" -avd kepuli-ci -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /tmp/emulator.log 2>&1 &
-          "$ANDROID_HOME/platform-tools/adb" wait-for-device
-          timeout 600 bash -c 'until [ "$("$ANDROID_HOME/platform-tools/adb" shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 5; done'
+          # An emulator that died at its start leaves adb waiting for ever
+          # (the job's first run sat here for its whole 45 minutes and said
+          # nothing), so both waits end, and the emulator's own words follow.
+          timeout 180 "$ANDROID_HOME/platform-tools/adb" wait-for-device || { cat /tmp/emulator.log; df -h / | tail -n 1; exit 1; }
+          timeout 600 bash -c 'until [ "$("$ANDROID_HOME/platform-tools/adb" shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 5; done' || { tail -n 60 /tmp/emulator.log; exit 1; }
           "$ANDROID_HOME/platform-tools/adb" install -r android/app/build/outputs/apk/mobile/debug/app-mobile-x86_64-debug.apk
       - name: The app's own player against the mock
         run: node android/emucheck.mjs
