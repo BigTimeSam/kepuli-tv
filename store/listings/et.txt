@@ -47,6 +47,10 @@ MIDA SA SAAD
 • Iga film on loendis üks kord, keeleversioonid filmi lehel.
 • Pealkirja lehel on sarnased ja see, kas fail siin mängib; ✓ märgib, mida
   oled näinud.
+• Tihenda salvestis juba salvestamise ajal umbes poole väiksemaks: H.264,
+  H.265, VP9, AV1.
+• Töötavad ka vanemad edastusvormingud: ülerealaotusega pilt, MPEG-2, AC-3
+  heli.
 
 
 PRIVAATSUS ALGUSEST PEALE

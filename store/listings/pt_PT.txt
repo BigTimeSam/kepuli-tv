@@ -52,6 +52,10 @@ O QUE TENS
 • Cada filme aparece uma vez, com as versões de idioma na página dele.
 • A página de cada título mostra outros semelhantes e se o ficheiro é
   reproduzido aqui; um ✓ marca o que já viste.
+• Comprima uma gravação enquanto é feita, para cerca de metade do tamanho:
+  H.264, H.265, VP9, AV1.
+• Os formatos de emissão mais antigos também funcionam: imagem entrelaçada,
+  MPEG-2, som AC-3.
 
 
 PRIVADO POR DESIGN

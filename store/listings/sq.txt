@@ -58,6 +58,10 @@ mbrëmje.
 • Çdo film një herë në listë, versionet e tij gjuhësore në faqen e tij.
 • Faqja e çdo titulli tregon të ngjashëm dhe nëse skedari luhet këtu; një ✓
   shënon atë që ke parë.
+• Ngjeshe një incizim ndërsa bëhet, në rreth gjysmën e madhësisë: H.264,
+  H.265, VP9, AV1.
+• Punojnë edhe formatet më të vjetra të transmetimit: figurë e ndërthurur,
+  MPEG-2, zë AC-3.
 
 
 PRIVATËSI NGA NDËRTIMI

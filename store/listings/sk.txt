@@ -48,6 +48,9 @@ postavený na jednom nápade: obrovský katalóg má pôsobiť malý.
 • Každý film v zozname len raz, jeho jazykové verzie na jeho stránke.
 • Stránka titulu ukazuje podobné a či sa súbor tu prehrá; ✓ označí, čo už máš
   za sebou.
+• Komprimuj záznam už počas nahrávania približne na polovicu veľkosti: H.264,
+  H.265, VP9, AV1.
+• Fungujú aj staršie vysielacie formáty: prekladaný obraz, MPEG-2, zvuk AC-3.
 
 
 SÚKROMIE V ZÁKLADE

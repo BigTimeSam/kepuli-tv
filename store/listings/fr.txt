@@ -55,6 +55,10 @@ CE QUE TU OBTIENS
   page.
 • La page d'un titre montre des titres proches et si le fichier se lit ici ;
   un ✓ marque ce que tu as vu.
+• Compressez un enregistrement pendant qu’il se fait, à environ la moitié de
+  sa taille : H.264, H.265, VP9, AV1.
+• Les formats de diffusion plus anciens passent aussi : image entrelacée,
+  MPEG-2, son AC-3.
 
 
 CONÇU POUR LA VIE PRIVÉE

@@ -49,6 +49,10 @@ CE PRIMEȘTI
 • Fiecare film o singură dată în listă, cu versiunile de limbă pe pagina lui.
 • Pagina unui titlu arată titluri asemănătoare și dacă fișierul rulează aici;
   un ✓ marchează ce ai văzut.
+• Comprimă o înregistrare chiar în timp ce se face, la aproximativ jumătate
+  din mărime: H.264, H.265, VP9, AV1.
+• Merg și formatele de emisie mai vechi: imagine întrețesută, MPEG-2, sunet
+  AC-3.
 
 
 CONFIDENȚIALITATE DE LA ÎNCEPUT

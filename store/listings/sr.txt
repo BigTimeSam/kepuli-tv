@@ -49,6 +49,9 @@ jednoj ideji: džinovski katalog treba da deluje mali.
 • Svaki film jednom na listi, njegove jezičke verzije na njegovoj stranici.
 • Stranica naslova prikazuje slične i da li se datoteka ovde reprodukuje; ✓
   označava već pogledano.
+• Komprimuj snimak već tokom snimanja na oko polovinu veličine: H.264, H.265,
+  VP9, AV1.
+• Rade i stariji formati emitovanja: prepletena slika, MPEG-2, AC-3 zvuk.
 
 
 PRIVATNOST PRE SVEGA

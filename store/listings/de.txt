@@ -54,6 +54,9 @@ WAS DU BEKOMMST
 • Jeder Film einmal in der Liste, seine Sprachfassungen auf seiner Seite.
 • Die Seite eines Titels zeigt Ähnliches und ob die Datei hier läuft; ein ✓
   markiert, was du gesehen hast.
+• Aufnahmen schon beim Aufnehmen auf etwa die halbe Größe komprimieren: H.264,
+  H.265, VP9, AV1.
+• Auch ältere Sendeformate laufen: Zeilensprungbild, MPEG-2, AC-3-Ton.
 
 
 PRIVATSPHÄRE VON ANFANG AN

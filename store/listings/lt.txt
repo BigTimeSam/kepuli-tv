@@ -50,6 +50,10 @@ KĄ GAUSI
 • Kiekvienas filmas sąraše vieną kartą, jo kalbų versijos – jo puslapyje.
 • Pavadinimo puslapyje – panašūs ir ar failas čia paleidžiamas; ✓ pažymi, ką
   jau matei.
+• Suglaudink įrašą jau įrašant maždaug iki pusės dydžio: H.264, H.265, VP9,
+  AV1.
+• Veikia ir senesni transliavimo formatai: pakaitinės skleistinės vaizdas,
+  MPEG-2, AC-3 garsas.
 
 
 PRIVATUMAS IŠ PRADŽIŲ

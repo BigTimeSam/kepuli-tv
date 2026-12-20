@@ -52,6 +52,9 @@ NELER SUNUYOR
 • Her film listede bir kez, dil sürümleri film sayfasında.
 • Her başlığın sayfası benzerlerini ve dosyanın burada oynayıp oynamadığını
   gösterir; ✓ izlediklerini işaretler.
+• Kaydı yapılırken sıkıştır, boyutu yaklaşık yarıya insin: H.264, H.265, VP9,
+  AV1.
+• Eski yayın biçimleri de oynar: geçmeli görüntü, MPEG-2, AC-3 ses.
 
 
 GİZLİLİK ODAKLI TASARIM

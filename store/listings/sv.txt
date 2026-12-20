@@ -51,6 +51,9 @@ VAD DU FÅR
 • Varje film en gång i listan, med språkversionerna på sin egen sida.
 • En titels sida visar liknande och om filen spelas här, och en ✓ markerar det
   du har sett.
+• Komprimera en inspelning redan när den görs, till ungefär halva storleken:
+  H.264, H.265, VP9, AV1.
+• Även äldre sändningsformat fungerar: sammanflätad bild, MPEG-2, AC-3-ljud.
 
 
 PRIVAT FRÅN GRUNDEN

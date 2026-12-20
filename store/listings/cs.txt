@@ -49,6 +49,9 @@ CO ZÍSKÁŠ
 • Každý film v seznamu jen jednou, jeho jazykové verze na jeho stránce.
 • Stránka titulu ukazuje podobné a jestli se soubor tady přehraje; ✓ označí,
   co už máš za sebou.
+• Komprimuj nahrávku už při nahrávání přibližně na polovinu velikosti: H.264,
+  H.265, VP9, AV1.
+• Fungují i starší vysílací formáty: prokládaný obraz, MPEG-2, zvuk AC-3.
 
 
 SOUKROMÍ JAKO ZÁKLAD

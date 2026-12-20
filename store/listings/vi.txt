@@ -51,6 +51,10 @@ BẠN SẼ NHẬN ĐƯỢC
 • Mỗi phim xuất hiện một lần, các phiên bản ngôn ngữ ở trang riêng của phim.
 • Trang của mỗi tựa hiển thị các tựa tương tự và tệp có phát được ở đây hay
   chưa; dấu ✓ đánh dấu những gì bạn đã xem.
+• Nén bản ghi ngay khi đang ghi, còn khoảng một nửa dung lượng: H.264, H.265,
+  VP9, AV1.
+• Các định dạng phát sóng cũ cũng chạy được: hình xen kẽ, MPEG-2, âm thanh
+  AC-3.
 
 
 RIÊNG TƯ TỪ THIẾT KẾ

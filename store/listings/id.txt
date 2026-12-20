@@ -52,6 +52,9 @@ YANG KAMU DAPATKAN
 • Setiap film muncul sekali, versi bahasanya ada di halamannya.
 • Halaman tiap judul menampilkan yang serupa dan apakah filenya bisa diputar
   di sini; ✓ menandai yang sudah ditonton.
+• Kompres rekaman saat dibuat, menjadi sekitar setengah ukuran: H.264, H.265,
+  VP9, AV1.
+• Format tayangan lama juga berjalan: gambar interlace, MPEG-2, suara AC-3.
 
 
 PRIVAT SEJAK AWAL

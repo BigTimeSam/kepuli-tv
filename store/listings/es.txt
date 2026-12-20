@@ -52,6 +52,10 @@ QUÉ OBTIENES
   página.
 • La página de cada título muestra otros parecidos y si el archivo se
   reproduce aquí; un ✓ marca lo que ya viste.
+• Comprime una grabación mientras se hace, a la mitad de su tamaño: H.264,
+  H.265, VP9, AV1.
+• También funcionan los formatos de emisión antiguos: imagen entrelazada,
+  MPEG-2, sonido AC-3.
 
 
 PRIVADO POR DISEÑO

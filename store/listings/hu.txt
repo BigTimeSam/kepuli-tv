@@ -53,6 +53,10 @@ MIT KAPSZ
 • Minden film egyszer a listában, nyelvi változatai az oldalán.
 • Egy cím oldala hasonlókat mutat, és azt, hogy a fájl lejátszható-e itt; a ✓
   jelöli, amit már láttál.
+• Tömörítsd a felvételt már készítés közben nagyjából a felére: H.264, H.265,
+  VP9, AV1.
+• A régebbi sugárzási formátumok is működnek: váltott soros kép, MPEG-2, AC-3
+  hang.
 
 
 BEÉPÍTETT ADATVÉDELEM

@@ -51,6 +51,9 @@ MITÄ SAAT
 • Jokainen elokuva listassa kerran, sen kieliversiot elokuvan omalla sivulla.
 • Nimikkeen sivulla näkyvät samankaltaiset ja se, toistuuko tiedosto täällä,
   ja ✓ merkitsee nähdyn.
+• Pakkaa tallenne jo tallennettaessa noin puoleen koosta: H.264, H.265, VP9,
+  AV1.
+• Myös vanhemmat lähetysmuodot toistuvat: lomitettu kuva, MPEG-2, AC-3-ääni.
 
 
 YKSITYISYYS RAKENNETTU SISÄÄN

@@ -49,6 +49,10 @@ KO TU SAŅEM
 • Katra filma sarakstā vienreiz, tās valodu versijas – filmas lapā.
 • Nosaukuma lapā redzami līdzīgie un vai fails šeit atskaņojas; ✓ atzīmē
   redzēto.
+• Saspied ierakstu jau ierakstīšanas laikā līdz aptuveni pusei izmēra: H.264,
+  H.265, VP9, AV1.
+• Darbojas arī vecāki apraides formāti: rindpārlēces attēls, MPEG-2, AC-3
+  skaņa.
 
 
 PRIVĀTI PĒC BŪTĪBAS

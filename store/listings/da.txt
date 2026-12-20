@@ -49,6 +49,9 @@ HVAD DU FÅR
 • Hver film én gang på listen, med sprogversionerne på dens egen side.
 • En titels side viser lignende og om filen kan afspilles her, og et ✓
   markerer det, du har set.
+• Komprimér en optagelse, mens den laves, til cirka halv størrelse: H.264,
+  H.265, VP9, AV1.
+• Også ældre sendeformater virker: interlaced billede, MPEG-2, AC-3-lyd.
 
 
 PRIVAT FRA GRUNDEN

@@ -49,6 +49,9 @@ WHAT YOU GET
 • Each film once in the list, its language versions on its own page.
 • A title's page shows others like it and whether its file plays here, and a ✓
   marks what you have seen.
+• Compress a recording as it is made, to about half the size: H.264, H.265,
+  VP9, AV1.
+• Older broadcast formats play too: interlaced picture, MPEG-2, AC-3 sound.
 
 
 PRIVATE BY DESIGN

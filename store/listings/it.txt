@@ -53,6 +53,10 @@ COSA OTTIENI
   sua pagina.
 • La pagina di un titolo mostra titoli affini e se il file si riproduce qui;
   una ✓ segna ciò che hai visto.
+• Comprimi una registrazione mentre viene fatta, a circa metà delle
+  dimensioni: H.264, H.265, VP9, AV1.
+• Funzionano anche i formati di trasmissione più vecchi: immagine
+  interlacciata, MPEG-2, audio AC-3.
 
 
 PRIVATO PER SCELTA

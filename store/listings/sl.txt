@@ -51,6 +51,10 @@ KAJ DOBIŠ
 • Vsak film na seznamu enkrat, njegove jezikovne različice na njegovi strani.
 • Stran naslova prikaže podobne in ali se datoteka tu predvaja; ✓ označi že
   videno.
+• Stisni posnetek že med snemanjem na približno polovico velikosti: H.264,
+  H.265, VP9, AV1.
+• Delujejo tudi starejše oblike oddajanja: prepletena slika, MPEG-2, zvok
+  AC-3.
 
 
 ZASEBNOST ŽE V ZASNOVI

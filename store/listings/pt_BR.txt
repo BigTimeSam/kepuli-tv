@@ -50,6 +50,10 @@ O QUE VOCÊ TEM
 • Cada filme uma vez na lista, com as versões de idioma na página dele.
 • A página de cada título mostra outros parecidos e se o arquivo toca aqui, e
   um ✓ marca o que você já viu.
+• Comprima uma gravação enquanto ela é feita, para cerca de metade do tamanho:
+  H.264, H.265, VP9, AV1.
+• Formatos de transmissão mais antigos também funcionam: imagem entrelaçada,
+  MPEG-2, som AC-3.
 
 
 PRIVADO POR DESIGN
