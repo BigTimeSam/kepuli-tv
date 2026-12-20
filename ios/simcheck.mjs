@@ -518,7 +518,7 @@ async function settings(d) {
   assert(help.version.includes(version), `the help says "${help.version}", the manifest ${version}`);
   // What a finger does comes first; the keys wait behind their fold,
   // closed where nothing hovers (an iPhone, an iPad without a trackpad).
-  assert(help.touch === 3 && help.keys.heading && help.keys.named && help.keys.open === help.keys.hovers && help.button && (d.idiom !== 'phone' || (!help.keys.open && help.inside)),
+  assert(help.touch === 3 && help.keys.heading && help.keys.named && !help.keys.open && help.button && (d.idiom !== 'phone' || (!help.keys.open && help.inside)),
     `the help in the app: ${JSON.stringify({ touch: help.touch, keys: help.keys, button: help.button, foot: help.inside })}`);
   assert(help.links[0] === `${SITE}iptv-app-iphone-ipad/` && help.links.includes(`${SITE}privacy/`) && help.links.includes(`${SITE}licences/`) && help.back, `the help's links: ${help.links.join(', ')}`);
   await d.shot('settings-help');

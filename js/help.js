@@ -97,10 +97,12 @@ export function openHelp() {
     label.textContent = t('help.shortcuts');
     // And only where something hovers: with no keyboard joined, a phone, a
     // tablet in the hand or a television has no use for a list of keys,
-    // and the owner asked that none be named there.
+    // and the owner asked that none be named there. Closed until asked
+    // for even then: a tablet's pen hovers too (a Galaxy Tab's S Pen), and
+    // the help there opened on nineteen keys of a keyboard few have.
     const keyboard = matchMedia('(any-hover: hover)').matches;
     fold.hidden = !keyboard;
-    if (!dialog.open) fold.open = keyboard;
+    if (!dialog.open) fold.open = false;
   }
   // Under a remote the help is read and then closed, and its cross is the
   // one thing in it to press: the focus begins there, so that OK closes it

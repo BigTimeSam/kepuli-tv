@@ -2940,7 +2940,7 @@ check('VLC for iOS is handed the stream address, encoded whole',
 
 /* --------------- android/enginecheck.mjs: is the engine Mozilla's latest */
 {
-  const { parse, newest, verdict } = await import('../android/enginecheck.mjs');
+  const { parse, newest, firstAfter, verdict } = await import('../android/enginecheck.mjs');
   const day = 86400000;
   const pinned = parse('160.0.20261104181552'), fix = parse('160.0.20261116130455'), major = parse('161.0.20261201090000');
   check('an engine\'s version names its major and the moment it was built', [pinned.major, pinned.stamp, new Date(pinned.at).toISOString()], [160, '20261104181552', '2026-11-04T18:15:52.000Z']);
@@ -2950,6 +2950,9 @@ check('VLC for iOS is handed the stream address, encoded whole',
   check('a fix two days old is said and does not fail; after a week it does',
     [verdict(pinned, fix, fix.at + 2 * day), verdict(pinned, fix, fix.at + 7 * day)], [{ behind: true, late: false, days: 2 }, { behind: true, late: true, days: 7 }]);
   check('a new major counts as a fix does', verdict(fix, major, major.at + 8 * day).late, true);
+  check('the week is counted from the first engine after the pinned one: a later build does not start it again',
+    [firstAfter(pinned, ['160.0.20261104181552', '161.0.20261201090000', '160.0.20261116130455']).version, verdict(pinned, major, major.at + 1 * day, 7, fix)],
+    ['160.0.20261116130455', { behind: true, late: true, days: 15 }]);
 }
 
 /* -- the app around the page: js/platform.js, js/host.js, js/iosapp.js */
@@ -3144,6 +3147,15 @@ check('VLC for iOS is handed the stream address, encoded whole',
     const naming = keysOf(lang).filter((key) => names.test(t(key)));
     check(`no sentence the iOS app can show names a browser, a tab or a computer (${lang})`, naming.filter((key) => !excused(key)), []);
     for (const key of naming) needed.add(excused(key));
+  }
+  // The help's lines beside a key are short and end without a full stop,
+  // but one of several sentences read as cut off: "The sound plays on.
+  // Android's notification shows what is on, with a pause button".
+  for (const lang of Object.keys(LANGUAGES)) {
+    await loadLanguage(lang);
+    setLanguage(lang);
+    check(`a help line of several sentences ends with a full stop (${lang})`,
+      keysOf(lang).filter((key) => /^help\.(key|remote|app)\./.test(key) && /[.!?] +\S/.test(t(key)) && !/[.!?…]$/.test(t(key).trim())), []);
   }
   setLanguage('en');
   check('every excuse on that list is still needed', Object.keys(NEVER_IN_THE_APP).filter((name) => !needed.has(name)), []);
