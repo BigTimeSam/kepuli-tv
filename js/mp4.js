@@ -113,6 +113,12 @@ function mvhd(tracks) {
   ]));
 }
 
+/** A three-letter language as mdhd packs it, five bits a letter; "und" without one. */
+function languageCode(language) {
+  const code = /^[a-z]{3}$/.test(language || '') ? language : 'und';
+  return ((code.charCodeAt(0) - 0x60) << 10) | ((code.charCodeAt(1) - 0x60) << 5) | (code.charCodeAt(2) - 0x60);
+}
+
 function trak(track) {
   const video = track.kind === 'video';
   const tkhd = box('tkhd', join([
@@ -130,7 +136,7 @@ function trak(track) {
     u32(0),
     u32(0, 0),
     u32(track.timescale, 0),
-    u16(0x55c4),                  // kieli "und"
+    u16(languageCode(track.language)),
     u16(0),
   ]));
 
@@ -188,9 +194,12 @@ function rollGroup() {
 
 function sampleEntry(track) {
   if (track.kind === 'video') {
-    const config = track.codec === 'hevc'
-      ? box('hvcC', track.priv)
-      : box('avcC', track.priv);
+    // VP9 and AV1 are what a compressed recording may hold (js/compress.js);
+    // their configuration boxes are a few fixed fields.
+    const [name, config] = track.codec === 'hevc' ? ['hvc1', box('hvcC', track.priv)]
+      : track.codec === 'vp9' ? ['vp09', box('vpcC', u32(0x01000000), track.priv)]
+        : track.codec === 'av1' ? ['av01', box('av1C', track.priv)]
+          : ['avc1', box('avcC', track.priv)];
     const payload = join([
       new Uint8Array(6),          // reserved
       u16(1),                     // data_reference_index
@@ -204,8 +213,10 @@ function sampleEntry(track) {
       u16(0x0018),                // depth
       u16(0xffff),                // pre_defined = -1
       config,
+      // The picture's colours, where the source said them (an HDR one above all).
+      ...(track.colour ? [box('colr', new Uint8Array(CHARS('nclx')), u16(...track.colour.slice(0, 3)), bytes(track.colour[3] ? 0x80 : 0))] : []),
     ]);
-    return box(track.codec === 'hevc' ? 'hvc1' : 'avc1', payload);
+    return box(name, payload);
   }
 
   const audio = join([
@@ -217,7 +228,11 @@ function sampleEntry(track) {
     u32((track.rate || 48000) << 16),
   ]);
   if (track.codec === 'opus') return box('Opus', audio, dOps(track));
-  return box('mp4a', audio, esds(track.priv));
+  // A recording's own sound, kept as it was sent (js/tsdemux.js reads the
+  // boxes' fields from the frames).
+  if (track.codec === 'ac3') return box('ac-3', audio, box('dac3', track.priv));
+  if (track.codec === 'eac3') return box('ec-3', audio, box('dec3', track.priv));
+  return box('mp4a', audio, esds(track.priv, track.codec === 'mp2' ? 0x6b : 0x40));
 }
 
 function compressorName() {
@@ -248,12 +263,13 @@ function dOps(track) {
  * CodecPrivate as it is; the lengths fit in one byte, because an ASC is
  * 2–5 bytes.
  */
-function esds(asc) {
-  const config = asc && asc.byteLength ? asc : bytes(0x11, 0x90);
-  const dsi = join([bytes(0x05, config.byteLength), config]);
+function esds(asc, object = 0x40) {
+  // MPEG-1 audio (0x6b, layer II of a broadcast) has no configuration of its own.
+  const config = asc && asc.byteLength ? asc : object === 0x40 ? bytes(0x11, 0x90) : bytes();
+  const dsi = config.byteLength ? join([bytes(0x05, config.byteLength), config]) : bytes();
   const dcd = join([
     bytes(0x04, 13 + dsi.byteLength),
-    bytes(0x40, 0x15),            // MPEG-4 Audio, audio stream
+    bytes(object, 0x15),          // MPEG-4 Audio unless said, audio stream
     bytes(0, 0, 0),               // bufferSizeDB
     u32(0, 0),                    // maxBitrate, avgBitrate
     dsi,
@@ -274,48 +290,72 @@ function esds(asc) {
  * @param {string} [codec] 'opus' adds the fragment's roll group, see rollGroup
  */
 export function mediaSegment(sequence, trackId, samples, codec) {
-  const baseTime = samples[0].dts;
+  return fragment(sequence, [{ trackId, samples, codec }]);
+}
+
+/**
+ * One moof+mdat of several tracks' samples, a run each: what a file wants,
+ * its picture and its sound of the same moment side by side (a player that
+ * reads the file from front to back, VLC for one, has no sound for a
+ * picture whose sound comes ten seconds further on).
+ *
+ * @param {number} sequence running number
+ * @param {{trackId:number, samples:{data:Uint8Array, dts:number, cts:number, duration:number, keyframe:boolean}[], codec?:string}[]} tracks
+ */
+export function fragment(sequence, tracks) {
   const mfhd = box('mfhd', u32(0, sequence));
+  const trafs = [];
+  // Where each run's data_offset is written, and where its data begins in the mdat.
+  /** @type {[number, number][]} */
+  const offsets = [];
+  let at = 8 + mfhd.byteLength;
+  let data = 0;
+  for (const { trackId, samples, codec } of tracks) {
+    const tfhd = box('tfhd', join([
+      u32(0x00020000),            // default-base-is-moof
+      u32(trackId),
+    ]));
+    const tfdt = box('tfdt', join([u32(0x01000000), u64(samples[0].dts)]));
 
-  const tfhd = box('tfhd', join([
-    u32(0x00020000),              // default-base-is-moof
-    u32(trackId),
-  ]));
-  const tfdt = box('tfdt', join([u32(0x01000000), u64(baseTime)]));
+    // trun: duration, size, flags and the presentation-time offset for
+    // every sample. Version 1 allows a negative offset, which B-frames
+    // sometimes need.
+    const flags = 0x000f01;       // data-offset + duration + size + flags + cts
+    const trunPayload = new Uint8Array(8 + 4 + samples.length * 16);
+    const view = new DataView(trunPayload.buffer);
+    view.setUint32(0, 0x01000000 | flags);
+    view.setUint32(4, samples.length);
+    let entry = 12;               // data_offset is filled in once the size is known
+    for (const s of samples) {
+      view.setUint32(entry, s.duration);
+      view.setUint32(entry + 4, s.data.byteLength);
+      view.setUint32(entry + 8, s.keyframe ? 0x02000000 : 0x01010000);
+      view.setInt32(entry + 12, s.cts);
+      entry += 16;
+    }
 
-  // trun: duration, size, flags and the presentation-time offset for every
-  // sample. Version 1 allows a negative offset, which B-frames sometimes
-  // need.
-  const flags = 0x000f01;         // data-offset + duration + size + flags + cts
-  const trunPayload = new Uint8Array(8 + 4 + samples.length * 16);
-  const view = new DataView(trunPayload.buffer);
-  view.setUint32(0, 0x01000000 | flags);
-  view.setUint32(4, samples.length);
-  let at = 12;                    // data_offset is filled in once the size is known
-  for (const s of samples) {
-    view.setUint32(at, s.duration);
-    view.setUint32(at + 4, s.data.byteLength);
-    view.setUint32(at + 8, s.keyframe ? 0x02000000 : 0x01010000);
-    view.setInt32(at + 12, s.cts);
-    at += 16;
+    // Every sample of the run in the roll group: one run, description 1
+    // of the sample table's sgpd. After the trun, so that the data offset
+    // below is still found at the same place.
+    const roll = codec === 'opus'
+      ? [box('sbgp', join([u32(0), new Uint8Array(CHARS('roll')), u32(1), u32(samples.length), u32(1)]))]
+      : [];
+    const traf = box('traf', tfhd, tfdt, box('trun', trunPayload), ...roll);
+    // The field is at bytes 8–11 of the trun payload, so its position is
+    // worked out one box at a time from the start of the moof.
+    offsets.push([at + 8 + tfhd.byteLength + tfdt.byteLength + 8 + 8, data]);
+    at += traf.byteLength;
+    trafs.push(traf);
+    for (const s of samples) data += s.data.byteLength;
   }
-
-  // Every sample of the fragment in the roll group: one run, description 1
-  // of the sample table's sgpd. After the trun, so that the data offset
-  // below is still found at the same place.
-  const roll = codec === 'opus'
-    ? [box('sbgp', join([u32(0), new Uint8Array(CHARS('roll')), u32(1), u32(samples.length), u32(1)]))]
-    : [];
-  const traf = box('traf', tfhd, tfdt, box('trun', trunPayload), ...roll);
-  const moof = box('moof', mfhd, traf);
+  const moof = box('moof', mfhd, ...trafs);
 
   // data_offset points into the mdat contents, counted from the start of
-  // the moof. The field is at bytes 8–11 of the trun payload, so its
-  // position is worked out one box at a time from the start of the moof.
-  const dataOffsetAt = 8 + mfhd.byteLength + 8 + tfhd.byteLength + tfdt.byteLength + 8 + 8;
-  new DataView(moof.buffer).setUint32(dataOffsetAt, moof.byteLength + 8);
+  // the moof.
+  const whole = new DataView(moof.buffer);
+  for (const [field, offset] of offsets) whole.setUint32(field, moof.byteLength + 8 + offset);
 
-  const payload = join(samples.map((s) => s.data));
+  const payload = join(tracks.flatMap((track) => track.samples.map((s) => s.data)));
   return join([moof, box('mdat', payload)]);
 }
 

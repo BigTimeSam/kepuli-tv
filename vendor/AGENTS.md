@@ -5,6 +5,7 @@
 | `hls.js` | HLS playback | Apache-2.0 |
 | `mpegts.js` | MPEG-TS live playback | Apache-2.0 |
 | `ffaudio/ffaudio.js`, `ffaudio.wasm` | AC-3, E-AC-3 and DTS decoders and the AAC encoder built from FFmpeg n7.1.1 with Emscripten | LGPL-2.1+ (`COPYING.LGPLv2.1`, `LICENSE`) |
+| `ffvideo/ffvideo.js`, `ffvideo.wasm` | the H.264 and MPEG-2 decoders built from the same FFmpeg, for a picture the browser's own decoders do not read, compressed in a recording or played (`js/ffvideo.js`) | LGPL-2.1+ (`COPYING.LGPLv2.1`, `LICENSE`) |
 
 ## Rules
 
@@ -23,8 +24,10 @@
   `node dev/vendorcheck.mjs --update` and commit `CHECKSUMS` with the files; a
   new library also needs a rule in the tool's `VERSIONS` that reads its
   version. `CHECKSUMS` stays out of the packages, as the guides do.
-- `ffaudio` is rebuilt only with `dev/wasm/build.sh` (the wrapper is
-  `dev/wasm/ffaudio.c`, the check `dev/wasm/verify.mjs`). LGPL 2.1 §6 requires
+- `ffaudio` and `ffvideo` are rebuilt only with `dev/wasm/build.sh` (the
+  wrappers are `dev/wasm/ffaudio.c` and `dev/wasm/ffvideo.c`, the checks
+  `dev/wasm/verify.mjs` and `dev/wasm/verifyvideo.mjs`; `KEPULI_WASM_WHAT`
+  builds one of the two). LGPL 2.1 §6 requires
   that a user can relink it, which is why the build is reproducible from the
   repo and why `firefox/amo-source.mjs` puts the full FFmpeg source in the
   AMO source archive. After a rebuild, run `node dev/vendorcheck.mjs --update`,

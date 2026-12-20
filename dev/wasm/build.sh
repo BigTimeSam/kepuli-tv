@@ -1,5 +1,6 @@
 #!/bin/sh
-# Builds vendor/ffaudio/: FFmpeg's AC-3, E-AC-3 and DTS decoders and its AAC encoder as wasm.
+# Builds vendor/ffaudio/: FFmpeg's AC-3, E-AC-3 and DTS decoders and its AAC encoder as wasm,
+# and vendor/ffvideo/: its H.264 and MPEG-2 decoders (see dev/wasm/ffvideo.c for what they are for).
 #
 # The build is not part of the ordinary development loop — the result is
 # committed to vendor/ffaudio/, and this is run only when FFmpeg is updated
@@ -7,8 +8,13 @@
 # (~/.cache/kepuli-tv-build by default), not into the project; they take
 # about 2.5 GB.
 #
-#   sh dev/wasm/build.sh          build
+#   sh dev/wasm/build.sh          build both
 #   sh dev/wasm/build.sh --test   build, make test material and compare with ffmpeg
+#   KEPULI_WASM_WHAT=video sh dev/wasm/build.sh   only vendor/ffvideo (or "audio")
+#
+# Each is configured in a tree of its own ($BUILD/ffmpeg, $BUILD/ffmpeg-video,
+# the second cloned from the first): FFmpeg is configured in place, and the
+# two take different parts of it.
 #
 # Requires: git, make, Python 3, (--test also ffmpeg and node)
 
@@ -20,6 +26,8 @@ FFMPEG_TAG=${KEPULI_FFMPEG_TAG:-n7.1.5}
 EMSDK_VERSION=6.0.9
 EMSDK_COMMIT=5eb0bde7585670252e8ba05e9d361627bffd08b5
 OUT=${KEPULI_WASM_OUT:-$ROOT/vendor/ffaudio}
+OUT_VIDEO=${KEPULI_WASM_OUT_VIDEO:-$ROOT/vendor/ffvideo}
+WHAT=${KEPULI_WASM_WHAT:-all}
 MEDIA=$ROOT/dev/wasm/media
 
 mkdir -p "$BUILD"
@@ -49,6 +57,51 @@ if [ -d "$FF/.git" ] && [ "$(git -C "$FF" rev-parse HEAD)" != "$(git -C "$FF" re
     echo "The FFmpeg checkout does not match $FFMPEG_TAG. Use a fresh KEPULI_WASM_BUILD directory." >&2
     exit 1
 fi
+
+if [ "$WHAT" != audio ]; then
+    FFV=$BUILD/ffmpeg-video
+    if [ ! -d "$FFV" ]; then
+        # A checkout is cloned; a source tree without its history (the AMO
+        # source archive's) is copied, before anything is configured in it.
+        if [ -d "$FF/.git" ]; then git clone -q --no-hardlinks "$FF" "$FFV"; else cp -R "$FF" "$FFV"; fi
+    fi
+    if [ -d "$FFV/.git" ] && [ -d "$FF/.git" ] && [ "$(git -C "$FFV" rev-parse HEAD)" != "$(git -C "$FF" rev-parse HEAD)" ]; then
+        echo "The FFmpeg checkout for the video build does not match $FFMPEG_TAG. Use a fresh KEPULI_WASM_BUILD directory." >&2
+        exit 1
+    fi
+    # Only the H.264 and MPEG-2 decoders, with the error concealment they lean on for a
+    # stream joined mid-way. Not --enable-small: it costs speed, and this
+    # decodes a 1080-line picture, 81 a second when measured.
+    echo "--> configure (video)"
+    ( cd "$FFV" && ./configure \
+        --cc=emcc --cxx=em++ --ar=emar --ranlib=emranlib --nm=emnm --objcc=emcc --dep-cc=emcc \
+        --enable-cross-compile --target-os=none --arch=wasm32 --cpu=generic \
+        --disable-all --disable-autodetect --disable-asm --disable-inline-asm \
+        --disable-programs --disable-doc --disable-network --disable-debug \
+        --disable-pthreads --disable-w32threads --disable-os2threads \
+        --disable-stripping --disable-runtime-cpudetect \
+        --enable-avcodec --enable-avutil \
+        --enable-decoder=h264,mpeg2video --enable-error-resilience >/dev/null )
+    echo "--> make (video)"
+    ( cd "$FFV" && emmake make -j"$(sysctl -n hw.ncpu 2>/dev/null || nproc)" >/dev/null )
+    echo "--> emcc (video)"
+    mkdir -p "$OUT_VIDEO"
+    emcc "$ROOT/dev/wasm/ffvideo.c" -I"$FFV" \
+        "$FFV/libavcodec/libavcodec.a" "$FFV/libavutil/libavutil.a" \
+        -O3 -flto \
+        -sMODULARIZE=1 -sEXPORT_ES6=1 -sEXPORT_NAME=createFfVideo \
+        -sENVIRONMENT=web,worker,node -sALLOW_MEMORY_GROWTH=1 -sFILESYSTEM=0 \
+        -sASSERTIONS=0 -sSTACK_SIZE=1048576 \
+        -sEXPORTED_FUNCTIONS=_fv_open,_fv_close,_fv_send,_fv_drain,_fv_receive,_fv_width,_fv_height,_fv_pts,_fv_plane,_fv_stride,_fv_plain,_fv_interlaced,_fv_sar_num,_fv_sar_den,_fv_primaries,_fv_transfer,_fv_matrix,_fv_full_range,_malloc,_free \
+        -sEXPORTED_RUNTIME_METHODS=HEAPU8 \
+        -o "$OUT_VIDEO/ffvideo.js"
+    ls -l "$OUT_VIDEO"
+    if [ "$1" = "--test" ]; then
+        echo "--> the video decoder against ffmpeg"
+        node "$ROOT/dev/wasm/verifyvideo.mjs"
+    fi
+fi
+[ "$WHAT" != video ] || exit 0
 
 # --disable-all strips everything; only the three decoders, their parsers,
 # the AAC encoder and swresample are taken in. No muxers, no protocols. No GPL parts: the

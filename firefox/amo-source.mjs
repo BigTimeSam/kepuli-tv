@@ -36,7 +36,7 @@ rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir, { recursive: true });
 source.exportTo([
   ...SHARED, 'manifest.json', 'firefox/manifest.json', 'LICENSE',
-  'dev/package.mjs', 'dev/wasm/build.sh', 'dev/wasm/ffaudio.c', 'dev/wasm/verify.mjs',
+  'dev/package.mjs', 'dev/wasm/build.sh', 'dev/wasm/ffaudio.c', 'dev/wasm/verify.mjs', 'dev/wasm/ffvideo.c', 'dev/wasm/verifyvideo.mjs',
   'dev/mock/server.mjs', 'dev/mock/media.sh',
   'firefox/AMO-BUILD.md',
 ], dir);
@@ -56,7 +56,7 @@ const out = join(ROOT, name);
 rmSync(out, { force: true });
 execFileSync('zip', ['-rqX', out, '.', '-x', '*.DS_Store'], { cwd: dir });
 const entries = execFileSync('unzip', ['-Z1', out], { encoding: 'utf8' }).split('\n');
-for (const required of ['README.md', 'SOURCE.json', 'dev/wasm/ffaudio.c', 'upstream/ffmpeg/libavcodec/ac3dec.c']) {
+for (const required of ['README.md', 'SOURCE.json', 'dev/wasm/ffaudio.c', 'dev/wasm/ffvideo.c', 'upstream/ffmpeg/libavcodec/ac3dec.c', 'upstream/ffmpeg/libavcodec/h264dec.c']) {
   if (!entries.includes(required)) throw new Error(`Source archive is missing ${required}`);
 }
 console.log(`${name}: ${Math.round(readFileSync(out).length / 1024 / 1024)} MB, from ${source.label}`);

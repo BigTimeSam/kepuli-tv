@@ -232,6 +232,11 @@ const SETTINGS_DEFAULTS = {
   // first says what may be recorded: a copy to keep is lawful only of what
   // the viewer has the right to, see the rec-consent dialog in js/app.js.
   recordingEnabled: false,
+  // A recording as it was broadcast ('source'), or its picture encoded
+  // again smaller as it is recorded (js/compress.js): 'h264', 'hevc', 'vp9'
+  // or 'av1', at a 'high', 'medium' or 'low' picture quality.
+  recordingFormat: 'source',
+  recordingQuality: 'medium',
   // The sections of the empty player's page, each shown unless turned off:
   // the picks, Continue watching and the channels watched lately.
   homePicks: true,

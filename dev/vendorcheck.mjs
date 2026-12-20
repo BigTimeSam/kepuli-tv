@@ -61,6 +61,10 @@ const VERSIONS = {
   'ffaudio/ffaudio.wasm': ffmpegBuild,
   'ffaudio/COPYING.LGPLv2.1': ffmpegBuild,
   'ffaudio/LICENSE': ffmpegBuild,
+  'ffvideo/ffvideo.js': ffmpegBuild,
+  'ffvideo/ffvideo.wasm': ffmpegBuild,
+  'ffvideo/COPYING.LGPLv2.1': ffmpegBuild,
+  'ffvideo/LICENSE': ffmpegBuild,
 };
 
 function vendorFiles(dir = VENDOR, found = []) {

@@ -90,7 +90,7 @@ export const APPROVED = {
   },
   content_security_policy: {
     extension_pages: {
-      "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'": "only the extension's own scripts; 'wasm-unsafe-eval' for the FFmpeg audio decoder (vendor/ffaudio/ffaudio.wasm), which needs WebAssembly compilation and nothing else",
+      "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'": "only the extension's own scripts; 'wasm-unsafe-eval' for the FFmpeg audio decoder (vendor/ffaudio/ffaudio.wasm) and H.264 decoder (vendor/ffvideo/ffvideo.wasm), which needs WebAssembly compilation and nothing else",
     },
   },
   firefox_data_collection: {

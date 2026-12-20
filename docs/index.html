@@ -443,7 +443,8 @@ releases, and every push checked in CI.</p>
 
 <p>The project's own code is MIT licensed, see <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>. The <code>vendor/</code>
 directory holds third-party code on its own terms: <code>hls.js</code> and <code>mpegts.js</code>
-under Apache-2.0, and <code>vendor/ffaudio/</code> built from FFmpeg under LGPL-2.1+. The
+under Apache-2.0, and <code>vendor/ffaudio/</code> and <code>vendor/ffvideo/</code> built from FFmpeg
+under LGPL-2.1+. The
 build commands are in <code>dev/wasm/build.sh</code>, so that the relinking required by
 LGPL 2.1 §6 is possible. The app for the iPhone and the iPad also contains
 Google's Cast SDK, which is fetched at build time and is not in this

@@ -193,7 +193,8 @@ releases, and every push checked in CI.
 
 The project's own code is MIT licensed, see [LICENSE](LICENSE). The `vendor/`
 directory holds third-party code on its own terms: `hls.js` and `mpegts.js`
-under Apache-2.0, and `vendor/ffaudio/` built from FFmpeg under LGPL-2.1+. The
+under Apache-2.0, and `vendor/ffaudio/` and `vendor/ffvideo/` built from FFmpeg
+under LGPL-2.1+. The
 build commands are in `dev/wasm/build.sh`, so that the relinking required by
 LGPL 2.1 §6 is possible. The app for the iPhone and the iPad also contains
 Google's Cast SDK, which is fetched at build time and is not in this

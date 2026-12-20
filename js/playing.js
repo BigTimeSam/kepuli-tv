@@ -173,7 +173,7 @@ function onPlaybackState(s) {
     renderInfoStrip();
     el.overlay.hidden = false;
     el.overlay.classList.remove('loading');
-    el.overlayTitle.textContent = t('player.failed');
+    el.overlayTitle.textContent = s.title || t('player.failed');
     el.overlayText.textContent = s.message;
     // Nothing failed that the viewer's permission does not mend: said as
     // that, with the one button, and not as a server that did not answer.

@@ -20,6 +20,7 @@ import { probe, verdict, serverFault, providerError, answerOf } from './probe.js
 import { Remuxer } from './remux.js';
 import { Mp4Player } from './mp4play.js';
 import { DashPlayer } from './dash.js';
+import { SoftPlayer, softPlayable } from './softplay.js';
 import { isGecko, nativeHls } from './browser.js';
 import { ReconnectingLiveLoader, PLAYLIST_ANSWER, FILE_ANSWER } from './liveloader.js';
 
@@ -148,7 +149,11 @@ const HLS_CONFIG = {
 // when the account's concurrent-connection limit is full — in which case no
 // error event ever arrives.
 /** @type {Record<string, number>} */
-const TIMEOUT_MS = { mpegts: 20000, hls: 20000, native: 30000, remux: 30000, mp4: 30000, dash: 30000 };
+const TIMEOUT_MS = { mpegts: 20000, hls: 20000, native: 30000, remux: 30000, mp4: 30000, dash: 30000, soft: 30000 };
+// The channels that only the player's own decoder showed (js/softplay.js),
+// by their address, for as long as the page is open: chosen again, such a
+// channel does not wait out the browser's twenty seconds of nothing first.
+const SOFT_FIRST = new Set();
 // A source from which nothing at all has come by this time — no answer to
 // the request, not one byte of a stream — is given up rather than waited on
 // for the whole start timeout. Measured against a real provider, every
@@ -467,6 +472,9 @@ export class Playback {
       if (token !== this.token) return;
       if (i >= chain.length) return void this.explain(spec, token);
       const name = chain[i];
+      // The player's own decoder is for a stream that came and drew
+      // nothing, not for one the server did not send.
+      if (name === 'soft' && !spec.arrived && !SOFT_FIRST.has(spec.url)) return attempt(i + 1);
       spec.tried.add(name);
       this.onState({ status: 'loading', attempt: i });
       this.runAttempt(name, spec, token, () => attempt(i + 1));
@@ -592,13 +600,17 @@ export class Playback {
    * format that cannot be played here", with Try again under it. The
    * clip is played once (spec.file), and this is said when it ends, or
    * at once where the browser cannot play it.
+   * A provider does the same with a transport stream, a clip of black on
+   * an event's channel before and after the event; the loader knows that
+   * one when it has come whole (js/liveloader.js), and it is said then.
    * @param {PlaySpec} spec
    */
   channelFile(spec) {
     const message = t('playback.channelfile');
     const verdict = { path: 'unavailable', reason: message };
     spec.verdict = verdict;
-    this.onState({ status: 'error', message, verdict, content: true });
+    // Nothing failed: the overlay is headed as what it is, not "Playback failed".
+    this.onState({ status: 'error', title: t('player.nobroadcast'), message, verdict, content: true });
   }
 
   /**
@@ -715,6 +727,7 @@ export class Playback {
       drop();
       if (ok) {
         this.engineKey = name;
+        if (name === 'soft') SOFT_FIRST.add(spec.url);
         this.wantPlaying = true;
         // The attempt counter resets only once playback has really held:
         // reset immediately, a flaky source would never reach the limit.
@@ -772,6 +785,9 @@ export class Playback {
       // archive has no second engine to fall back to: whatever stops it
       // goes to explain() in any case, and from there to the same check.
       if (refused && spec.live) return void this.explain(spec, token, { refused: true });
+      // What the engine could not read had come: an AC-3 sound track is
+      // refused eight tenths of a second in, before the bytes are counted.
+      if (name === 'mpegts' && /^MediaError/.test(String(why))) spec.arrived = true;
       onFail();
     };
 
@@ -847,6 +863,7 @@ export class Playback {
       else if (name === 'remux') this.startRemux(spec, finish, answered);
       else if (name === 'mp4') this.startMp4(spec, finish, answered);
       else if (name === 'dash') this.startDash(spec, finish, answered);
+      else if (name === 'soft') this.startSoft(spec, finish, answered);
       else this.startNative(spec);
     } catch (err) {
       finish(false, String(err && err.message));
@@ -924,6 +941,14 @@ export class Playback {
       const status = Number(info && info.code);
       const why = `${type}/${detail}${status ? ` ${status}` : ''}`;
       if (detail === PLAYLIST_ANSWER) return finish(false, why, { playlist: true });
+      // The same found only at the file's end, with its picture already
+      // playing: recover() says it at once in place of connecting again.
+      // The clip is not played out, as an MP4 one is: measured, it was a
+      // minute of black, which looked like the fault it is not.
+      if (detail === FILE_ANSWER && isLive && started() && this.spec) {
+        this.spec.file = true;
+        return void this.recover(t('playback.reason.ended'));
+      }
       if (detail === FILE_ANSWER) return finish(false, why, { file: true });
       // The provider's server failing, or a film it says is not there: said
       // as it is, and the account is not asked — see providerError().
@@ -1033,6 +1058,26 @@ export class Playback {
     });
     this.engine = remuxer;
     remuxer.start().catch((err) => { console.warn('[iptv] the unpacker did not start', err); finish(false, engineReason(err), { empty: Boolean(err && err.empty), unavailable: (err && err.unavailable) || 0 }); });
+  }
+
+  /**
+   * A live channel whose stream came and drew no picture, decoded by the
+   * player itself (js/softplay.js).
+   * @param {PlaySpec} spec
+   * @param {Finish} finish
+   * @param {() => void} [onAnswer]
+   */
+  startSoft(spec, finish, onAnswer = () => {}) {
+    const player = new SoftPlayer(this.video, spec.url, {
+      onAnswer,
+      onFirstAppend: () => this.tryPlay(),
+      onError: (err) => {
+        const status = Number(/** @type {{status?: number}} */ (err)?.status) || 0;
+        finish(false, engineReason(err), status ? { channel: status } : {});
+      },
+    });
+    this.engine = player;
+    player.start();
   }
 
   /**
@@ -1352,6 +1397,11 @@ export class Playback {
     // instead of after it.
     this.dropEngine();
 
+    // The channel's file has been seen to its end (see channelFile).
+    if (this.spec.file) {
+      this.recovering = false;
+      return void this.channelFile(this.spec);
+    }
     if (this.reconnects >= MAX_RECONNECTS) {
       this.recovering = false;
       this.onState({
@@ -1398,7 +1448,6 @@ export class Playback {
       const video = this.video;
 
       if (video.ended) return this.recover(t('playback.reason.buffer'));
-
       if (video.paused) {
         // The viewer's own pause is the one pause that is not repaired.
         if (!this.wantPlaying || this.blocked) { this.lastProgressAt = this.lastPictureAt = Date.now(); return; }
@@ -1735,9 +1784,14 @@ export function buildChain(spec) {
   // startNative; mpegts.js stays as the second try.
   if (spec.live && spec.hlsUrl && nativeHls()) return ['native', 'mpegts'];
   if (spec.live) {
-    if (spec.mode === 'ts') return ['mpegts'];
-    if (spec.mode === 'hls') return spec.hlsUrl ? ['hls', 'mpegts'] : ['mpegts'];
-    return spec.hlsUrl ? ['mpegts', 'hls'] : ['mpegts'];
+    const chain = spec.mode === 'ts' ? ['mpegts'] : spec.mode === 'hls' ? (spec.hlsUrl ? ['hls', 'mpegts'] : ['mpegts']) : spec.hlsUrl ? ['mpegts', 'hls'] : ['mpegts'];
+    // After the MPEG-TS engine, the player's own decoder for what that
+    // one drew nothing of (runChain says when); first for a channel that
+    // needed it before.
+    if (!softPlayable()) return chain;
+    if (SOFT_FIRST.has(spec.url)) return ['soft', ...chain];
+    chain.splice(chain.indexOf('mpegts') + 1, 0, 'soft');
+    return chain;
   }
   // By the address or by the type the provider gave: neither browser plays
   // MPEG-TS or FLV itself, and a file named without its extension once

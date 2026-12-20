@@ -21,8 +21,9 @@ is not needed, and a Chromebook without one may have the app.)
 | --- | --- |
 | `app/build.gradle` | the two packages (`productFlavors`), the version from `../manifest.json`, `node firefox/build.mjs` run and `firefox/dist/` synced into the assets before every build, the extension's manifest written for each package (the phone's with the two permissions its line to the app takes), the icon from `../icons/`, GeckoView from Mozilla's Maven |
 | `enginecheck.mjs` | whether the pinned GeckoView is Mozilla's latest (see [The engine's version](#the-engines-version)) |
-| `emucheck.mjs` | the phone's app in an emulator against the mock: a channel, a channel wound back, a film and a recording, with Media3 itself playing (see [Checks](#checks)) |
+| `emucheck.mjs` | the phone's app in an emulator against the mock: a channel, a channel wound back, a film, a recording and a compressed recording, with Media3 itself playing and encoding (see [Checks](#checks)) |
 | `permissions.mjs` | what each built package asks Android to allow, against the approved lists in the file |
+| `app/src/main/…/Transcoder.java` | the device's encoder lent to the page for compressing a recording (see [The device's encoder](#the-devices-encoder)) |
 | `strings.mjs` | the words Android shows of the phone's app outside the page (the two notification channels' names, the playback notification's button), written into Android's resources in the player's thirty languages from `../js/i18n.js` and `../js/locales/`; run by Gradle |
 | `app/src/main/…/EngineActivity.java` | what both share: the engine, the session and the extension; Back sent to the page as Escape (as a key, and as Android 16's callback); `onCloseRequest` (the page's `window.close()`) steps back to the launcher; optional host permissions granted without a prompt |
 | `app/src/main/AndroidManifest.xml`, `res/` | the permissions, cleartext traffic (providers serve http), the activity, the name and the theme; the logo shown while the engine starts (`res/drawable/splash.xml`, from `../brand/tv-compact.png`), which `EngineActivity` keeps over the view until the page has drawn |
@@ -258,6 +259,59 @@ listed at the head of `ios/App/Player/NativePlayer.swift`.
   `node dev/playcheck.mjs androidplayer` plays the app's side of the line
   in a desktop browser, for the phone's page and the television's.
 
+## The device's encoder
+
+The engine has no WebCodecs for the page (GeckoView 161: no `VideoEncoder`,
+and with the preference forced on no format is supported, on the emulator
+and on a Galaxy Tab S8+), so a recording is compressed with the device's
+own decoder and encoder, which Media3's Transformer drives
+(`media3-transformer`, the same version as the player's libraries).
+
+- **`Transcoder`** (`src/main`, both packages) listens on a port of the
+  device itself (`127.0.0.1`, chosen by the system) and answers
+  `POST /video?token=…&codec=h264|hevc&bitrate=…` whose body is an MP4
+  piece of picture with the same piece encoded again. The app says the
+  port, a word made anew at every start (`token`) and the formats the
+  device encodes to the page as `app.codec` when the page connects; a
+  request without the word is refused, so another app on the device gets
+  nothing of it. It reads no address and no file but the piece it was
+  sent, kept in the app's cache for the length of the request.
+- **The page's side** is `js/appcodec.js` and the `app` mode of
+  `js/compress.js`: pieces of ten seconds cut at key pictures, one at the
+  app at a time, the sound copied by the page as in a browser. A part of
+  the recording is deleted only when the pictures that came in it are
+  written, so the app closed in the middle loses nothing: the next start
+  goes on from the key picture after the last picture written.
+- **The rate must be asked as constant.** Asked for a variable rate, the
+  tablet's encoder gave 7.9 megabits a second where 2.5 were asked, and
+  the recording grew; with `BITRATE_MODE_CBR` it gave 2.49.
+- **A piece is encoded to its end**, and the page keeps what belongs to
+  its stretch: told to stop at the next key picture, Media3 stopped
+  reading there and left out the pictures that follow it in the stream
+  and are shown before it, two at every piece's end.
+- **The picture sent** is the stream's own, H.264 or H.265; Media3 turns
+  an HDR picture into an ordinary one of 8 bits for the encoder (a real
+  2160-line HLG channel came out as H.265 Main, BT.709), and H.264 is not
+  asked for a picture of 10 bits at all.
+- **Seen** (2026-12-20, Galaxy Tab S8+, Android 16): a real 1080-line
+  channel of fifty pictures a second, 73 s, in 23 s as H.264 (57.7 MB to
+  34.4 MB) and in 22 s as H.265 (to 22.3 MB), every picture there and each
+  as long as the one before; a real interlaced channel with AC-3 sound; a
+  stream whose picture changes size; H.265 sources, a made one of 2160
+  lines (ten seconds in eight) and the real HDR channel (46 s in 38 s); in
+  the app itself the mock's channel
+  recorded as H.264 and as H.265 and played back, and the app killed in
+  the middle going on when started again. **Not seen:** a television (the
+  package is built with the same code, nothing more), a phone, a device
+  without an H.265 encoder, hours of recording, and the heat and the
+  battery of it.
+- **Tests.** `node dev/playcheck.mjs appcodec` plays the app's side in a
+  desktop browser with ffmpeg as the encoder; the pieces' and the
+  formats' rules are in `dev/unitcheck.mjs`. `Transcoder` itself runs in
+  `node android/emucheck.mjs compress`: a recording compressed in the app
+  in an emulator (whose encoder is software, slower than the programme)
+  or on a device on a cable (`KEPULI_DEVICE_HOST=127.0.0.1`).
+
 ## Checks
 
 `node android/permissions.mjs`, after a build of both debug packages, lists
@@ -275,7 +329,8 @@ classes are stubs on the build machine.
 debug build installed, plays the mock's channel and film in the app's own
 player and reads from the page where the app's picture has got to: `live`,
 `wound` (a channel whose playlist lists five minutes, wound back and
-taken to the present), `film` and `record`. It is the one test in which
+taken to the present), `film`, `record` and `compress` (a recording
+compressed through the device's encoder). It is the one test in which
 Media3 itself runs; run it after a change to `NativePlayer`,
 `PlayerControls` or `js/nativeplayer.js`. The place of a live picture is a
 place in the playlist's few segments and does not grow with time. A

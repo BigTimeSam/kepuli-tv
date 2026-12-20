@@ -209,6 +209,9 @@ dependencies {
     implementation 'androidx.media3:media3-exoplayer-hls:1.11.1'
     implementation 'androidx.media3:media3-exoplayer-dash:1.11.1'
     implementation 'androidx.media3:media3-ui:1.11.1'
+    // The device's encoder lent to the page for compressing a recording
+    // (Transcoder): Media3's Transformer, at the player's version.
+    implementation 'androidx.media3:media3-transformer:1.11.1'
     // Not used here by name: the engine's media libraries (AndroidX
     // Media3) bring Guava into both packages, and brought 33.3.1, which
     // has a known fault (memory taken without limit when one of its maps

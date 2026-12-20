@@ -147,6 +147,26 @@
 //                                     prompt announced and a refusal
 //                                     explained, a way back from the closed
 //                                     dialog, no guide before a connection
+//   node dev/playcheck.mjs recordcompress a recording compressed to H.264 as it
+//                                     is made and one compressed afterwards:
+//                                     an MP4, smaller, which plays
+//   node dev/playcheck.mjs recordsoft a recording compressed with FFmpeg's
+//                                     decoder where the browser's own refuses
+//                                     the picture, whole and from its beginning
+//   node dev/playcheck.mjs softplay   an old broadcast (MPEG-2, interlaced,
+//                                     AC-3) shown with its sound by the
+//                                     player's own decoder, without a comb,
+//                                     at once when chosen again
+//   node dev/playcheck.mjs recordold  the same recorded and compressed: every
+//                                     picture, a stereo track beside the AC-3,
+//                                     no comb
+//   node dev/playcheck.mjs appcodec   a recording compressed with a borrowed
+//                                     encoder, as in the Android apps: the
+//                                     picture in pieces, every picture once
+//   node dev/playcheck.mjs livefile   a channel sent on to a transport stream
+//                                     file that ends (a clip of black where an
+//                                     event is not on): "No broadcast right
+//                                     now", and the file not asked for again
 //   node dev/playcheck.mjs audio      the three-track episode: the automatic
 //                                     choice is heard as the English track's
 //                                     tone, the selector changes the track
@@ -455,7 +475,7 @@
 
 import { createServer } from 'node:net';
 import { decodePng } from './screenshot.mjs';
-import { startMockServer, connectionStats, liveCuts, MULTI_EPISODES, PORT as MOCK_PORT, STALKER_MAC, stalkerSeen, USER, PASS, TWIN, T0 as MOCK_T0 } from './mock/server.mjs';
+import { startMockServer, connectionStats, liveCuts, liveFiles, MULTI_EPISODES, PORT as MOCK_PORT, STALKER_MAC, stalkerSeen, USER, PASS, TWIN, T0 as MOCK_T0 } from './mock/server.mjs';
 // Run the same scenarios in Firefox with KEPULI_BROWSER=firefox.
 const { ensureChrome, openPlayer, session, sleep, evaluate, waitFor, PORT: CHROME_PORT } = await import(
   process.env.KEPULI_BROWSER === 'firefox' ? '../firefox/playcheck-driver.mjs' : './screenshot.mjs');
@@ -1510,6 +1530,49 @@ async function livezap(page) {
     process.env.KEPULI_MOCK_LIVE_TS = '';
     process.env.KEPULI_MOCK_LIMIT = '';
     process.env.KEPULI_MOCK_RELEASE_MS = '';
+  }
+}
+
+/**
+ * An event's channel when the event is not on: a real provider was
+ * measured redirecting it to a file of black, 14 MB of transport stream
+ * with its length said. The loader took the file's end for a cut
+ * connection and asked again at once, the new connection repeated what
+ * was had, and so on twice a second without an end: 29 MB a second for a
+ * black picture and no word of why. The file is now known by its end
+ * (its length, or the same bytes over again where no length is said),
+ * and the overlay says there is no broadcast, with nothing to try again.
+ */
+async function livefile(page) {
+  const assert = (ok, detail) => { if (!ok) throw new Error(detail); };
+  const said = [];
+  try {
+    await evaluate(page, `document.querySelector('#tabs [data-tab="live"]').click()`);
+    await click(page, '#groups', 'Finland');
+    await waitFor(page, `document.querySelectorAll('#list .row').length > 3`, 'the channels');
+    // The stream's loader asks until it knows: once with a length (which
+    // the shared connection of js/streamhub.js has to hand on: without it
+    // the file came three times), three times without one. The browser's
+    // own player, given the file as an MP4 clip is, may ask once more.
+    for (const [kind, most] of [['1', 2], ['chunked', 4]]) {
+      process.env.KEPULI_MOCK_LIVE_FILE = kind;
+      const before = liveFiles.asked;
+      await evaluate(page, `document.querySelectorAll('#list .row')[${kind === '1' ? 0 : 1}].click()`, { gesture: true });
+      // A failure says what the page said in its place, and where the picture was.
+      await waitFor(page, `!document.getElementById('overlay').hidden && document.getElementById('overlay-title').textContent === 'No broadcast right now'`, `"No broadcast right now" for a file ${kind === '1' ? 'with' : 'without'} its length`, 40000)
+        .catch(async (err) => { throw new Error(`${err.message}: ${await evaluate(page, `import('./js/playing.js').then(({ playback }) => { const v = document.getElementById('video'); return JSON.stringify({ overlay: document.getElementById('overlay').hidden ? null : [document.getElementById('overlay-title').textContent, document.getElementById('overlay-text').textContent], engine: playback.engineKey, file: playback.spec?.file, at: v.currentTime, ready: v.readyState, buffered: v.buffered.length ? v.buffered.end(v.buffered.length - 1) : 0, paused: v.paused, asked: ${liveFiles.asked - before} }); })`)}`); });
+      const asked = liveFiles.asked - before;
+      await sleep(3000);
+      const shown = await evaluate(page, `({ title: document.getElementById('overlay-title').textContent, text: document.getElementById('overlay-text').textContent, offered: document.getElementById('overlay-actions').textContent.trim() })`);
+      const again = liveFiles.asked - before - asked;
+      assert(shown.title === 'No broadcast right now' && /in place of its broadcast/.test(shown.text) && !shown.offered, `the overlay: ${JSON.stringify(shown)}`);
+      assert(asked <= most, `the file was asked for ${asked} times before its end was said (at most ${most})`);
+      assert(again === 0, `the file was asked for ${again} times more after its end was said`);
+      said.push(`${kind === '1' ? 'with' : 'without'} its length asked for ${asked} times`);
+    }
+    return { ok: true, detail: `a channel that is a file of transport stream says "No broadcast right now" and is left alone: ${said.join(', ')}` };
+  } finally {
+    process.env.KEPULI_MOCK_LIVE_FILE = '';
   }
 }
 
@@ -6915,6 +6978,435 @@ async function stalker(page, { target }) {
   }
 }
 
+// How combed the picture on screen is (js/compress.js's measure on what the
+// element shows): the worst of a few looks, as a comb shows only in what moves.
+const COMB_ON_SCREEN = `(async () => { const { combScore } = await import('./js/compress.js'); const v = document.getElementById('video'); let worst = 0; for (let i = 0; i < 6; i++) { const c = new OffscreenCanvas(v.videoWidth, v.videoHeight); const x = c.getContext('2d'); x.drawImage(v, 0, 0); const third = Math.floor(v.videoHeight / 6) * 2; const d = x.getImageData(0, third, v.videoWidth, third).data; worst = Math.max(worst, combScore(d, 0, v.videoWidth * 4, v.videoWidth * 4, third, 32, 0)); await new Promise((r) => setTimeout(r, 300)); } return worst; })()`;
+
+/**
+ * A channel the browser does not show, played by the player's own decoder
+ * (js/softplay.js). The mock sends an old broadcast (KEPULI_MOCK_LIVE_OLD):
+ * MPEG-2, which no browser decodes, truly interlaced, with AC-3 as its
+ * only sound, which Chrome refuses eight tenths of a second in. Such a
+ * channel used to end in "Playback failed". Its stream goes through
+ * FFmpeg's decoder and the browser's encoder into the picture: shown at
+ * the width its pixels' shape gives it, without the comb of its two
+ * fields, with its sound in stereo, on the one connection the account
+ * has. Chosen again, the channel starts that way at once.
+ */
+async function softplay(page) {
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const look = `import('./js/playing.js').then(({ playback }) => { const v = document.getElementById('video'); const o = document.getElementById('overlay'); return { engine: playback.engineKey, w: v.videoWidth, h: v.videoHeight, t: v.currentTime, paused: v.paused, sound: v.webkitAudioDecodedByteCount ?? (v.mozHasAudio ? 1 : 0), overlay: o.hidden ? null : document.getElementById('overlay-title').textContent + ': ' + document.getElementById('overlay-text').textContent }; })`;
+  process.env.KEPULI_MOCK_LIVE_TS = '1';
+  process.env.KEPULI_MOCK_LIVE_OLD = '1';
+  process.env.KEPULI_MOCK_LIMIT = '1';
+  try {
+    await openLiveList(page, 2);
+    await click(page, '#groups', 'Finland');
+    await waitFor(page, `document.querySelectorAll('#list .row').length > 3`, 'the channels');
+    // How often the browser's own engine is given the channel: it asks for a sound buffer of its own, the player's decoder never does.
+    await evaluate(page, `(() => { const add = MediaSource.prototype.addSourceBuffer; window.__own = 0; MediaSource.prototype.addSourceBuffer = function (type) { if (/^audio\\//.test(type)) window.__own++; return add.call(this, type); }; return true; })()`);
+    const before = connectionStats();
+    await evaluate(page, `document.querySelectorAll('#list .row')[0].click()`, { gesture: true });
+    await waitFor(page, `${look}.then((s) => s.engine === 'soft' && s.w > 0 && s.t > 3 && !s.paused)`, 'the picture from the player\'s own decoder', 70000)
+      .catch(async (err) => { throw new Error(`${err.message}: ${JSON.stringify(await evaluate(page, look))}`); });
+    const first = await evaluate(page, look);
+    const comb = await evaluate(page, COMB_ON_SCREEN);
+    await sleep(3500);
+    const later = await evaluate(page, look);
+    const during = connectionStats();
+    assert(later.t - first.t > 3.5 && later.sound > 0 && !later.overlay, `the picture does not go on, or is silent: ${JSON.stringify({ first, later })}`);
+    assert(later.w > 900 && later.w < 1100 && later.h === 576, `the picture is ${later.w} x ${later.h}: 720 pixels a line that are shown 1,024 wide`);
+    assert(comb < 1, `the picture on screen is combed (${comb.toFixed(2)}): its two fields were woven and encoded so`);
+    assert(during.open === 1 && during.refused.length === before.refused.length, `connections while it played: ${during.open} open, refused ${during.refused.slice(before.refused.length).join(' | ')}`);
+    // Another channel, which goes the same way here, and back: no wait for the browser's engine the second time.
+    await evaluate(page, `document.querySelectorAll('#list .row')[1].click()`, { gesture: true });
+    await waitFor(page, `${look}.then((s) => s.engine === 'soft' && s.t > 1)`, 'the second channel', 70000);
+    const tried = await evaluate(page, 'window.__own');
+    await evaluate(page, `document.querySelectorAll('#list .row')[0].click()`, { gesture: true });
+    await waitFor(page, `${look}.then((s) => s.engine === 'soft' && s.w > 0 && s.t > 1 && !s.paused)`, 'the first channel again', 70000);
+    const again = await evaluate(page, 'window.__own');
+    assert(again === tried, `the browser's engine was tried ${again - tried} times more for a channel known to need the other`);
+    return { ok: true, detail: `an old broadcast (MPEG-2, interlaced, AC-3) was shown by the player's own decoder at ${later.w} x ${later.h} with its sound, no comb in it (${comb.toFixed(2)}), ${(later.t - first.t).toFixed(1)} s of picture in 3.5 s on one connection; chosen again it started that way at once` };
+  } finally {
+    process.env.KEPULI_MOCK_LIVE_TS = '';
+    process.env.KEPULI_MOCK_LIVE_OLD = '';
+    process.env.KEPULI_MOCK_LIMIT = '';
+    await page.call('Page.reload').catch(() => {});
+    await waitFor(page, CONNECTED, 'the connection after the reload').catch(() => {});
+  }
+}
+
+/**
+ * The same old broadcast recorded and compressed (js/compress.js): MPEG-2
+ * decoded by FFmpeg's decoder from its first picture, each interlaced
+ * picture made of one field where its two are a comb, and beside the AC-3
+ * track a stereo one the browser plays. The recording has every picture,
+ * plays back with its sound, and has no comb in it.
+ */
+async function recordold(page) {
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  process.env.KEPULI_MOCK_LIVE_TS = '1';
+  process.env.KEPULI_MOCK_LIVE_OLD = '1';
+  process.env.KEPULI_MOCK_LIMIT = '1';
+  try {
+    await evaluate(page, `chrome.storage.local.remove('recordings')`);
+    await openLiveList(page, 2);
+    await click(page, '#groups', 'Finland');
+    await waitFor(page, `document.querySelectorAll('#list .row').length > 2`, 'the channels');
+    await evaluate(page, `document.querySelectorAll('#list .row')[0].click()`, { gesture: true });
+    await waitFor(page, `import('./js/playing.js').then(({ playback }) => playback.engineKey === 'soft' && document.getElementById('video').currentTime > 1)`, 'the channel', 70000);
+    await recordingFormat(page, 'h264');
+    await waitFor(page, `!document.getElementById('btn-record').hidden`, 'the Record button');
+    await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).some((r) => r.state === 'recording'))`, 'the recording under way');
+    await sleep(16000);
+    await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).every((r) => r.state === 'done' && r.comp && r.comp.state !== 'running'))`, 'the compressing done', 120000);
+    const r = await evaluate(page, `chrome.storage.local.get('recordings').then((d) => d.recordings[0])`);
+    assert(r.comp.state === 'done' && r.ext === 'mp4' && r.bytes < r.comp.total, `the recording: ${JSON.stringify({ comp: r.comp, ext: r.ext, bytes: r.bytes })}`);
+    // The file: a picture track with every picture, the sound as it was sent, and its stereo copy.
+    const file = await evaluate(page, `(async () => {
+      const { recordingBlob } = await import('./js/recorder.js');
+      const b = new Uint8Array(await (await recordingBlob(${JSON.stringify(r.id)}, 'video/mp4')).arrayBuffer());
+      const view = new DataView(b.buffer);
+      const text = new TextDecoder('latin1').decode(b.subarray(0, 4000));
+      const boxes = function* (from, to) { for (let at = from; at + 8 <= to;) { const size = view.getUint32(at); const type = String.fromCharCode(b[at + 4], b[at + 5], b[at + 6], b[at + 7]); yield [type, at + 8, at + size]; if (size < 8) return; at += size; } };
+      let pictures = 0, tracks = 0;
+      for (const [type, from, to] of boxes(0, b.length)) {
+        if (type === 'moov') for (const [t2] of boxes(from, to)) if (t2 === 'trak') tracks++;
+        if (type === 'moof') for (const [t2, f2, e2] of boxes(from, to)) { if (t2 !== 'traf') continue; let id = 0; for (const [t3, f3] of boxes(f2, e2)) { if (t3 === 'tfhd') id = view.getUint32(f3 + 4); if (t3 === 'trun' && id === 1) pictures += view.getUint32(f3 + 4); } }
+      }
+      return { tracks, pictures, kinds: ['avc1', 'ac-3', 'mp4a', 'Opus'].filter((k) => text.includes(k)) };
+    })()`);
+    const seconds = (r.endedAt - r.startedAt) / 1000;
+    assert(file.tracks === 3 && file.kinds.includes('avc1') && file.kinds.includes('ac-3') && (file.kinds.includes('mp4a') || file.kinds.includes('Opus')), `the file's tracks: ${JSON.stringify(file)}`);
+    assert(file.pictures > seconds * 25 * 0.85 && file.pictures < seconds * 25 * 1.25, `${file.pictures} pictures of a recording ${seconds.toFixed(1)} s long at 25 a second`);
+    await evaluate(page, `document.getElementById('btn-recordings-menu').click()`, { gesture: true });
+    await waitFor(page, `document.getElementById('recordings').open && document.querySelectorAll('#recordings-list .choice-row').length === 1`, 'the recordings');
+    await evaluate(page, `[...document.querySelectorAll('#recordings-list button')].find((b) => b.textContent === 'Play').click()`, { gesture: true });
+    await waitFor(page, `${PLAYING} && Number.isFinite(document.getElementById('video').duration) && document.getElementById('video').currentTime > 2 && document.getElementById('video').videoWidth > 0`, 'the recording played back', 30000);
+    const comb = await evaluate(page, COMB_ON_SCREEN);
+    const played = await evaluate(page, `(() => { const v = document.getElementById('video'); return { w: v.videoWidth, h: v.videoHeight, sound: v.webkitAudioDecodedByteCount ?? (v.mozHasAudio ? 1 : 0) }; })()`);
+    assert(played.sound > 0, 'the recording plays back silent: its sound is AC-3, and the stereo copy is what the browser plays');
+    assert(played.w > 900 && played.w < 1100 && played.h === 576, `the recording is ${played.w} x ${played.h}`);
+    assert(comb < 1, `the recording is combed (${comb.toFixed(2)})`);
+    return { ok: true, detail: `an old broadcast recorded as H.264: ${r.comp.total} bytes became ${r.bytes}, ${file.pictures} pictures of ${seconds.toFixed(1)} s, tracks ${file.kinds.join(', ')}, played back ${played.w} x ${played.h} with sound and no comb (${comb.toFixed(2)})` };
+  } finally {
+    process.env.KEPULI_MOCK_LIVE_TS = '';
+    process.env.KEPULI_MOCK_LIVE_OLD = '';
+    process.env.KEPULI_MOCK_LIMIT = '';
+    await evaluate(page, `chrome.storage.local.get('settings').then((d) => chrome.storage.local.set({ recordings: [], settings: { ...d.settings, recordingFormat: 'source' } }))`).catch(() => {});
+    await page.call('Page.reload').catch(() => {});
+    await waitFor(page, CONNECTED, 'the connection after the reload').catch(() => {});
+  }
+}
+
+/**
+ * A recording compressed with an encoder the page borrows, as it does in
+ * the Android apps, whose engine has none (js/appcodec.js). The scenario
+ * plays the app's side: an HTTP server that takes a piece of the picture
+ * and answers with the same piece encoded again (by ffmpeg here, by the
+ * device's hardware there). The page cuts the picture into pieces at its
+ * key pictures and lays the answers into the recording: every picture is
+ * there once, each as long as the one before it, across the pieces' ends;
+ * the sound is the stream's own; and it plays back.
+ */
+async function appcodec(page) {
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const http = await import('node:http');
+  const { execFile } = await import('node:child_process');
+  const { mkdtempSync, writeFileSync, readFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join: joinPath } = await import('node:path');
+  const dir = mkdtempSync(joinPath(tmpdir(), 'kepuli-appcodec-'));
+  const TOKEN = 'a-word-for-the-test';
+  const asked = [];
+  const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
+  const encoder = http.createServer((req, res) => {
+    const url = new URL(req.url, 'http://127.0.0.1');
+    if (req.method === 'OPTIONS') { res.writeHead(204, cors); return res.end(); }
+    if (url.searchParams.get('token') !== TOKEN) { res.writeHead(403, cors); return res.end('no'); }
+    const chunks = [];
+    req.on('data', (c) => chunks.push(c));
+    req.on('end', () => {
+      const n = asked.length;
+      const input = joinPath(dir, `in${n}.mp4`), output = joinPath(dir, `out${n}.mp4`);
+      writeFileSync(input, Buffer.concat(chunks));
+      asked.push({ codec: url.searchParams.get('codec'), bitrate: Number(url.searchParams.get('bitrate')), bytes: Buffer.concat(chunks).length });
+      // Every picture of the piece, in order, none shown later than it is decoded: as a device's encoder gives them.
+      execFile('ffmpeg', ['-v', 'error', '-y', '-i', input, '-an', '-c:v', 'libx264', '-preset', 'ultrafast', '-bf', '0', '-b:v', String(url.searchParams.get('bitrate')), '-fps_mode', 'passthrough', output], (err, _out, stderr) => {
+        if (err) { res.writeHead(500, cors); return res.end(String(stderr || err.message).slice(0, 300)); }
+        const body = readFileSync(output);
+        res.writeHead(200, { ...cors, 'Content-Type': 'video/mp4', 'Content-Length': body.length });
+        res.end(body);
+      });
+    });
+  });
+  await new Promise((resolve) => encoder.listen(0, '127.0.0.1', resolve));
+  const port = encoder.address().port;
+  process.env.KEPULI_MOCK_LIVE_TS = '1';
+  process.env.KEPULI_MOCK_LIMIT = '1';
+  try {
+    await evaluate(page, `chrome.storage.local.remove('recordings')`);
+    await openLiveList(page, 2);
+    await click(page, '#groups', 'Finland');
+    await waitFor(page, `document.querySelectorAll('#list .row').length > 2`, 'the channels');
+    await evaluate(page, `document.querySelectorAll('#list .row')[0].click()`, { gesture: true });
+    await waitFor(page, PLAYING, 'the channel', 40000);
+    // The app's word of its encoder, as PlayerActivity says it when the page connects.
+    await evaluate(page, `import('./js/appcodec.js').then((m) => { m.lend({ port: ${port}, token: ${JSON.stringify(TOKEN)}, formats: ['h264', 'hevc'] }); return true; })`);
+    const offered = await recordingFormat(page, 'h264');
+    assert(offered.formats.join() === 'source,h264,hevc', `the formats offered with the app's encoder: ${offered.formats.join()} (the device's, not the browser's)`);
+    await waitFor(page, `!document.getElementById('btn-record').hidden`, 'the Record button');
+    await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).some((r) => r.state === 'recording'))`, 'the recording under way');
+    await sleep(26000);
+    await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).every((r) => r.state === 'done' && ['done', 'kept'].includes(r.comp?.state)))`, 'the compressing done', 120000);
+    const r = await evaluate(page, `chrome.storage.local.get('recordings').then((d) => d.recordings[0])`);
+    assert(r.comp.state === 'done' && r.ext === 'mp4', `the recording: ${JSON.stringify({ comp: r.comp, ext: r.ext })}`);
+    assert(asked.length >= 2 && asked.every((a) => a.codec === 'h264' && a.bitrate > 100000), `the encoder was asked ${JSON.stringify(asked)}`);
+    // The file: every picture as long as the one before it, across the pieces' ends, and the sound beside it.
+    const file = await evaluate(page, `(async () => {
+      const { recordingBlob } = await import('./js/recorder.js');
+      const b = new Uint8Array(await (await recordingBlob(${JSON.stringify(r.id)}, 'video/mp4')).arrayBuffer());
+      const view = new DataView(b.buffer);
+      const boxes = function* (from, to) { for (let at = from; at + 8 <= to;) { const size = view.getUint32(at); const type = String.fromCharCode(b[at + 4], b[at + 5], b[at + 6], b[at + 7]); yield [type, at + 8, at + size]; if (size < 8) return; at += size; } };
+      let pictures = 0, tracks = 0, sound = 0; const lengths = {};
+      for (const [type, from, to] of boxes(0, b.length)) {
+        if (type === 'moov') for (const [t2] of boxes(from, to)) if (t2 === 'trak') tracks++;
+        if (type === 'moof') for (const [t2, f2, e2] of boxes(from, to)) { if (t2 !== 'traf') continue; let id = 0; for (const [t3, f3] of boxes(f2, e2)) { if (t3 === 'tfhd') id = view.getUint32(f3 + 4); if (t3 !== 'trun') continue; const n = view.getUint32(f3 + 4); if (id === 1) { pictures += n; for (let i = 0; i < n; i++) { const d = view.getUint32(f3 + 12 + 16 * i); lengths[d] = (lengths[d] || 0) + 1; } } else sound += n; } }
+      }
+      return { tracks, pictures, sound, lengths };
+    })()`);
+    const odd = Object.entries(file.lengths).filter(([d]) => Number(d) !== 3600).reduce((n, [, count]) => n + count, 0);
+    assert(file.tracks === 2 && file.sound > 100, `the file's tracks: ${JSON.stringify(file)}`);
+    // The mock's stream starts over every two minutes; nothing else may break the pictures' even step.
+    assert(file.pictures > 500 && odd <= 1, `${file.pictures} pictures, ${odd} of them not a twenty-fifth of a second long: ${JSON.stringify(file.lengths)} (a piece's end lost or doubled pictures)`);
+    await evaluate(page, `document.getElementById('btn-recordings-menu').click()`, { gesture: true });
+    await waitFor(page, `document.getElementById('recordings').open && document.querySelectorAll('#recordings-list .choice-row').length === 1`, 'the recordings');
+    await evaluate(page, `[...document.querySelectorAll('#recordings-list button')].find((b) => b.textContent === 'Play').click()`, { gesture: true });
+    await waitFor(page, `${PLAYING} && Number.isFinite(document.getElementById('video').duration) && document.getElementById('video').currentTime > 2 && document.getElementById('video').videoWidth > 0`, 'the recording played back', 30000);
+    return { ok: true, detail: `the page cut the picture into ${asked.length} pieces for a borrowed encoder and laid the answers into the recording: ${file.pictures} pictures, each a twenty-fifth of a second, ${file.sound} sound frames beside them, ${r.comp.total} bytes became ${r.bytes}, and it plays` };
+  } finally {
+    process.env.KEPULI_MOCK_LIVE_TS = '';
+    process.env.KEPULI_MOCK_LIMIT = '';
+    encoder.close();
+    rmSync(dir, { recursive: true, force: true });
+    await evaluate(page, `import('./js/appcodec.js').then((m) => { m.lend(null); return true; })`).catch(() => {});
+    await evaluate(page, `chrome.storage.local.get('settings').then((d) => chrome.storage.local.set({ recordings: [], settings: { ...d.settings, recordingFormat: 'source' } }))`).catch(() => {});
+  }
+}
+
+/** Settings: recording on (through its reminder, when it is off) and the format a recording is compressed to. */
+async function recordingFormat(page, format) {
+  await evaluate(page, `document.getElementById('btn-settings').click()`);
+  await waitFor(page, `document.getElementById('setup').open`, 'settings');
+  await evaluate(page, `document.getElementById('tab-playback').click()`);
+  await sleep(300);
+  if (!(await evaluate(page, `document.getElementById('f-record').checked`))) {
+    await evaluate(page, `document.getElementById('f-record').click()`, { gesture: true });
+    await waitFor(page, `document.getElementById('rec-consent').open`, 'the recording reminder');
+    await evaluate(page, `document.getElementById('rec-consent-ok').click()`);
+  }
+  const offered = await evaluate(page, `({ shown: !document.getElementById('record-format').hidden, formats: [...document.getElementById('f-recformat').options].map((o) => o.value), quality: !document.getElementById('recquality-field').hidden })`);
+  await evaluate(page, `(() => { const f = document.getElementById('f-recformat'); f.value = ${JSON.stringify(format)}; f.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  const quality = await evaluate(page, `!document.getElementById('recquality-field').hidden`);
+  await evaluate(page, `document.getElementById('f-save').click()`);
+  await waitFor(page, `!document.getElementById('setup').open`, 'settings saved');
+  await waitFor(page, `chrome.storage.local.get('settings').then((d) => d.settings.recordingFormat === ${JSON.stringify(format)})`, 'the format in the settings');
+  return { ...offered, qualityAfter: quality };
+}
+
+/**
+ * A recording compressed where the browser's own decoder does not read
+ * the picture, as Chrome's does not read an interlaced channel sent as
+ * fields: FFmpeg's decoder takes over (js/ffvideo.js, wasm in a worker),
+ * the stream is read again from its beginning, and the recording comes
+ * out whole. The browser's decoder is made to refuse every picture here,
+ * the mock having no such channel.
+ */
+async function recordsoft(page) {
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  process.env.KEPULI_MOCK_LIVE_TS = '1';
+  process.env.KEPULI_MOCK_LIMIT = '1';
+  try {
+    await evaluate(page, `chrome.storage.local.remove('recordings')`);
+    await openLiveList(page, 2);
+    await click(page, '#groups', 'Finland');
+    await waitFor(page, `document.querySelectorAll('#list .row').length > 2`, 'the channels');
+    await evaluate(page, `document.querySelectorAll('#list .row')[0].click()`, { gesture: true });
+    await waitFor(page, PLAYING, 'the channel', 40000);
+    await recordingFormat(page, 'h264');
+    // As Chrome's decoder does with a channel sent as fields: a picture or
+    // two at every start, then no more. A file begun from those few could
+    // not be begun again (the stream behind it is deleted): the whole
+    // length, asserted below, is what tells.
+    await evaluate(page, `(() => { window.__refused = 0; const decode = VideoDecoder.prototype.decode; const taken = new WeakMap(); VideoDecoder.prototype.decode = function (chunk) { const n = (taken.get(this) || 0) + 1; taken.set(this, n); if (n > 3) { window.__refused++; throw new Error('refused for the test'); } return decode.call(this, chunk); }; return true; })()`);
+    await waitFor(page, `!document.getElementById('btn-record').hidden`, 'the Record button');
+    await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).some((r) => r.state === 'recording'))`, 'the recording under way');
+    await sleep(16000);
+    await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).every((r) => r.state === 'done' && r.comp && r.comp.state !== 'running'))`, 'the compressing done', 90000);
+    const r = await evaluate(page, `chrome.storage.local.get('recordings').then((d) => d.recordings[0])`);
+    const wasm = await evaluate(page, `({ refused: window.__refused, playing: (() => { const v = document.getElementById('video'); return v.readyState >= 2 && !v.paused; })() })`);
+    assert(wasm.refused >= 4, `the browser's decoder was asked ${wasm.refused} times before the other took over`);
+    assert(r.comp.state === 'done' && r.ext === 'mp4' && r.bytes < r.comp.total, `the recording: ${JSON.stringify({ comp: r.comp, ext: r.ext, bytes: r.bytes })}`);
+    assert(wasm.playing, 'the channel stopped while its recording was decoded');
+    // The whole of it: its length is the recording's, not what was left after the first tries.
+    await evaluate(page, `document.getElementById('btn-recordings-menu').click()`, { gesture: true });
+    await waitFor(page, `document.getElementById('recordings').open && document.querySelectorAll('#recordings-list .choice-row').length === 1`, 'the recordings');
+    await evaluate(page, `[...document.querySelectorAll('#recordings-list button')].find((b) => b.textContent === 'Play').click()`, { gesture: true });
+    await waitFor(page, `${PLAYING} && Number.isFinite(document.getElementById('video').duration) && document.getElementById('video').currentTime > 2 && document.getElementById('video').videoWidth > 0`, 'the recording played back', 30000);
+    const length = await evaluate(page, `document.getElementById('video').duration`);
+    const recorded = (r.endedAt - r.startedAt) / 1000;
+    assert(length > recorded - 6 && length < recorded + 6, `the compressed recording is ${length.toFixed(1)} s long, the recording ${recorded.toFixed(1)} s`);
+    return { ok: true, detail: `the browser's decoder refused ${wasm.refused} pictures, FFmpeg's read the stream again from its beginning: ${r.comp.total} bytes became ${r.bytes} of MP4, ${length.toFixed(1)} s long of ${recorded.toFixed(1)} s recorded, the channel playing on beside it` };
+  } finally {
+    process.env.KEPULI_MOCK_LIVE_TS = '';
+    process.env.KEPULI_MOCK_LIMIT = '';
+    await evaluate(page, `chrome.storage.local.get('settings').then((d) => chrome.storage.local.set({ recordings: [], settings: { ...d.settings, recordingFormat: 'source' } }))`).catch(() => {});
+    // The decoder as the browser has it, for the scenarios after this one.
+    await page.call('Page.reload').catch(() => {});
+    await waitFor(page, CONNECTED, 'the connection after the reload').catch(() => {});
+  }
+}
+
+/**
+ * A recording compressed (js/compress.js): with a format chosen in
+ * Settings the channel's picture is encoded again behind the recording,
+ * and what is left on the disk is an MP4 of compressed parts, smaller
+ * than the stream, which plays back. One recorded as broadcast is
+ * compressed afterwards from the list.
+ */
+async function recordcompress(page) {
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  // KEPULI_COMPRESS_FORMAT: hevc, vp9 or av1 in place of h264, where the browser has it.
+  const FORMAT = process.env.KEPULI_COMPRESS_FORMAT || 'h264';
+  const list = () => evaluate(page, `chrome.storage.local.get('recordings').then((d) => d.recordings || [])`);
+  const onDisk = (id) => evaluate(page, `(async () => {
+    const root = await navigator.storage.getDirectory();
+    const dir = await (await root.getDirectoryHandle('recordings')).getDirectoryHandle(${JSON.stringify(id)});
+    const names = [];
+    for await (const [name] of dir.entries()) names.push(name);
+    names.sort();
+    let size = 0;
+    for (const name of names) size += (await (await dir.getFileHandle(name)).getFile()).size;
+    const head = names.length ? new TextDecoder('latin1').decode(await (await (await dir.getFileHandle(names[0])).getFile()).slice(4, 8).arrayBuffer()) : '';
+    return { size, kinds: [...new Set(names.map((n) => n.split('.').pop()))], head };
+  })()`);
+  const settings = (format) => recordingFormat(page, format);
+  const recordFor = async (ms) => {
+    await waitFor(page, `!document.getElementById('btn-record').hidden`, 'the Record button');
+    await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).some((r) => r.state === 'recording'))`, 'the recording under way');
+    await sleep(ms);
+    await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).every((r) => r.state === 'done'))`, 'the recording saved', 20000);
+  };
+  const rows = () => evaluate(page, `[...document.querySelectorAll('#recordings-list .choice-row')].map((row) => ({ text: row.querySelector('.rec-info').textContent, buttons: [...row.querySelectorAll('button')].map((b) => b.textContent || b.title) }))`);
+  process.env.KEPULI_MOCK_LIVE_TS = '1';
+  process.env.KEPULI_MOCK_LIMIT = '1';
+  try {
+    await evaluate(page, `chrome.storage.local.remove('recordings')`);
+    await openLiveList(page, 2);
+    await click(page, '#groups', 'Finland');
+    await waitFor(page, `document.querySelectorAll('#list .row').length > 2`, 'the channels');
+    await evaluate(page, `document.querySelectorAll('#list .row')[0].click()`, { gesture: true });
+    await waitFor(page, PLAYING, 'the channel', 40000);
+    const offered = await settings(FORMAT);
+    assert(offered.shown && offered.formats[0] === 'source' && offered.formats.includes(FORMAT) && !offered.quality && offered.qualityAfter,
+      `the format in Settings: ${JSON.stringify(offered)}`);
+    await recordFor(14000);
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => d.recordings[0].comp?.state !== 'running' && d.recordings[0].comp?.state !== undefined)`, 'the compressing done', 60000);
+    const [first] = await list();
+    const disk = await onDisk(first.id);
+    assert(first.comp.state === 'done' && first.ext === 'mp4', `the recording was not compressed: ${JSON.stringify(first.comp)}, ${first.ext}`);
+    assert(disk.size === first.bytes && disk.kinds.join() === 'cpart' && disk.head === 'ftyp', `on the disk ${JSON.stringify(disk)}, listed ${first.bytes}`);
+    assert(first.bytes < first.comp.total, `compressed to ${first.bytes} bytes from ${first.comp.total}`);
+    // The picture and the sound of each second in one fragment: a player
+    // that reads the file from front to back (VLC) had no sound when they
+    // lay ten seconds apart.
+    const laid = await evaluate(page, `(async () => {
+      const { recordingBlob } = await import('./js/recorder.js');
+      const b = new Uint8Array(await (await recordingBlob(${JSON.stringify(first.id)}, 'video/mp4')).arrayBuffer());
+      const view = new DataView(b.buffer);
+      const boxes = function* (from, to) { for (let at = from; at + 8 <= to;) { const size = view.getUint32(at); const type = String.fromCharCode(b[at + 4], b[at + 5], b[at + 6], b[at + 7]); yield [type, at + 8, at + size]; if (size < 8) return; at += size; } };
+      const scale = {}; let fragments = 0, both = 0, longest = 0;
+      for (const [type, from, to] of boxes(0, b.length)) {
+        if (type === 'moov') for (const [t2, f2, e2] of boxes(from, to)) { if (t2 !== 'trak') continue; let id = 0, ts = 0; for (const [t3, f3, e3] of boxes(f2, e2)) { if (t3 === 'tkhd') id = view.getUint32(f3 + 12); if (t3 === 'mdia') for (const [t4, f4] of boxes(f3, e3)) if (t4 === 'mdhd') ts = view.getUint32(f4 + 12); } scale[id] = ts; }
+        if (type !== 'moof') continue;
+        fragments++; let tracks = 0;
+        for (const [t2, f2, e2] of boxes(from, to)) { if (t2 !== 'traf') continue; tracks++; let id = 0, span = 0; for (const [t3, f3] of boxes(f2, e2)) { if (t3 === 'tfhd') id = view.getUint32(f3 + 4); if (t3 === 'trun') { const n = view.getUint32(f3 + 4); for (let i = 0; i < n; i++) span += view.getUint32(f3 + 12 + 16 * i); } } longest = Math.max(longest, span / scale[id]); }
+        if (tracks > 1) both++;
+      }
+      return { tracks: Object.keys(scale).length, fragments, both, longest: +longest.toFixed(2) };
+    })()`);
+    // Not every one: where the mock's stream starts over, the sound's run is cut and has a fragment of its own.
+    assert(laid.tracks === 2 && laid.fragments > 5 && laid.both >= laid.fragments * 0.7 && laid.longest <= 1.2,
+      `the file's fragments: ${JSON.stringify(laid)} (two tracks, most fragments holding both, none longer than a second)`);
+    // In the list: played, saved and deleted as any other, nothing left to compress.
+    await evaluate(page, `document.getElementById('btn-recordings-menu').click()`, { gesture: true });
+    await waitFor(page, `document.getElementById('recordings').open && document.querySelectorAll('#recordings-list .choice-row').length === 1`, 'the recordings');
+    const [row] = await rows();
+    assert(row.buttons.includes('Play') && !row.buttons.includes('Compress') && !/Compressing|Not compressed/.test(row.text), `the compressed recording's row: ${JSON.stringify(row)}`);
+    await evaluate(page, `[...document.querySelectorAll('#recordings-list button')].find((b) => b.textContent === 'Play').click()`, { gesture: true });
+    // The file's own length tells it from the channel that was on: a live picture has none.
+    await waitFor(page, `${PLAYING} && Number.isFinite(document.getElementById('video').duration) && document.getElementById('video').currentTime > 2 && document.getElementById('video').videoWidth > 0`, 'the compressed recording played back', 30000);
+    const heard = await evaluate(page, `(() => { const v = document.getElementById('video'); return { audio: v.webkitAudioDecodedByteCount ?? v.mozHasAudio ?? null, duration: v.duration }; })()`);
+    assert((heard.audio === null || heard.audio === true || heard.audio > 0) && heard.duration > 8 && heard.duration < 30, `the compressed recording's sound and length: ${JSON.stringify(heard)}`);
+
+    // One recorded as broadcast, compressed afterwards.
+    await evaluate(page, `document.getElementById('btn-home').click()`, { gesture: true });
+    await sleep(1000);
+    await settings('source');
+    await evaluate(page, `document.querySelectorAll('#list .row')[0].click()`, { gesture: true });
+    await waitFor(page, PLAYING, 'the channel again', 40000);
+    await recordFor(10000);
+    const plain = (await list()).find((r) => r.id !== first.id);
+    assert(plain.ext === 'ts' && !plain.comp, `recorded as broadcast: ${plain.ext}, ${JSON.stringify(plain.comp)}`);
+    await evaluate(page, `document.getElementById('btn-recordings-menu').click()`, { gesture: true });
+    await waitFor(page, `document.getElementById('recordings').open && document.querySelectorAll('#recordings-list .choice-row').length === 2`, 'two recordings');
+    assert(!(await rows()).some((r) => r.buttons.includes('Compress')), 'Compress is offered with no format chosen');
+    await evaluate(page, `document.getElementById('recordings').close()`);
+    await settings(FORMAT);
+    await evaluate(page, `document.getElementById('btn-recordings-menu').click()`, { gesture: true });
+    await waitFor(page, `document.getElementById('recordings').open && [...document.querySelectorAll('#recordings-list button')].filter((b) => b.textContent === 'Compress').length === 1`, 'Compress on the one recorded as broadcast');
+    await evaluate(page, `[...document.querySelectorAll('#recordings-list button')].find((b) => b.textContent === 'Compress').click()`, { gesture: true });
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => d.recordings.every((r) => r.comp?.state === 'done'))`, 'the second compressing done', 60000);
+    const later = (await list()).find((r) => r.id === plain.id);
+    const laterDisk = await onDisk(later.id);
+    assert(later.ext === 'mp4' && laterDisk.kinds.join() === 'cpart' && laterDisk.size === later.bytes && later.bytes < plain.bytes,
+      `compressed afterwards: ${later.ext}, ${JSON.stringify(laterDisk)}, ${later.bytes} of ${plain.bytes}`);
+    await evaluate(page, `document.getElementById('recordings').close()`);
+
+    // One whose tab was closed while it was being compressed: the next
+    // player to open goes on with it.
+    await settings('source');
+    await evaluate(page, `document.querySelectorAll('#list .row')[0].click()`, { gesture: true });
+    await waitFor(page, PLAYING, 'the channel a third time', 40000);
+    await recordFor(8000);
+    const left = (await list()).find((r) => r.id !== first.id && r.id !== plain.id);
+    await evaluate(page, `chrome.storage.local.get(['recordings', 'settings']).then((d) => chrome.storage.local.set({
+      settings: { ...d.settings, recordingFormat: ${JSON.stringify(FORMAT)} },
+      recordings: d.recordings.map((r) => (r.id === ${JSON.stringify(left.id)} ? { ...r, comp: { format: ${JSON.stringify(FORMAT)}, quality: 'medium', state: 'running' } } : r)),
+    }))`);
+    await page.call('Page.reload');
+    await waitFor(page, CONNECTED, 'the connection after the reload');
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => d.recordings.every((r) => r.comp?.state === 'done'))`, 'the compressing gone on with after the reload', 60000);
+    const resumed = (await list()).find((r) => r.id === left.id);
+    const resumedDisk = await onDisk(left.id);
+    assert(resumed.ext === 'mp4' && resumedDisk.kinds.join() === 'cpart' && resumedDisk.size === resumed.bytes && resumed.bytes < left.bytes,
+      `gone on with after a reload: ${resumed.ext}, ${JSON.stringify(resumedDisk)}, ${resumed.bytes} of ${left.bytes}`);
+    return { ok: true, detail: `recorded as ${FORMAT} (of ${offered.formats.slice(1).join(', ')}): ${first.comp.total} bytes of stream became ${first.bytes} of MP4, which plays; one recorded as broadcast compressed afterwards from ${plain.bytes} to ${later.bytes}; one left by a closed tab compressed by the next player from ${left.bytes} to ${resumed.bytes}` };
+  } finally {
+    process.env.KEPULI_MOCK_LIVE_TS = '';
+    process.env.KEPULI_MOCK_LIMIT = '';
+    await evaluate(page, `chrome.storage.local.get('settings').then((d) => chrome.storage.local.set({ settings: { ...d.settings, recordingFormat: 'source' } }))`).catch(() => {});
+  }
+}
+
 /**
  * Recording: the channel on screen recorded on an account that allows one
  * connection — the recording shares the player's (js/streamhub.js), so no
@@ -11490,7 +11982,7 @@ async function appplayer(page, { target }) {
 
 const SCENARIOS = { buffering, livebuffering, filmbuffering, emptyfile, tsasmp4, refusedfile, badgateway, livebadgateway, channelrefused, noanswer, longfilm, catalogUi, setupClarity, welcome, fullscreenControl, blockedplay, clickpause, pickers, touchcaret, touchsizes, screenbutton, topmenu, scrollbars, channelorder, lengthfilter, nowlogo, channels, home, resumemkv, restore, programmes, catchup, seek, death, cancel, timeout, search, paste, keys, switching, resume, connections, livezap, livequiet, reconnect, accounts, listerror, expired, a11y, subtitles, audio, wasmaudio, settings,
   lastchannel, nextepisode, continuewatching, reminders, update, seeklag, cuesretry, quota, catchupfreeze, catchupfull, twotabs, switchstop, resettabs,
-  refresh, restorenav, guidekeep, removeaccount, m3u, relinker, redirectaway, dash, sync, holes, picks, flakyserver, accountform, stalker, record, guidefavs, guidenames, categories, chosengroup, clearfields, homecountry, noleak, perf, pseudo, startup, soak, phone, headline, accountnow, onerow, nowbarfit, subsize, arrowmiddle, idlelight, iossubs, starquiet, phonestar, pickertouch, pickerkeyboard, phonescroll, menutap, wakelock, livecut, episodenames, gotochannel, filmdetails, favorder, countryfilter, tilekeys, routes, programmekeys, searchlimit, filterfolds, focusrings, xtreamoffer, guideclick, filmaddress, filmfacts, playlistfile, perflive, perfplaylist, remoteimages, phoneguide, handoff, closedplan, secondpicture, liverewind, upcoming,
+  refresh, restorenav, guidekeep, removeaccount, m3u, relinker, redirectaway, dash, sync, holes, picks, flakyserver, accountform, stalker, record, recordcompress, recordsoft, softplay, recordold, appcodec, guidefavs, guidenames, categories, chosengroup, clearfields, homecountry, noleak, perf, pseudo, startup, soak, phone, headline, accountnow, onerow, nowbarfit, subsize, arrowmiddle, idlelight, iossubs, starquiet, phonestar, pickertouch, pickerkeyboard, phonescroll, menutap, wakelock, livecut, livefile, episodenames, gotochannel, filmdetails, favorder, countryfilter, tilekeys, routes, programmekeys, searchlimit, filterfolds, focusrings, xtreamoffer, guideclick, filmaddress, filmfacts, playlistfile, perflive, perfplaylist, remoteimages, phoneguide, handoff, closedplan, secondpicture, liverewind, upcoming,
   polish, iosapp,
   remote, remotescrub, appback, appturn, appcast, appplayer, androidplayer };
 

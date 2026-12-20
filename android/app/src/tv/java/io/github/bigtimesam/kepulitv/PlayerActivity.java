@@ -28,6 +28,8 @@ public class PlayerActivity extends EngineActivity {
     private static final String LINE = "kepuli";
     private FrameLayout frame;
     private WebExtension.Port page;
+    /** The device's encoder lent to the page; made when the page first connects. */
+    private Transcoder transcoder;
     /** The app's own player behind the page's player.* messages. */
     private NativePlayer player;
 
@@ -72,6 +74,14 @@ public class PlayerActivity extends EngineActivity {
                     port.postMessage(new JSONObject().put("type", "host").put("v", 1).put("player", true));
                 } catch (JSONException e) {
                     Log.w(TAG, "the app not named to the page", e);
+                }
+                // The device's encoder, for a recording the page compresses (Transcoder).
+                try {
+                    if (transcoder == null) transcoder = new Transcoder(PlayerActivity.this);
+                    port.postMessage(new JSONObject().put("type", "app.codec").put("port", transcoder.port())
+                            .put("token", transcoder.token()).put("formats", new org.json.JSONArray(Transcoder.formats())));
+                } catch (java.io.IOException | JSONException e) {
+                    Log.w(TAG, "the encoder is not offered to the page", e);
                 }
             }
         };

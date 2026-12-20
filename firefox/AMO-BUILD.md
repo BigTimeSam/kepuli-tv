@@ -23,17 +23,22 @@ https://emscripten.org/docs/getting_started/downloads.html
 
 FFmpeg's complete, unmodified n7.1.5 source is already under
 `upstream/ffmpeg/`, from commit
-`db69d06eeeab4f46da15030a80d539efb4503ca8`. The only project-specific C source
-is `dev/wasm/ffaudio.c`. No GPL or nonfree FFmpeg components are enabled.
+`db69d06eeeab4f46da15030a80d539efb4503ca8`. The only project-specific C sources
+are `dev/wasm/ffaudio.c` (the audio codecs) and `dev/wasm/ffvideo.c` (the
+H.264 and MPEG-2 decoders, used when the browser's own decoder does not
+read a channel's picture). No GPL or nonfree FFmpeg components are
+enabled.
 
 ## Build and compare the generated decoder
 
 Run these commands in the extracted archive's root:
 
 ```sh
-KEPULI_WASM_BUILD="$PWD/upstream" KEPULI_WASM_OUT="$PWD/rebuilt-ffaudio" sh dev/wasm/build.sh
+KEPULI_WASM_BUILD="$PWD/upstream" KEPULI_WASM_OUT="$PWD/rebuilt-ffaudio" KEPULI_WASM_OUT_VIDEO="$PWD/rebuilt-ffvideo" sh dev/wasm/build.sh
 cmp vendor/ffaudio/ffaudio.js rebuilt-ffaudio/ffaudio.js
 cmp vendor/ffaudio/ffaudio.wasm rebuilt-ffaudio/ffaudio.wasm
+cmp vendor/ffvideo/ffvideo.js rebuilt-ffvideo/ffvideo.js
+cmp vendor/ffvideo/ffvideo.wasm rebuilt-ffvideo/ffvideo.wasm
 ```
 
 The comparison commands exit successfully only if both generated files match
@@ -66,7 +71,7 @@ additional minification are applied by this project:
   Readable source: https://github.com/xqq/mpegts.js/tree/v1.8.2
 - FFmpeg source: https://github.com/FFmpeg/FFmpeg/tree/n7.1.5
 
-The FFmpeg licence and notices are in `vendor/ffaudio/`. The project's own
+The FFmpeg licence and notices are in `vendor/ffaudio/` and `vendor/ffvideo/`. The project's own
 source is MIT licensed, as stated in `LICENSE`.
 
 ## Local reviewer test content

@@ -20,7 +20,8 @@ import { applySubtitleLook, chooseSubtitleLook, lookOf, showSubtitleSize, toggle
 import { autoNext, renderStatBadge } from './nextepisode.js';
 import { renderInfoStrip } from './infostrip.js';
 import { cacheClear, storageEstimate, wipeStorage } from './db.js';
-import { canRecord, renderRecordingState } from './recordingsui.js';
+import { canRecord, compressible, renderRecordingState } from './recordingsui.js';
+import { FORMAT_NAMES, QUALITIES } from './compress.js';
 import { canNotify, forgetNotifications, notifying, showRefusal } from './remindersui.js';
 import { clock, dateFmt, dateTimeFmt, megabytes, nf } from './format.js';
 import { normalizeMac, normalizePortal } from './stalker.js';
@@ -77,6 +78,14 @@ export function openSetup({ section, adding = false } = {}) {
   $('f-home-continue').checked = state.settings.homeContinue !== false;
   $('f-home-recent').checked = state.settings.homeRecent !== false;
   $('f-record').disabled = !canRecord;
+  // The formats this browser can encode, asked when the player started.
+  const format = $('f-recformat');
+  while (format.options.length > 1) format.remove(1);
+  for (const f of compressible) format.add(new Option(FORMAT_NAMES[f], f));
+  format.value = compressible.includes(state.settings.recordingFormat) ? state.settings.recordingFormat : 'source';
+  $('f-recquality').value = QUALITIES.includes(state.settings.recordingQuality) ? state.settings.recordingQuality : 'medium';
+  $('record-format').hidden = !canRecord || !compressible.length;
+  $('recquality-field').hidden = format.value === 'source';
   $('f-notify').checked = notifying;
   // Not offered where it can never be turned on (Safari; js/remindersui.js).
   $('f-notify').closest('.toggle').hidden = !canNotify;
@@ -264,6 +273,8 @@ function readSetupSettings() {
     techDetails: $('f-tech').checked,
     showNew: $('f-shownew').checked,
     recordingEnabled: $('f-record').checked,
+    recordingFormat: $('f-recformat').value,
+    recordingQuality: $('f-recquality').value,
     homePicks: $('f-home-picks').checked,
     homeContinue: $('f-home-continue').checked,
     homeRecent: $('f-home-recent').checked,

@@ -594,9 +594,14 @@ const SEGMENTS = segmentsOf(join(MEDIA, 'hls'));
 // an odd id: two channels side by side are then two pictures to tell
 // apart. Where media.sh has not made it, every channel shows the first.
 const SEGMENTS_2 = segmentsOf(join(MEDIA, 'hls2'));
+// A channel as an old broadcast sends it (media.sh's old/): MPEG-2,
+// interlaced, with AC-3 sound alone. KEPULI_MOCK_LIVE_OLD sends it in
+// place of every channel, as MPEG-TS and as HLS: what no browser shows by
+// itself, and what an app's own player may or may not.
+const SEGMENTS_OLD = segmentsOf(join(MEDIA, 'old'));
 /** The segments of a channel, and the directory its playlist names them in. */
-const pictureOf = (id) => (SEGMENTS_2.length === SEGMENTS.length && Number(id) % 2 === 1
-  ? { segments: SEGMENTS_2, dir: 'seg2' } : { segments: SEGMENTS, dir: 'seg' });
+const pictureOf = (id) => (process.env.KEPULI_MOCK_LIVE_OLD && SEGMENTS_OLD.length === SEGMENTS.length ? { segments: SEGMENTS_OLD, dir: 'segold' }
+  : SEGMENTS_2.length === SEGMENTS.length && Number(id) % 2 === 1 ? { segments: SEGMENTS_2, dir: 'seg2' } : { segments: SEGMENTS, dir: 'seg' });
 const LOOP_SECONDS = SEGMENTS.reduce((sum, s) => sum + s.dur, 0);
 
 /**
@@ -792,6 +797,7 @@ async function sendTimeshift(req, res, { archive = false, segments = SEGMENTS, e
  * connections and their ends are counted for dev/playcheck.mjs.
  */
 export const liveCuts = { connections: 0, cut: 0, epoch: null };
+export const liveFiles = { asked: 0 };
 async function sendLiveCut(req, res, seconds) {
   const n = SEGMENTS.length;
   res.writeHead(200, { ...CORS, 'Content-Type': 'video/mp2t', 'Cache-Control': 'no-store' });
@@ -1213,13 +1219,21 @@ function handle(req, res) {
     return x ? send(res, 200, posterSvg(x.name, `${x.releaseDate.slice(0, 4)}, ${x.genre}`), 'image/svg+xml') : send(res, 404, 'no such poster', 'text/plain');
   }
 
+  // The file a live channel is sent on to (KEPULI_MOCK_LIVE_FILE, below):
+  // as with the real one, nothing of the account is in its address.
+  if (path === '/video/off.ts') {
+    liveFiles.asked++;
+    const body = Buffer.concat(SEGMENTS.slice(0, 2).map((segment) => readFileSync(segment.file)));
+    res.writeHead(200, { ...CORS, 'Content-Type': 'video/mp2t', ...(process.env.KEPULI_MOCK_LIVE_FILE === 'chunked' ? {} : { 'Content-Length': body.length }) });
+    return res.end(req.method === 'HEAD' ? undefined : body);
+  }
   // Streams. The credentials sit in the path, as in the real URL scheme.
   if (![USER, ...twins()].some((user) => path.includes(`/${user}/${PASS}/`))) return send(res, 401, 'wrong credentials', 'text/plain');
   if (!SEGMENTS.length && (path.startsWith('/live/') || path.startsWith('/timeshift/'))) {
     return send(res, 404, 'the live channel is missing: run sh dev/mock/media.sh', 'text/plain');
   }
-  if ((m = /^\/live\/[^/]+\/[^/]+\/(seg2?)\/(\d+)\.ts$/.exec(path))) {
-    return sendFile(req, res, (m[1] === 'seg2' ? SEGMENTS_2 : SEGMENTS)[Number(m[2]) % SEGMENTS.length].file, 'video/mp2t');
+  if ((m = /^\/live\/[^/]+\/[^/]+\/(seg2?|segold)\/(\d+)\.ts$/.exec(path))) {
+    return sendFile(req, res, (m[1] === 'segold' ? SEGMENTS_OLD : m[1] === 'seg2' ? SEGMENTS_2 : SEGMENTS)[Number(m[2]) % SEGMENTS.length].file, 'video/mp2t');
   }
   if ((m = /^\/live\/[^/]+\/[^/]+\/(\d+)\.m3u8$/.exec(path))) {
     if (!admitHls(req, res, m[1])) return;
@@ -1236,9 +1250,15 @@ function handle(req, res) {
   // answered — no status, no byte — until the player gives up on it.
   if (process.env.KEPULI_MOCK_NO_ANSWER && /^\/(live|movie|series)\//.test(path)) return;
   if (/^\/live\/.*\.m3u8$/.test(path)) return send(res, 200, livePlaylist(0), 'application/vnd.apple.mpegurl');
+  // KEPULI_MOCK_LIVE_FILE: every live channel is sent on to a file of
+  // transport stream that ends, as a provider does with a clip of black
+  // on an event's channel when the event is not on; "chunked" sends it
+  // without its length. liveFiles counts how often the file was asked for.
+  if (process.env.KEPULI_MOCK_LIVE_FILE && /^\/live\/.*\.ts$/.test(path)) { res.writeHead(302, { ...CORS, Location: '/video/off.ts' }); return res.end(); }
   // KEPULI_MOCK_LIVE_TS serves the channel as a provider does: one endless
   // MPEG-TS connection, counted against the account like a film.
   if (/^\/live\/.*\.ts$/.test(path) && Number(process.env.KEPULI_MOCK_LIVE_CUT) > 0) return admit(req, res).then((ok) => ok && sendLiveCut(req, res, Number(process.env.KEPULI_MOCK_LIVE_CUT)));
+  if (/^\/live\/.*\.ts$/.test(path) && process.env.KEPULI_MOCK_LIVE_OLD && SEGMENTS_OLD.length) return admit(req, res).then((ok) => ok && sendTimeshift(req, res, { endless: true, segments: SEGMENTS_OLD }));
   if (/^\/live\/.*\.ts$/.test(path) && process.env.KEPULI_MOCK_LIVE_TS) return admit(req, res).then((ok) => ok && sendTimeshift(req, res, { endless: true, segments: pictureOf(/(\d+)\.ts$/.exec(path)?.[1]).segments }));
   if (/^\/live\/.*\.ts$/.test(path)) return send(res, 404, 'the demo channel is HLS; the player falls back to it', 'text/plain');
   if (path.startsWith('/timeshift/')) return admit(req, res).then((ok) => ok && sendTimeshift(req, res, { archive: true }));

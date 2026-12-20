@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The Android phone app's own player, run in an emulator against the mock.
 //
-//   node android/emucheck.mjs [scenario …]     live, wound, film, record (all by default)
+//   node android/emucheck.mjs [scenario …]     live, wound, film, record, compress (all by default)
 //
 // Everything else that is tested of the Android apps is the page in desktop
 // Chrome with the app's side played by the scenario (dev/playcheck.mjs
@@ -19,6 +19,13 @@
 //   cd android && ./gradlew assembleMobileDebug
 //   adb install -r -d app/build/outputs/apk/mobile/debug/app-mobile-arm64-v8a-debug.apk
 //
+// `compress` is the one test of the device's encoder lent to the page
+// (Transcoder.java): a recording compressed in the app itself, the picture
+// through Media3's Transformer and back.
+//
+// A real device on a cable does as well: KEPULI_DEVICE_HOST=127.0.0.1 has
+// the device reach the mock through `adb reverse`.
+//
 // ANDROID_SERIAL names the device when there are two. The mock listens on
 // every interface, on a port of its own (KEPULI_MOCK_PORT, 8797 by
 // default), and is 10.0.2.2 from the emulator. An emulator's decoders are
@@ -33,6 +40,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PACKAGE = 'io.github.bigtimesam.kepulitv.debug';
 const PORT = Number(process.env.KEPULI_MOCK_PORT || 8797);
+// Where the device finds this machine: the emulator's name for its host, or the device itself through adb reverse.
+const HOST = process.env.KEPULI_DEVICE_HOST || '10.0.2.2';
 const ADB = join(process.env.ANDROID_HOME || join(homedir(), 'Library', 'Android', 'sdk'), 'platform-tools', 'adb');
 const adb = (...args) => execFileSync(ADB, args, { encoding: 'utf8' }).trim();
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -128,6 +137,54 @@ const SCENARIOS = {
     assert(state === 'done', 'the recording was not saved');
     return `a recording of the channel reached ${Math.round(bytes / 1000)} kB and was saved`;
   },
+  /**
+   * A recording compressed in the app: the engine has no encoder for the
+   * page, so the picture goes to the device's own through Transcoder.java
+   * a piece at a time (js/appcodec.js). The app must have said where its
+   * encoder is, the recording must come out as an MP4 smaller than the
+   * stream, with the picture as H.264 from the device and the sound beside
+   * it, every picture as long as the one before it, and it must play.
+   */
+  async compress() {
+    process.env.KEPULI_MOCK_LIVE_TS = '1';
+    try {
+      const lent = await until(`(async () => { const l = (await import('./js/appcodec.js')).lent(); return l && l.formats.includes('h264') ? l.formats : null; })()`, 'the app to lend its encoder (app.codec)');
+      page(`(async () => { const { state } = await import('./js/state.js'); state.settings.recordingFormat = 'h264'; state.settings.recordingQuality = 'medium'; await browser.storage.local.set({ recordings: [], settings: { ...state.settings } }); return true; })()`);
+      await sleep(2000);
+      assert(play('live', '(c) => c.k === 0'), 'no channel in the mock\'s list');
+      await until(`(async () => Boolean(${N}.nativePlace()) || Boolean(document.getElementById('video').currentSrc))()`, 'the channel, in the app\'s player or the page\'s');
+      page(`(document.getElementById('btn-record').click(), true)`);
+      await until(`browser.storage.local.get('recordings').then((d) => d.recordings?.[0]?.state === 'recording')`, 'the recording under way', 30000);
+      await sleep(25000);
+      page(`(document.getElementById('btn-record').click(), true)`);
+      // A software encoder in an emulator is slower than the programme.
+      const r = await until(`browser.storage.local.get('recordings').then((d) => { const r = d.recordings?.[0]; return r && r.state === 'done' && ['done', 'kept'].includes(r.comp?.state) ? r : null; })`, 'the compressing done', 240000);
+      assert(r.comp.state === 'done' && r.ext === 'mp4' && r.bytes < r.comp.total, `the recording: ${JSON.stringify({ state: r.comp.state, reason: r.comp.reason, ext: r.ext, bytes: r.bytes, total: r.comp.total })}`);
+      const file = page(`(async () => {
+        const { recordingBlob } = await import('./js/recorder.js');
+        const b = new Uint8Array(await (await recordingBlob(${JSON.stringify(r.id)}, 'video/mp4')).arrayBuffer());
+        const view = new DataView(b.buffer); const head = new TextDecoder('latin1').decode(b.subarray(0, 4000));
+        const boxes = function* (from, to) { for (let at = from; at + 8 <= to;) { const size = view.getUint32(at); const type = String.fromCharCode(b[at + 4], b[at + 5], b[at + 6], b[at + 7]); yield [type, at + 8, at + size]; if (size < 8) return; at += size; } };
+        let pictures = 0, sound = 0, odd = 0;
+        for (const [type, from, to] of boxes(0, b.length)) {
+          if (type !== 'moof') continue;
+          for (const [t2, f2, e2] of boxes(from, to)) { if (t2 !== 'traf') continue; let id = 0; for (const [t3, f3] of boxes(f2, e2)) { if (t3 === 'tfhd') id = view.getUint32(f3 + 4); if (t3 !== 'trun') continue; const n = view.getUint32(f3 + 4); if (id === 1) { pictures += n; for (let i = 0; i < n; i++) if (view.getUint32(f3 + 12 + 16 * i) !== 3600) odd++; } else sound += n; } }
+        }
+        return { pictures, sound, odd, avc: head.includes('avc1'), aac: head.includes('mp4a') };
+      })()`);
+      // The mock's stream starts over every two minutes: one picture may be of another length there.
+      assert(file.avc && file.aac && file.pictures > 300 && file.sound > 300 && file.odd <= 1, `the file: ${JSON.stringify(file)}`);
+      page(`(document.getElementById('btn-recordings-menu').click(), true)`);
+      await sleep(1500);
+      page(`([...document.querySelectorAll('#recordings-list button')].find((b) => b.textContent === 'Play')?.click(), true)`);
+      const played = await until(`(async () => { const v = document.getElementById('video'); return v.currentTime > 2 && v.videoWidth > 0 ? { at: v.currentTime, width: v.videoWidth } : null; })()`, 'the recording played back', 40000);
+      page(`(document.querySelector('dialog[open]')?.close(), true)`);
+      return `the device's encoder (${lent.join(', ')}) made ${Math.round(r.comp.total / 1000)} kB of stream into ${Math.round(r.bytes / 1000)} kB of MP4: ${file.pictures} pictures, each a twenty-fifth of a second, ${file.sound} sound frames, played back ${played.width} wide`;
+    } finally {
+      delete process.env.KEPULI_MOCK_LIVE_TS;
+      try { page(`(async () => { const { state } = await import('./js/state.js'); state.settings.recordingFormat = 'source'; await browser.storage.local.set({ recordings: [], settings: { ...state.settings } }); return true; })()`); } catch { /* the page is gone */ }
+    }
+  },
 };
 
 const wanted = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SCENARIOS);
@@ -138,10 +195,11 @@ const mock = await import('../dev/mock/server.mjs');
 const server = await mock.startMockServer(PORT);
 let failed = 0;
 try {
+  if (HOST === '127.0.0.1') adb('reverse', `tcp:${PORT}`, `tcp:${PORT}`);
   adb('shell', 'am', 'force-stop', PACKAGE);
   adb('shell', 'am', 'start', '-n', `${PACKAGE}/io.github.bigtimesam.kepulitv.PlayerActivity`);
   await until('document.readyState === "complete"', 'the app\'s page', 90000);
-  const account = { type: 'xtream', scheme: 'http', host: '10.0.2.2', port: String(PORT), username: 'demo', password: 'demo', name: 'Demo server', id: 'pxt', sourceMode: 'xtream', streamMode: 'auto' };
+  const account = { type: 'xtream', scheme: 'http', host: HOST, port: String(PORT), username: 'demo', password: 'demo', name: 'Demo server', id: 'pxt', sourceMode: 'xtream', streamMode: 'auto' };
   page(`browser.storage.local.set({ config: ${JSON.stringify(account)}, accounts: [${JSON.stringify(account)}], ui: { tab: 'live' }, recordings: [], settings: { lang: 'en', recordingEnabled: true, resumeEnabled: false } }).then(() => (setTimeout(() => location.reload(), 300), true))`);
   await sleep(3000);
   await until(`document.querySelectorAll('#groups .group').length > 1`, 'the mock\'s catalogue in the app', 90000);
@@ -152,7 +210,7 @@ try {
       try {
         const detail = await SCENARIOS[name]();
         const wrong = errors();
-        assert(!wrong.length || name === 'record', `ExoPlayer failed: ${wrong.join(' / ')}`);
+        assert(!wrong.length || name === 'record' || name === 'compress', `ExoPlayer failed: ${wrong.join(' / ')}`);
         console.log(`PASS  ${name}: ${detail}${attempt > 1 ? ' (at the second try)' : ''}`);
         break;
       } catch (err) {

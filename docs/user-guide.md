@@ -110,7 +110,7 @@ file (an `.mp4` for an fMP4 HLS channel) or deleted.
 A recording is the stream as the provider sends it, written to the browser's own
 storage (`js/recorder.js`, the origin private file system) in parts of a few
 megabytes, so a closed tab keeps all but the last seconds. Nothing is
-re-encoded. An HLS channel that sends its sound apart from the picture is
+re-encoded unless you ask for it (see below). An HLS channel that sends its sound apart from the picture is
 recorded with the sound beside the picture in the one file
 (`js/hlssound.js`), and one whose segments are enciphered (AES-128) is
 written as it plays. A playlist's MPEG-DASH channel (an address ending in
@@ -127,6 +127,54 @@ recording is done. That takes the browser running: a plan whose programme
 came and went while the browser was closed is marked missed, and one still on
 when the browser starts is recorded from there. Closing the tab mid-recording
 asks first. On the iPhone (Orion) a plan still waits for an open player.
+
+### A smaller recording
+
+A recording as broadcast is large: a 1080-line channel takes close to three
+gigabytes an hour. **Settings › Playback › Recording format** has the picture
+encoded again as it is recorded, as **H.264**, **H.265 (HEVC)**, **VP9** or
+**AV1**, whichever of them your browser and computer can encode, at a
+**Picture quality** of **High**, **Medium** or **Low**. The result is an
+`.mp4` of about half the size or less, with a little of the picture lost; the
+newer formats lose less at the same size and take more work. H.264 and
+H.265 are usually encoded by the graphics card and keep up with the
+programme; VP9 and AV1 are encoded in software, which on a 1080-line
+channel is slower than the programme in Firefox, so the compressing goes on
+after it. Leave the setting at **As broadcast** and nothing is compressed;
+it is not shown where there is no encoder at all.
+
+In the Android apps the formats are **H.264** and **H.265 (HEVC)**, encoded
+by the device's own hardware: a tablet measured did a 1080-line channel of
+fifty pictures a second at three times its speed. There the picture goes to
+the encoder ten seconds at a time, so the compressing runs that far behind
+the programme and the recording is ready a moment after it ends; an HDR
+picture comes out as an ordinary one.
+
+- The recording is first written as broadcast and compressed behind that
+  (`js/compress.js`), so a slow computer drops nothing: it falls behind and
+  finishes after the programme, and the list says **Compressing** with how
+  far it has got. Close the tab meanwhile and the next player you open goes
+  on with it.
+- The sound is kept as it was sent, every track with its language. A
+  sound the browser cannot play itself (AC-3, E-AC-3) gets a second track
+  beside it, the same sound in stereo, so that the recording is heard in
+  the player too; the track as it was sent stays first, and a player such
+  as VLC plays that one, 5.1 and all.
+  Subtitles sent as pictures (DVB subtitles) and teletext are not kept: an
+  MP4 has no place for them. Record as broadcast when you need them.
+- Some pictures are kept as broadcast, and the list says **Not compressed**:
+  one that cannot be decoded (MPEG-2), an HDR picture where the encoder has
+  no 10 bits (H.264 never has; VP9 is the likeliest to), and a channel that
+  is not sent as a transport stream (fMP4 HLS, MPEG-DASH).
+- An interlaced channel is compressed too. Firefox's own decoder reads it;
+  Chrome's and Edge's do not, and the player's own takes over there (FFmpeg's,
+  a little slower: a 1080-line channel at three times its own speed when
+  measured). Most of what such channels send is not interlaced at all
+  (films, animation) and comes out whole; where the picture really is
+  interlaced, it is made from one of its two fields, which halves its lines
+  and its movement and leaves no comb in it.
+- A recording already made as broadcast has **Compress** in the list while
+  a format is chosen in Settings.
 
 ## Sync between computers
 
@@ -463,6 +511,16 @@ interrupted channel-list load restores the previous list.
 
 ## Playback and cover images
 
+- A channel the browser cannot show is shown by the player itself, in
+  Chrome, Edge and Firefox on a computer. Chrome and Edge draw nothing of an
+  interlaced channel sent as fields and refuse a channel whose only sound
+  is AC-3, and no browser decodes MPEG-2. Such a channel's stream is
+  decoded by the player's own decoder (FFmpeg's, `js/softplay.js`) and
+  encoded again by the browser for its picture: the picture comes a few
+  seconds after it would, it has been encoded twice, and the processor
+  works for it. The browser's own way is tried first; a channel that
+  needed the other starts with it the next time, until the tab is
+  closed. Not in the apps, which have players of their own.
 - Click the picture of a film or an episode to pause it, and again to play
   on. A double click goes to full screen without pausing. On a live channel
   a click does nothing in Chrome; Firefox's own controls keep the click to
@@ -516,8 +574,12 @@ interrupted channel-list load restores the previous list.
   again.
 - A channel that answers with a video file in place of its broadcast has
   that file played once, as it is usually the broadcaster's own notice (the
-  channel is not available in your country, say), and the message after it
-  says what happened: no other try or format brings the broadcast.
+  channel is not available in your country, say), and the message after it,
+  **No broadcast right now**, says what happened: no other try or format
+  brings the broadcast. A provider does the same on a channel made for one
+  event, before the event and after it, often with a clip of nothing but
+  black: the clip is fetched once and the same message is shown at once,
+  without the black played out.
 - A playlist address that
   answers with a web page or an error message rather than a playlist — a
   login page, an expired-account notice — says **The address did not return

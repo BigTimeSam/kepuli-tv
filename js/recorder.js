@@ -27,9 +27,16 @@
 // A recording is made by one tab only: it holds a lock of its own for the
 // recording while it runs, and a tab that finds the lock taken leaves it
 // be. One whose tab went away is marked incomplete by the next to open.
+//
+// Asked for in Settings, a recording is compressed behind the writing
+// (js/compress.js): each part is read back, its picture encoded again and
+// the part deleted, and the compressed parts (.cpart) are the file then, an
+// MP4. What a closed tab left uncompressed is taken up by the next player.
 
 import { api } from './browser.js';
 import { tap } from './streamhub.js';
+import { Compressor } from './compress.js';
+import { lent } from './appcodec.js';
 import { SoundJoiner } from './hlssound.js';
 import { loadMpd, trackOf, joinKey } from './dash.js';
 
@@ -98,9 +105,11 @@ async function folder(id, create = false) {
   return all.getDirectoryHandle(id, { create });
 }
 
-async function writePart(id, index, chunks) {
+const partName = (index, ext = 'part') => `${String(index).padStart(6, '0')}.${ext}`;
+
+async function writePart(id, index, chunks, ext = 'part') {
   const dir = await folder(id, true);
-  const handle = await dir.getFileHandle(`${String(index).padStart(6, '0')}.part`, { create: true });
+  const handle = await dir.getFileHandle(partName(index, ext), { create: true });
   const writable = await handle.createWritable();
   try {
     for (const chunk of chunks) await writable.write(chunk);
@@ -111,15 +120,22 @@ async function writePart(id, index, chunks) {
   }
 }
 
-/** The recording as one Blob: its parts, in order, read from disk as needed. */
-export async function recordingBlob(id, type = 'video/mp2t') {
+/** A recording's parts of one kind, in order: the stream's ('part') or the compressed ones ('cpart'). */
+async function partsOf(id, ext) {
   const dir = await folder(id);
   /** @type {[string, FileSystemFileHandle][]} */
   const parts = [];
   for await (const [name, handle] of dir.entries()) {
-    if (handle instanceof FileSystemFileHandle && name.endsWith('.part')) parts.push([name, handle]);
+    if (handle instanceof FileSystemFileHandle && name.endsWith(`.${ext}`)) parts.push([name, handle]);
   }
-  parts.sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  return parts.sort((a, b) => (a[0] < b[0] ? -1 : 1));
+}
+
+/** The recording as one Blob: its parts, in order, read from disk as needed. */
+export async function recordingBlob(id, type = 'video/mp2t') {
+  // A compressed recording is its compressed parts.
+  let parts = await partsOf(id, 'cpart');
+  if (!parts.length) parts = await partsOf(id, 'part');
   const files = await Promise.all(parts.map(([, handle]) => handle.getFile()));
   return new Blob(files, { type });
 }
@@ -256,6 +272,10 @@ class Job {
     this.chunkBytes = 0;
     this.bytes = 0;
     this.parts = 0;
+    this.written = 0;            // parts on the disk
+    /** @type {Compressor|null} */
+    this.comp = null;
+    this.pump = Promise.resolve();
     this.partAt = Date.now();
     this.writing = Promise.resolve();
     this.error = null;
@@ -283,6 +303,7 @@ class Job {
     this.chunkBytes = 0;
     this.partAt = Date.now();
     this.writing = this.writing.then(() => writePart(this.id, index, chunks)).then(() => {
+      this.written = index + 1;
       this.onProgress?.(this);
     }, (err) => {
       // A full disk ends the recording; what was written stays.
@@ -310,6 +331,8 @@ export class Recorder {
   /** @param {{onChange?: (job: object) => void}} [options] */
   constructor({ onChange = () => {} } = {}) {
     this.jobs = new Map();
+    /** @type {Map<string, Compressor>} the recordings this tab is compressing */
+    this.compressing = new Map();
     this.onChange = onChange;
   }
 
@@ -346,14 +369,120 @@ export class Recorder {
   stopAll() { for (const job of this.jobs.values()) job.stop('user'); }
 
   async progress(job) {
-    await patchRecording(job.id, { bytes: job.bytes, ext: job.ext });
+    this.feed(job);
+    // Once compressing has begun, its own note of each part says the size.
+    if (!job.comp?.s.started) await patchRecording(job.id, { bytes: job.bytes, ext: job.ext });
     this.onChange(job);
+  }
+
+  /**
+   * A compressor for a recording, its state kept in the list after every
+   * part: the size is what is compressed and what of the stream is left.
+   * @param {object} entry @param {() => number} total the stream's bytes so far
+   */
+  compressor(entry, total) {
+    const { format, quality } = entry.comp;
+    const comp = new Compressor({
+      format, quality, saved: entry.comp.s || null, app: lent(),
+      io: {
+        read: async (index) => new Uint8Array(await (await (await (await folder(entry.id)).getFileHandle(partName(index))).getFile()).arrayBuffer()),
+        write: (index, chunks) => writePart(entry.id, index, chunks, 'cpart'),
+        remove: async (index) => (await folder(entry.id)).removeEntry(partName(index)),
+      },
+      onProgress: (s) => patchRecording(entry.id, {
+        comp: { format, quality, state: 'running', s, total: total() },
+        ...(s.started ? { bytes: total() - s.raw + s.bytes } : {}),
+      }),
+    });
+    this.compressing.set(entry.id, comp);
+    return comp;
+  }
+
+  /** The parts written since the last time, compressed one after another. */
+  feed(job) {
+    if (!job.entry.comp?.format || job.ext !== 'ts' || job.comp?.over) return;
+    const comp = job.comp ||= this.compressor(job.entry, () => job.bytes);
+    job.pump = job.pump.then(() => comp.through(job.written)).catch((err) => this.failed(comp, err));
+  }
+
+  failed(comp, err) {
+    console.warn('[iptv] compressing the recording failed', err);
+    comp.fatal ||= err instanceof Error ? err : new Error(String(err));
+    comp.close();
+  }
+
+  /**
+   * The end of a compressing: what the list is told. Done, it is an MP4;
+   * kept, the stream stays as it was sent; stopped or failed, the state
+   * stays for the next player to go on from.
+   */
+  async conclude(id, comp, total, count) {
+    const done = await comp.finish(count).catch((err) => { this.failed(comp, err); return false; });
+    this.compressing.delete(id);
+    const { format, quality } = comp;
+    if (done) return { ext: 'mp4', bytes: comp.s.bytes, comp: { format, quality, state: 'done', total } };
+    if (comp.kept) return { comp: { format, quality, state: 'kept', reason: comp.kept } };
+    return {};
+  }
+
+  /**
+   * A finished recording compressed, or one a closed tab left gone on
+   * with. False when another tab has it.
+   * @param {object} entry the list's entry, with comp: { format, quality, s? }
+   */
+  compress(entry) {
+    if (this.compressing.has(entry.id) || this.jobs.has(entry.id)) return Promise.resolve(false);
+    const work = () => this.compressParts(entry).catch((err) => {
+      // The recording's files are not there to read: nothing to go on with.
+      console.warn('[iptv] compressing the recording could not start', err);
+      this.compressing.delete(entry.id);
+    });
+    if (!navigator.locks) { work(); return Promise.resolve(true); }
+    return new Promise((resolve) => {
+      navigator.locks.request(`kepuli-rec:${entry.id}`, { ifAvailable: true }, async (lock) => {
+        resolve(Boolean(lock));
+        if (lock) await work();
+      });
+    });
+  }
+
+  async compressParts(entry) {
+    {
+      const parts = await partsOf(entry.id, 'part');
+      const sizes = await Promise.all(parts.map(([, handle]) => handle.getFile().then((f) => f.size)));
+      const total = (entry.comp.s?.raw || 0) + sizes.reduce((a, b) => a + b, 0);
+      const comp = this.compressor(entry, () => total);
+      await patchRecording(entry.id, { comp: { ...entry.comp, state: 'running', total } });
+      this.onChange(entry);
+      // The parts are numbered from nought with none missing but those
+      // compressed already, which a tab closed at the wrong moment may
+      // have left undeleted.
+      let count = comp.s.next;
+      try {
+        for (const [name] of parts) {
+          const index = parseInt(name, 10);
+          if (index < comp.s.next) await (await folder(entry.id)).removeEntry(name);
+          else count = Math.max(count, index + 1);
+        }
+        await comp.through(count);
+      } catch (err) {
+        this.failed(comp, err);
+      }
+      await patchRecording(entry.id, await this.conclude(entry.id, comp, total, count));
+      this.onChange(entry);
+    }
+  }
+
+  /** A compressing stopped: its recording is being deleted, or the page is going. */
+  stopCompressing(id) {
+    this.compressing.get(id)?.stop();
+    this.compressing.delete(id);
   }
 
   async run(job) {
     this.jobs.set(job.id, job);
     const startedAt = Date.now();
-    await patchRecording(job.id, { state: 'recording', startedAt, bytes: 0, reason: null });
+    await patchRecording(job.id, { state: 'recording', startedAt, bytes: 0, reason: null, comp: job.entry.comp || null });
     this.onChange(job);
     const stopAt = job.entry.stop || startedAt + OPEN_ENDED_MS;
     const timer = setTimeout(() => job.stop('end'), Math.max(0, stopAt - Date.now()));
@@ -396,7 +525,20 @@ export class Recorder {
     this.jobs.delete(job.id);
     const state = job.bytes === 0 ? 'failed' : job.finishedBy === 'error' ? 'partial' : 'done';
     const reason = job.error ? (job.error.name === 'QuotaExceededError' ? 'quota' : job.error.message) : state === 'failed' ? job.lastError || null : null;
-    await patchRecording(job.id, { state, bytes: job.bytes, ext: job.ext, endedAt: Date.now(), reason });
+    const comp = job.comp;
+    // The recording is over, and is said to be at once: a computer that
+    // fell behind compresses on after that (the list said "Recording…"
+    // until it had caught up, half a minute with AV1 in Firefox).
+    const shown = comp?.s.started ? job.bytes - comp.s.raw + comp.s.bytes : job.bytes;
+    await patchRecording(job.id, {
+      state, bytes: shown, ext: job.ext, endedAt: Date.now(), reason,
+      // Asked for and not possible: the channel is not a transport stream.
+      ...(job.entry.comp && !comp && job.bytes ? { comp: { ...job.entry.comp, state: 'kept', reason: 'format' } } : {}),
+    });
+    this.onChange(job);
+    if (!comp) return;
+    await job.pump;
+    await patchRecording(job.id, await this.conclude(job.id, comp, job.bytes, job.written));
     this.onChange(job);
   }
 

@@ -87,7 +87,7 @@ class Upstream {
       // channel's playlist, and what that playlist names is beside it,
       // not beside the relinker (a recording asked the relinker's own
       // host for the variant and was told 404).
-      const head = { ok: res.ok, status: res.status, statusText: res.statusText, type: res.headers.get('content-type') || '', url: res.url || this.url };
+      const head = { ok: res.ok, status: res.status, statusText: res.statusText, type: res.headers.get('content-type') || '', length: res.headers.get('content-length') || '', url: res.url || this.url };
       if (!res.ok || !res.body) {
         res.body?.cancel().catch(() => {});
         this.finish(null);
@@ -186,8 +186,11 @@ async function sharedResponse(key, url, signal) {
     Object.defineProperty(res, 'url', { value: head.url });
     return res;
   }
-  // No Content-Length: the bytes a late reader gets are not the server's count.
-  const res = new Response(body, { status: head.status, statusText: head.statusText, headers: head.type ? { 'Content-Type': head.type } : {} });
+  // No Content-Length for a late reader: the bytes it gets are not the
+  // server's count. The first one is told, as a length is how the live
+  // loader knows a file from a broadcast (js/liveloader.js).
+  const res = new Response(body, { status: head.status, statusText: head.statusText, headers: {
+    ...(head.type ? { 'Content-Type': head.type } : {}), ...(head.length && !late ? { 'Content-Length': head.length } : {}) } });
   Object.defineProperty(res, 'url', { value: head.url });
   return res;
 }

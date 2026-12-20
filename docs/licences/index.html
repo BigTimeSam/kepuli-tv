@@ -381,7 +381,9 @@ kolmannen osapuolen koodia omilla ehdoillaan:
   vendor/hls.js       Apache-2.0
   vendor/mpegts.js    Apache-2.0
   vendor/ffaudio/     FFmpegistä käännetty äänipurkaja, LGPL-2.1+
-                      (ks. vendor/ffaudio/LICENSE ja COPYING.LGPLv2.1)</pre>
+                      (ks. vendor/ffaudio/LICENSE ja COPYING.LGPLv2.1)
+  vendor/ffvideo/     FFmpegistä käännetty H.264-purkaja, LGPL-2.1+
+                      (ks. vendor/ffvideo/LICENSE ja COPYING.LGPLv2.1)</pre>
 </details>
 
 <h2><span class="num">2.</span>hls.js and mpegts.js</h2>
@@ -418,6 +420,14 @@ kolmannen osapuolen koodia omilla ehdoillaan:
     version of it.
   </p>
 </div>
+<p>
+  A second build of the same FFmpeg source holds its H.264 and MPEG-2 decoders alone
+  (<code>vendor/ffvideo/ffvideo.wasm</code>, the code against it
+  <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffvideo.c"><code>dev/wasm/ffvideo.c</code></a>).
+  It decodes a channel's picture where the browser's own decoder does not read it, an
+  interlaced channel in Chrome above all. The same licence, the same
+  script and the same terms apply to it.
+</p>
 <details>
   <summary>GNU Lesser General Public License, version 2.1</summary>
 <pre>                  GNU LESSER GENERAL PUBLIC LICENSE

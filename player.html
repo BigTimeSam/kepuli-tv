@@ -722,7 +722,24 @@
           <label class="toggle"><input type="checkbox" id="f-record" aria-describedby="record-hint"><span data-i18n="setup.record">Enable recording</span></label>
           <button type="button" class="hint-btn" aria-expanded="false" aria-controls="record-hint" data-i18n-label="btn.help">?</button>
         </div>
-        <p class="field-hint" id="record-hint" data-i18n="setup.record.hint" hidden>A Record button in the player and in the guide. Recordings stay in this browser until you save them as files.</p>
+        <p class="field-hint" id="record-hint" data-i18n="setup.record.hint" hidden>A Record button in the player and in the guide. Recordings stay in the player until you save them as files.</p>
+        <!-- Shown where the browser has an encoder (js/compress.js); the
+             formats it has are added when Settings opens (openSetup). -->
+        <div id="record-format" hidden>
+          <label class="field"><span data-i18n="setup.recformat">Recording format</span>
+            <select id="f-recformat" aria-describedby="recformat-hint">
+              <option value="source" data-i18n="setup.recformat.source">As broadcast (largest file)</option>
+            </select>
+          </label>
+          <label class="field" id="recquality-field"><span data-i18n="setup.recquality">Picture quality</span>
+            <select id="f-recquality">
+              <option value="high" data-i18n="setup.recquality.high">High</option>
+              <option value="medium" data-i18n="setup.recquality.medium">Medium</option>
+              <option value="low" data-i18n="setup.recquality.low">Low (smallest file)</option>
+            </select>
+          </label>
+          <p class="field-hint" id="recformat-hint" data-i18n="setup.recformat.hint">A compressed recording takes about half the space or less, and its picture loses a little. Compressing takes processing power; on a slow device it goes on after the programme has ended. The compressing runs a little behind the programme, so the recording is ready a moment after it ends. Subtitles sent as pictures are not kept. A picture that cannot be compressed here is kept as broadcast.</p>
+        </div>
       </section>
       <section class="setup-group" aria-labelledby="group-trouble">
         <h3 id="group-trouble" data-i18n="setup.group.trouble">Troubleshooting</h3>

@@ -29,7 +29,7 @@ as the hosted demo for store reviewers.
 - **Misbehaviour is opt-in, per request.** Each fault a scenario needs is a
   `KEPULI_MOCK_*` environment variable read when the request arrives, so a
   scenario sets it, runs and clears it. The current set: `BAD_GATEWAY`,
-  `LIVE_BAD_GATEWAY`, `CHANNEL_REFUSED`, `RELINK_FILE`, `REFUSED_FILE`, `NO_ANSWER`,
+  `LIVE_BAD_GATEWAY`, `CHANNEL_REFUSED`, `RELINK_FILE`, `LIVE_FILE`, `LIVE_OLD` (every channel's MPEG-TS stream is media.sh's old broadcast: interlaced MPEG-2 with AC-3 sound alone), `REFUSED_FILE`, `NO_ANSWER`,
   `FAIL_LISTS`, `EXPIRED`, `SLOW_LIST`, `HANG_AT`, `CUT_AT`, `HOLE`, `THROTTLE`,
   `RELEASE_MS`, `LIMIT` (connections per account), `TWIN` (two more users of the same server, `twin` and `twin2`, each with its own connections), `CONNECTIONS` (how many the account allows and reports, one unless set; two for the second picture), `LIVE_TS` (live as one
   endless MPEG-TS connection, as a provider's, the loop sent again with its clocks moved on; recording needs it), `LIVE_CUT`

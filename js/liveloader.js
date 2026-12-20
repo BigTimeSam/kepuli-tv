@@ -35,7 +35,8 @@ const SYNC = 0x47;
 const STATUS = { idle: 0, connecting: 1, buffering: 2, error: 3, complete: 4 };
 // What the loader calls a stream that turned out to be an HLS playlist.
 export const PLAYLIST_ANSWER = 'PlaylistAnswer';
-// And one that turned out to be a video file.
+// And one that turned out to be a video file: an MP4 by its first bytes, or
+// a transport stream that came to its end as only a file does.
 export const FILE_ANSWER = 'FileAnswer';
 const ERRORS = { exception: 'Exception', httpStatus: 'HttpStatusCodeInvalid', playlist: PLAYLIST_ANSWER, file: FILE_ANSWER };
 
@@ -61,6 +62,9 @@ const TAIL_PACKETS = 8;
 const MATCH_MS = 1500;
 const MATCH_BYTES = 48 * 1024 * 1024;
 const NULL_PID = 0x1fff;
+// A server that says no length may still be sending a file: connections
+// in a row that brought only what was already had, before that is said.
+const REPEATS = 2;
 
 /**
  * The index of the first packet boundary in data, where a sync byte is
@@ -156,6 +160,7 @@ export class ReconnectingLiveLoader {
     this._pending = new Uint8Array(0);
     this._matchFrom = 0;
     this.skipped = 0;                     // bytes of the bursts already had, left out
+    this._repeats = 0;                    // connections in a row that brought nothing new
   }
 
   get type() { return this._type; }
@@ -214,6 +219,10 @@ export class ReconnectingLiveLoader {
           if (!this._everData) return this._fail(ERRORS.httpStatus, { code: response.status, msg: response.statusText });
           return this._again(controller);
         }
+        // A broadcast has no length; a file says its own.
+        const length = Number(response.headers.get('content-length')) || 0;
+        const had = this._received;
+        let read = 0;
         const reader = response.body.getReader();
         for (;;) {
           const { done, value } = await reader.read();
@@ -235,6 +244,7 @@ export class ReconnectingLiveLoader {
             return this._fail(ERRORS.file, { code: -1, msg: 'the address gave a video file' });
           }
           gotData = true;
+          read += value.length;
           this._failures = 0;
           this._status = STATUS.buffering;
           this._watchQuiet(controller);
@@ -247,8 +257,20 @@ export class ReconnectingLiveLoader {
           if (this.onComplete) this.onComplete(0, this._received - 1);
           return;
         }
+        // A file read to its end is no broadcast the server cut: a
+        // provider sends a clip of black where an event's channel has
+        // nothing on, measured as a redirect to 14 MB of it with their
+        // length said. Taken for a cut, it was asked for again at once,
+        // found to repeat what was had and asked for again, twice a second
+        // without an end: 29 MB a second for a black picture. The length
+        // says it at the first end; without one, the same bytes twice do.
+        const fresh = this._received > had;
+        this._repeats = fresh ? 0 : this._repeats + 1;
+        if ((length && read >= length) || this._repeats >= REPEATS) {
+          return this._fail(ERRORS.file, { code: -1, msg: 'the address gave a video file, which ended' });
+        }
         // The server closed the connection: the channel has not ended.
-        this._again(controller, gotData);
+        this._again(controller, fresh);
       })
       .catch((err) => {
         if (this._aborted) return;

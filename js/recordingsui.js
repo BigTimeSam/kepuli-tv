@@ -8,6 +8,9 @@
 // builds, from js/state.js.
 
 import { PAD_AFTER_MS, PAD_BEFORE_MS, Recorder, changeRecordings, deleteRecordingFiles, loadRecordings, newRecordingId, patchRecording, recordingBlob, recordingFileName, recordingSupported, settleOrphans, watchRecordings } from './recorder.js';
+import { QUALITIES, compressFormats } from './compress.js';
+import { lend, whenLent } from './appcodec.js';
+import { on } from './host.js';
 import { catchupAvailable, reminderDelay } from './epggrid.js';
 import { clock, dateTimeFmt, dayLabel, duration, megabytes } from './format.js';
 import { streamUrl, timeshiftUrl } from './xtream.js';
@@ -37,6 +40,15 @@ export let canRecord = false;
 /** Recording offered: the browser able to, and the viewer having turned it on in Settings. */
 export const recordingOn = () => canRecord && state.settings?.recordingEnabled === true;
 let recordingUrl = null;      // the Blob address of the recording being played
+/** The formats a recording can be compressed to here (js/compress.js): none where the browser has no encoder. */
+export let compressible = [];
+
+/** What Settings asks a recording to be compressed to, or null for as broadcast. */
+function compressChoice() {
+  const format = state.settings?.recordingFormat;
+  if (!compressible.includes(format)) return null;
+  return { format, quality: QUALITIES.includes(state.settings.recordingQuality) ? state.settings.recordingQuality : 'medium' };
+}
 
 export async function loadRecordingList() {
   // Not in the app for the iPhone and the iPad: the App Store's rules
@@ -44,11 +56,23 @@ export async function loadRecordingList() {
   // the viewer's provider is one. Catch-up stays, being streaming.
   canRecord = !ios && await recordingSupported();
   await settleOrphans().catch((err) => console.warn('[iptv] settling the recordings failed', err));
+  compressible = canRecord ? await compressFormats().catch(() => []) : [];
+  // In the Android apps the formats are the device's, said by the app when
+  // the page connects (`app.codec`, on the phone and on the television).
+  // What a closed tab left half compressed is gone on with (a tab that
+  // still has one keeps it: the recorder asks for the recording's lock).
+  const goOn = () => {
+    if (compressible.length) for (const r of recordings) if (r.comp?.state === 'running' && !activeRecording(r)) recorder.compress(r);
+  };
+  whenLent(async () => { compressible = canRecord ? await compressFormats().catch(() => []) : []; goOn(); });
   showRecordings(await loadRecordings());
   watchRecordings(showRecordings);
+  on('app.codec', lend);
+  goOn();
   // A recording under way is lost with the tab; the browser asks first.
+  // One being compressed is not lost, but stops until a player is open again.
   window.addEventListener('beforeunload', (event) => {
-    if (!recorder.jobs.size) return;
+    if (!recorder.jobs.size && !recorder.compressing.size) return;
     event.preventDefault();
     event.returnValue = '';
   });
@@ -83,7 +107,7 @@ async function beginRecording(entry) {
   if (!config) { await patchRecording(entry.id, { state: 'failed', reason: 'account' }); return false; }
   const item = entry.channel;
   const xtream = config.type !== 'm3u' && config.type !== 'stalker';
-  return recorder.start(entry, {
+  return recorder.start({ ...entry, comp: compressChoice() }, {
     key: entry.key,
     openUrl: () => itemAddress(item, config, state.source),
     // An Xtream channel the server will not give as TS is tried as HLS,
@@ -294,6 +318,17 @@ function renderRecordingsList() {
       stateLine.textContent = [t(RECORDING_STATES[r.state]), r.state === 'planned' || r.state === 'recording' ? '' : reason].filter(Boolean).join(' – ');
       info.appendChild(stateLine);
     }
+    // Compressing goes on after the recording has ended where the computer
+    // fell behind, and for a recording compressed afterwards.
+    const compressing = r.comp?.state === 'running' && !activeRecording(r);
+    if (compressing || r.comp?.state === 'kept') {
+      // Said plainly, not in the colour of something gone wrong: neither is.
+      const line = document.createElement('small');
+      line.textContent = compressing
+        ? t('rec.compressing', { percent: Math.min(99, Math.floor(100 * (r.comp.s?.raw || 0) / (r.comp.total || 1))) })
+        : t('rec.kept');
+      info.appendChild(line);
+    }
     const actions = document.createElement('div');
     actions.className = 'rec-actions';
     const button = (label, onClick, { danger = false, mark = '' } = {}) => {
@@ -311,8 +346,11 @@ function renderRecordingsList() {
     };
     if (r.state === 'planned') button(t('rec.cancel'), () => endRecording(r));
     else if (r.state === 'recording') button(t('rec.stop'), () => endRecording(r));
-    if ((r.state === 'done' || r.state === 'partial') && r.bytes) {
+    if ((r.state === 'done' || r.state === 'partial') && r.bytes && !compressing) {
       button(t('rec.play'), () => playRecording(r));
+      // One recorded as broadcast, compressed afterwards to what Settings says.
+      const choice = (r.ext || 'ts') === 'ts' && !r.comp?.state ? compressChoice() : null;
+      if (choice) button(t('rec.compress'), () => recorder.compress({ ...r, comp: choice }));
       button(t('rec.save'), () => saveRecording(r), { mark: 'save' });
     }
     if (r.state !== 'planned' && r.state !== 'recording') {
@@ -361,6 +399,7 @@ async function saveRecording(r) {
 
 async function deleteRecording(r) {
   if (recorder.isRecording(r.id)) return;
+  recorder.stopCompressing(r.id);
   await deleteRecordingFiles(r.id).catch((err) => console.warn('[iptv] deleting the recording\'s files failed', err));
   await changeRecordings((list) => list.filter((x) => x.id !== r.id));
   toast(t('rec.deleted', { title: r.title }));

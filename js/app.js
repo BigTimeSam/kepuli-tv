@@ -2246,6 +2246,7 @@ function wireUi() {
   $('btn-recordings-menu').addEventListener('click', openRecordings);
   $('recordings-close').addEventListener('click', () => $('recordings').close());
   $('f-record').addEventListener('change', askRecordingConsent);
+  $('f-recformat').addEventListener('change', () => { $('recquality-field').hidden = $('f-recformat').value === 'source'; });
   // The switch is the permission itself, asked of the browser in the click
   // and not kept with the settings: it shows what the browser answered.
   $('f-notify').addEventListener('change', async (event) => { event.target.checked = await setNotifying(event.target.checked); });

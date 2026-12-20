@@ -59,6 +59,24 @@ ffmpeg -y -hide_banner -loglevel error -i "$DIR/hls/index.m3u8" -c copy -tag:v a
   -init_seg_name 'init-$RepresentationID$.m4s' -media_seg_name 'seg-$RepresentationID$-$Number%05d$.m4s' \
   "$DIR/dash/manifest.mpd"
 
+# A channel as an old broadcast sends it, for what the browser does not
+# show and the player decodes itself (js/softplay.js, js/compress.js):
+# MPEG-2 at 720 x 576 with pixels that are not square, truly interlaced
+# (two fields a fiftieth of a second apart, of a picture that moves), and
+# AC-3 5.1 as its only sound. The server sends it in place of the first
+# channel when KEPULI_MOCK_LIVE_OLD is set. Same length as the others; the
+# bit rate is what keeps the file small.
+echo "old/ (a live channel in MPEG-2, interlaced, with AC-3 sound)"
+mkdir -p "$DIR/old"; rm -f "$DIR/old"/*
+OLD_AC3="aevalsrc=0.5*sin(2*PI*880*t)*lt(mod(t\,1)\,0.1)|0.5*sin(2*PI*880*t)*lt(mod(t\,1)\,0.1)|0.3*sin(2*PI*330*t)|0.2*sin(2*PI*60*t)|0.25*sin(2*PI*440*t)|0.25*sin(2*PI*550*t):c=5.1:d=$LIVE_SECS:s=48000"
+ffmpeg -y -hide_banner -loglevel error \
+  -f lavfi -i "testsrc2=size=720x576:rate=50:duration=$LIVE_SECS" -f lavfi -i "$OLD_AC3" \
+  -vf "tinterlace=interleave_top,fieldorder=tff,setsar=16/11" -r 25 \
+  -c:v mpeg2video -b:v 1500k -maxrate 2000k -bufsize 1835k -g 12 -bf 2 -flags +ilme+ildct -pix_fmt yuv420p \
+  -c:a ac3 -b:a 384k -metadata:s:a:0 language=eng \
+  -f hls -hls_time 4 -hls_playlist_type vod -hls_flags independent_segments \
+  -hls_segment_filename "$DIR/old/%03d.ts" "$DIR/old/index.m3u8"
+
 echo "movie.mp4"
 # shellcheck disable=SC2046
 ffmpeg -y -hide_banner -loglevel error $(src 'Northern Lights' 'c0=0x10233a:c1=0x0f6b5c:c2=0x22d3ee' "$SECS") \

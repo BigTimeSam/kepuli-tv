@@ -13,7 +13,7 @@ globalThis.MediaSource = { isTypeSupported: (type) => /mp4a\.40/.test(type) };
 
 import { parseServer, parsePlaylistUrl, pastedKind, directSource, serverStamp, timeshiftUrl, streamUrl } from '../js/xtream.js';
 import { safeUrl, decodeField, XtreamApi, ApiError } from '../js/api.js';
-import { syncOffset, afterTail, isFile, ReconnectingLiveLoader } from '../js/liveloader.js';
+import { syncOffset, afterTail, isFile, ReconnectingLiveLoader, FILE_ANSWER } from '../js/liveloader.js';
 import { spaced, nameCleaner, labelCodes, countryCodes, searchKey, searchTerms, matchesTerms, homeCountryCodes, homeGroup, viewerTags, episodeTitle, genericEpisode } from '../js/name.js';
 import { Library, buildGroups, cacheTtl } from '../js/library.js';
 import { channelKey, internationalChannels, isNationalTopic } from '../js/international.js';
@@ -2715,6 +2715,214 @@ check('VLC for iOS is handed the stream address, encoded whole',
   check('three cut connections make one unbroken stream, the bursts left out', counters.join(), Array.from({ length: 60 }, (_, i) => i).join());
   check('the loader asked again after each cut', loader.reconnects >= 2, true);
   check('nothing was reported as a failure while the stream came back', failed, null);
+
+  // A file of transport stream in place of the broadcast: its end is no
+  // cut to ask again after. Said by its length at once, and without one
+  // by the same bytes coming twice more.
+  for (const [what, headers, asks] of [['with its length', { 'content-length': String(30 * 188) }, 1], ['without a length', {}, 3]]) {
+    let asked = 0;
+    globalThis.fetch = async () => { asked++; return new Response(new ReadableStream({ start(c) { c.enqueue(run(0, 30)); c.close(); } }), { status: 200, headers }); };
+    const file = new ReconnectingLiveLoader({ getConfig: (url) => ({ url, headers: {} }) }, {});
+    let bytes = 0, error = null;
+    file.onDataArrival = (chunk) => { bytes += chunk.byteLength; };
+    file.onError = (type) => { error = type; };
+    file.open({ url: 'http://tv.example/live/u/p/2.ts' }, { from: 0, to: -1 });
+    for (let i = 0; i < 300 && !error; i++) await new Promise((r) => setTimeout(r, 20));
+    await new Promise((r) => setTimeout(r, 100));
+    file.abort();
+    globalThis.fetch = realFetch;
+    check(`a file ${what} is said as one at its end, handed on once and not asked for without an end`, [error, bytes, asked], [FILE_ANSWER, 30 * 188, asks]);
+  }
+}
+
+/* --------- tsdemux.js, compress.js: a recording's stream taken apart */
+{
+  const { TsDemuxer, FrameSplitter, pictureInfo, nalUnits, lengthPrefixed } = await import('../js/tsdemux.js');
+  const { encoderCodec, targetBitrate } = await import('../js/compress.js');
+  const { initSegment } = await import('../js/mp4.js');
+  const hex = (text) => new Uint8Array(text.match(/../g).map((x) => parseInt(x, 16)));
+  // A transport stream made here: its tables, a picture stream and a sound stream.
+  const counters = {};
+  const packets = (pid, payload, { start = true } = {}) => {
+    const out = [];
+    for (let at = 0; at < payload.length || !out.length; at += 184) {
+      const piece = payload.subarray(at, at + 184);
+      const p = new Uint8Array(188).fill(0xff);
+      counters[pid] = ((counters[pid] ?? -1) + 1) & 15;
+      p[0] = 0x47; p[1] = (start && at === 0 ? 0x40 : 0) | (pid >> 8); p[2] = pid & 0xff;
+      if (piece.length === 184) { p[3] = 0x10 | counters[pid]; p.set(piece, 4); }
+      else { p[3] = 0x30 | counters[pid]; p[4] = 183 - piece.length; if (p[4]) p[5] = 0; p.set(piece, 188 - piece.length); }
+      out.push(p);
+    }
+    return out;
+  };
+  const section = (body) => new Uint8Array([0, ...body, 0, 0, 0, 0]);    // pointer, the section, a checksum nobody reads
+  const pat = section([0, 0xb0, 13, 0, 1, 0xc1, 0, 0, 0, 1, 0xe0 | 0x10, 0x00]);
+  const streams = [0x1b, 0xe1, 0x00, 0xf0, 0, 0x0f, 0xe1, 0x01, 0xf0, 6, 0x0a, 4, 0x66, 0x69, 0x6e, 0, 0x06, 0xe1, 0x02, 0xf0, 2, 0x6a, 0, 0x06, 0xe1, 0x03, 0xf0, 2, 0x59, 0];
+  const pmt = section([2, 0xb0, 9 + streams.length + 4, 0, 1, 0xc1, 0, 0, 0xe1, 0x00, 0xf0, 0, ...streams]);
+  const stampAt = (t, mark) => [mark | ((Math.floor(t / 2 ** 30) & 7) << 1) | 1, (t >> 22) & 0xff, ((t >> 14) & 0xfe) | 1, (t >> 7) & 0xff, ((t << 1) & 0xfe) | 1];
+  const pes = (id, pts, dts, data) => new Uint8Array([0, 0, 1, id, 0, 0, 0x80, dts === null ? 0x80 : 0xc0, dts === null ? 5 : 10, ...stampAt(pts, dts === null ? 0x21 : 0x31), ...(dts === null ? [] : stampAt(dts, 0x11)), ...data]);
+  const sps = '67640028acd940780227e5c044000003000400000300c83c60c658';
+  const picture = hex(`00000001${sps}0000000168ebe3cb22c0000001658884${'ab'.repeat(300)}`);
+  const adts = (fill) => [0xff, 0xf1, 0x4c, 0x80, 0x02, 0x1f, 0xfc, ...new Array(9).fill(fill)];   // AAC-LC, 48 kHz, stereo, 16 bytes
+  const big = 2 ** 32 + 5000;                                // a time beyond 32 bits
+  const stream = new Uint8Array([
+    ...packets(0, pat), ...packets(0x1000, pmt),
+    ...packets(0x100, pes(0xe0, big + 3600, big, picture)),
+    ...packets(0x101, pes(0xc0, big, null, [...adts(1), ...adts(2).slice(0, 10)])),
+    ...packets(0x101, pes(0xc0, big + 1920, null, [...adts(2).slice(10), ...adts(3)])),
+    ...packets(0x100, pes(0xe0, big + 5400, big + 1800, hex('000000014199aa'))),
+  ].flatMap((p) => [...p]));
+  // Fed in pieces cut at an odd place: nothing depends on where a part ends.
+  const demux = new TsDemuxer();
+  const units = [...demux.push(stream.subarray(0, 333)), ...demux.push(stream.subarray(333, 1000)), ...demux.push(stream.subarray(1000)), ...demux.flush()];
+  check('a transport stream\'s table names its picture and its sound, the language of one and AC-3 by its descriptor; subtitles are not tracks',
+    demux.tracks, [{ pid: 0x100, kind: 'video', codec: 'h264', language: '' }, { pid: 0x101, kind: 'audio', codec: 'aac', language: 'fin' }, { pid: 0x102, kind: 'audio', codec: 'ac3', language: '' }]);
+  check('each stream\'s pieces come whole with their times, 33 bits of them, however the bytes were cut',
+    units.map((u) => [u.pid, u.pts - big, u.dts - big, u.data.length, u.gap]),
+    // In the order they were completed: a piece ends where its stream's next one begins.
+    [[0x101, 0, 0, 26, false], [0x100, 3600, 0, picture.length, false], [0x100, 5400, 1800, 7, false], [0x101, 1920, 1920, 22, false]]);
+  const lost = new TsDemuxer();
+  const three = packets(0x100, pes(0xe0, 9000, 9000, new Uint8Array(500).fill(7)));
+  const after = [...lost.push(new Uint8Array([...packets(0, pat), ...packets(0x1000, pmt), three[0], three[2], ...packets(0x100, pes(0xe0, 12600, 12600, [1, 2, 3]))].flatMap((p) => [...p]))), ...lost.flush()];
+  check('a piece with a packet lost out of it is dropped, and the next says something is missing', after.map((u) => [u.pts, u.data.length, u.gap]), [[12600, 3, true]]);
+  // The lost packet may be a piece's last, with the next piece starting whole: the cut one went to the decoder before this.
+  const cut = new TsDemuxer();
+  const tables = [...packets(0, pat), ...packets(0x1000, pmt)];
+  const before = packets(0x100, pes(0xe0, 14400, 14400, [5, 5]));
+  const whole = packets(0x100, pes(0xe0, 16200, 16200, new Uint8Array(500).fill(9)));
+  const next = packets(0x100, pes(0xe0, 18000, 18000, [1, 2, 3]));
+  const pieces = [...cut.push(new Uint8Array([...tables, ...before, whole[0], whole[1], ...next].flatMap((p) => [...p]))), ...cut.flush()];
+  check('a piece whose last packet was lost is dropped though the next one starts whole', pieces.map((u) => [u.pts, u.data.length, u.gap]), [[14400, 2, false], [18000, 3, true]]);
+
+  // The Android apps' borrowed encoder (js/appcodec.js): a piece of the picture as an MP4 for the app.
+  {
+    const { videoPiece, lend, lent } = await import('../js/appcodec.js');
+    const { compressFormats } = await import('../js/compress.js');
+    const sets = '0000000167640028acd94078044fde0220000003002000000643e2c5b2c000000001' + '68ebe3cb22c0' + '00000001';
+    const key = hex(sets + '658880'), other = hex('00000001419a00');
+    // In the stream's order: the key picture, one shown before it (the piece before has it), one shown after.
+    const run = [{ pts: 7200, dts: 3600, data: key, key: true }, { pts: 3600, dts: 7200, data: other, key: false }, { pts: 10800, dts: 10800, data: other, key: false }];
+    const piece = videoPiece(run, { width: 1920, height: 1080 }, 97200);
+    const at = piece ? new TextDecoder('latin1').decode(piece.bytes).indexOf('trun') : -1;
+    const view = piece ? new DataView(piece.bytes.buffer, piece.bytes.byteOffset) : null;
+    check('a piece for the app\'s encoder leaves out what is shown before its key picture, and says how long its stretch is',
+      [piece?.length, view?.getUint32(at + 8), new TextDecoder('latin1').decode(piece?.bytes.subarray(4, 8))], [90000, 2, 'ftyp']);
+    check('a piece that ends the stream is all its own, and one whose first picture has no parameter sets is not made',
+      [videoPiece(run, { width: 1920, height: 1080 }, null)?.length, videoPiece([{ pts: 0, dts: 0, data: other, key: false }], { width: 1920, height: 1080 }, null)], [null, null]);
+    lend({ port: 4711, token: 'word', formats: ['h264', 'hevc', 'vp9'] });
+    const withApp = [lent()?.port, await compressFormats()];
+    lend(null);
+    check('with the app\'s encoder the formats are the device\'s, of those the page can ask for', [...withApp, lent()], [4711, ['h264', 'hevc'], null]);
+  }
+
+  check('a picture\'s parameters say where a decoder can start, the codec, the depth and whether it is sent as fields',
+    [pictureInfo(picture, 'h264'), pictureInfo(hex('0000000167640028acd94078044fde0220000003002000000643e2c5b2c00000000165'), 'h264').interlaced, pictureInfo(hex('000000014199aa'), 'h264')],
+    [{ key: true, codec: 'avc1.640028', depth: 8, interlaced: false, width: 1920, height: 1080, frame: 0, field: 0 }, true, { key: false }]);
+  {
+    // Two fields of a real interlaced channel's picture, an access unit each, and the next picture's first.
+    const seq = {};
+    const sps = '2764001eac34c402d091609c20a0a0a800000300080000030194a0';
+    const read = [`00000001${sps}0000000121bbaed85094225f`, '0000000121eebf62e4575e36', '0000000121abb2d66914544c'].map((x) => pictureInfo(hex(x), 'h264', seq));
+    check('a picture sent as two fields says which field each unit is and the number the two share',
+      read.map((i) => [i.key, i.field, i.frame, i.interlaced ?? null]), [[true, 1, 235, true], [false, 2, 235, null], [false, 1, 236, null]]);
+    const { combScore } = await import('../js/compress.js');
+    // Eight lines of twenty bytes: smooth downwards, and the same with every other line taken from elsewhere.
+    const lines = (of) => new Uint8Array(Array.from({ length: 8 }, (_, y) => new Array(20).fill(of(y))).flat());
+    const whole = combScore(lines((y) => 10 * y), 0, 20, 20, 8, 1), combed = combScore(lines((y) => (y % 2 ? 200 : 10 * y)), 0, 20, 20, 8, 1);
+    // The same in red, green and blue, with a colour that changes every two lines as a picture's does: its light is what counts.
+    const rgb = (of, tint) => new Uint8Array(Array.from({ length: 8 }, (_, y) => Array.from({ length: 5 }, () => [of(y) + tint(y), of(y) - tint(y) / 2, of(y) + tint(y), 255]).flat()).flat());
+    const tint = (y) => (y >> 1) % 2 ? 40 : 0;
+    const wholeRgb = combScore(rgb((y) => 60 + 10 * y, tint), 0, 20, 20, 8, 4, 2), combedRgb = combScore(rgb((y) => (y % 2 ? 200 : 60 + 10 * y), tint), 0, 20, 20, 8, 4, 2);
+    check('lines most like their neighbours are a whole picture, lines most like the next but one a comb, in a plane of light and in red, green and blue',
+      [whole < 0.8, combed > 1, wholeRgb < 0.8, combedRgb > 1], [true, true, true, true]);
+  }
+  check('an HEVC picture\'s codec string and depth are read from its parameters',
+    pictureInfo(hex('00000001420101022000000300900000030000030099a001e020021c4db15e491b61244a88b68f4b996b0a4cbb7a73b016a12241228000000300800000190400000001260101'), 'hevc'),
+    { key: true, codec: 'hvc1.2.4.L153.B0', depth: 10, interlaced: false, width: 3840, height: 2160 });
+  const nals = nalUnits(picture);
+  check('an access unit is cut at its start codes and laid out behind lengths for MP4',
+    [nals.map((n) => n[0] & 31), [...lengthPrefixed(nals.slice(1, 2))]], [[7, 8, 5], [0, 0, 0, 6, 0x68, 0xeb, 0xe3, 0xcb, 0x22, 0xc0]]);
+
+  const split = new FrameSplitter('aac');
+  const frames = units.filter((u) => u.pid === 0x101).flatMap((u) => split.push(u.data));
+  check('sound frames are cut whole though one lies across two pieces, without their headers, with what MP4 says of them',
+    [frames.map((f) => [f.data.length, f.data[0]]), frames[0].head.rate, frames[0].head.channels, frames[0].head.samples, [...frames[0].head.priv]],
+    [[[9, 1], [9, 2], [9, 3]], 48000, 2, 1024, [0x11, 0x90]]);
+  const ac3 = new FrameSplitter('ac3').push(new Uint8Array([0x0b, 0x77, 0, 0, 0x14, 0x40, 0x40, ...new Array(768 - 7).fill(0), 0x0b, 0x77, 0, 0, 0x14, 0x40, 0x40, 0]));
+  check('an AC-3 frame\'s length, rate and channels come from its header, and the next one waits for its end',
+    [ac3.length, ac3[0].data.length, ac3[0].head.rate, ac3[0].head.channels, ac3[0].head.samples, [...ac3[0].head.priv]], [1, 768, 48000, 2, 1536, [0x10, 0x11, 0x40]]);
+
+  check('the encoder\'s level follows the picture\'s size and rate, its profile the depth; H.264 has no 10 bits',
+    [encoderCodec('h264', 1280, 720, 25), encoderCodec('h264', 1920, 1080, 50), encoderCodec('hevc', 3840, 2160, 50, 10), encoderCodec('vp9', 1920, 1080, 25), encoderCodec('av1', 1920, 1080, 50, 10), encoderCodec('h264', 1920, 1080, 25, 10)],
+    ['avc1.64001f', 'avc1.64002a', 'hvc1.2.4.L153.B0', 'vp09.00.40.08', 'av01.0.09M.10', null]);
+  check('the bit rate is the quality\'s own, less for a newer codec, and never more than its share of a source sent thin',
+    [targetBitrate('h264', 'medium', 1920, 1080, 25), targetBitrate('hevc', 'medium', 1920, 1080, 25), targetBitrate('h264', 'medium', 1920, 1080, 25, 2.4e6), targetBitrate('h264', 'low', 1920, 1080, 25) < targetBitrate('h264', 'high', 1920, 1080, 25)],
+    [2600000, 1690000, 1440000, true]);
+
+  {
+    // The picture and the sound of a moment in one fragment: each run's
+    // offset leads to its own first byte.
+    const { fragment, mediaSegment } = await import('../js/mp4.js');
+    const sample = (bytes, dts) => ({ data: new Uint8Array(bytes), dts, cts: 0, duration: 10, keyframe: true });
+    const both = fragment(7, [{ trackId: 1, samples: [sample([1, 2, 3], 0), sample([4], 10)] }, { trackId: 2, samples: [sample([9, 8], 480)] }]);
+    const names = new TextDecoder('latin1').decode(both);
+    const view = new DataView(both.buffer);
+    const firsts = [...names.matchAll(/trun/g)].map((m) => both[view.getUint32(m.index + 4 + 8)]);
+    const one = mediaSegment(7, 1, [sample([1, 2, 3], 0)]);
+    check('a fragment of two tracks points each run at its own data, and a fragment of one is as it was',
+      [firsts, (names.match(/traf/g) || []).length, (names.match(/mdat/g) || []).length, one[new DataView(one.buffer).getUint32(new TextDecoder('latin1').decode(one).indexOf('trun') + 12)]],
+      [[1, 9], 2, 1, 1]);
+  }
+  const init = initSegment([
+    { id: 1, kind: 'video', timescale: 90000, codec: 'vp9', priv: new Uint8Array(8), width: 1280, height: 720, colour: [9, 16, 9, 0] },
+    { id: 2, kind: 'audio', timescale: 48000, codec: 'ac3', priv: ac3[0].head.priv, channels: 2, rate: 48000, language: 'fin' },
+    { id: 3, kind: 'audio', timescale: 48000, codec: 'mp2', priv: new Uint8Array(0), channels: 2, rate: 48000 },
+  ]);
+  const text = new TextDecoder('latin1').decode(init);
+  const languages = [...text.matchAll(/mdhd/g)].map((m) => (init[m.index + 24] << 8) | init[m.index + 25]);
+  check('an MP4 header holds VP9 with its colours, AC-3 and MPEG audio, and each track\'s language',
+    [['vp09', 'vpcC', 'colr', 'ac-3', 'dac3', 'mp4a'].map((name) => text.includes(name)), languages, init[text.lastIndexOf('esds') + 4 + 4 + 5 + 2]],
+    [[true, true, true, true, true, true], [0x55c4, (6 << 10) | (9 << 5) | 14, 0x55c4], 0x6b]);
+}
+
+/* ------------ vendor/ffvideo: FFmpeg's H.264 decoder, for js/ffvideo.js */
+{
+  // Four pictures of ffmpeg's test card, 64 x 48, made by x264; the
+  // checksums are of the same four as ffmpeg itself decodes them.
+  const stream = new Uint8Array('000000016742c00ada11ec0440000003004000000c83c489a80000000168ce0107200000016588843a0c6003e99a468301c4bddd7c6f86fbe00e294c19a997f7f0af8200046cd82cb32f0054b70cc631d4183552a8f866380010001783020343000220c0cb7bfed83fcfdfff3b061c460e00040000403b880800080ec40002cf0c6001f7c848ef0c02a1ffbc067ef02064cc7afffc01af693e7bcadad0335378526000820013900020445fd7f00330e6a6066fd741fc2580e0ba326430637fade480575cff870575c870575cfcd2d3ccfe849c0701223a6786568fa21de4464b9f878c9730f192e6d0b60007f9660411ea94bcfd010b90ad9778e448573f7057d0724c859bc3c82b8c2a5f8133a663d0381050202e28c05cd487408cb91f8513fa054194854019496060c639da191eaa0b380370c0f1e576bfc6a5bb7e0c54b2894bf0d6000e0e200383a02320b006d22040eaaa87460ee02948f0996040fe783a167013600543a136d575aa51b751e4ccb2665f89000100240e000d01f007690f00ccb2405f1c80b41603690a03690d4746b83461870007c8f2cc367822daaffde022b65587bcffe5d06398c1b3965672fc0b0023041202d88004c9a814af9a50a7e3804c8c00f1e09bac5c2d8000000001419a203ebc6d554518ac005e97f57e7e60017a5fd5f9f9bbefb7ef6e3bb80ee9067082e4afffdfcdf05055292e3013c09dfffda381432068af1e19add24785e1c5e608ef8ffbdf0e477cff0dfff0ed55561136d7d5554578fc089adb3fe360bb73e77bfbfe90f90065f7f0fbfe6efca8a3019f9ae7279c1ddb3ee03cdc72734c607db84f3206410e8ffb1ff76dc7848df3e9fe2701047bbdebb73266b9335c999dd38b76d9f04f0114d7d4fd3de5bb3077660eececf8d8ac00bfad2e559fbf8531333ea16342ec0ab2c6175b556f8f9952e91165f0187ddc3eff980822b7a840e1c2a08a9480facbf8de0fbf14314d2640fa6896d6d79d228d96f40746fa858a7bd2a69d06d2abc6d56280f0a8341df81c7beb94e1fb94f2457c3faf8efdb2eb9178de2ad400bb9bbdb6bf5fdddc01899bb69bffe0007cff755f3df4190ada03ab6a5e5e958d4466babac0d8453225fa3f5f3f00000001419a4010a7cf5877b5ffeb297829ea2f93b89d0932bdfe7916fa71a1fff87fb8ac6fd7cac25b70a3dff9fe93a06343f7f800000001419a6010a13c6f175d37264f1ca5e80de9db1f08c99085bafcfa745a371a7fe37bbe0efee7cdb55edf6ce4264b1f86e238547f7db84ba68e'.match(/../g).map((x) => parseInt(x, 16)));
+  const expected = ['a2fa713542e91e2e41b0724328201823', '3f7a654660e27ca2aa4499d6defca7b4', '0acc1dca59e9fd5de8cec86555f636b4', '73683843fa6d4edaed1a9db8dc44c039'];
+  const { nalUnits } = await import('../js/tsdemux.js');
+  const { createHash } = await import('node:crypto');
+  const m = await (await import('../vendor/ffvideo/ffvideo.js')).default();
+  // A picture begins at the slice that starts it; what stands before the slice goes with it.
+  const pictures = []; let pending = [];
+  for (const nal of nalUnits(stream)) {
+    const slice = (nal[0] & 31) === 1 || (nal[0] & 31) === 5;
+    if (slice && nal[1] & 0x80 && pending.some((n) => (n[0] & 31) === 1 || (n[0] & 31) === 5)) { pictures.push(pending); pending = []; }
+    pending.push(nal);
+  }
+  pictures.push(pending);
+  const ctx = m._fv_open();
+  const sums = []; let shape = null;
+  const take = () => { while (m._fv_receive(ctx) === 1) {
+    const w = m._fv_width(ctx), h = m._fv_height(ctx); const hash = createHash('md5');
+    for (let p = 0; p < 3; p++) { const at = m._fv_plane(ctx, p), stride = m._fv_stride(ctx, p), pw = p ? w >> 1 : w, ph = p ? h >> 1 : h; for (let y = 0; y < ph; y++) hash.update(m.HEAPU8.subarray(at + y * stride, at + y * stride + pw)); }
+    sums.push(hash.digest('hex'));
+    shape ||= [w, h, m._fv_plain(ctx), m._fv_interlaced(ctx), m._fv_pts(ctx)];
+  } };
+  pictures.forEach((units, i) => {
+    const bytes = new Uint8Array(units.reduce((n, u) => n + 4 + u.length, 0)); let at = 0;
+    for (const u of units) { bytes.set([0, 0, 0, 1], at); bytes.set(u, at + 4); at += 4 + u.length; }
+    const ptr = m._malloc(bytes.length); m.HEAPU8.set(bytes, ptr);
+    m._fv_send(ctx, ptr, bytes.length, 9000000000 + i * 3600);
+    m._free(ptr);
+    take();
+  });
+  m._fv_drain(ctx); take();
+  m._fv_close(ctx);
+  check('FFmpeg\'s H.264 decoder hands the pictures ffmpeg itself decodes, with their size and a time beyond 32 bits carried through',
+    [pictures.length, sums, shape], [4, expected, [64, 48, 1, 0, 9000000000]]);
 }
 
 /* ------------------ dev/freshcheck.mjs: is a pin its maker's latest */
@@ -2921,8 +3129,6 @@ check('VLC for iOS is handed the stream address, encoded whole',
     'setup.grant.note': 'hidden under .ios: the app grants the provider\'s host itself',
     'setup.nogrant': 'access is never refused in the app',
     'error.grant.': 'access is never refused in the app',
-    'setup.record.hint': 'the recording row is hidden under .ios',
-    'rec.': 'recording is off in the app (js/recordingsui.js)',
     'sync.': 'the sync box is hidden: storage.sync syncs nowhere there (js/sync.js)',
     'cast.tab': 'the app\'s own sender answers before the tab-casting hint (js/app.js castCurrent)',
     'ext.handed.text': 'VLC is handed the address; no playlist is downloaded (js/external.js)',

@@ -87,6 +87,8 @@ public class PlayerActivity extends EngineActivity {
     private Rational shape = new Rational(16, 9);
     /** The page's end of the line, and what waits for it to be there. */
     private WebExtension.Port page;
+    /** The device's encoder lent to the page; made when the page first connects. */
+    private Transcoder transcoder;
     private JSONObject waiting;
     /** The Chromecast sender behind the page's cast.* messages. */
     private CastService cast;
@@ -295,6 +297,17 @@ public class PlayerActivity extends EngineActivity {
                     port.postMessage(new JSONObject().put("type", "host").put("v", 1).put("player", true));
                 } catch (JSONException e) {
                     Log.w(TAG, "the app not named to the page", e);
+                }
+                // The device's encoder, for a recording the page compresses
+                // (Transcoder): where to ask, the word to ask with, and the
+                // formats there are.
+                try {
+                    if (transcoder == null) transcoder = new Transcoder(PlayerActivity.this);
+                    port.postMessage(new JSONObject().put("type", "app.codec").put("port", transcoder.port())
+                            .put("token", transcoder.token()).put("formats", new org.json.JSONArray(Transcoder.formats())));
+                    if (BuildConfig.DEBUG) Log.d(TAG, "transcoder " + transcoder.port() + " " + transcoder.token());
+                } catch (java.io.IOException | JSONException e) {
+                    Log.w(TAG, "the encoder is not offered to the page", e);
                 }
                 if (pip) tell("app.pip", "on", true);
                 cast.pageConnected();
