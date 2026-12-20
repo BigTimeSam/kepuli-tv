@@ -161,7 +161,8 @@ listed at the head of `ios/App/Player/NativePlayer.swift`.
 - **`NativePlayer`** (`src/main`, both packages) answers the page's
   `player.*` words: `player.load`, `player.page`, `player.frame`,
   `player.sound`, `player.play`, `player.pause`, `player.seek`,
-  `player.pip`, `player.stop`; it says `player.state` (loading, playing,
+  `player.pip`, `player.look` (the subtitles' look chosen in Settings, for
+  the stream's own subtitles, which this player draws), `player.stop`; it says `player.state` (loading, playing,
   paused; idle with `finished` or `error`) when it changes and every two
   seconds while the picture runs, `player.track` when the viewer chooses
   a track, and `player.command` for a press that is the page's to do. The
@@ -169,6 +170,17 @@ listed at the head of `ios/App/Player/NativePlayer.swift`.
   makes the page hand anything over. It is two slots, as in the iPhone's
   app: every word names its `slot`, 2 for the second of two pictures side
   by side.
+- **A track nobody declared is not offered.** Media3 gives every HLS and
+  MPEG-TS stream a closed-caption track in case the picture carries some
+  (CEA-608): on a channel with none the menu offered "Subtitles: 2",
+  which showed nothing. Such a track counts only with a language or a
+  name of its own.
+- **The time line takes a finger over its capsule's whole height.** Its
+  own height was a strip in the capsule's middle and the capsule took the
+  rest: a finger a few millimetres low moved nothing (the touches' log of
+  a Galaxy Tab S8+, 2026-12-21). And the room between a capsule's controls
+  is the row's divider, not a margin: a hidden first control left its
+  neighbour's margin, and the capsule stood uneven.
 - **`PlayerControls`** are the controls, drawn as the iPhone's app draws
   them: what plays and where the picture goes at the top (the speaker
   beside a second picture, the stream's tracks, the small window, the
@@ -358,7 +370,7 @@ GeckoView is pinned in `app/build.gradle`, so that a build does not change
 under a commit, and it is a browser's engine reading a provider's
 playlists, pictures and streams: Mozilla's fixes, most of them for
 security, must reach the viewer. `node android/enginecheck.mjs` compares
-the pin with Mozilla's Maven; the nightly Freshness run fails once a newer engine
+the pin with Mozilla's Maven; the nightly Freshness run fails once the first newer engine
 has been out for a week. Taking one is a commit of its own:
 
 1. `node android/enginecheck.mjs --latest` gives the version: put it in

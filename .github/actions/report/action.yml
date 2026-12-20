@@ -1,13 +1,20 @@
 # A red scheduled run is on nobody's screen: it opens an issue, or adds to
 # the one that is open under the same title, so that it is seen. The full
 # run was once red in ten scenarios for days before anybody looked.
+# A green one closes that issue, saying which run it was: two issues stood
+# open for weeks after their causes were gone, and an open issue should
+# mean something is wrong now.
 # The job that uses this needs `issues: write`.
-name: Report a red scheduled run
-description: Opens an issue with the given title, or comments on the open one
+name: Report a scheduled run
+description: Red opens an issue with the given title or comments on the open one; green closes it
 inputs:
   title:
     description: The issue's title, the same every time
     required: true
+  green:
+    description: "'true' when the run passed"
+    required: false
+    default: 'false'
 runs:
   using: composite
   steps:
@@ -15,10 +22,15 @@ runs:
       env:
         GH_TOKEN: ${{ github.token }}
         TITLE: ${{ inputs.title }}
+        GREEN: ${{ inputs.green }}
         RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         REPO: ${{ github.repository }}
       run: |
-        body="The scheduled run failed: $RUN (commit ${GITHUB_SHA})."
         open=$(gh issue list --repo "$REPO" --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+        if [ "$GREEN" = true ]; then
+          [ -z "$open" ] || gh issue close "$open" --repo "$REPO" --comment "The scheduled run passed: $RUN (commit ${GITHUB_SHA})."
+          exit 0
+        fi
+        body="The scheduled run failed: $RUN (commit ${GITHUB_SHA})."
         if [ -n "$open" ]; then gh issue comment "$open" --repo "$REPO" --body "$body"
         else gh issue create --repo "$REPO" --title "$TITLE" --body "$body"; fi

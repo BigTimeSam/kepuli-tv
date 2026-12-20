@@ -13,7 +13,7 @@
 //   node android/enginecheck.mjs            the pinned engine against Mozilla's Maven
 //   node android/enginecheck.mjs --latest   print the newest version, for the bump
 //
-// It fails once a newer engine has been out for GRACE_DAYS: time enough to
+// It fails once the first newer engine has been out for GRACE_DAYS: time enough to
 // take it in a commit of its own, as android/AGENTS.md says how (build,
 // permissions, a start on both emulators, and the engine's silence
 // measured again). Before that it only says so. The nightly Freshness
@@ -39,13 +39,25 @@ export function newest(versions) {
   return versions.map(parse).filter(Boolean).sort((a, b) => a.major - b.major || a.stamp.localeCompare(b.stamp)).at(-1) || null;
 }
 
+/** Whether b is a newer engine than a. */
+const after = (a, b) => b.major > a.major || (b.major === a.major && b.stamp > a.stamp);
+
+/** The first of the versions that came after the pinned one, or null. */
+export function firstAfter(pinned, versions) {
+  return versions.map(parse).filter((v) => v && after(pinned, v)).sort((a, b) => a.at - b.at)[0] || null;
+}
+
 /**
  * What to say of the pinned engine: `behind` when a newer one exists, and
- * `late` when that one has been out longer than the grace.
+ * `late` when the apps have been behind longer than the grace. The days
+ * are counted from `first`, the first engine after the pinned one, and not
+ * from the latest: 162 of 4 December was ten days late and the nightly
+ * run red, then 162 of 14 December came out and the same 161 had a week
+ * again.
  */
-export function verdict(pinned, latest, now, graceDays = GRACE_DAYS) {
-  const behind = latest.major > pinned.major || (latest.major === pinned.major && latest.stamp > pinned.stamp);
-  const days = Math.floor((now - latest.at) / 86400000);
+export function verdict(pinned, latest, now, graceDays = GRACE_DAYS, first = latest) {
+  const behind = after(pinned, latest);
+  const days = Math.floor((now - (behind ? first : latest).at) / 86400000);
   return { behind, late: behind && days >= graceDays, days };
 }
 
@@ -63,12 +75,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log(`skip  Mozilla's Maven did not answer (${err.message}); the pinned engine is ${pinned.version}`);
     process.exit(0);
   }
-  const latest = newest([...xml.matchAll(/<version>([^<]+)<\/version>/g)].map((m) => m[1]));
+  const versions = [...xml.matchAll(/<version>([^<]+)<\/version>/g)].map((m) => m[1]);
+  const latest = newest(versions);
   if (!latest) { console.error('FAIL  Mozilla\'s Maven lists no version this tool can read'); process.exit(1); }
   if (process.argv.includes('--latest')) { console.log(latest.version); process.exit(0); }
-  const { behind, late, days } = verdict(pinned, latest, Date.now());
+  const { behind, late, days } = verdict(pinned, latest, Date.now(), GRACE_DAYS, firstAfter(pinned, versions) || latest);
   if (!behind) console.log(`PASS  the engine is Mozilla's latest, ${pinned.version}`);
-  else if (!late) console.log(`note  ${latest.version} came out ${days} day(s) ago; the apps carry ${pinned.version}. Take it within ${GRACE_DAYS} days of its release (android/AGENTS.md, "The engine's version")`);
-  else console.error(`FAIL  the apps carry ${pinned.version}, and ${latest.version} has been out for ${days} days: update the engine (android/AGENTS.md, "The engine's version")`);
+  else if (!late) console.log(`note  ${latest.version} is the latest, and the apps have been behind for ${days} day(s) with ${pinned.version}. Take it within ${GRACE_DAYS} days of its release (android/AGENTS.md, "The engine's version")`);
+  else console.error(`FAIL  the apps carry ${pinned.version}, and have been behind for ${days} days (the latest is ${latest.version}): update the engine (android/AGENTS.md, "The engine's version")`);
   process.exit(late ? 1 : 0);
 }

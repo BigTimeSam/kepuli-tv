@@ -44,6 +44,7 @@ import { nowPlace, playback } from './playing.js';
 import { playRelative, state } from './state.js';
 import * as store from './config.js';
 import { leavePlayback, sizePicture } from './tracksui.js';
+import { SIZE_SHARE, subtitleLook } from './subdisplay.js';
 
 /** Whether the app around the page has a player of its own (its greeting says). */
 let offered = false;
@@ -277,6 +278,23 @@ function unwatch() {
 }
 
 /** The words of the app's controls, in the viewer's language. */
+/**
+ * The subtitles' look as the app's player is told it: the style's name,
+ * and the text's size and the lowest line's height as shares of the
+ * picture's height. The stream's own subtitles are drawn by the app
+ * there, and were drawn in its player's own look whatever Settings said.
+ * @param {import('./config.js').Settings} settings
+ */
+function lookSaid(settings) {
+  const look = subtitleLook(settings);
+  return { style: look.style, size: SIZE_SHARE * look.scale / 100, lift: look.lift / 100 };
+}
+
+/** A change of the look while the app's player has the picture (js/tracksui.js, applySubtitleLook). */
+export function nativeLook(settings) {
+  if (showing && !showing.page) send('player.look', lookSaid(settings));
+}
+
 const labels = () => ({
   full: t('screen.enter'), leave: t('screen.leave'), cast: t('cast.title'), play: t('rec.play'), pause: t('app.pause'),
   live: t('player.live'), subtitles: t('player.subs.title'), off: t('player.subs.off'), audio: t('player.audio.title'),
@@ -455,6 +473,7 @@ export function nativeOrPlay(item, spec) {
     // The languages kept from the files before (js/tracksui.js): the app
     // picks the stream's own tracks by them.
     subtitleLang: spec.subtitleLang || 'off', audioLang: spec.audioLang || 'auto',
+    look: lookSaid(state.settings),
   });
   watch();
   sayPictureSound();

@@ -23,7 +23,7 @@ import { homeGroup } from './name.js';
 import { toast } from './toast.js';
 import * as store from './config.js';
 import { activateTab, browserTags, chosenCountries, mediaFilters, playerLayout, renderSidebar, selectGroup, state, updateAddress, updatePlayerLayout, visibleGroups, vlist } from './state.js';
-import { nativeSize } from './nativeplayer.js';
+import { nativeLook, nativeSize } from './nativeplayer.js';
 import { cancelAutoNext, renderStatBadge } from './nextepisode.js';
 import { closeSecond } from './secondui.js';
 
@@ -173,6 +173,8 @@ export function applySubtitleLook(settings) {
   document.body.dataset.substyle = look.style;
   document.body.style.setProperty('--sub-scale', String(look.scale / 100));
   document.body.style.setProperty('--sub-lift', String(look.lift / 100));
+  // The app's own player draws a stream's own subtitles itself.
+  nativeLook(settings);
   for (const form of LOOK_FORMS) {
     $(`${form}-substyle`).value = look.style;
     showSubtitleSize(form, look);

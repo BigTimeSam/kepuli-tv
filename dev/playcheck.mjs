@@ -9871,7 +9871,7 @@ async function iosappCourse(page, plain) {
   assert(shown.ios && shown.screen && shown.record && shown.sync && shown.grant && shown.back && shown.recordButtons && shown.canRecord === false,
     `what the app does not offer is still there: ${JSON.stringify(shown)}`);
   assert(shown.browser === null, `Settings or the help names a browser in the app: "${shown.browser}"`);
-  assert(shown.help.touch.length === 3 && shown.help.touch.join('|') === shown.help.expected.join('|') && shown.help.heading && shown.help.fold && shown.help.keys === 19 && shown.help.open && shown.help.button,
+  assert(shown.help.touch.length === 3 && shown.help.touch.join('|') === shown.help.expected.join('|') && shown.help.heading && shown.help.fold && shown.help.keys === 19 && !shown.help.open && shown.help.button,
     `the help in the app, where a pointer hovers: ${JSON.stringify(shown.help)}`);
   // On an iPhone nothing hovers: the keys stay folded away.
   await page.call('Emulation.setDeviceMetricsOverride', { width: 402, height: 778, deviceScaleFactor: 1, mobile: true });
@@ -11845,6 +11845,12 @@ async function appplayer(page, { target }) {
     const frame = (await sent('player.frame')).at(-1);
     assert(/\/movie\/demo\/demo\/5000\.mp4$/.test(load.url) && load.live === false && load.startAt === 42 && load.title === handed.title && typeof load.id === 'number'
       && load.labels.live && load.labels.cast && load.labels.off, `the film handed to the app: ${JSON.stringify({ ...load, url: load.url.replace(/^.*\/movie/, '…/movie') })}`);
+    // The subtitles' look goes with it, and again when Settings changes it: the app draws the stream's own subtitles.
+    assert(load.look && typeof load.look.style === 'string' && load.look.size > 0.01 && load.look.size < 0.2 && load.look.lift >= 0 && load.look.lift <= 0.3,
+      `the subtitles' look handed to the app: ${JSON.stringify(load.look)}`);
+    await evaluate(page, `import('./js/tracksui.js').then(async (m) => { const { state } = await import('./js/state.js'); m.applySubtitleLook({ ...state.settings, subtitleStyle: 'yellow' }); m.applySubtitleLook(state.settings); return true; })`);
+    const looks = await sent('player.look');
+    assert(looks.length === 2 && looks[0].style === 'yellow' && looks[1].style === load.look.style, `a change of the look said to the app: ${JSON.stringify(looks)}`);
     assert(handed.engine === null && !handed.src, `the page still plays beside the app's player: ${JSON.stringify(handed)}`);
     assert([frame.x, frame.y, frame.width, frame.height].map(Math.round).join() === handed.box.join() && frame.width > 200 && frame.height > 100 && Array.isArray(frame.holes),
       `the box said to the app ${JSON.stringify(frame)}, the picture's ${handed.box}`);

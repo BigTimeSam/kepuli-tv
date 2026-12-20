@@ -21,6 +21,7 @@ import android.widget.PopupMenu;
 import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.MediaItem;
+import androidx.media3.common.MimeTypes;
 import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
 import androidx.media3.common.TrackSelectionOverride;
@@ -210,6 +211,7 @@ final class NativePlayer {
                     speaker = word.optBoolean("offered", false);
                     sound();
                     break;
+                case "player.look": look(word); break;
                 case "player.stop": stop(); break;
                 // At the page's word the controls show, as at a touch: what
                 // was paused from elsewhere says so.
@@ -300,6 +302,7 @@ final class NativePlayer {
             view = (PlayerView) LayoutInflater.from(activity).inflate(R.layout.native_player, layer, false);
             view.setPlayer(player);
             layer.addView(view, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+            look(word.optJSONObject("look"));
             controls.setWaiting(true);
 
             player.addListener(new Player.Listener() {
@@ -477,8 +480,11 @@ final class NativePlayer {
             boolean shown = false;
             for (Tracks.Group group : groups) {
                 if (group.getType() != C.TRACK_TYPE_TEXT) continue;
-                texts = true;
-                shown |= group.isSelected();
+                for (int i = 0; i < group.length; i++) {
+                    if (!declared(group.getTrackFormat(i))) continue;
+                    texts = true;
+                    shown |= group.isTrackSelected(i);
+                }
             }
             if (texts) {
                 items.add(Menu.NONE, Menu.NONE, Menu.NONE, word("subtitles", "Subtitles")).setEnabled(false);
@@ -496,7 +502,7 @@ final class NativePlayer {
                     Tracks.Group group = groups.get(g);
                     if (group.getType() != type) continue;
                     for (int i = 0; i < group.length; i++) {
-                        if (!group.isTrackSupported(i)) continue;
+                        if (!group.isTrackSupported(i) || !declared(group.getTrackFormat(i))) continue;
                         choices.add(new int[] { type, g, i });
                         items.add(1, choices.size(), Menu.NONE, name(group.getTrackFormat(i), choices.size())).setCheckable(true).setChecked(group.isTrackSelected(i));
                     }
@@ -523,6 +529,47 @@ final class NativePlayer {
         private String word(String key, String or) {
             String word = labels.get(key);
             return word == null || word.isEmpty() ? or : word;
+        }
+
+        /**
+         * The subtitles' look chosen in the page's Settings (js/subdisplay.js),
+         * for the stream's own subtitles, which this player draws: the five
+         * styles by name, the text's size and the lowest line's height as
+         * shares of the picture's height. Without it they were drawn in
+         * Media3's own look, white on a black box, whatever was chosen.
+         */
+        private void look(JSONObject look) {
+            if (view == null || look == null || view.getSubtitleView() == null) return;
+            androidx.media3.ui.SubtitleView subtitles = view.getSubtitleView();
+            String style = look.optString("style", "shadow");
+            boolean lined = style.equals("outline") || style.equals("yellow");
+            int text = style.equals("yellow") ? 0xFFFFE14D : 0xFFFFFFFF;
+            int ground = style.equals("box") ? 0x9E000000 : style.equals("contrast") ? 0xFF000000 : 0x00000000;
+            int edge = lined ? androidx.media3.ui.CaptionStyleCompat.EDGE_TYPE_OUTLINE
+                    : style.equals("contrast") ? androidx.media3.ui.CaptionStyleCompat.EDGE_TYPE_NONE
+                    : androidx.media3.ui.CaptionStyleCompat.EDGE_TYPE_DROP_SHADOW;
+            android.graphics.Typeface face = lined || style.equals("contrast") ? android.graphics.Typeface.DEFAULT_BOLD : android.graphics.Typeface.DEFAULT;
+            // The viewer's look, not the one a file gives its own lines.
+            subtitles.setApplyEmbeddedStyles(false);
+            subtitles.setApplyEmbeddedFontSizes(false);
+            subtitles.setStyle(new androidx.media3.ui.CaptionStyleCompat(text, ground, 0x00000000, edge, 0xFF000000, face));
+            subtitles.setFractionalTextSize((float) Math.max(0.01, Math.min(0.2, look.optDouble("size", 0.0425))));
+            subtitles.setBottomPaddingFraction((float) Math.max(0, Math.min(0.4, look.optDouble("lift", 0.06))));
+        }
+
+        /**
+         * Whether a track is one the stream names. Media3 gives every HLS
+         * and MPEG-TS stream a track for closed captions carried in the
+         * picture (CEA-608), in case there are some: a European channel has
+         * none, and the menu offered "Subtitles: 2", which showed nothing
+         * when chosen. Such a track counts only when the stream says a
+         * language or a name for it.
+         */
+        private static boolean declared(Format format) {
+            boolean inPicture = MimeTypes.APPLICATION_CEA608.equals(format.sampleMimeType) || MimeTypes.APPLICATION_CEA708.equals(format.sampleMimeType);
+            if (!inPicture) return true;
+            return (format.label != null && !format.label.isEmpty())
+                    || (format.language != null && !format.language.isEmpty() && !format.language.equals("und"));
         }
 
         /** A track by its own name, else by its language in the viewer's, else by its number. */
@@ -644,8 +691,9 @@ final class NativePlayer {
             int texts = 0;
             int sounds = 0;
             for (Tracks.Group group : tracks.getGroups()) {
-                if (group.getType() == C.TRACK_TYPE_TEXT) texts += group.length;
-                else if (group.getType() == C.TRACK_TYPE_AUDIO) sounds += group.length;
+                if (group.getType() == C.TRACK_TYPE_TEXT) {
+                    for (int i = 0; i < group.length; i++) if (declared(group.getTrackFormat(i))) texts++;
+                } else if (group.getType() == C.TRACK_TYPE_AUDIO) sounds += group.length;
             }
             if (controls != null) controls.setTracks(texts > 0 || sounds > 1);
             String nowAudio = language(tracks, C.TRACK_TYPE_AUDIO);

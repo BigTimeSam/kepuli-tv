@@ -42,7 +42,8 @@ jobs:
       - name: The Android apps' engine
         if: success() || failure()
         run: node android/enginecheck.mjs
-      - if: failure() && github.event_name == 'schedule'
+      - if: (success() || failure()) && github.event_name == 'schedule'
         uses: ./.github/actions/report
         with:
           title: Something pinned has fallen behind
+          green: ${{ job.status == 'success' }}

@@ -53,7 +53,15 @@ try {
   await click('#groups .group'); // All series, long enough to scroll.
   // The covers are built a moment after the rows: looked at in the same
   // instant, a cold browser on the CI runner had none yet, once.
-  await waitFor(`document.querySelectorAll('#list .card-poster img').length > 0`);
+  await waitFor(`document.querySelectorAll('#list .card-poster img').length > 0`).catch(async (err) => {
+    const seen = await evaluate(`JSON.stringify({ tab: document.querySelector('[role=tab][aria-selected=true]')?.id,
+      groups: [...document.querySelectorAll('#groups .group')].slice(0, 4).map(g => g.textContent.trim().slice(0, 30) + (g.matches('.active,[aria-selected=true],[aria-current]') ? '*' : '')),
+      crumbs: document.querySelector('#crumbs')?.textContent, busy: document.querySelector('#list').getAttribute('aria-busy'),
+      listClass: document.querySelector('#list').className, rows: document.querySelectorAll('#list .row').length,
+      cards: document.querySelectorAll('#list .card').length, posters: document.querySelectorAll('#list .card-poster').length,
+      first: document.querySelector('#list .row')?.outerHTML.slice(0, 400), errors: window.uiErrors })`).catch(() => '');
+    throw new Error(`${err.message}; the page: ${seen}`);
+  });
   // A slow scroll keeps the covers already in sight: building them again
   // made each one a new <img>, hidden until it loaded, and they blinked.
   const kept = await evaluate(`(async () => {

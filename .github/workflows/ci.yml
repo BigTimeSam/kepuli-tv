@@ -293,7 +293,10 @@ jobs:
         run: node android/emucheck.mjs
       - name: The emulator's last words, when it failed
         if: failure()
-        run: tail -n 40 /tmp/emulator.log; "$ANDROID_HOME/platform-tools/adb" logcat -d -t 300 | grep -i 'kepuli\|ExoPlayer\|GeckoConsole' | tail -n 80 || true
+        # adb waits for a device before it answers: with the emulator gone
+        # this step sat until the job's 45 minutes were up, and GitHub
+        # gives no job's log before the whole run has ended.
+        run: tail -n 40 /tmp/emulator.log; timeout 30 "$ANDROID_HOME/platform-tools/adb" logcat -d -t 300 | grep -i 'kepuli\|ExoPlayer\|GeckoConsole' | tail -n 80 || true
 
   ios:
     name: iOS
@@ -342,20 +345,42 @@ jobs:
           echo "static, chrome, firefox, android, ios: $RESULTS"
           for result in $RESULTS; do [ "$result" = success ] || exit 1; done
 
+  # The nightly run's outcome, where somebody sees it: red opens an issue
+  # or adds to the open one, green closes it. A run that is red only
+  # because GitHub never gave a job a machine says nothing either way: the
+  # macOS job was cancelled so on two nights of three ("The job was not
+  # acquired by Runner of type hosted"), with no step run, and each was
+  # reported as the code's.
   report:
-    name: A red nightly run is reported
+    name: The nightly run is reported
     needs: [passed]
-    if: failure() && github.event_name == 'schedule'
+    if: always() && github.event_name == 'schedule'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: read
       issues: write
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
           sparse-checkout: .github/actions
-      - uses: ./.github/actions/report
+      - name: Whether it was the code
+        id: outcome
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PASSED: ${{ needs.passed.result }}
+          JOBS: repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs?per_page=100
+        run: |
+          # A job that failed, or was stopped after it had begun (a
+          # timeout), is the code's; "CI passed" only repeats the others.
+          ran=$(gh api "$JOBS" --jq '[.jobs[] | select(.name != "CI passed") | select(.conclusion == "failure" or (.conclusion == "cancelled" and (.steps | length) > 0))] | length')
+          if [ "$PASSED" = success ]; then is=green; elif [ "$ran" -gt 0 ]; then is=red; else is=unclaimed; fi
+          echo "the run is $is ($ran job(s) failed after starting)"
+          echo "is=$is" >> "$GITHUB_OUTPUT"
+      - if: steps.outcome.outputs.is != 'unclaimed'
+        uses: ./.github/actions/report
         with:
           title: The nightly CI is red
+          green: ${{ steps.outcome.outputs.is == 'green' }}
