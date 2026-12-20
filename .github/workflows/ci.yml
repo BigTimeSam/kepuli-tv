@@ -222,7 +222,7 @@ jobs:
           cache: gradle
       # The wrapper's jar is a binary in the repository that runs on every
       # build: it must be one of Gradle's own.
-      - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
       # The runner has the Android SDK; the build fetches the platform it
       # compiles against by itself once the licences are accepted.
       - name: Accept the Android SDK's licences
