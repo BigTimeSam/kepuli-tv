@@ -32,7 +32,7 @@
 // software and slow: the bounds are loose, and a scenario that fails is
 // run once more before it counts.
 
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -48,19 +48,26 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const assert = (ok, message) => { if (!ok) throw new Error(message); };
 
 /** An expression evaluated in the app's page (firefox/android.mjs speaks to a debug build as to Firefox). */
-function page(expression) {
+async function page(expression) {
   // The driver prints an answer as the console would, and takes an
   // expression of one line: said as JSON by the page, the answer is one
-  // line whatever it holds.
-  const r = spawnSync(process.execPath, [join(ROOT, 'firefox', 'android.mjs'), 'eval', `(async () => JSON.stringify((await (${expression.replace(/\s*\n\s*/g, ' ')})) ?? null))()`], { encoding: 'utf8', timeout: 60000, env: { ...process.env, KEPULI_ANDROID_PACKAGE: PACKAGE } });
-  const last = `${r.stdout || ''}${r.stderr || ''}`.trim().split('\n').pop() || '';
+  // line whatever it holds. It is not waited for with spawnSync: the mock
+  // runs in this process, and while this process stood still the mock
+  // answered nothing, so a question that had the page fetch from it (a
+  // list not yet loaded) ended twenty seconds later in the page's own
+  // timeout, and read here as "the page did not answer".
+  const said = await new Promise((resolve) => {
+    execFile(process.execPath, [join(ROOT, 'firefox', 'android.mjs'), 'eval', `(async () => JSON.stringify((await (${expression.replace(/\s*\n\s*/g, ' ')})) ?? null))()`],
+      { encoding: 'utf8', timeout: 60000, env: { ...process.env, KEPULI_ANDROID_PACKAGE: PACKAGE } }, (_err, stdout, stderr) => resolve(`${stdout || ''}${stderr || ''}`));
+  });
+  const last = said.trim().split('\n').pop() || '';
   try { return JSON.parse(last); } catch { throw new Error(`the page did not answer: ${last.slice(0, 200)}`); }
 }
 async function until(expression, what, ms = 40000) {
   const end = Date.now() + ms;
   for (;;) {
     let answer;
-    try { answer = page(expression); } catch (err) { answer = null; if (Date.now() > end) throw err; }
+    try { answer = await page(expression); } catch (err) { answer = null; if (Date.now() > end) throw err; }
     if (answer) return answer;
     if (Date.now() > end) throw new Error(`timed out waiting for ${what}`);
     await sleep(1000);
@@ -79,14 +86,14 @@ const errors = () => adb('logcat', '-d', '-s', 'ExoPlayerImplInternal:E').split(
 const SCENARIOS = {
   /** A live channel in the app's player: its picture runs and the page has none of its own. */
   async live() {
-    assert(play('live', '(c) => c.k === 0'), 'no channel in the mock\'s list');
+    assert(await play('live', '(c) => c.k === 0'), 'no channel in the mock\'s list');
     // The place of a live picture is a place in the playlist's few
     // segments, which move on with it: it says nothing of time passed.
     // That the picture runs, twice five seconds apart, is the app's word.
     await place('a channel in the app\'s player');
     await sleep(5000);
     await place('the channel still running');
-    const own = page(`Boolean(document.getElementById('video').currentSrc)`);
+    const own = await page(`Boolean(document.getElementById('video').currentSrc)`);
     assert(!own, 'the page has a picture of its own beside the app\'s');
     return 'a channel ran in the app\'s player for five seconds, the page\'s own picture empty';
   },
@@ -94,14 +101,14 @@ const SCENARIOS = {
   async wound() {
     process.env.KEPULI_MOCK_LIVE_WINDOW = '300';
     try {
-      assert(play('live', '(c) => c.k === 0'), 'no channel in the mock\'s list');
+      assert(await play('live', '(c) => c.k === 0'), 'no channel in the mock\'s list');
       const live = await place('the channel listing five minutes');
       await sleep(3000);
-      page(`(async () => ${N}.nativeSeek(40))()`);
+      await page(`(async () => ${N}.nativeSeek(40))()`);
       await sleep(6000);
       const back = await place('the channel after the seek back');
       assert(back.duration > 150 && back.position < live.position - 60, `wound back: ${JSON.stringify({ live, back })}`);
-      page(`(async () => ${N}.nativeSeek(1e6))()`);
+      await page(`(async () => ${N}.nativeSeek(1e6))()`);
       await sleep(6000);
       const again = await place('the channel after the seek to the present');
       assert(again.position > back.position + 100, `back at the present: ${JSON.stringify({ back, again })}`);
@@ -112,9 +119,9 @@ const SCENARIOS = {
   },
   /** A film: it has a length, and a seek lands. */
   async film() {
-    assert(play('movie', `(f) => f.ext === 'mp4'`), 'no MP4 film in the mock\'s list');
+    assert(await play('movie', `(f) => f.ext === 'mp4'`), 'no MP4 film in the mock\'s list');
     const start = await until(`(async () => { const p = ${N}.nativePlace(); return p && p.duration > 0 && ${N}.nativeRunning() ? p : null; })()`, 'a film in the app\'s player');
-    page(`(async () => ${N}.nativeSeek(60))()`);
+    await page(`(async () => ${N}.nativeSeek(60))()`);
     await sleep(5000);
     const now = await place('the film after the seek');
     assert(now.position >= 60 && now.position < 90, `the film: ${JSON.stringify({ start, now })}`);
@@ -128,11 +135,11 @@ const SCENARIOS = {
    * the page plays the channel on beside the recording.
    */
   async record() {
-    assert(play('live', '(c) => c.k === 0'), 'no channel in the mock\'s list');
+    assert(await play('live', '(c) => c.k === 0'), 'no channel in the mock\'s list');
     await until(`(async () => Boolean(${N}.nativePlace()) || Boolean(document.getElementById('video').currentSrc))()`, 'the channel, in the app\'s player or the page\'s');
-    page(`(document.getElementById('btn-record').click(), true)`);
+    await page(`(document.getElementById('btn-record').click(), true)`);
     const bytes = await until(`browser.storage.local.get('recordings').then((d) => d.recordings?.[0]?.bytes > 200000 ? d.recordings[0].bytes : 0)`, 'the recording to grow', 60000);
-    page(`(document.getElementById('btn-record').click(), true)`);
+    await page(`(document.getElementById('btn-record').click(), true)`);
     const state = await until(`browser.storage.local.get('recordings').then((d) => d.recordings?.[0]?.state === 'done' ? 'done' : '')`, 'the recording saved', 20000);
     assert(state === 'done', 'the recording was not saved');
     return `a recording of the channel reached ${Math.round(bytes / 1000)} kB and was saved`;
@@ -149,18 +156,18 @@ const SCENARIOS = {
     process.env.KEPULI_MOCK_LIVE_TS = '1';
     try {
       const lent = await until(`(async () => { const l = (await import('./js/appcodec.js')).lent(); return l && l.formats.includes('h264') ? l.formats : null; })()`, 'the app to lend its encoder (app.codec)');
-      page(`(async () => { const { state } = await import('./js/state.js'); state.settings.recordingFormat = 'h264'; state.settings.recordingQuality = 'medium'; await browser.storage.local.set({ recordings: [], settings: { ...state.settings } }); return true; })()`);
+      await page(`(async () => { const { state } = await import('./js/state.js'); state.settings.recordingFormat = 'h264'; state.settings.recordingQuality = 'medium'; await browser.storage.local.set({ recordings: [], settings: { ...state.settings } }); return true; })()`);
       await sleep(2000);
-      assert(play('live', '(c) => c.k === 0'), 'no channel in the mock\'s list');
+      assert(await play('live', '(c) => c.k === 0'), 'no channel in the mock\'s list');
       await until(`(async () => Boolean(${N}.nativePlace()) || Boolean(document.getElementById('video').currentSrc))()`, 'the channel, in the app\'s player or the page\'s');
-      page(`(document.getElementById('btn-record').click(), true)`);
+      await page(`(document.getElementById('btn-record').click(), true)`);
       await until(`browser.storage.local.get('recordings').then((d) => d.recordings?.[0]?.state === 'recording')`, 'the recording under way', 30000);
       await sleep(25000);
-      page(`(document.getElementById('btn-record').click(), true)`);
+      await page(`(document.getElementById('btn-record').click(), true)`);
       // A software encoder in an emulator is slower than the programme.
       const r = await until(`browser.storage.local.get('recordings').then((d) => { const r = d.recordings?.[0]; return r && r.state === 'done' && ['done', 'kept'].includes(r.comp?.state) ? r : null; })`, 'the compressing done', 240000);
       assert(r.comp.state === 'done' && r.ext === 'mp4' && r.bytes < r.comp.total, `the recording: ${JSON.stringify({ state: r.comp.state, reason: r.comp.reason, ext: r.ext, bytes: r.bytes, total: r.comp.total })}`);
-      const file = page(`(async () => {
+      const file = await page(`(async () => {
         const { recordingBlob } = await import('./js/recorder.js');
         const b = new Uint8Array(await (await recordingBlob(${JSON.stringify(r.id)}, 'video/mp4')).arrayBuffer());
         const view = new DataView(b.buffer); const head = new TextDecoder('latin1').decode(b.subarray(0, 4000));
@@ -174,15 +181,15 @@ const SCENARIOS = {
       })()`);
       // The mock's stream starts over every two minutes: one picture may be of another length there.
       assert(file.avc && file.aac && file.pictures > 300 && file.sound > 300 && file.odd <= 1, `the file: ${JSON.stringify(file)}`);
-      page(`(document.getElementById('btn-recordings-menu').click(), true)`);
+      await page(`(document.getElementById('btn-recordings-menu').click(), true)`);
       await sleep(1500);
-      page(`([...document.querySelectorAll('#recordings-list button')].find((b) => b.textContent === 'Play')?.click(), true)`);
+      await page(`([...document.querySelectorAll('#recordings-list button')].find((b) => b.textContent === 'Play')?.click(), true)`);
       const played = await until(`(async () => { const v = document.getElementById('video'); return v.currentTime > 2 && v.videoWidth > 0 ? { at: v.currentTime, width: v.videoWidth } : null; })()`, 'the recording played back', 40000);
-      page(`(document.querySelector('dialog[open]')?.close(), true)`);
+      await page(`(document.querySelector('dialog[open]')?.close(), true)`);
       return `the device's encoder (${lent.join(', ')}) made ${Math.round(r.comp.total / 1000)} kB of stream into ${Math.round(r.bytes / 1000)} kB of MP4: ${file.pictures} pictures, each a twenty-fifth of a second, ${file.sound} sound frames, played back ${played.width} wide`;
     } finally {
       delete process.env.KEPULI_MOCK_LIVE_TS;
-      try { page(`(async () => { const { state } = await import('./js/state.js'); state.settings.recordingFormat = 'source'; await browser.storage.local.set({ recordings: [], settings: { ...state.settings } }); return true; })()`); } catch { /* the page is gone */ }
+      try { await page(`(async () => { const { state } = await import('./js/state.js'); state.settings.recordingFormat = 'source'; await browser.storage.local.set({ recordings: [], settings: { ...state.settings } }); return true; })()`); } catch { /* the page is gone */ }
     }
   },
 };
@@ -200,7 +207,7 @@ try {
   adb('shell', 'am', 'start', '-n', `${PACKAGE}/io.github.bigtimesam.kepulitv.PlayerActivity`);
   await until('document.readyState === "complete"', 'the app\'s page', 90000);
   const account = { type: 'xtream', scheme: 'http', host: HOST, port: String(PORT), username: 'demo', password: 'demo', name: 'Demo server', id: 'pxt', sourceMode: 'xtream', streamMode: 'auto' };
-  page(`browser.storage.local.set({ config: ${JSON.stringify(account)}, accounts: [${JSON.stringify(account)}], ui: { tab: 'live' }, recordings: [], settings: { lang: 'en', recordingEnabled: true, resumeEnabled: false } }).then(() => (setTimeout(() => location.reload(), 300), true))`);
+  await page(`browser.storage.local.set({ config: ${JSON.stringify(account)}, accounts: [${JSON.stringify(account)}], ui: { tab: 'live' }, recordings: [], settings: { lang: 'en', recordingEnabled: true, resumeEnabled: false } }).then(() => (setTimeout(() => location.reload(), 300), true))`);
   await sleep(3000);
   await until(`document.querySelectorAll('#groups .group').length > 1`, 'the mock\'s catalogue in the app', 90000);
   for (const name of wanted) {
