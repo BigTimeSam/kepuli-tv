@@ -9,6 +9,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
 import android.util.TypedValue;
+import android.graphics.Rect;
+import android.view.TouchDelegate;
 import android.view.GestureDetector;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -184,6 +186,18 @@ final class PlayerControls extends FrameLayout {
         LinearLayout foot = capsule(8, liveBadge, liveSpace, elapsed, line, remaining, full);
         ((LinearLayout.LayoutParams) line.getLayoutParams()).width = 0;
         ((LinearLayout.LayoutParams) line.getLayoutParams()).weight = 1;
+        // The line takes a finger over the capsule's whole height. Its own
+        // height was a strip of some eighteen units in the capsule's middle,
+        // and the capsule took every touch above and below it for itself:
+        // a finger that landed a few millimetres under the ball's middle
+        // (the log of a Galaxy Tab: touches at 572 to 596 of 628 did
+        // nothing, those at 556 and 565 dragged) moved nothing, and the
+        // same drag worked at one try and not at the next.
+        ((LinearLayout.LayoutParams) line.getLayoutParams()).height = px(40);
+        foot.addOnLayoutChangeListener((view, l, t, r, b, ol, ot, or, ob) -> {
+            Rect all = new Rect(line.getLeft(), 0, line.getRight(), foot.getHeight());
+            foot.setTouchDelegate(new TouchDelegate(all, line));
+        });
         // A text stands as far in from the capsule's end as the full-screen
         // mark does at the other: that has a fifth of its button around it
         // (8 of 40) and its corners begin 5 of 24 inside the drawing.
