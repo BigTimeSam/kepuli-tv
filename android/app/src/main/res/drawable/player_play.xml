@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A mark of the app's own player's controls (PlayerControls). -->
+<!-- A mark of the app's own player's controls (PlayerControls). The
+     triangle stands with as much room on its left as on its right (6.5 of
+     24 each): drawn from 8 to 19, as the icon set has it, it had 8 on the
+     left and 5 on the right, and in the round button that read as a mark
+     pushed to the right. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#FFFFFFFF" android:pathData="M8,5v14l11,-7z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M6.5,5v14l11,-7z" />
 </vector>
