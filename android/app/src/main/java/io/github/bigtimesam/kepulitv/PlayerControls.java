@@ -184,8 +184,11 @@ final class PlayerControls extends FrameLayout {
         LinearLayout foot = capsule(8, liveBadge, liveSpace, elapsed, line, remaining, full);
         ((LinearLayout.LayoutParams) line.getLayoutParams()).width = 0;
         ((LinearLayout.LayoutParams) line.getLayoutParams()).weight = 1;
-        ((LinearLayout.LayoutParams) liveBadge.getLayoutParams()).leftMargin = px(6);
-        ((LinearLayout.LayoutParams) elapsed.getLayoutParams()).leftMargin = px(8);
+        // A text stands as far in from the capsule's end as the full-screen
+        // mark does at the other: that has a fifth of its button around it
+        // (8 of 40) and its corners begin 5 of 24 inside the drawing.
+        ((LinearLayout.LayoutParams) liveBadge.getLayoutParams()).leftMargin = px(13);
+        ((LinearLayout.LayoutParams) elapsed.getLayoutParams()).leftMargin = px(13);
         LayoutParams atFoot = new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, Gravity.BOTTOM);
         atFoot.setMargins(px(16), 0, px(16), px(12));
         bars.addView(foot, atFoot);
@@ -283,11 +286,20 @@ final class PlayerControls extends FrameLayout {
         row.setPadding(px(8), px(4), px(8), px(4));
         // A press between two buttons is not a tap on the picture.
         row.setClickable(true);
+        // The room between two controls is the row's own, laid only between
+        // those in sight. It was a margin on the left of every control but
+        // the first: with the first one out of sight (the speaker without a
+        // second picture, the skips on a live channel) the next kept its
+        // margin, and the capsule had more room on its left than its right.
+        GradientDrawable between = new GradientDrawable();
+        between.setColor(0);
+        between.setSize(px(spacing), 1);
+        row.setDividerDrawable(between);
+        row.setShowDividers(LinearLayout.SHOW_DIVIDER_MIDDLE);
         for (View view : views) {
             LinearLayout.LayoutParams at = view.getLayoutParams() instanceof LinearLayout.LayoutParams
                     ? (LinearLayout.LayoutParams) view.getLayoutParams()
                     : new LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
-            if (row.getChildCount() > 0) at.leftMargin = px(spacing);
             row.addView(view, at);
         }
         return row;
