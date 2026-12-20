@@ -148,11 +148,22 @@ async function evaluate(c, consoleActor, expression) {
   // The expression is wrapped so that an object comes back as text rather
   // than as an object actor to be asked again.
   const text = `(async () => { const v = await (${expression}); return typeof v === 'string' ? v : JSON.stringify(v, null, 1); })()`;
-  const result = new Promise((resolve) => {
-    const off = c.on((m) => { if (m.from === consoleActor && m.type === 'evaluationResult') { off(); resolve(m); } });
+  // The answer is the result that carries this request's own number: the
+  // actor also sends the results of evaluations begun before (one still
+  // waiting on the page when its asker left), and the first to come was
+  // taken for the answer, which read as "undefined" (android/emucheck.mjs
+  // failed on it from its second scenario on).
+  const seen = [];
+  let wanted = null, found = () => {};
+  const off = c.on((m) => {
+    if (m.from !== consoleActor || m.type !== 'evaluationResult') return;
+    seen.push(m);
+    if (wanted !== null && m.resultID === wanted) found(m);
   });
-  await c.request(consoleActor, { type: 'evaluateJSAsync', text, mapped: { await: true } });
-  const m = await result;
+  const asked = await c.request(consoleActor, { type: 'evaluateJSAsync', text, mapped: { await: true } });
+  wanted = asked.resultID;
+  const m = seen.find((r) => r.resultID === wanted) || await new Promise((resolve) => { found = resolve; });
+  off();
   if (m.exception) throw new Error(m.exceptionMessage);
   const value = m.result;
   if (value && typeof value === 'object') {
