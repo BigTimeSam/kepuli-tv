@@ -324,7 +324,7 @@ export function pictureInfo(data, codec, seq = {}) {
         seq.bits = r.ue() + 4;                               // log2_max_frame_num
         const poc = r.ue();
         if (poc === 0) r.ue();
-        else if (poc === 1) { r.bit(); r.se(); r.se(); for (let i = r.ue(); i > 0; i--) r.se(); }
+        else if (poc === 1) { r.bit(); r.se(); r.se(); for (let i = Math.min(r.ue(), 255); i > 0; i--) r.se(); }   // 255 at most by the standard: a stream that says billions is not followed there
         r.ue(); r.bit();
         const across = r.ue() + 1, down = r.ue() + 1;        // in macroblocks; a picture sent as fields counts half its height
         info.interlaced = !r.bit();                          // frame_mbs_only_flag

@@ -115,7 +115,10 @@ final class Transcoder {
             try (Socket socket = server.accept()) {
                 socket.setSoTimeout(30000);
                 answer(socket);
-            } catch (IOException e) {
+            } catch (IOException | RuntimeException e) {
+                // Whatever one request does, the next is still answered: any
+                // app on the device can connect, and a request made to throw
+                // (a length that is no number) must not end the service.
                 if (!closed) Log.w(TAG, "a request was not answered", e);
             }
         }
@@ -136,14 +139,20 @@ final class Transcoder {
         String[] lines = head.toString("ISO-8859-1").split("\r\n");
         String[] first = lines.length > 0 ? lines[0].split(" ") : new String[0];
         if (first.length < 2) { reply(out, 400, "text/plain", "not a request".getBytes(StandardCharsets.UTF_8)); return; }
-        long length = 0;
-        for (String line : lines) {
-            if (line.regionMatches(true, 0, "content-length:", 0, 15)) length = Long.parseLong(line.substring(15).trim());
-        }
         // A page of the extension asks from another origin: the browser asks first whether it may.
         if (first[0].equals("OPTIONS")) { reply(out, 204, null, new byte[0]); return; }
+        // The word first: nothing else of a request is read from one who does not know it.
         Uri uri = Uri.parse("http://127.0.0.1" + first[1]);
         if (!token.equals(uri.getQueryParameter("token"))) { reply(out, 403, "text/plain", "no".getBytes(StandardCharsets.UTF_8)); return; }
+        long length = 0;
+        try {
+            for (String line : lines) {
+                if (line.regionMatches(true, 0, "content-length:", 0, 15)) length = Long.parseLong(line.substring(15).trim());
+            }
+        } catch (NumberFormatException e) {
+            reply(out, 400, "text/plain", "no length".getBytes(StandardCharsets.UTF_8));
+            return;
+        }
         if (!first[0].equals("POST") || !"/video".equals(uri.getPath()) || length <= 0 || length > 512L * 1024 * 1024) {
             reply(out, 404, "text/plain", "nothing here".getBytes(StandardCharsets.UTF_8));
             return;
