@@ -744,21 +744,28 @@ async function livebuffering(page) {
     await evaluate(page, `(document.getElementById('btn-home').click(), true)`, { gesture: true });
     await sleep(500);
     await openLiveList(page, 2);
+    // The wait is looked at in the page itself, twenty times a second. It
+    // was asked for from here four times a second, and on CI's runner in
+    // Firefox an asking takes long enough that the start's second went by
+    // between two of them: "the live start showed no bytes", once in four
+    // full runs (2026-12-21), of a start that was never looked at.
+    await evaluate(page, `(window.__views = [], window.__viewsFrom = performance.now(),
+      window.__viewsTimer = setInterval(() => window.__views.push({ ...${WAIT_VIEW}, at: Math.round(performance.now() - window.__viewsFrom) }), 50), true)`);
     await evaluate(page, `document.querySelectorAll('#list .row')[0].click()`, { gesture: true });
-    const seen = [];
     const t0 = Date.now();
     for (;;) {
       const view = await evaluate(page, WAIT_VIEW);
-      seen.push({ ...view, at: Date.now() - t0 });
       if (Date.now() - t0 > 40000) break;
       if (view.slow && view.stall) break;
       await sleep(250);
     }
+    const seen = await evaluate(page, `(clearInterval(window.__viewsTimer), window.__views)`);
     if (process.env.KEPULI_TRACE) console.log(seen.map((v) => `${v.at} ${v.overlay ? '' : '(hidden) '}${v.stall ? 'stall ' : ''}${v.title} | ${v.figures} | ${v.slow}`).filter((x, i, all) => x.replace(/^\d+ /, '') !== all[i - 1]?.replace(/^\d+ /, '')).join('\n'));
     const start = seen.filter((v) => v.overlay && !v.stall && /^Buffering/.test(v.title));
     if (start.some((v) => v.bar != null || v.title !== 'Buffering…')) problems.push('the live start showed a share, which it cannot know');
-    // The start is over within a second here, too soon for a speed.
-    if (!start.some((v) => /^\d+ kB(, \d+ kB\/s)?$/.test(v.figures))) problems.push(`the live start showed no bytes: ${[...new Set(start.map((v) => v.figures))].join(' | ')}`);
+    // The start is over within a second here, too soon for a speed; one
+    // over in less than half a second has shown nothing yet, rightly.
+    if (start.length >= 10 && !start.some((v) => /^\d+ kB(, \d+ kB\/s)?$/.test(v.figures))) problems.push(`the live start showed no bytes: ${[...new Set(start.map((v) => v.figures))].join(' | ')}`);
     const stalled = seen.filter((v) => v.overlay && v.stall);
     if (!stalled.length) problems.push('no stall was shown');
     if (!stalled.some((v) => /\d+ kB\/s/.test(v.figures))) problems.push(`the stall showed no speed: ${[...new Set(stalled.map((v) => v.figures))].join(' | ')}`);
@@ -779,7 +786,7 @@ async function livebuffering(page) {
       // why, and no run on a laptop showed it again.
       problems.push(`seen: ${[...new Set(seen.map((v) => `${v.overlay ? '' : '(hidden) '}${v.title} | ${v.figures} | ${v.text.slice(0, 160)}`))].slice(0, 6).join(' / ')}; ${how}`);
     }
-    return { ok: !problems.length, detail: problems.length ? problems.join('; ') : `start "${start.at(-1)?.figures}", ${stalled.length / 4} s stalled, said "${stalled.at(-1)?.slow}"` };
+    return { ok: !problems.length, detail: problems.length ? problems.join('; ') : `start "${start.at(-1)?.figures}", ${(stalled.length / 20).toFixed(1)} s stalled, said "${stalled.at(-1)?.slow}"` };
   } finally {
     process.env.KEPULI_MOCK_LIVE_TS = '';
     process.env.KEPULI_MOCK_TS_PACE = '';
@@ -1625,6 +1632,12 @@ async function livecut(page) {
     await waitFor(page, `document.querySelectorAll('#list .row').length > 3`, 'the channels');
     await evaluate(page, `document.querySelectorAll('#list .row')[0].click()`, { gesture: true });
     await waitFor(page, PLAYING, 'the channel', 40000);
+    // Watched from when the picture runs on what it has ahead: on CI's
+    // runner Firefox began with a third of a second ahead, stood still for
+    // three seconds before any cut and said "Buffering…", which the watch
+    // took for a restart after one (2026-12-21). A start is not this test's.
+    await waitFor(page, `(() => { const v = document.getElementById('video'); return v.currentTime > 1 && v.buffered.length > 0 && v.buffered.end(v.buffered.length - 1) - v.currentTime > 1.5 && document.getElementById('overlay').hidden; })()`,
+      'the picture running on what it has ahead', 15000).catch(() => {});
     const engine = await evaluate(page, `import('./js/playing.js').then(({ playback }) => playback.engineKey)`);
     await evaluate(page, `import('./js/playing.js').then(({ playback }) => { window.__titles = []; window.__still = 0; window.__events = []; const v = document.getElementById('video');
       let last = v.currentTime, since = performance.now(), again = playback.liveReconnects; const T = performance.now();
