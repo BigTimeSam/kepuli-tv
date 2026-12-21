@@ -582,6 +582,7 @@ function heard(word) {
   // app's controls, with Try again.
   if (spec.live && !spec.catchup && !state.catchup) {
     underControls(item, spec);
+    spec.ended = true;
     playback.channelFile(spec);
     return;
   }

@@ -148,7 +148,8 @@ by the device's own hardware: a tablet measured did a 1080-line channel of
 fifty pictures a second at three times its speed. There the picture goes to
 the encoder ten seconds at a time, so the compressing runs that far behind
 the programme and the recording is ready a moment after it ends; an HDR
-picture comes out as an ordinary one.
+picture comes out as an ordinary one (SDR), which the settings say under
+the format there. Recorded as broadcast it keeps its HDR.
 
 - The recording is first written as broadcast and compressed behind that
   (`js/compress.js`), so a slow computer drops nothing: it falls behind and
@@ -581,7 +582,9 @@ interrupted channel-list load restores the previous list.
   black: the clip is fetched once and the same message is shown at once,
   without the black played out. Where the channel is played as HLS (the
   stream format chosen so, and the apps), the clip comes as a playlist
-  that ends: it is played once and the message follows it.
+  that ends: it is played once and the message follows it. No file was
+  sent then, and the message says instead that the broadcast has ended or
+  has not begun yet.
 - A playlist address that
   answers with a web page or an error message rather than a playlist — a
   login page, an expired-account notice — says **The address did not return

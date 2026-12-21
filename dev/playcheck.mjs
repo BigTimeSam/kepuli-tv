@@ -1598,7 +1598,8 @@ async function livefile(page) {
     const asked = liveFiles.lists - lists;
     await sleep(4000);
     const shown = await evaluate(page, `import('./js/playing.js').then(({ playback }) => ({ title: document.getElementById('overlay-title').textContent, text: document.getElementById('overlay-text').textContent, offered: document.getElementById('overlay-actions').textContent.trim(), engine: playback.engineKey }))`);
-    assert(shown.title === 'No broadcast right now' && /in place of its broadcast/.test(shown.text) && !shown.offered, `the overlay after a playlist that ended: ${JSON.stringify(shown)}`);
+    // No file was seen here, and none is spoken of: the playlist ended.
+    assert(shown.title === 'No broadcast right now' && /has ended or has not begun yet/.test(shown.text) && !/video file/.test(shown.text) && !shown.offered, `the overlay after a playlist that ended: ${JSON.stringify(shown)}`);
     assert(asked >= 1 && liveFiles.lists - lists === asked, `the playlist was asked for ${asked} times, and ${liveFiles.lists - lists - asked} times more after its end was said`);
     said.push(`as a playlist that ends asked for ${asked} times`);
     return { ok: true, detail: `a channel that is a file of transport stream says "No broadcast right now" and is left alone: ${said.join(', ')}` };
@@ -7246,6 +7247,8 @@ async function appcodec(page) {
     await evaluate(page, `import('./js/appcodec.js').then((m) => { m.lend({ port: ${port}, token: ${JSON.stringify(TOKEN)}, formats: ['h264', 'hevc'] }); return true; })`);
     const offered = await recordingFormat(page, 'h264');
     assert(offered.formats.join() === 'source,h264,hevc', `the formats offered with the app's encoder: ${offered.formats.join()} (the device's, not the browser's)`);
+    // The device's encoder makes eight bits of an HDR picture, and the settings say so where it is the one used.
+    assert(offered.hdr, 'the settings do not say that the app compresses an HDR picture to SDR');
     await waitFor(page, `!document.getElementById('btn-record').hidden`, 'the Record button');
     await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
     await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).some((r) => r.state === 'recording'))`, 'the recording under way');
@@ -7302,7 +7305,7 @@ async function recordingFormat(page, format) {
     await waitFor(page, `document.getElementById('rec-consent').open`, 'the recording reminder');
     await evaluate(page, `document.getElementById('rec-consent-ok').click()`);
   }
-  const offered = await evaluate(page, `({ shown: !document.getElementById('record-format').hidden, formats: [...document.getElementById('f-recformat').options].map((o) => o.value), quality: !document.getElementById('recquality-field').hidden })`);
+  const offered = await evaluate(page, `({ shown: !document.getElementById('record-format').hidden, formats: [...document.getElementById('f-recformat').options].map((o) => o.value), hdr: !document.getElementById('recformat-hdr').hidden, quality: !document.getElementById('recquality-field').hidden })`);
   await evaluate(page, `(() => { const f = document.getElementById('f-recformat'); f.value = ${JSON.stringify(format)}; f.dispatchEvent(new Event('change', { bubbles: true })); })()`);
   const quality = await evaluate(page, `!document.getElementById('recquality-field').hidden`);
   await evaluate(page, `document.getElementById('f-save').click()`);
@@ -7409,7 +7412,7 @@ async function recordcompress(page) {
     await evaluate(page, `document.querySelectorAll('#list .row')[0].click()`, { gesture: true });
     await waitFor(page, PLAYING, 'the channel', 40000);
     const offered = await settings(FORMAT);
-    assert(offered.shown && offered.formats[0] === 'source' && offered.formats.includes(FORMAT) && !offered.quality && offered.qualityAfter,
+    assert(offered.shown && offered.formats[0] === 'source' && offered.formats.includes(FORMAT) && !offered.hdr && !offered.quality && offered.qualityAfter,
       `the format in Settings: ${JSON.stringify(offered)}`);
     await recordFor(14000);
     await waitFor(page, `chrome.storage.local.get('recordings').then((d) => d.recordings[0].comp?.state !== 'running' && d.recordings[0].comp?.state !== undefined)`, 'the compressing done', 60000);
@@ -12228,8 +12231,9 @@ async function androidplayer(page, { target }) {
       await waitFor(page, `!document.getElementById('overlay').hidden && document.getElementById('overlay-title').textContent === 'No broadcast right now'`, '"No broadcast right now" after the app played the channel\'s clip to its end', 8000);
       await sleep(1500);
       const ended = await evaluate(page, `(async () => ({ loads: window.__sent.filter((m) => m.type === 'player.load' && m.url).length, engine: (await import('./js/playing.js')).playback.engineKey,
-        title: document.getElementById('overlay-title').textContent, shown: !document.getElementById('overlay').hidden }))()`);
-      assert(ended.loads === before + 1 && ended.engine === null && ended.shown && ended.title === 'No broadcast right now', `after the clip's end: ${JSON.stringify(ended)}`);
+        title: document.getElementById('overlay-title').textContent, text: document.getElementById('overlay-text').textContent, shown: !document.getElementById('overlay').hidden }))()`);
+      // The page saw no file, only the app's word that the channel ended: it says that.
+      assert(ended.loads === before + 1 && ended.engine === null && ended.shown && ended.title === 'No broadcast right now' && /has ended or has not begun yet/.test(ended.text), `after the clip's end: ${JSON.stringify(ended)}`);
     }
 
     // A recording of the channel the app's player has, on an account that

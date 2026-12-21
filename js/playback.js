@@ -33,6 +33,7 @@ import { ReconnectingLiveLoader, PLAYLIST_ANSWER, FILE_ANSWER } from './liveload
  * @property {string} [hlsUrl] a live channel's HLS address, the fallback for MPEG-TS
  * @property {boolean} [playlist] the address, whatever its name, answered with an HLS playlist (runAttempt)
  * @property {boolean} [file] a live address answered with a video file, which is played once (channelFile)
+ * @property {boolean} [ended] what was played once was a playlist that came to its end, not a file sent in the broadcast's place
  * @property {boolean} [arrived] the server has been sending this stream's bytes (runAttempt)
  * @property {boolean} [live]
  * @property {boolean} [catchup] an archive programme
@@ -603,10 +604,14 @@ export class Playback {
    * A provider does the same with a transport stream, a clip of black on
    * an event's channel before and after the event; the loader knows that
    * one when it has come whole (js/liveloader.js), and it is said then.
+   * A playlist that came to its end, and a channel an app's own player
+   * played to its end, sent no file that the page saw (spec.ended): of
+   * those it is said that the broadcast is over or yet to begin, which is
+   * what an event's channel is most of the day.
    * @param {PlaySpec} spec
    */
   channelFile(spec) {
-    const message = t('playback.channelfile');
+    const message = t(spec.ended ? 'playback.channelended' : 'playback.channelfile');
     const verdict = { path: 'unavailable', reason: message };
     spec.verdict = verdict;
     // Nothing failed: the overlay is headed as what it is, not "Playback failed".
@@ -1253,7 +1258,7 @@ export class Playback {
       // ends a picture whose connection the server closed. A provider was
       // measured answering with one segment of black and its end said;
       // taken for a lost connection, it was played over and over.
-      if (this.spec && ['hls', 'native'].includes(this.engineKey || '')) this.spec.file = true;
+      if (this.spec && ['hls', 'native'].includes(this.engineKey || '') && !this.spec.file) this.spec.file = this.spec.ended = true;
       if (this.spec?.file) {
         this.stopMeter();
         this.stopWatchdog();
