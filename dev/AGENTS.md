@@ -233,7 +233,8 @@ the dependency graph and the one that puts up the site. Every action is pinned t
 raises them), and what jobs share is a composite action in
 `.github/actions/`: `setup` (Node, the mock server's media from the
 cache), `scenarios` (`playcheck` on a virtual screen, with the result on
-the run's page), `report` (the issue of a red scheduled run).
+the run's page), `report` (the issue of a red scheduled run, closed by
+the next green one).
 
 | Workflow | What | When |
 | --- | --- | --- |
@@ -254,7 +255,7 @@ The jobs of CI:
 | `android-emulator` | the phone's app in an emulator with its own player against the mock (`android/emucheck.mjs`): only with the whole suite on demand, not nightly, and not among what `passed` waits for |
 | `ios` | the iPhone and iPad app built for the simulator and its XCTest target, on a macOS runner (the app's scenarios, `ios/simcheck.mjs`, stay a laptop's) |
 | `passed` ("CI passed") | green only when every job above is: the one check main's branch rule requires, as the browser jobs' parts change name with the kind of run |
-| `report` | an issue opened, or added to, when the nightly run is red |
+| `report` | an issue opened, or added to, when the nightly run is red, and closed when it is green; a run red only because GitHub gave a job no machine (the macOS one, twice in three nights) says nothing either way |
 
 A newer push cancels the run of the one before it. A run on demand is
 `gh workflow run CI`, or `-f scenarios="phone focusrings"` for chosen
@@ -299,6 +300,11 @@ is settled by a run of it there.
   window for the player does help, and a scenario asks the runner for one
   with `newWindowAfter`. When a scenario fails only late in the full run,
   look for what an earlier one left in the browser, this way.
+- `uicheck` timed out waiting for the series' covers after "All series"
+  in two nightly runs (2026-12-08, 2026-12-17) and once in 45 runs on a
+  laptop, with 15 seconds to wait in: not slowness, a list that had no
+  covers. Not explained. The failure now says what the page showed (the
+  tab, the groups, the list's class and its first row): read it.
 - `livebuffering` showed "Playback failed" 37 ms after the press in CI's
   full run of the 1.18.2 commit (Chrome, the first scenario of the second
   part) and passed in the same job run again; three runs as the first

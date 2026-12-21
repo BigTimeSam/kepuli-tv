@@ -73,7 +73,11 @@ function fail(message) {
 function device() {
   const lines = adb('devices').split('\n').slice(1).filter((l) => l.trim());
   if (!lines.length) fail('No device: connect it with USB and turn on USB debugging in Android\'s developer options.');
-  const [serial, state] = lines[0].split(/\s+/);
+  // The device ANDROID_SERIAL names, as adb itself takes it: the first
+  // line was once a tablet waiting for its owner's leave, and the emulator
+  // that was asked for was refused for it.
+  const named = process.env.ANDROID_SERIAL && lines.find((l) => l.split(/\s+/)[0] === process.env.ANDROID_SERIAL);
+  const [serial, state] = (named || lines[0]).split(/\s+/);
   if (state === 'unauthorized') fail('The device is unauthorised: accept "Allow USB debugging?" on its screen.');
   if (state !== 'device') fail(`The device ${serial} is ${state}.`);
   return serial;
