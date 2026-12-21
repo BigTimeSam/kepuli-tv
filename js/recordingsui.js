@@ -22,6 +22,7 @@ import { cancelAutoNext } from './nextepisode.js';
 import { renderAudio, renderSubtitles, sizePicture } from './tracksui.js';
 import { channelKey, itemAddress, newPlayRun, playItem, renderNowLogo, renderNowSub, startPlayback } from './playing.js';
 import { ios } from './platform.js';
+import { nativeYield, pageShares } from './nativeplayer.js';
 import { toast } from './toast.js';
 import { $, el } from './dom.js';
 import { emptyState, icon } from './rows.js';
@@ -106,6 +107,11 @@ async function beginRecording(entry) {
   const config = accountByKey(entry.account);
   if (!config) { await patchRecording(entry.id, { state: 'failed', reason: 'account' }); return false; }
   const item = entry.channel;
+  // In the apps: the channel on screen leaves the app's own player for the
+  // page's, which shares its connection with this recording.
+  starting.add(entry.key);
+  nativeYield();
+  setTimeout(() => starting.delete(entry.key), 15000);
   const xtream = config.type !== 'm3u' && config.type !== 'stalker';
   return recorder.start({ ...entry, comp: compressChoice() }, {
     key: entry.key,
@@ -115,6 +121,18 @@ async function beginRecording(entry) {
     fallbackUrl: xtream && !item.direct ? streamUrl(config, item, 'm3u8') : null,
   });
 }
+
+/** The channels whose recording is being started, before the list says "recording". */
+const starting = new Set();
+
+// The app's own player keeps a channel unless it is recorded on an account
+// that may have one connection only: an Xtream server says how many it
+// allows, and where nothing says (a playlist, a portal) one is assumed.
+pageShares((item) => {
+  if (!item || item.k !== 0 || (state.account?.maxConnections || 1) > 1) return false;
+  const key = channelKey(state.config, item);
+  return starting.has(key) || recordings.some((r) => r.state === 'recording' && r.key === key);
+});
 
 /** A new recording in the list, started at once when its time has come. */
 async function addRecording(channel, { title, start, stop, programme = null }) {

@@ -12193,6 +12193,39 @@ async function androidplayer(page, { target }) {
       assert(ended.loads === before + 1 && ended.engine === null && ended.shown && ended.title === 'No broadcast right now', `after the clip's end: ${JSON.stringify(ended)}`);
     }
 
+    // A recording of the channel the app's player has, on an account that
+    // allows one connection: the page's player takes the channel as the
+    // recording starts, and the two read one connection. The recorder took
+    // a second one before, and the app's picture stood still until its
+    // player gave up. On an account that allows two the app keeps it.
+    {
+      const record = async (nth, connections) => {
+        const loads = (await sent('player.load')).filter((m) => m.url).length;
+        await evaluate(page, `(async () => { const { state } = await import('./js/state.js'); const { playItem } = await import('./js/playing.js');
+          state.settings = { ...state.settings, recordingEnabled: true }; state.account = { ...state.account, maxConnections: ${connections} };
+          await chrome.storage.local.remove('recordings');
+          playItem((await state.lib.ensureFull('live')).filter((c) => c.k === 0)[${nth}]); return true; })()`, { gesture: true });
+        await waitFor(page, `window.__sent.filter((m) => m.type === 'player.load' && m.url).length === ${loads + 1}`, 'a channel to record handed to the Android app', 15000);
+        const load = (await sent('player.load')).filter((m) => m.url).at(-1);
+        await say({ type: 'player.state', id: load.id, state: 'playing', position: 2, width: 1280, height: 720 });
+        // Counted from here: taking the channel from the page's player before it says its own stop.
+        const stops = (await sent('player.stop')).length;
+        await evaluate(page, `(document.getElementById('btn-record').click(), true)`, { gesture: true });
+        await waitFor(page, `chrome.storage.local.get('recordings').then((d) => d.recordings?.[0]?.bytes > 100000)`, 'the recording to grow', 40000);
+        const now = await evaluate(page, `(async () => ({ engine: (await import('./js/playing.js')).playback.engineKey, running: !document.getElementById('video').paused && document.getElementById('video').currentTime > 0,
+          stops: window.__sent.filter((m) => m.type === 'player.stop').length, own: window.__sent.filter((m) => m.type === 'player.load').at(-1)?.page === true }))()`);
+        await evaluate(page, `(document.getElementById('btn-record').click(), true)`, { gesture: true });
+        await waitFor(page, `chrome.storage.local.get('recordings').then((d) => d.recordings?.[0]?.state === 'done')`, 'the recording saved', 20000);
+        return { ...now, stops: now.stops - stops };
+      };
+      const one = await record(2, 1);
+      assert(one.engine && one.own && one.stops >= 1, `recording on one connection, the page did not take the channel: ${JSON.stringify(one)}`);
+      await waitFor(page, `!document.getElementById('video').paused && document.getElementById('video').currentTime > 1`, 'the page playing the recorded channel', 20000).catch(() => {});
+      const two = await record(3, 2);
+      assert(two.engine === null && !two.own && two.stops === 0, `recording on an account with two connections took the channel from the app: ${JSON.stringify(two)}`);
+      await evaluate(page, `chrome.storage.local.remove('recordings')`);
+    }
+
     // A film in Matroska is the app's too: its player reads the container
     // itself, and the page's own filled a television's memory with one.
     const matroska = await evaluate(page, `(async () => { const { state } = await import('./js/state.js'); const { playItem } = await import('./js/playing.js');

@@ -346,10 +346,13 @@ compressed through the device's encoder). It is the one test in which
 Media3 itself runs; run it after a change to `NativePlayer`,
 `PlayerControls` or `js/nativeplayer.js`. The place of a live picture is a
 place in the playlist's few segments and does not grow with time. A
-recording takes a connection of its own, which the app's player cannot
-share as the page's does: on a provider that allows one, the app's player
-loses its own and the page plays the channel on beside the recording
-(seen with the mock, 2026-12-18). An emulator's decoders are software:
+recording's connection is one the app's player cannot share as the page's
+does, so on an account that is not known to allow two (an Xtream server
+says; a playlist and a portal do not) the page's player takes the channel
+as its recording starts (`nativeYield` in `js/nativeplayer.js`) and the
+app's gets it back at the next change of channel after the recording.
+Before that the recorder took a second connection and the app's player
+lost its own (seen with the mock, 2026-12-18). An emulator's decoders are software:
 the one for H.264 failed once on a seek in a real channel
 (`c2.goldfish.h264.decoder`), so a scenario is tried twice. The CI's
 `android-emulator` job runs it with the whole suite on demand, on an

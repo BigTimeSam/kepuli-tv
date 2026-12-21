@@ -79,8 +79,12 @@ let watching = null;
  * has no decoder for included, comes back to the page (failed).
  * @param {import('./playback.js').PlaySpec} spec
  */
-function playable(spec) {
+function playable(spec, item) {
   if (!offered || spec.recording || failed.has(spec.url)) return null;
+  // A channel that is being recorded on an account's one connection is
+  // the page's: its player and the recorder read one connection together
+  // (js/streamhub.js), which the app's player cannot join.
+  if (spec.live && sharing(item)) return null;
   // The archive is MPEG-TS, which the iPhone's player does not read. The
   // Android apps' does, and the page's own is what a television must not
   // be left with.
@@ -89,6 +93,38 @@ function playable(spec) {
   if (media) return media.contentType !== 'video/webm' ? media : null;
   if (ios || spec.relink || !/^https?:\/\//i.test(spec.url || '')) return null;
   return { url: spec.url, live: Boolean(spec.live) };
+}
+
+/**
+ * The recorder's word on which channels the page must play itself: those
+ * recorded now on an account that is not known to allow a second
+ * connection. Kept on the function, which exists before this module has
+ * run: js/recordingsui.js is in a circle of imports with this one and may
+ * say its word first.
+ * @param {(item: any) => boolean} test
+ */
+export function pageShares(test) { /** @type {any} */ (pageShares).test = test; }
+
+/** Whether a channel's one connection is the page's to share. */
+const sharing = (/** @type {any} */ item) => Boolean(/** @type {any} */ (pageShares).test?.(item));
+
+/**
+ * A recording of the channel on is about to start: where the app's player
+ * has it and the connection is the page's to share, the page's player
+ * takes the channel before the recorder connects. Left to itself the
+ * recorder took a second connection, the provider dropped or refused one
+ * of the two, and the picture stood still until the app's player gave up
+ * and the page took over (seen with the mock, 2026-12-18).
+ */
+export function nativeYield() {
+  const now = held();
+  if (!now || !now.spec.live || !sharing(now.item)) return false;
+  const { item, spec } = now;
+  nativeLeft();
+  if (state.playingSpec !== spec) return false;
+  underControls(item, spec);
+  playback.play(spec);
+  return true;
 }
 
 /** Whether the app's player has this page's picture, so that nothing plays in the page. */
@@ -455,7 +491,7 @@ function commandBeside(word) {
  * @param {import('./playback.js').PlaySpec} spec the one in state.playingSpec
  */
 export function nativeOrPlay(item, spec) {
-  const media = playable(spec);
+  const media = playable(spec, item);
   if (!media) { nativeLeft(); underControls(item, spec); return false; }
   // The controls over the page's own picture go with it.
   if (showing?.page) nativeLeft();

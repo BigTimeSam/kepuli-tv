@@ -128,21 +128,31 @@ const SCENARIOS = {
     return `a film of ${Math.round(start.duration)} s played in the app's player and was taken to ${Math.round(now.position)} s`;
   },
   /**
-   * A recording of the channel on. The recorder is the page's and takes a
-   * connection of its own, which the app's player cannot share as the
-   * page's does: the mock allows one, as most providers do, so the app's
-   * player loses its own (ExoPlayer's "Source error", expected here) and
-   * the page plays the channel on beside the recording.
+   * A recording of the channel on. The recorder is the page's, and the
+   * mock allows one connection, as most providers do: as the recording
+   * starts the page's player takes the channel from the app's and the two
+   * read one connection (js/nativeplayer.js nativeYield). The recorder
+   * took a second one before, and the app's player lost its own with
+   * ExoPlayer's "Source error", which must not be seen here any more.
    */
   async record() {
-    assert(await play('live', '(c) => c.k === 0'), 'no channel in the mock\'s list');
-    await until(`(async () => Boolean(${N}.nativePlace()) || Boolean(document.getElementById('video').currentSrc))()`, 'the channel, in the app\'s player or the page\'s');
-    await page(`(document.getElementById('btn-record').click(), true)`);
-    const bytes = await until(`browser.storage.local.get('recordings').then((d) => d.recordings?.[0]?.bytes > 200000 ? d.recordings[0].bytes : 0)`, 'the recording to grow', 60000);
-    await page(`(document.getElementById('btn-record').click(), true)`);
-    const state = await until(`browser.storage.local.get('recordings').then((d) => d.recordings?.[0]?.state === 'done' ? 'done' : '')`, 'the recording saved', 20000);
-    assert(state === 'done', 'the recording was not saved');
-    return `a recording of the channel reached ${Math.round(bytes / 1000)} kB and was saved`;
+    // The channel as one endless MPEG-TS connection, counted against the
+    // account, and the app's HLS viewer counted with it.
+    process.env.KEPULI_MOCK_LIVE_TS = '1';
+    try {
+      assert(await play('live', '(c) => c.k === 0'), 'no channel in the mock\'s list');
+      await until(`(async () => Boolean(${N}.nativePlace()))()`, 'the channel in the app\'s player');
+      await page(`(document.getElementById('btn-record').click(), true)`);
+      await until(`(async () => { const v = document.getElementById('video'); return !${N}.nativePlace() && Boolean(v.currentSrc) && !v.paused && v.currentTime > 1; })()`, 'the page\'s player with the recorded channel', 60000);
+      const bytes = await until(`browser.storage.local.get('recordings').then((d) => d.recordings?.[0]?.bytes > 200000 ? d.recordings[0].bytes : 0)`, 'the recording to grow', 60000);
+      await page(`(document.getElementById('btn-record').click(), true)`);
+      const state = await until(`browser.storage.local.get('recordings').then((d) => d.recordings?.[0]?.state === 'done' ? 'done' : '')`, 'the recording saved', 20000);
+      assert(state === 'done', 'the recording was not saved');
+      return `the page's player took the channel as its recording began, on one connection; the recording reached ${Math.round(bytes / 1000)} kB and was saved`;
+    } finally {
+      delete process.env.KEPULI_MOCK_LIVE_TS;
+      await page(`browser.storage.local.set({ recordings: [] }).then(() => true)`).catch(() => {});
+    }
   },
   /**
    * A recording compressed in the app: the engine has no encoder for the
@@ -205,7 +215,11 @@ try {
   if (HOST === '127.0.0.1') adb('reverse', `tcp:${PORT}`, `tcp:${PORT}`);
   adb('shell', 'am', 'force-stop', PACKAGE);
   adb('shell', 'am', 'start', '-n', `${PACKAGE}/io.github.bigtimesam.kepulitv.PlayerActivity`);
-  await until('document.readyState === "complete"', 'the app\'s page', 90000);
+  // The first start after an install: the engine unpacks itself and the
+  // built-in extension before there is a page. In a cold emulator that
+  // took more than the 90 seconds once given (on CI's runner and on a
+  // laptop alike, 2026-12-21), and the check said the app did not come up.
+  await until('document.readyState === "complete"', 'the app\'s page', 300000);
   const account = { type: 'xtream', scheme: 'http', host: HOST, port: String(PORT), username: 'demo', password: 'demo', name: 'Demo server', id: 'pxt', sourceMode: 'xtream', streamMode: 'auto' };
   await page(`browser.storage.local.set({ config: ${JSON.stringify(account)}, accounts: [${JSON.stringify(account)}], ui: { tab: 'live' }, recordings: [], settings: { lang: 'en', recordingEnabled: true, resumeEnabled: false } }).then(() => (setTimeout(() => location.reload(), 300), true))`);
   await sleep(3000);
@@ -217,7 +231,7 @@ try {
       try {
         const detail = await SCENARIOS[name]();
         const wrong = errors();
-        assert(!wrong.length || name === 'record' || name === 'compress', `ExoPlayer failed: ${wrong.join(' / ')}`);
+        assert(!wrong.length, `ExoPlayer failed: ${wrong.join(' / ')}`);
         console.log(`PASS  ${name}: ${detail}${attempt > 1 ? ' (at the second try)' : ''}`);
         break;
       } catch (err) {
