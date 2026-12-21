@@ -57,7 +57,10 @@ android {
 
     // Televisions and boxes are ARM, many of them still 32-bit; the engine's
     // x86 builds would double the bundle for emulators on Intel alone.
-    packaging { jniLibs { excludes += ['lib/x86/**', 'lib/x86_64/**'] } }
+    // With -PemulatorAbi the x86_64 libraries stay: the package made for
+    // CI's emulator had none of the engine's, and the app ended at its
+    // start with "Could not find mozglue path" in every run of that job.
+    packaging { jniLibs { excludes += project.hasProperty('emulatorAbi') ? ['lib/x86/**'] : ['lib/x86/**', 'lib/x86_64/**'] } }
 
     // The upload key is not in the repository (AGENTS.md rule 1): its place
     // and passwords are in ~/.config/kepuli-tv/android/keystore.properties,
