@@ -538,6 +538,17 @@ function heard(word) {
   if (word.reason !== 'finished') return;
   if (item.k !== 0) noteEnded(item);
   if (!shownHere(left)) return;
+  // A broadcast does not come to an end: a live channel that did was a
+  // clip sent in its place (black before and after an event, a "not
+  // available here" film). The app played it and playback was then just
+  // left, back to the list without a word; the page says what it says of
+  // such a channel it plays itself (js/playback.js channelFile), under the
+  // app's controls, with Try again.
+  if (spec.live && !spec.catchup && !state.catchup) {
+    underControls(item, spec);
+    playback.channelFile(spec);
+    return;
+  }
   // As the page says of a programme it played to the end itself (js/nextepisode.js).
   if (state.catchup) toast(t('guide.archiveended'), { long: true });
   // An episode seen to its end is followed by the next, as one that

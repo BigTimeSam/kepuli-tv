@@ -12174,6 +12174,25 @@ async function androidplayer(page, { target }) {
       delete process.env.KEPULI_MOCK_LIVE_WINDOW;
     }
 
+    // A live channel the app's player played to an end was a clip sent in
+    // the broadcast's place: playback was just left, without a word. The
+    // page says "No broadcast right now", and hands the address to nobody.
+    {
+      const before = (await sent('player.load')).filter((m) => m.url).length;
+      await evaluate(page, `(async () => { const { state } = await import('./js/state.js'); const { playItem } = await import('./js/playing.js');
+        playItem((await state.lib.ensureFull('live')).filter((c) => c.k === 0)[1]); return true; })()`, { gesture: true });
+      await waitFor(page, `window.__sent.filter((m) => m.type === 'player.load' && m.url).length === ${before + 1}`, 'another live channel handed to the Android app', 15000);
+      const clip = (await sent('player.load')).filter((m) => m.url).at(-1);
+      assert(clip.live === true, `the channel handed to the app: ${JSON.stringify({ live: clip.live })}`);
+      await say({ type: 'player.state', id: clip.id, state: 'playing', position: 2, width: 1280, height: 720 });
+      await say({ type: 'player.state', id: clip.id, state: 'idle', reason: 'finished', position: 60 });
+      await waitFor(page, `!document.getElementById('overlay').hidden && document.getElementById('overlay-title').textContent === 'No broadcast right now'`, '"No broadcast right now" after the app played the channel\'s clip to its end', 8000);
+      await sleep(1500);
+      const ended = await evaluate(page, `(async () => ({ loads: window.__sent.filter((m) => m.type === 'player.load' && m.url).length, engine: (await import('./js/playing.js')).playback.engineKey,
+        title: document.getElementById('overlay-title').textContent, shown: !document.getElementById('overlay').hidden }))()`);
+      assert(ended.loads === before + 1 && ended.engine === null && ended.shown && ended.title === 'No broadcast right now', `after the clip's end: ${JSON.stringify(ended)}`);
+    }
+
     // A film in Matroska is the app's too: its player reads the container
     // itself, and the page's own filled a television's memory with one.
     const matroska = await evaluate(page, `(async () => { const { state } = await import('./js/state.js'); const { playItem } = await import('./js/playing.js');
