@@ -1247,6 +1247,13 @@ export class Playback {
       if (token !== this.token) return;
       // The broadcaster's clip has been seen: connecting again would only
       // show it again, so its end is said as what it was.
+      // So has a playlist that ended, in hls.js or in the browser's own
+      // player: a broadcast's playlist has no end, and the picture of one
+      // that is cut stands still without ending. Only the MPEG-TS engine
+      // ends a picture whose connection the server closed. A provider was
+      // measured answering with one segment of black and its end said;
+      // taken for a lost connection, it was played over and over.
+      if (this.spec && ['hls', 'native'].includes(this.engineKey || '')) this.spec.file = true;
       if (this.spec?.file) {
         this.stopMeter();
         this.stopWatchdog();

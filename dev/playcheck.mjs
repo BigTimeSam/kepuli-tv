@@ -170,7 +170,8 @@
 //   node dev/playcheck.mjs livefile   a channel sent on to a transport stream
 //                                     file that ends (a clip of black where an
 //                                     event is not on): "No broadcast right
-//                                     now", and the file not asked for again
+//                                     now", and the file not asked for again,
+//                                     nor as a playlist that ends
 //   node dev/playcheck.mjs audio      the three-track episode: the automatic
 //                                     choice is heard as the English track's
 //                                     tone, the selector changes the track
@@ -1574,9 +1575,29 @@ async function livefile(page) {
       assert(again === 0, `the file was asked for ${again} times more after its end was said`);
       said.push(`${kind === '1' ? 'with' : 'without'} its length asked for ${asked} times`);
     }
+    // The same channel asked for as HLS, as the viewer's stream format or
+    // a browser with HLS of its own does: the provider answers with the
+    // file as a playlist that ends. Its end was taken for a lost
+    // connection and the file played again, without an end where the
+    // file is longer than the half minute after which a picture counts
+    // as holding: a black picture and "Connection lost" by turns.
+    await evaluate(page, `(() => { const m = document.getElementById('mode'); m.value = 'hls'; m.dispatchEvent(new Event('change')); return true; })()`);
+    await sleep(800);
+    process.env.KEPULI_MOCK_LIVE_FILE = '1';
+    const lists = liveFiles.lists;
+    await evaluate(page, `document.querySelectorAll('#list .row')[2].click()`, { gesture: true });
+    await waitFor(page, `!document.getElementById('overlay').hidden && document.getElementById('overlay-title').textContent === 'No broadcast right now'`, '"No broadcast right now" for a playlist that ended', 60000)
+      .catch(async (err) => { throw new Error(`${err.message}: ${await evaluate(page, `import('./js/playing.js').then(({ playback }) => JSON.stringify({ overlay: document.getElementById('overlay').hidden ? null : [document.getElementById('overlay-title').textContent, document.getElementById('overlay-text').textContent], engine: playback.engineKey, reconnects: playback.reconnects, at: document.getElementById('video').currentTime, asked: ${liveFiles.lists - lists} }))`)}`); });
+    const asked = liveFiles.lists - lists;
+    await sleep(4000);
+    const shown = await evaluate(page, `import('./js/playing.js').then(({ playback }) => ({ title: document.getElementById('overlay-title').textContent, text: document.getElementById('overlay-text').textContent, offered: document.getElementById('overlay-actions').textContent.trim(), engine: playback.engineKey }))`);
+    assert(shown.title === 'No broadcast right now' && /in place of its broadcast/.test(shown.text) && !shown.offered, `the overlay after a playlist that ended: ${JSON.stringify(shown)}`);
+    assert(asked >= 1 && liveFiles.lists - lists === asked, `the playlist was asked for ${asked} times, and ${liveFiles.lists - lists - asked} times more after its end was said`);
+    said.push(`as a playlist that ends asked for ${asked} times`);
     return { ok: true, detail: `a channel that is a file of transport stream says "No broadcast right now" and is left alone: ${said.join(', ')}` };
   } finally {
     process.env.KEPULI_MOCK_LIVE_FILE = '';
+    await evaluate(page, `(() => { const m = document.getElementById('mode'); m.value = 'auto'; m.dispatchEvent(new Event('change')); return true; })()`).catch(() => {});
   }
 }
 

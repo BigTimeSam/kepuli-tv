@@ -797,7 +797,7 @@ async function sendTimeshift(req, res, { archive = false, segments = SEGMENTS, e
  * connections and their ends are counted for dev/playcheck.mjs.
  */
 export const liveCuts = { connections: 0, cut: 0, epoch: null };
-export const liveFiles = { asked: 0 };
+export const liveFiles = { asked: 0, lists: 0 };
 async function sendLiveCut(req, res, seconds) {
   const n = SEGMENTS.length;
   res.writeHead(200, { ...CORS, 'Content-Type': 'video/mp2t', 'Cache-Control': 'no-store' });
@@ -1238,6 +1238,15 @@ function handle(req, res) {
   }
   if ((m = /^\/live\/[^/]+\/[^/]+\/(seg2?|segold)\/(\d+)\.ts$/.exec(path))) {
     return sendFile(req, res, (m[1] === 'segold' ? SEGMENTS_OLD : m[1] === 'seg2' ? SEGMENTS_2 : SEGMENTS)[Number(m[2]) % SEGMENTS.length].file, 'video/mp2t');
+  }
+  // KEPULI_MOCK_LIVE_FILE, the channel asked for as HLS: the same file as
+  // a playlist that ends, one segment and its end said, which is what the
+  // provider measured for the transport stream answers there. liveFiles
+  // counts these too (lists).
+  if (process.env.KEPULI_MOCK_LIVE_FILE && /^\/live\/.*\.m3u8$/.test(path)) {
+    liveFiles.lists++;
+    const seconds = SEGMENTS.slice(0, 2).reduce((sum, segment) => sum + segment.dur, 0);
+    return send(res, 200, `#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-TARGETDURATION:${Math.ceil(seconds)}\n#EXTINF:${seconds.toFixed(1)},\n/video/off.ts\n#EXT-X-ENDLIST\n`, 'application/x-mpegurl');
   }
   if ((m = /^\/live\/[^/]+\/[^/]+\/(\d+)\.m3u8$/.exec(path))) {
     if (!admitHls(req, res, m[1])) return;

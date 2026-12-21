@@ -579,7 +579,9 @@ interrupted channel-list load restores the previous list.
   brings the broadcast. A provider does the same on a channel made for one
   event, before the event and after it, often with a clip of nothing but
   black: the clip is fetched once and the same message is shown at once,
-  without the black played out.
+  without the black played out. Where the channel is played as HLS (the
+  stream format chosen so, and the apps), the clip comes as a playlist
+  that ends: it is played once and the message follows it.
 - A playlist address that
   answers with a web page or an error message rather than a playlist — a
   login page, an expired-account notice — says **The address did not return
