@@ -7124,6 +7124,8 @@ async function appcodec(page) {
   const dir = mkdtempSync(joinPath(tmpdir(), 'kepuli-appcodec-'));
   const TOKEN = 'a-word-for-the-test';
   const asked = [];
+  /** What ffmpeg said when it could not encode a piece: the reason a failure of this scenario names. */
+  const refused = [];
   const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
   const encoder = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://127.0.0.1');
@@ -7138,7 +7140,7 @@ async function appcodec(page) {
       asked.push({ codec: url.searchParams.get('codec'), bitrate: Number(url.searchParams.get('bitrate')), bytes: Buffer.concat(chunks).length });
       // Every picture of the piece, in order, none shown later than it is decoded: as a device's encoder gives them.
       execFile('ffmpeg', ['-v', 'error', '-y', '-i', input, '-an', '-c:v', 'libx264', '-preset', 'ultrafast', '-bf', '0', '-b:v', String(url.searchParams.get('bitrate')), '-fps_mode', 'passthrough', output], (err, _out, stderr) => {
-        if (err) { res.writeHead(500, cors); return res.end(String(stderr || err.message).slice(0, 300)); }
+        if (err) { refused.push(`piece ${n} of ${asked[n].bytes} bytes: ${String(stderr || err.message).trim().slice(-400)}`); res.writeHead(500, cors); return res.end(String(stderr || err.message).slice(0, 300)); }
         const body = readFileSync(output);
         res.writeHead(200, { ...cors, 'Content-Type': 'video/mp4', 'Content-Length': body.length });
         res.end(body);
@@ -7167,7 +7169,7 @@ async function appcodec(page) {
     await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
     await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).every((r) => r.state === 'done' && ['done', 'kept'].includes(r.comp?.state)))`, 'the compressing done', 120000);
     const r = await evaluate(page, `chrome.storage.local.get('recordings').then((d) => d.recordings[0])`);
-    assert(r.comp.state === 'done' && r.ext === 'mp4', `the recording: ${JSON.stringify({ comp: r.comp, ext: r.ext })}`);
+    assert(r.comp.state === 'done' && r.ext === 'mp4', `the recording: ${JSON.stringify({ comp: r.comp, ext: r.ext })}; the encoder was asked ${asked.length} times and refused ${refused.length}: ${refused.slice(0, 2).join(' | ') || 'nothing'}`);
     assert(asked.length >= 2 && asked.every((a) => a.codec === 'h264' && a.bitrate > 100000), `the encoder was asked ${JSON.stringify(asked)}`);
     // The file: every picture as long as the one before it, across the pieces' ends, and the sound beside it.
     const file = await evaluate(page, `(async () => {

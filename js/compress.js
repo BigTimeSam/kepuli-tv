@@ -723,7 +723,20 @@ export class Compressor {
     this.piecesFrom.push(pictures[0].part);
     this.lending = this.lending.then(async () => {
       if (this.over || pass !== this.pass) return;
-      const made = madePictures(await askApp(app, piece, { format: this.format, bitrate }));
+      // A device's encoder is one, and may be busy or just let go of (the
+      // player's own picture, the app coming back from behind): a piece
+      // refused is asked for again, twice, a second apart, before the
+      // compressing gives up on it.
+      let made = null;
+      for (let attempt = 0; made === null; attempt++) {
+        try {
+          made = madePictures(await askApp(app, piece, { format: this.format, bitrate }));
+        } catch (err) {
+          if (attempt >= 2 || this.over || pass !== this.pass) throw err;
+          console.warn('[iptv] compressing: the device\'s encoder refused a piece, asked again', err);
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+        }
+      }
       if (this.over || pass !== this.pass) return;
       this.videoTrack ||= { id: 1, kind: 'video', timescale: SECOND, codec: made.codec, priv: made.priv, width: made.width, height: made.height, colour: null };
       this.size = [made.width, made.height];
