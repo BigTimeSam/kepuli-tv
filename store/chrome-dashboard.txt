@@ -254,8 +254,10 @@ Third-party code and licences:
 
 
 --- IMAGES (Store listing → Graphic assets) ---------------------------------
-All of them live in brand/ and are regenerated with
+All of them live in brand/. The icon is regenerated with
   uv run --with pillow python3 brand/promo.py
+and the two tiles as brand/promo-small-prompt.txt and
+brand/promo-marquee-prompt.txt say.
 
 Store icon:            brand/store-icon-128.png
   128x128 PNG with a transparent background. The artwork fits a 96x96 box,
@@ -263,11 +265,13 @@ Store icon:            brand/store-icon-128.png
   asks for so the icon does not look bigger than its neighbours.
 
 Small promo tile:      brand/promo-small-440x280.png   (required)
-  440x280, 24-bit PNG without alpha. The television, the name and a two-line
-  tagline on the dark brand background.
+  440x280, 24-bit PNG without alpha. The television, the name, "IPTV player
+  that records" and five labels (TV guide, Catch-up, Recording, MKV,
+  Chromecast) on the dark brand background.
 
 Marquee promo tile:    brand/promo-marquee-1400x560.png   (optional)
-  1400x560, 24-bit PNG without alpha. Same composition, one-line tagline.
+  1400x560, 24-bit PNG without alpha. The same on one band: the five labels
+  in a row under the line.
   Only shown if the store features the extension; harmless to upload.
 
 Screenshots:           brand/screenshots/01-channels.png … 05-movie.png

@@ -1,0 +1,78 @@
+The wide promotional pictures: the Chrome Web Store's marquee tile
+(brand/promo-marquee-1400x560.png) and Google Play's feature graphic
+(dist/android/play/feature-1024x500.png, not kept in the repository). The
+same television, name, line and five labels as the small tile
+(promo-small-prompt.txt), in one band. Made by giving Codex the prompt below
+in an empty directory holding brand/tv-master-1024.png as logo.png:
+
+  codex exec --skip-git-repo-check -s workspace-write -C <dir> "<prompt>" </dev/null
+
+and cutting the band out of what came back (1536 by 1024, the group's middle
+at 500 from the top), once for each shape:
+
+  sips -c 614 1536 --cropOffset 193 0 wide.png --out m.png && sips -z 560 1400 m.png --out brand/promo-marquee-1400x560.png
+  sips -c 750 1536 --cropOffset 125 0 wide.png --out f.png && sips -z 500 1024 f.png --out dist/android/play/feature-1024x500.png
+
+Where the group stands differs from one answer to the next: look at the
+picture and set the crop's offset by it. Every word is the image model's:
+read each one letter by letter before using the picture.
+
+==================================================================== PROMPT
+
+Use your image generation tool to create ONE image and save it as the PNG file
+"wide.png" in your current working directory. Do not write any code to draw
+it; use the image generation tool directly. When the file is saved, print its
+absolute path and stop.
+
+The file "logo.png" in this directory is the product's logo. Look at it first
+and reproduce that television faithfully: it is the reference for the shape,
+the colours and the outline weight.
+
+PURPOSE
+The wide promotional banner of an IPTV player called Kepuli-TV in the Chrome
+Web Store and on Google Play: a wide strip shown at the top of the store
+page, so it must be bold and simple, with everything in one horizontal band.
+
+SUBJECT
+- On the left third, vertically centred: the logo's retro 1960s
+  cathode-ray-tube television, seen straight from the front: a violet
+  cabinet, a rounded-corner bright cyan screen on the left two thirds of it
+  with a soft lighter glow in the middle, a narrow control panel on the right
+  with exactly two round amber knobs, two thin "rabbit ear" antennas in a V
+  with amber tips, two short splayed legs.
+- To the right of it, left-aligned as one column of text:
+  1. The name "Kepuli-TV" on one line, spelled exactly K-e-p-u-l-i, a
+     hyphen, T-V, in a clean geometric sans-serif typeface, semibold,
+     off-white #e7eaf2, the largest text on the tile.
+  2. Under it one line, smaller, in muted grey-blue #8d95aa, exactly:
+     "IPTV player that records"
+  3. Under that, ONE row of five pill-shaped labels (rounded capsules with a
+     thin violet #7c5cff outline, transparent inside, off-white text, all the
+     same height, small gaps between them), exactly these five in this
+     order: "TV guide", "Catch-up", "Recording", "MKV", "Chromecast".
+- Spell every word exactly as given, with these capital letters. No other
+  words anywhere, no other icons, no borders, no frame, no rounded corners
+  on the canvas, no watermark.
+
+STYLE
+Flat vector illustration. Clean geometric shapes, thick confident forms, bold
+dark outlines of even weight on the television, minimal detail, no texture,
+no photorealism, no 3D, no drop shadows.
+
+COLOURS - use only these
+- violet #7c5cff (lit faces) and #4a3aa8 (shaded faces) for the cabinet
+- bright cyan #22d3ee for the screen
+- warm amber #ffc857 for the knobs and the antenna tips
+- near black #0a0c11 for the outlines
+- background: near black #0a0c11 filling the whole canvas edge to edge, with
+  one soft, wide violet glow (#7c5cff at low strength) behind the television
+  fading smoothly into the near black. No pattern, no stars, no grid.
+
+COMPOSITION
+Landscape canvas, 3:2, of which only a wide band in the middle will be kept:
+the picture is cropped afterwards to a strip two and a half times as wide as
+it is high. So the television and the text column together are centred as
+one group, fill about 86% of the canvas width, and stand entirely inside the
+middle 36% of the canvas height: the television is small, no taller than
+that band, and nothing but the plain background and its glow is above or
+below the band.

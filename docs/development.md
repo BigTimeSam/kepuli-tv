@@ -382,17 +382,19 @@ brand/tv-master-prompt.txt      the prompt the master image came from
 brand/tv-full.png               with aerials, used for sizes 128 and 48
 brand/tv-compact.png            without aerials, for sizes 32 and 16
 brand/store-icon-128.png        the store listing icon, 96 px of art on a 128 px canvas
-brand/promo-small-440x280.png   the store's small promo image
-brand/promo-marquee-1400x560.png  the store's marquee promo image
-brand/promo.py                  typesetting the promo images (Pillow + SF)
+brand/promo-small-440x280.png   the store's small promo image, drawn whole by Codex
+brand/promo-small-prompt.txt    the prompt it came from
+brand/promo-marquee-1400x560.png  the store's marquee promo image, drawn whole by Codex
+brand/promo-marquee-prompt.txt  the prompt it came from
+brand/promo.py                  the store icons on their canvases (Pillow)
 brand/screenshots/              the five store screenshots, 1280x800
 brand/ios-screenshots/          the App Store's two sets: the iPhone's 1320x2868, the iPad's 2752x2064
 ```
 
 The aerial-free version is used at small sizes: at 16 pixels the aerials melt
-into a dark smudge and eat space from the screen. The text in the promo images
-is typeset with `promo.py` in the right font, because image models write letters
-unreliably.
+into a dark smudge and eat space from the screen. The words on the promo
+images are the image model's own: image models write letters unreliably, so
+each was read letter by letter before the picture was taken.
 
 ### Store screenshots
 

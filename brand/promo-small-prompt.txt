@@ -1,0 +1,73 @@
+The Chrome Web Store's and the Edge Add-ons store's small promotional tile
+(brand/promo-small-440x280.png): the television, the name, what the player
+is ("IPTV player that records") and five things it does, as labels. Made by
+giving Codex the prompt below in an empty directory holding
+brand/tv-master-1024.png as logo.png:
+
+  codex exec --skip-git-repo-check -s workspace-write -C <dir> "<prompt>" </dev/null
+
+then cropped to 11:7 and scaled:
+
+  sips -c 977 1536 tile.png && sips -z 280 440 tile.png --out brand/promo-small-440x280.png
+
+Every word is drawn by the image model: read each one letter by letter in
+what comes back, and look at the tile at its real size (the labels are
+14 px high there) before using it. What the labels name must be what the
+player does: change them here when that changes.
+
+==================================================================== PROMPT
+
+Use your image generation tool to create ONE image and save it as the PNG file
+"tile.png" in your current working directory. Do not write any code to draw
+it; use the image generation tool directly. When the file is saved, print its
+absolute path and stop.
+
+The file "logo.png" in this directory is the product's logo. Look at it first
+and reproduce that television faithfully: it is the reference for the shape,
+the colours and the outline weight.
+
+PURPOSE
+The small promotional tile of a browser extension called Kepuli-TV in the
+Chrome Web Store: shown in search results at 440 by 280 pixels beside other
+players' tiles, so everything on it must be bold, few and readable small.
+
+SUBJECT
+- On the left third, vertically centred: the logo's retro 1960s
+  cathode-ray-tube television, seen straight from the front: a violet
+  cabinet, a rounded-corner bright cyan screen on the left two thirds of it
+  with a soft lighter glow in the middle, a narrow control panel on the right
+  with exactly two round amber knobs, two thin "rabbit ear" antennas in a V
+  with amber tips, two short splayed legs.
+- To the right of it, left-aligned as one column of text:
+  1. The name "Kepuli-TV" on one line, spelled exactly K-e-p-u-l-i, a
+     hyphen, T-V, in a clean geometric sans-serif typeface, semibold,
+     off-white #e7eaf2, the largest text on the tile.
+  2. Under it one line, smaller, in muted grey-blue #8d95aa, exactly:
+     "IPTV player that records"
+  3. Under that, two rows of pill-shaped labels (rounded capsules with a thin
+     violet #7c5cff outline, transparent inside, off-white text, all the same
+     height, small gaps between them). First row, exactly these three
+     labels: "TV guide", "Catch-up", "Recording". Second row, exactly these
+     two labels: "MKV", "Chromecast".
+- Spell every word exactly as given, with these capital letters. No other
+  words anywhere, no other icons, no borders, no frame, no rounded corners
+  on the canvas, no watermark.
+
+STYLE
+Flat vector illustration. Clean geometric shapes, thick confident forms, bold
+dark outlines of even weight on the television, minimal detail, no texture,
+no photorealism, no 3D, no drop shadows.
+
+COLOURS - use only these
+- violet #7c5cff (lit faces) and #4a3aa8 (shaded faces) for the cabinet
+- bright cyan #22d3ee for the screen
+- warm amber #ffc857 for the knobs and the antenna tips
+- near black #0a0c11 for the outlines
+- background: near black #0a0c11 filling the whole canvas edge to edge, with
+  one soft, wide violet glow (#7c5cff at low strength) behind the television
+  fading smoothly into the near black. No pattern, no stars, no grid.
+
+COMPOSITION
+Landscape canvas, 3:2. The television and the text column together are
+centred as one group and fill about 84% of the canvas width, with clear
+empty margin on every side so the image can be cropped a little to 11:7.
