@@ -68,7 +68,11 @@ async function running() { try { await http('/json/version'); return true; } cat
 
 if (!(await running())) {
   mkdirSync(PROFILE, { recursive: true });
-  spawn(CHROME, [`--user-data-dir=${PROFILE}`, `--remote-debugging-port=${PORT}`, '--no-first-run', '--no-default-browser-check', command === 'login' ? SIGN_IN : CONSOLE],
+  // Without these three a page behind a locked screen or another window is
+  // "hidden", and Chrome then lets its timers run once a minute: the fill of
+  // 30 languages took an hour a language on the night of 1.19.0.
+  spawn(CHROME, [`--user-data-dir=${PROFILE}`, `--remote-debugging-port=${PORT}`, '--no-first-run', '--no-default-browser-check',
+    '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', command === 'login' ? SIGN_IN : CONSOLE],
     { detached: true, stdio: 'ignore' }).unref();
   for (let i = 0; i < 40 && !(await running()); i++) await sleep(250);
   if (!(await running())) fail(`Chrome did not open port ${PORT}`);

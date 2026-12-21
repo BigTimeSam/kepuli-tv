@@ -53,6 +53,12 @@ behind them in [development.md → Publishing to the stores](../docs/development
   → `cws-listing-fill.mjs` → `cws-screenshots.mjs` if the screenshots changed →
   `cws-publish.mjs submit`. A submission is refused while a description is
   behind (`cws-publish.mjs listing`), unless `--listing-later`.
+- **A dashboard Chrome behind a locked screen crawls.** Its page is "hidden"
+  there and Chrome runs a hidden page's timers once a minute: at 1.19.0 the
+  fill took an hour a language. The tools start their Chrome with background
+  throttling off; one that was started before that (`ps` shows no
+  `--disable-background-timer-throttling`) is ended with `kill -TERM` and
+  started again by the tool, and it stays signed in.
 - **The listing is locked while a version is in review**: descriptions,
   screenshots and the promo video cannot be saved. Either change them before
   submitting, or wait for the review, or `upload --replace`, which cancels the
