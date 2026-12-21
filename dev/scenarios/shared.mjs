@@ -288,7 +288,7 @@ export const XTREAM_ACCOUNT = { type: 'xtream', scheme: 'http', host: '127.0.0.1
 
 // How combed the picture on screen is (js/compress.js's measure on what the
 // element shows): the worst of a few looks, as a comb shows only in what moves.
-export const COMB_ON_SCREEN = `(async () => { const { combScore } = await import('./js/compress.js'); const v = document.getElementById('video'); let worst = 0; for (let i = 0; i < 6; i++) { const c = new OffscreenCanvas(v.videoWidth, v.videoHeight); const x = c.getContext('2d'); x.drawImage(v, 0, 0); const third = Math.floor(v.videoHeight / 6) * 2; const d = x.getImageData(0, third, v.videoWidth, third).data; worst = Math.max(worst, combScore(d, 0, v.videoWidth * 4, v.videoWidth * 4, third, 32, 0)); await new Promise((r) => setTimeout(r, 300)); } return worst; })()`;
+export const COMB_ON_SCREEN = `(async () => { const { combScore } = await import('./js/compress.js'); const v = document.getElementById('video'); for (let k = 0; k < 50 && !v.videoWidth; k++) await new Promise((r) => setTimeout(r, 200)); if (!v.videoWidth) throw new Error('the picture has no size to read a comb from'); let worst = 0; for (let i = 0; i < 6; i++) { const c = new OffscreenCanvas(v.videoWidth, v.videoHeight); const x = c.getContext('2d'); x.drawImage(v, 0, 0); const third = Math.floor(v.videoHeight / 6) * 2; const d = x.getImageData(0, third, v.videoWidth, third).data; worst = Math.max(worst, combScore(d, 0, v.videoWidth * 4, v.videoWidth * 4, third, 32, 0)); await new Promise((r) => setTimeout(r, 300)); } return worst; })()`;
 
 /** The frames of a scroll through #list from top to bottom in sixty steps, and their 95th percentile. */
 export async function scrollFrames(page) {

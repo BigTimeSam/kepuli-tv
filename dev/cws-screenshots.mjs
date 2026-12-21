@@ -65,7 +65,8 @@ if (have < 0) fail('no "Global screenshots" section on the page: the dashboard c
 console.log(`the dashboard holds ${have} screenshot(s)${locked ? '; the item is in review, so nothing can be saved' : ''}`);
 if (DRY) {
   // Every place on the page that takes a picture, by the words over it: what --tiles goes by.
-  console.log(await ev(`[...document.querySelectorAll('input[type=file]')].map((input) => { let e = input.parentElement, said = ''; for (let k = 0; k < 10 && e && !said; k++, e = e.parentElement) said = [...e.querySelectorAll('p,h2,h3,label')].map((x) => x.textContent.trim()).filter((x) => x && !/^Drop /.test(x))[0] || ''; return said.slice(0, 60) + ' [' + (input.accept || 'any') + ', ' + (e ? e.querySelectorAll('img').length : 0) + ' picture(s)]'; }).join('\\n')`));
+  console.log(await ev(`[...document.querySelectorAll('input[type=file]')].map((input) => { let e = input.parentElement, said = ''; for (let k = 0; k < 10 && e && !said; k++, e = e.parentElement) said = [...e.querySelectorAll('p,h2,h3,label')].map((x) => x.textContent.trim()).filter((x) => x && !/^Drop /.test(x))[0] || ''; return said.slice(0, 60) + ' [' + (input.accept || 'any') + ', ' + (e ? e.querySelectorAll('img').length : 0) + ' picture(s); buttons: ' + (e ? [...e.querySelectorAll('[aria-label],button,[role=button]')].map((b) => b.getAttribute('aria-label') || b.textContent.trim()).filter(Boolean).join(' / ').slice(0, 160) : '') + ']'; }).join('\\n')`));
+  console.log('dialogs open: ' + await ev(`[...document.querySelectorAll('[role=dialog],[role=alertdialog]')].map((d) => d.textContent.trim().slice(0, 200)).join(' || ')`));
   process.exit(0);
 }
 if (locked) fail('the item is in review: replace the pictures after it, or before submitting');
@@ -97,9 +98,36 @@ async function replace(title, files) {
     console.log(`uploaded ${file.slice(ROOT.length + 1)}`);
   }
 }
+/**
+ * A promo tile replaced. The two tiles stand in one box, each with a file
+ * field of its own in the page's order (the small one's first), and a tile
+ * that is there has a button named for it to take it away.
+ */
+async function tile(name, file) {
+  // The tile's own cell: from its Remove button (there, without a size, also when the tile is not) up to what holds its file field.
+  const cell = `(() => { let e = document.querySelector('[aria-label="Remove image ${name}"]'); while (e && !e.querySelector('input[type=file]')) e = e.parentElement; return e; })()`;
+  const fields = await ev(`${cell}?.querySelectorAll('input[type=file]').length ?? 0`);
+  if (fields !== 1) fail(`the ${name.toLowerCase()}'s cell holds ${fields} file fields: the dashboard changed, see this file`);
+  // An empty cell keeps a picture element with nothing in it.
+  const there = () => ev(`[...${cell}.querySelectorAll('img')].some((i) => i.naturalWidth > 0)`);
+  if (await there()) {
+    await ev(`document.querySelector('[aria-label="Remove image ${name}"]').click()`);
+    for (let k = 0; k < 60 && await there(); k++) {
+      await ev(`(() => { for (const d of document.querySelectorAll('[role=dialog],[role=alertdialog]')) { if (!/remove this image/i.test(d.textContent)) continue; const b = [...d.querySelectorAll('[role=button],button')].find((b) => b.textContent.trim() === 'Remove'); if (b) b.click(); } })()`);
+      await sleep(250);
+    }
+    if (await there()) fail(`the ${name.toLowerCase()} would not go`);
+  }
+  const { result } = await call('Runtime.evaluate', { expression: `${cell}.querySelector('input[type=file]')` }, s);
+  await call('DOM.setFileInputFiles', { files: [file], objectId: result.objectId }, s);
+  for (let k = 0; k < 150 && !(await there()); k++) await sleep(200);
+  if (!(await there())) fail(`${file} did not upload`);
+  await sleep(1500);
+  console.log(`uploaded ${file.slice(ROOT.length + 1)}`);
+}
 if (TILES) {
-  await replace('Small promo tile', [join(ROOT, 'brand', 'promo-small-440x280.png')]);
-  await replace('Marquee promo tile (optional)', [join(ROOT, 'brand', 'promo-marquee-1400x560.png')]);
+  await tile('Small promo tile', join(ROOT, 'brand', 'promo-small-440x280.png'));
+  await tile('Marquee promo tile', join(ROOT, 'brand', 'promo-marquee-1400x560.png'));
 } else {
   await replace('Global screenshots', FILES);
 }
