@@ -1,7 +1,7 @@
 === NAME ===
 Kepuli-TV – IPTV-speler
 === SHORT DESCRIPTION ===
-Kijk, spoel terug en neem je eigen IPTV op in de browser. Xtream Codes, M3U of Stalker, met tv-gids, catch-up, MKV en Chromecast.
+Kijk, spoel terug en neem je eigen IPTV op in de browser. Xtream Codes, M3U of Stalker, met tv-gids, terugkijken, MKV en Chromecast.
 === DETAILED DESCRIPTION ===
 De meeste IPTV-spelers spelen een stream af. Kepuli-TV geeft je televisie: een
 programmagids waarin je terug kunt bladeren, opnamen die half zoveel ruimte

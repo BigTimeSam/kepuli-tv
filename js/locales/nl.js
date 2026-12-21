@@ -327,7 +327,7 @@ export default {
  "playback.nosource.next": "Probeer het opnieuw, zet de afspeelmodus onder het beeld op TS of HLS, of open hem in een externe speler via het ☰-menu.",
  "playback.empty": "De server van de provider stuurde niets voor deze titel. Probeer het later opnieuw.",
  "playback.channelfile": "De zender stuurde een videobestand in plaats van zijn uitzending. Omroepen doen dat waar of wanneer de zender niet beschikbaar is, meestal buiten hun eigen land.",
- "playback.channelended": "De uitzending van dit kanaal is afgelopen of nog niet begonnen. Een kanaal dat voor één evenement is gemaakt, zendt alleen uit zolang het evenement duurt.",
+ "playback.channelended": "De uitzending van deze zender is afgelopen of nog niet begonnen. Een zender die voor één evenement is gemaakt, zendt alleen uit zolang het evenement duurt.",
  "playback.servererror": "De server van de provider antwoordde met fout {status}. Probeer het later opnieuw.",
  "playback.channelrefused": "De server van de aanbieder beantwoordde het streamverzoek van de zender met fout {status}. Probeer het later opnieuw.",
  "playback.channelunreached": "De server van de aanbieder antwoordde niet op het verzoek voor deze zender. De zender zendt misschien niet uit of de server is druk: probeer het later opnieuw of kies een andere zender.",

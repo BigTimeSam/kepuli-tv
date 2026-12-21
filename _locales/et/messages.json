@@ -4,7 +4,7 @@
     "description": "The extension's name in the store and the browser. Written from store/listings/ by dev/listings.mjs."
   },
   "appDesc": {
-    "message": "Vaata, keri tagasi ja salvesta oma IPTV-d brauseris. Xtream Codes, M3U või Stalker, telekava, järelvaatamise, MKV ja Chromecastiga.",
+    "message": "Vaata, keri tagasi ja salvesta oma IPTV-d brauseris. Xtream Codes, M3U või Stalker, saatekava, järelvaatamise, MKV ja Chromecastiga.",
     "description": "The short description. Written from store/listings/ by dev/listings.mjs."
   }
 }

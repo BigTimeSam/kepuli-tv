@@ -575,7 +575,7 @@ export default {
  "setup.recformat": "Formati i incizimit",
  "setup.recformat.source": "Siç transmetohet (skedari më i madh)",
  "setup.recformat.hint": "Një incizim i ngjeshur zë rreth gjysmën e hapësirës ose më pak, dhe figura humbet pak. Ngjeshja kërkon fuqi përpunimi; në një pajisje të ngadaltë vazhdon edhe pasi programi ka mbaruar. Ngjeshja ecën pak pas programit, prandaj incizimi është gati pak çaste pasi ai mbaron. Titrat e dërguara si figura nuk ruhen. Një figurë që nuk mund të ngjeshet këtu mbetet siç transmetohet.",
- "setup.recformat.hdr": "Në këtë aplikacion figura HDR ngjeshet në ngjyra të zakonshme (SDR). E regjistruar siç transmetohet, ajo e ruan HDR-në.",
+ "setup.recformat.hdr": "Në këtë aplikacion figura HDR ngjeshet në ngjyra të zakonshme (SDR). E incizuar siç transmetohet, ajo e ruan HDR-në.",
  "setup.recquality": "Cilësia e figurës",
  "setup.recquality.high": "E lartë",
  "setup.recquality.medium": "Mesatare",

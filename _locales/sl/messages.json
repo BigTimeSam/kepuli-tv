@@ -4,7 +4,7 @@
     "description": "The extension's name in the store and the browser. Written from store/listings/ by dev/listings.mjs."
   },
   "appDesc": {
-    "message": "Glejte, previjajte nazaj in snemajte svoj IPTV v brskalniku. Xtream Codes, M3U ali Stalker, s TV-sporedom, MKV in Chromecastom.",
+    "message": "Glejte, previjajte in snemajte svoj IPTV v brskalniku. Xtream Codes, M3U ali Stalker, programski vodič, catch-up, MKV, Chromecast.",
     "description": "The short description. Written from store/listings/ by dev/listings.mjs."
   }
 }

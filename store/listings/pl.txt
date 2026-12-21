@@ -1,7 +1,7 @@
 === NAME ===
 Kepuli-TV – Odtwarzacz IPTV
 === SHORT DESCRIPTION ===
-Oglądaj, cofaj i nagrywaj własne IPTV w przeglądarce. Xtream Codes, M3U lub Stalker, z programem TV, catch-up, MKV i Chromecastem.
+Oglądaj, cofaj i nagrywaj IPTV w przeglądarce. Xtream Codes, M3U lub Stalker, przewodnik po programach, catch-up, MKV, Chromecast.
 === DETAILED DESCRIPTION ===
 Większość odtwarzaczy IPTV odtwarza strumień. Kepuli-TV daje ci telewizję:
 przewodnik po programach, w którym można się cofnąć, nagrania zajmujące połowę

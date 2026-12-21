@@ -1,7 +1,7 @@
 === NAME ===
 Kepuli-TV – IPTV-Player
 === SHORT DESCRIPTION ===
-Sieh, spule zurück und nimm dein IPTV im Browser auf. Xtream Codes, M3U oder Stalker, mit TV-Guide, Catch-up, MKV und Chromecast.
+IPTV im Browser sehen, zurückspulen und aufnehmen. Xtream Codes, M3U oder Stalker, mit Programmübersicht, Catch-up und Chromecast.
 === DETAILED DESCRIPTION ===
 Die meisten IPTV-Player spielen nur Streams ab. Kepuli-TV gibt dir Fernsehen:
 Programmführer zum Zurückblättern, Aufnahmen, die halb so viel Platz brauchen,
@@ -25,7 +25,7 @@ WAS DU BEKOMMST
 • Füge den M3U-Link deines Anbieters ein, und die Einstellungen füllen sich
   von selbst.
 • Mehrere Konten: Xtream Codes, eine M3U-Playlist mit ihrer
-  XMLTV-Programmübersicht oder ein Stalker-Portal mit der MAC-Adresse deiner
+  XMLTV-Datei oder ein Stalker-Portal mit der MAC-Adresse deiner
   Box. Wechsle mit einem Klick und synchronisiere sie auf Wunsch zwischen
   deinen Geräten.
 • Eine Suche, die Akzente und Wortreihenfolge ignoriert, und in jedem Menü

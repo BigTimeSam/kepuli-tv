@@ -1,7 +1,7 @@
 === NAME ===
 Kepuli-TV – IPTV prehrávač
 === SHORT DESCRIPTION ===
-Pozerajte, vracajte sa a nahrávajte vlastné IPTV v prehliadači. Xtream Codes, M3U alebo Stalker, s programom, MKV a Chromecastom.
+Pozerajte, vracajte a nahrávajte IPTV v prehliadači. Xtream Codes, M3U či Stalker, programový sprievodca, catch-up, MKV, Chromecast.
 === DETAILED DESCRIPTION ===
 Väčšina IPTV prehrávačov prehráva stream. Kepuli-TV vám dá televíziu:
 programového sprievodcu, v ktorom sa dá vrátiť späť, nahrávky s polovičnou

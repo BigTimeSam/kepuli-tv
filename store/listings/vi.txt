@@ -1,7 +1,7 @@
 === NAME ===
 Kepuli-TV – Trình phát IPTV
 === SHORT DESCRIPTION ===
-Xem, tua lại và ghi IPTV của riêng bạn ngay trong trình duyệt. Xtream Codes, M3U hoặc Stalker, có lịch phát sóng, MKV và Chromecast.
+Xem, tua lại và ghi IPTV của bạn trong trình duyệt. Xtream Codes, M3U hoặc Stalker, có lịch phát sóng, catch-up, MKV, Chromecast.
 === DETAILED DESCRIPTION ===
 Hầu hết ứng dụng phát IPTV chỉ phát một luồng. Kepuli-TV mang đến cho bạn
 truyền hình: lịch phát sóng có thể xem lùi lại, bản ghi chỉ chiếm một nửa dung

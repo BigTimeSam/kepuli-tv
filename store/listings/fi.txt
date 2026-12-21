@@ -1,7 +1,7 @@
 === NAME ===
 Kepuli-TV – IPTV-soitin
 === SHORT DESCRIPTION ===
-Katso, kelaa ja tallenna omaa IPTV:täsi selaimessa. Xtream Codes, M3U tai Stalker sekä ohjelmaopas, catch-up, MKV ja Chromecast.
+Katso, kelaa ja tallenna omaa IPTV:täsi selaimessa. Xtream Codes, M3U tai Stalker sekä ohjelmaopas, jälkikatselu, MKV ja Chromecast.
 === DETAILED DESCRIPTION ===
 Useimmat IPTV-soittimet toistavat virtaa. Kepuli-TV antaa sinulle television:
 ohjelmaoppaan, jossa voi kelata taaksepäin, tallenteet, jotka vievät puolet

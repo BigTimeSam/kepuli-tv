@@ -4,7 +4,7 @@
     "description": "The extension's name in the store and the browser. Written from store/listings/ by dev/listings.mjs."
   },
   "appDesc": {
-    "message": "Guarda, torna indietro e registra il tuo IPTV nel browser. Xtream Codes, M3U o Stalker, con palinsesto, catch-up, MKV e Chromecast.",
+    "message": "Guarda, torna indietro e registra il tuo IPTV. Xtream Codes, M3U o Stalker, con guida programmi, catch-up, MKV, Chromecast.",
     "description": "The short description. Written from store/listings/ by dev/listings.mjs."
   }
 }

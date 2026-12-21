@@ -1,7 +1,7 @@
 === NAME ===
 Kepuli-TV – Predvajalnik IPTV
 === SHORT DESCRIPTION ===
-Glejte, previjajte nazaj in snemajte svoj IPTV v brskalniku. Xtream Codes, M3U ali Stalker, s TV-sporedom, MKV in Chromecastom.
+Glejte, previjajte in snemajte svoj IPTV v brskalniku. Xtream Codes, M3U ali Stalker, programski vodič, catch-up, MKV, Chromecast.
 === DETAILED DESCRIPTION ===
 Večina predvajalnikov IPTV predvaja tok. Kepuli-TV vam da televizijo: spored,
 po katerem se lahko vrnete nazaj, posnetke, ki zasedejo pol manj prostora,

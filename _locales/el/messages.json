@@ -4,7 +4,7 @@
     "description": "The extension's name in the store and the browser. Written from store/listings/ by dev/listings.mjs."
   },
   "appDesc": {
-    "message": "Δείτε, γυρίστε πίσω και γράψτε το δικό σας IPTV στον browser. Xtream Codes, M3U ή Stalker, με οδηγό, catch-up, MKV και Chromecast.",
+    "message": "Δείτε, γυρίστε πίσω και κάντε εγγραφή του IPTV σας στον browser. Xtream Codes, M3U ή Stalker, οδηγός, catch-up, MKV και Chromecast.",
     "description": "The short description. Written from store/listings/ by dev/listings.mjs."
   }
 }

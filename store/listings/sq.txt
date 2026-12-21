@@ -1,7 +1,7 @@
 === NAME ===
 Kepuli-TV – Luajtës IPTV
 === SHORT DESCRIPTION ===
-Shikoni, ktheni pas dhe regjistroni IPTV-në tuaj në shfletues. Xtream Codes, M3U ose Stalker, me guidë TV, MKV dhe Chromecast.
+Shikoni, ktheni pas dhe incizoni IPTV-në tuaj. Xtream Codes, M3U ose Stalker, udhëzues programesh, catch-up, MKV, Chromecast.
 === DETAILED DESCRIPTION ===
 Shumica e luajtësve IPTV luajnë një transmetim. Kepuli-TV ju jep televizion:
 një guidë programesh ku mund të ktheheni pas, regjistrime që zënë gjysmën e

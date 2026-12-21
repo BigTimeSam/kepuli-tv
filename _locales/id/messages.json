@@ -4,7 +4,7 @@
     "description": "The extension's name in the store and the browser. Written from store/listings/ by dev/listings.mjs."
   },
   "appDesc": {
-    "message": "Tonton, putar ulang, dan rekam IPTV Anda di browser. Xtream Codes, M3U, atau Stalker; jadwal TV, catch-up, MKV, dan Chromecast.",
+    "message": "Tonton, putar ulang, dan rekam IPTV Anda di browser. Xtream Codes, M3U, atau Stalker; panduan TV, catch-up, MKV, dan Chromecast.",
     "description": "The short description. Written from store/listings/ by dev/listings.mjs."
   }
 }

@@ -4,7 +4,7 @@
     "description": "The extension's name in the store and the browser. Written from store/listings/ by dev/listings.mjs."
   },
   "appDesc": {
-    "message": "Дивіться, перемотуйте й записуйте власне IPTV у браузері. Xtream Codes, M3U або Stalker, з телегідом, архівом, MKV і Chromecast.",
+    "message": "Дивіться, перемотуйте й записуйте власне IPTV у браузері. Xtream Codes, M3U або Stalker, телепрограма, catch-up, MKV і Chromecast.",
     "description": "The short description. Written from store/listings/ by dev/listings.mjs."
   }
 }

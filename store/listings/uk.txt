@@ -1,7 +1,7 @@
 === NAME ===
 Kepuli-TV – IPTV-плеєр
 === SHORT DESCRIPTION ===
-Дивіться, перемотуйте й записуйте власне IPTV у браузері. Xtream Codes, M3U або Stalker, з телегідом, архівом, MKV і Chromecast.
+Дивіться, перемотуйте й записуйте власне IPTV у браузері. Xtream Codes, M3U або Stalker, телепрограма, catch-up, MKV і Chromecast.
 === DETAILED DESCRIPTION ===
 Більшість IPTV-плеєрів просто відтворюють потік. Kepuli-TV дає вам
 телебачення: телегід, у якому можна повернутися назад, записи, що займають

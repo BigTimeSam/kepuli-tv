@@ -1,7 +1,7 @@
 === NAME ===
 Kepuli-TV – Lettore IPTV
 === SHORT DESCRIPTION ===
-Guarda, torna indietro e registra il tuo IPTV nel browser. Xtream Codes, M3U o Stalker, con palinsesto, catch-up, MKV e Chromecast.
+Guarda, torna indietro e registra il tuo IPTV. Xtream Codes, M3U o Stalker, con guida programmi, catch-up, MKV, Chromecast.
 === DETAILED DESCRIPTION ===
 La maggior parte dei lettori IPTV riproduce un flusso. Kepuli-TV ti dà la
 televisione: un palinsesto in cui puoi tornare indietro, registrazioni che
@@ -23,7 +23,7 @@ COSA OTTIENI
 
 • Incolla il link M3U che ti ha mandato il fornitore e le impostazioni si
   compilano da sole.
-• Più account: Xtream Codes, una playlist M3U con la sua guida XMLTV, o un
+• Più account: Xtream Codes, una playlist M3U con il suo file XMLTV, o un
   portale Stalker con l'indirizzo MAC del tuo decoder. Si passa dall'uno
   all'altro con un clic, e se vuoi si sincronizzano tra i tuoi dispositivi.
 • Una ricerca che ignora gli accenti e l'ordine delle parole, e un filtro in

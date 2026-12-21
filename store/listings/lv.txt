@@ -1,7 +1,7 @@
 === NAME ===
 Kepuli-TV – IPTV atskaņotājs
 === SHORT DESCRIPTION ===
-Skatieties, attiniet un ierakstiet savu IPTV pārlūkā. Xtream Codes, M3U vai Stalker, ar TV programmu, catch-up, MKV un Chromecast.
+Skatieties, attiniet un ierakstiet IPTV pārlūkā. Xtream Codes, M3U vai Stalker, ar programmas ceļvedi, catch-up, MKV un Chromecast.
 === DETAILED DESCRIPTION ===
 Vairums IPTV atskaņotāju atskaņo straumi. Kepuli-TV dod jums televīziju:
 programmu ceļvedi, kurā var attīt atpakaļ, ierakstus, kas aizņem uz pusi mazāk
