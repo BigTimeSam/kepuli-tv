@@ -7117,7 +7117,11 @@ async function recordold(page) {
 async function appcodec(page) {
   const assert = (ok, message) => { if (!ok) throw new Error(message); };
   const http = await import('node:http');
-  const { execFile } = await import('node:child_process');
+  const { execFile, spawnSync: probe } = await import('node:child_process');
+  // The encoder's part is played by ffmpeg, which a machine may not have:
+  // the CI's Chrome job installs it only when it renders the mock's media,
+  // which come from a cache otherwise ("spawn ffmpeg ENOENT", twice red).
+  if (probe('ffmpeg', ['-version']).error) return { ok: true, detail: 'skipped: no ffmpeg on this machine to play the device\'s encoder with' };
   const { mkdtempSync, writeFileSync, readFileSync, rmSync } = await import('node:fs');
   const { tmpdir } = await import('node:os');
   const { join: joinPath } = await import('node:path');
