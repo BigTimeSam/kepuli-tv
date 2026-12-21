@@ -9,7 +9,8 @@ import UIKit
 ///
 /// The page stays the one that knows what plays. It sends
 /// player.load {id, url, live, startAt, title, subtitle, labels,
-/// subtitleLang, audioLang},
+/// subtitleLang, audioLang, look {style, size, lift}}, player.look {style,
+/// size, lift} when the look of the subtitles changes in Settings,
 /// player.frame {x, y, width, height, holes} (the picture's box in the
 /// page, in the document's points: the view lies in the web view's scroll
 /// view, so it moves with the page; and what of the page lies over the
@@ -122,6 +123,7 @@ final class PlayerSlot: NSObject, AVPlayerItemLegibleOutputPushDelegate {
             heard = body["on"] as? Bool ?? true
             speaker = body["offered"] as? Bool ?? false
             view?.setSound(on: heard, offered: speaker)
+        case "player.look": look(body)
         case "player.stop": stop()
         // At the page's word the controls show, as at a touch: what was
         // paused from elsewhere says so.
@@ -167,6 +169,7 @@ final class PlayerSlot: NSObject, AVPlayerItemLegibleOutputPushDelegate {
                   labels: body["labels"] as? [String: String] ?? [:], page: page)
         view.setFull(host?.full ?? false)
         view.setSound(on: heard, offered: speaker)
+        if let chosen = body["look"] as? [String: Any] { look(chosen) }
         guard let url else {
             // The page's picture: nothing of AVPlayer's stays on, and the
             // system's commands are WebKit's again.
@@ -452,6 +455,12 @@ final class PlayerSlot: NSObject, AVPlayerItemLegibleOutputPushDelegate {
         ended = []
         beat?.invalidate()
         beat = nil
+    }
+
+    /// The subtitles' look as the page says it (js/nativeplayer.js lookSaid).
+    private func look(_ said: [String: Any]) {
+        guard let style = said["style"] as? String else { return }
+        view?.setLook(style: style, size: (said["size"] as? NSNumber)?.doubleValue ?? 0.0425, lift: (said["lift"] as? NSNumber)?.doubleValue ?? 0.06)
     }
 
     func stop() {

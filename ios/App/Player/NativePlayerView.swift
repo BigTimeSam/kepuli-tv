@@ -74,6 +74,11 @@ final class NativePlayerView: UIView, AVPictureInPictureControllerDelegate, UIGe
     private let routeButton = AVRoutePickerView()
     private let waiting = UIActivityIndicatorView(style: .large)
     private let caption = PaddedLabel()
+    /// The subtitle's words as the stream gave them, and the look they are drawn in.
+    private var words = ""
+    private var look: Look?
+    /// The subtitle's line as drawn, for the XCTest target.
+    var captionShown: UILabel { caption }
     private var captionLow: NSLayoutConstraint?
     private var captionHigh: NSLayoutConstraint?
     private var centre: UIView?
@@ -295,8 +300,15 @@ final class NativePlayerView: UIView, AVPictureInPictureControllerDelegate, UIGe
         caption.isHidden = true
         caption.translatesAutoresizingMaskIntoConstraints = false
         insertSubview(caption, belowSubview: controls)
-        captionLow = caption.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.bottomAnchor, constant: -12)
-        captionHigh = caption.bottomAnchor.constraint(equalTo: line.topAnchor, constant: -8)
+        // The higher of the two holds: the height chosen for the line, and
+        // clear of the bar while the controls show. A line lifted above the
+        // bar by the viewer's choice stays where it is when the bar comes.
+        captionLow = caption.bottomAnchor.constraint(lessThanOrEqualTo: safeAreaLayoutGuide.bottomAnchor, constant: -12)
+        captionHigh = caption.bottomAnchor.constraint(lessThanOrEqualTo: line.topAnchor, constant: -8)
+        let down = caption.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.bottomAnchor)
+        down.priority = .defaultLow
+        down.isActive = true
+        captionLow?.isActive = true
         NSLayoutConstraint.activate([
             caption.centerXAnchor.constraint(equalTo: centerXAnchor),
             caption.widthAnchor.constraint(lessThanOrEqualTo: widthAnchor, multiplier: 0.86),
@@ -333,7 +345,17 @@ final class NativePlayerView: UIView, AVPictureInPictureControllerDelegate, UIGe
         // transport at its full size covered half of it.
         let small = bounds.height < 280
         centre?.transform = small ? CGAffineTransform(scaleX: 0.72, y: 0.72) : .identity
-        caption.font = .systemFont(ofSize: max(13, min(22, bounds.height / 22)), weight: .semibold)
+        // The size and the height chosen in Settings, as shares of the
+        // picture's height; the app's own until the page has said them.
+        if let look {
+            caption.font = .systemFont(ofSize: max(10, min(64, bounds.height * look.size)), weight: look.bold ? .bold : .regular)
+            let lifted = -max(4, bounds.height * look.lift)
+            // Said again to the layout only when it changed: this is the layout's own pass.
+            if captionLow?.constant != lifted { captionLow?.constant = lifted }
+        } else {
+            caption.font = .systemFont(ofSize: max(13, min(22, bounds.height / 22)), weight: .semibold)
+        }
+        if !caption.isHidden { dressCaption() }
     }
 
     // MARK: Under the page's menus and dialogs
@@ -525,13 +547,58 @@ final class NativePlayerView: UIView, AVPictureInPictureControllerDelegate, UIGe
 
     /// The subtitle to show now, or nothing (NativePlayer hears them from the stream).
     func setCaption(_ text: String) {
-        caption.text = text
+        words = text
         caption.isHidden = text.isEmpty
+        dressCaption()
+    }
+
+    /// The subtitles' look chosen in the page's Settings (js/subdisplay.js):
+    /// one of its five styles by name, the text's size and the lowest
+    /// line's height as shares of the picture's height. The line was
+    /// drawn white on a dark box at the app's own size whatever was
+    /// chosen, which is not what the same Settings promised.
+    func setLook(style: String, size: Double, lift: Double) {
+        look = Look(style: style, size: CGFloat(max(0.01, min(0.2, size))), lift: CGFloat(max(0, min(0.4, lift))))
+        setNeedsLayout()
+    }
+
+    private struct Look {
+        let style: String
+        let size: CGFloat
+        let lift: CGFloat
+        var lined: Bool { style == "outline" || style == "yellow" }
+        var bold: Bool { lined || style == "contrast" }
+    }
+
+    /// The words in the chosen style: a shadow, a black line around white
+    /// or yellow letters, a dark box, or white on black.
+    private func dressCaption() {
+        guard let look else { caption.text = words; return }
+        let ground: UIColor = look.style == "box" ? UIColor.black.withAlphaComponent(0.62) : look.style == "contrast" ? .black : .clear
+        caption.backgroundColor = ground
+        var marks: [NSAttributedString.Key: Any] = [
+            .font: caption.font as Any,
+            .foregroundColor: look.style == "yellow" ? UIColor(red: 1, green: 0.88, blue: 0.3, alpha: 1) : UIColor.white,
+        ]
+        if look.lined {
+            // A negative width draws the line around letters that stay filled.
+            marks[.strokeColor] = UIColor.black
+            marks[.strokeWidth] = -4.0
+        } else if look.style != "contrast" && look.style != "box" {
+            let shadow = NSShadow()
+            shadow.shadowColor = UIColor.black
+            shadow.shadowBlurRadius = 3
+            shadow.shadowOffset = CGSize(width: 0, height: 1)
+            marks[.shadow] = shadow
+        }
+        let centred = NSMutableParagraphStyle()
+        centred.alignment = .center
+        marks[.paragraphStyle] = centred
+        caption.attributedText = NSAttributedString(string: words, attributes: marks)
     }
 
     private func placeCaption(high: Bool) {
         guard captionHigh?.isActive != high else { return }
-        captionLow?.isActive = !high
         captionHigh?.isActive = high
         layoutIfNeeded()
     }
