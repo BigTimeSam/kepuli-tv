@@ -42,7 +42,7 @@ behind them in [development.md → Publishing to the stores](../docs/development
 | Package | `kepuli-tv-chrome-<v>.zip` | `kepuli-tv-firefox-<v>.zip` + `kepuli-tv-firefox-<v>-amo-source.zip` |
 | Code | `node dev/cws-publish.mjs` (API) | `node dev/amo-publish.mjs` (API v5) |
 | Description | `node dev/cws-listing-fill.mjs` (dashboard over CDP) | `amo-publish.mjs listing` |
-| Screenshots | `node dev/cws-screenshots.mjs` (dashboard over CDP) | `node dev/amo-screenshots.mjs`, then `amo-publish.mjs captions` |
+| Screenshots, promo tiles | `node dev/cws-screenshots.mjs`, and `--tiles` for the two promo tiles (dashboard over CDP) | `node dev/amo-screenshots.mjs`, then `amo-publish.mjs captions` |
 | Video | promo video field in the dashboard | link in the description's last section |
 | Review | hours to a day or two | usually minutes (automatic) |
 

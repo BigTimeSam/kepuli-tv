@@ -4,6 +4,10 @@
 //   node dev/cws-screenshots.mjs           every global screenshot removed, the
 //                                          five of brand/screenshots/ uploaded
 //                                          in their order, the draft saved
+//   node dev/cws-screenshots.mjs --tiles   the two promo tiles replaced with
+//                                          brand/promo-small-440x280.png and
+//                                          brand/promo-marquee-1400x560.png
+//                                          instead, the draft saved
 //   node dev/cws-screenshots.mjs --dry     what the dashboard holds, nothing changed
 //
 // Like dev/cws-listing-fill.mjs it drives the Chrome kept for the dashboard
@@ -27,6 +31,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = join(ROOT, 'brand', 'screenshots');
 const PORT = Number(process.env.KEPULI_CWS_PORT || 9444);
 const DRY = process.argv.includes('--dry');
+const TILES = process.argv.includes('--tiles');
 const FILES = readdirSync(DIR).filter((f) => /^\d\d-.*\.png$/.test(f)).sort().map((f) => join(DIR, f));
 const fail = (m) => { console.error(`cws-screenshots: ${m}`); process.exit(1); };
 if (!FILES.length || FILES.length > 5) fail(`${DIR} holds ${FILES.length} numbered screenshots; the store takes one to five`);
@@ -58,32 +63,48 @@ const locked = await ev(`document.documentElement.innerHTML.includes('You may no
 const have = await count();
 if (have < 0) fail('no "Global screenshots" section on the page: the dashboard changed, see this file');
 console.log(`the dashboard holds ${have} screenshot(s)${locked ? '; the item is in review, so nothing can be saved' : ''}`);
-if (DRY) process.exit(0);
-if (locked) fail('the item is in review: replace the screenshots after it, or before submitting');
-
-for (let n = await count(); n > 0; n = await count()) {
-  await ev(`${SECTION}.querySelector('[aria-label^="Remove image"]').click()`);
-  for (let k = 0; k < 25; k++) {
-    const confirmed = await ev(`(() => { const d = [...document.querySelectorAll('[role=dialog],[role=alertdialog]')].find((d) => /remove this image/i.test(d.textContent));
-      const b = d && [...d.querySelectorAll('[role=button],button')].find((b) => b.textContent.trim() === 'Remove'); if (b) { b.click(); return true; } return false; })()`);
-    if (confirmed) break;
-    await sleep(200);
-  }
-  for (let k = 0; k < 50 && await count() === n; k++) await sleep(200);
-  if (await count() === n) fail('a screenshot would not go');
+if (DRY) {
+  // Every place on the page that takes a picture, by the words over it: what --tiles goes by.
+  console.log(await ev(`[...document.querySelectorAll('input[type=file]')].map((input) => { let e = input.parentElement, said = ''; for (let k = 0; k < 10 && e && !said; k++, e = e.parentElement) said = [...e.querySelectorAll('p,h2,h3,label')].map((x) => x.textContent.trim()).filter((x) => x && !/^Drop /.test(x))[0] || ''; return said.slice(0, 60) + ' [' + (input.accept || 'any') + ', ' + (e ? e.querySelectorAll('img').length : 0) + ' picture(s)]'; }).join('\\n')`));
+  process.exit(0);
 }
-console.log('removed the old ones');
+if (locked) fail('the item is in review: replace the pictures after it, or before submitting');
 
-for (const [i, file] of FILES.entries()) {
-  const { result } = await call('Runtime.evaluate', { expression: `${SECTION}.querySelector('input[type=file]')` }, s);
-  await call('DOM.setFileInputFiles', { files: [file], objectId: result.objectId }, s);
-  for (let k = 0; k < 150 && await count() < i + 1; k++) await sleep(200);
-  if (await count() < i + 1) fail(`${file} did not upload`);
-  await sleep(800);
-  console.log(`uploaded ${file.slice(ROOT.length + 1)}`);
+/** A section of the page by the words over it: the element under them that holds its file input. */
+const sectionOf = (title) => `(() => { let e = [...document.querySelectorAll('p')].find((p) => p.textContent.trim() === ${JSON.stringify(title)}); while (e && !e.querySelector('input[type=file]')) e = e.parentElement; return e; })()`;
+/** The section's pictures removed, each removal confirmed, and `files` uploaded into it one at a time. */
+async function replace(title, files) {
+  const section = sectionOf(title);
+  const held = () => ev(`${section}?.querySelectorAll('[aria-label^="Remove image"]').length ?? -1`);
+  if (await held() < 0) fail(`no "${title}" section on the page: the dashboard changed, see this file`);
+  for (let n = await held(); n > 0; n = await held()) {
+    await ev(`${section}.querySelector('[aria-label^="Remove image"]').click()`);
+    for (let k = 0; k < 25; k++) {
+      const confirmed = await ev(`(() => { const d = [...document.querySelectorAll('[role=dialog],[role=alertdialog]')].find((d) => /remove this image/i.test(d.textContent));
+        const b = d && [...d.querySelectorAll('[role=button],button')].find((b) => b.textContent.trim() === 'Remove'); if (b) { b.click(); return true; } return false; })()`);
+      if (confirmed) break;
+      await sleep(200);
+    }
+    for (let k = 0; k < 50 && await held() === n; k++) await sleep(200);
+    if (await held() === n) fail(`a picture of "${title}" would not go`);
+  }
+  for (const [i, file] of files.entries()) {
+    const { result } = await call('Runtime.evaluate', { expression: `${section}.querySelector('input[type=file]')` }, s);
+    await call('DOM.setFileInputFiles', { files: [file], objectId: result.objectId }, s);
+    for (let k = 0; k < 150 && await held() < i + 1; k++) await sleep(200);
+    if (await held() < i + 1) fail(`${file} did not upload`);
+    await sleep(800);
+    console.log(`uploaded ${file.slice(ROOT.length + 1)}`);
+  }
+}
+if (TILES) {
+  await replace('Small promo tile', [join(ROOT, 'brand', 'promo-small-440x280.png')]);
+  await replace('Marquee promo tile (optional)', [join(ROOT, 'brand', 'promo-marquee-1400x560.png')]);
+} else {
+  await replace('Global screenshots', FILES);
 }
 const saved = await ev(`(() => { const b = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Save draft'); if (!b || b.disabled) return false; b.click(); return true; })()`);
 if (!saved) fail('Save draft stayed disabled');
 await sleep(5000);
-console.log(`saved: ${await count()} screenshot(s) in the draft; next: node dev/cws-publish.mjs submit`);
+console.log(`saved: ${TILES ? 'the two promo tiles' : `${await count()} screenshot(s)`} in the draft; next: node dev/cws-publish.mjs submit`);
 process.exit(0);
