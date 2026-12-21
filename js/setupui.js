@@ -775,7 +775,26 @@ function renderClockOptions() {
   );
 }
 
-export function wireSetup() {
+// Pasting an address is a way of filling the fields, not a mode of its
+// own: the fields it filled are what the viewer wants to see, so the
+// dialog goes there rather than reporting the fill and offering a button.
+// A portal's address here goes to the portal's form, which then asks
+// for the MAC address: pasted or dropped at once, typed when it is left
+// (change, which also comes before a press of Save takes the focus).
+/** @param {HTMLInputElement} field the playlist's address field @returns {boolean} whether it was a portal's address, and went to the portal's form */
+function toPortal(field) {
+  if (parsePlaylistUrl(field.value) || pastedKind(field.value) !== 'stalker') return false;
+  $input('f-portal').value = field.value.trim();
+  field.value = '';
+  showPlaylistError(false);
+  showSourceMode('stalker');
+  updateSetupActions();
+  $('f-mac').focus();
+  return true;
+}
+
+/** The dialog itself: the version, the ? beside a setting, the port's field, and its height when the device is turned. */
+function wireSetupPanels() {
   renderVersion();
   // Each ? is described by the setting or heading it stands beside: nine
   // buttons named "Help" alone said nothing about which help.
@@ -816,6 +835,10 @@ export function wireSetup() {
     fitSetupHeight();
     if (panel) panel.scrollTop = top;
   }), { passive: true });
+}
+
+/** The subtitles' look: the draft's preview in the dialog, and the player's own Aa panel, which acts at once. */
+function wireSubtitleLook() {
   // Dialog controls edit a draft. Only the local subtitle sample previews it.
   for (const event of ['input', 'change']) {
     el.setup.querySelector('form').addEventListener(event, () => {
@@ -833,28 +856,14 @@ export function wireSetup() {
   }));
   $('p-subsize').addEventListener('change', () => chooseSubtitleLook('p'));
   el.sublook.addEventListener('click', () => toggleSubtitleLook());
+}
 
+/** The connection's fields: the kind of source, an address pasted or a file chosen, the server's field, the accounts, sync and the password's eye. */
+function wireConnectionFields() {
   for (const radio of sourceRadios()) {
     radio.addEventListener('change', () => showSourceMode(radio.value));
   }
-
-  // Pasting an address is a way of filling the fields, not a mode of its
-  // own: the fields it filled are what the viewer wants to see, so the
-  // dialog goes there rather than reporting the fill and offering a button.
-  // A portal's address here goes to the portal's form, which then asks
-  // for the MAC address: pasted or dropped at once, typed when it is left
-  // (change, which also comes before a press of Save takes the focus).
-  const toPortal = (field) => {
-    if (parsePlaylistUrl(field.value) || pastedKind(field.value) !== 'stalker') return false;
-    $input('f-portal').value = field.value.trim();
-    field.value = '';
-    showPlaylistError(false);
-    showSourceMode('stalker');
-    updateSetupActions();
-    $('f-mac').focus();
-    return true;
-  };
-  $('f-paste').addEventListener('change', (e) => toPortal(e.target));
+  $('f-paste').addEventListener('change', (e) => toPortal(/** @type {HTMLInputElement} */ (e.target)));
   // The playlist as a file: the address gives way to it, and it to an
   // address typed after it.
   $('f-file-pick').addEventListener('click', () => $('f-file').click());
@@ -905,6 +914,10 @@ export function wireSetup() {
     renderSyncBox();
   });
   $('f-password-show').addEventListener('click', () => showPassword($input('f-password').type === 'password'));
+}
+
+/** Leaving the dialog and moving in it: Done, the question about unsaved changes, and the sections' rail. */
+function wireSetupNavigation() {
   wireModal(el.setup, closeSetup);
   $('f-done').addEventListener('click', () => { if (!setupSaving) el.setup.close(); });
   $('f-keep').addEventListener('click', () => { $('setup-discard').hidden = true; focusSetupSection(); });
@@ -934,144 +947,10 @@ export function wireSetup() {
     if (!button) return;
     showSetupSection(button.dataset.panel);
   });
-  el.setup.querySelector('form').addEventListener('submit', async (event) => {
-    event.preventDefault();
-    // A portal's address typed into the playlist's field and then Save:
-    // the field's `change` comes before that press in a browser, but not
-    // in the iPhone and iPad app, where a press on a dialog's button with
-    // the keyboard up is made without the field losing the focus
-    // (js/iosapp.js), and the portal would be saved as a playlist. Asked
-    // here as well; the viewer is then at the portal's form, where the MAC
-    // address is wanted.
-    if (toPortal($('f-paste'))) return;
-    if (setupSaving || (configured() && !setupAdding && !setupDirty())) return;
-    const other = editingOther();
-    const connectionEdited = setupConnectionChanged() || !configured() || setupAdding;
-    // An Xtream account entered as its address can save other preferences
-    // without pasting the address again. Any newly entered address must be
-    // complete: an Xtream subscription's is read into the fields, any other
-    // is a playlist.
-    const pasted = $input('f-paste').value.trim();
-    if (sourceMode() === 'm3u' && (connectionEdited || pasted) && (pasted || !playlistFile())) {
-      const parsed = parsePlaylistUrl(pasted);
-      if (parsed) {
-        for (const f of FIELDS) if (parsed[f] != null) $input(`f-${f}`).value = parsed[f];
-      } else if (!playlistAddress(pasted)) { setupError('setup.m3u.bad', 'f-paste'); return; }
-      const guide = $input('f-epgurl').value.trim();
-      if (!parsed && guide && !playlistAddress(guide)) { setupError('setup.epgurl.bad', 'f-epgurl'); return; }
-    }
-    const patch = readConnection();
-    const changed = setupAdding || connectionTargetChanged();
-    if (connectionEdited && !store.isConfigured(patch)) {
-      if (patch.type === 'm3u') setupError('setup.m3u.bad', 'f-paste');
-      else if (patch.type === 'stalker') {
-        if (!normalizePortal(patch.url)) setupError('stalker.badurl', 'f-portal');
-        else setupError('stalker.badmac', 'f-mac');
-      }
-      else setupError('setup.incomplete', !patch.host ? 'f-host' : !patch.username ? 'f-username' : 'f-password');
-      return;
-    }
-    if (connectionEdited && patch.type === 'xtream' && !store.validPort(patch.port)) { setupError('setup.port.bad', 'f-port'); return; }
-    // The same account a second time made two rows of one name, alike in
-    // everything, that shared their favourites and history.
-    if (setupAdding && (state.accounts || []).some((a) => store.accountKey(a) === store.accountKey({ ...store.blankConfig(), ...patch }))) { setupError('accounts.exists'); return; }
-    const settingsPatch = setupSettingsPatch();
-    $('setup-error').hidden = true;
-    setupSaving = true;
-    updateSetupActions();
-    el.setup.querySelector('form').inert = true;
-    el.setup.setAttribute('aria-busy', 'true');
-    let saved = false;
-    try {
-      // Permission must be requested before the first await, while the
-      // submit still carries the user's gesture. Denial leaves the draft.
-      // A playlist and its guide are often on different hosts: one dialog
-      // asks for both.
-      const granted = !changed || (patch.type === 'm3u'
-        ? await requestAccessFor([patch.url, patch.epgUrl].filter(Boolean))
-        : await requestAccess(accountAddress(patch)));
-      if (!granted) {
-        // Named as the button reads, which is Connect for a new account
-        // and Save for a changed one.
-        setupError('setup.nogrant', null, { button: t(!configured() || setupAdding ? 'setup.connect' : 'setup.save') });
-        return;
-      }
-      // A file is read into the account's cache before the account is
-      // saved, so that what it connects to is there; what was cached of
-      // the account before (its lists, the old file) goes first.
-      if (picked && patch.fileId === picked.fileId) {
-        const scope = `${store.accountKey(patch)}|`;
-        await cacheClear(scope);
-        try {
-          await importPlaylistFile(picked.file, /** @type {any} */ (patch), scope);
-        } catch (err) {
-          $('setup-error').textContent = err.message || t('m3u.notplaylist');
-          $('setup-error').hidden = false;
-          return;
-        }
-        picked = null;
-      }
-      const previous = state.config;
-      // A new account is a whole configuration of its own, with an id of
-      // its own; the one in use keeps its id and is changed in place.
-      // Another account of the list is changed in the list only: the one
-      // in use stays, and nothing reconnects.
-      const configPatch = other ? null : setupAdding ? { ...store.blankConfig(), ...patch } : connectionEdited ? patch : null;
-      const next = await store.saveSetup(configPatch, settingsPatch, { replace: setupAdding });
-      if (other && connectionEdited) await store.recordAccount({ ...setupBase, ...patch });
-      saved = true;
-      // Another account: what is playing stops before anything else of
-      // the new one is in place, so that no retry, wait or history entry
-      // of the old stream is made against the new account.
-      const moved = Boolean(next.config) && store.accountKey(next.config) !== store.accountKey(previous);
-      if (moved) await adoptAccount(next.config);
-      else if (next.config) state.config = next.config;
-      state.settings = next.settings;
-      el.setup.close();
-      if (state.epg) state.epg.enabled = state.settings.epgEnabled;
-      applySubtitleLook(state.settings);
-      renderStatBadge();
-      renderRecordingState();
-      refreshGuidePreview();
-      if (!state.playing && !el.overlay.hidden && el.overlayTitle.textContent === t('player.idle')) renderIdleOverlay();
-      if (settingsPatch.theme) applyTheme(state.settings.theme);
-      if (settingsPatch.lang || settingsPatch.clock) await applyLanguage(store.interfaceLanguage(state.settings));
-      // The international channels shown or hidden repaint the channel
-      // list where it stands; a changed connection is about to load it
-      // again anyway.
-      // A film's details under the picture gain or lose their technical lines.
-      if ('techDetails' in settingsPatch) renderInfoStrip();
-      // The covers gain or lose their "New" marks where they stand.
-      if ('showNew' in settingsPatch && (!changed || other)) await refreshRows({ keepScroll: true });
-      // Adult content hidden or shown likewise, in the sidebar too.
-      if (('showInternational' in settingsPatch || 'hideAdult' in settingsPatch) && (!changed || other)) {
-        renderSidebar();
-        await refreshRows({ keepScroll: true });
-      }
-      state.accounts = await store.loadAccounts();
-      // The address an account had before this change, when no entry of
-      // the list has it any more: the app's notifications scheduled under
-      // it go (js/remindersui.js). They stayed with the system, and a
-      // reminder was said twice or for an account that no longer was.
-      const left = connectionEdited && store.accountKey(other ? setupBase : previous);
-      if (left && store.isConfigured(other ? setupBase : previous) && !state.accounts.some((a) => store.accountKey(a) === left)) await forgetNotifications(left);
-      if (changed && !other) {
-        await connect();
-        if (moved && !setupAdding) offerLists(previous, state.config);
-      } else {
-        toast(other ? t('accounts.saved', { name: store.accountLabel({ ...setupBase, ...patch }) }) : t('setup.saved'));
-      }
-    } catch (err) {
-      console.error('[iptv] settings save failed', err);
-      if (!saved) setupError('setup.failed');
-      else toast(t('error.unexpected', { message: err.message }), { kind: 'error' });
-    } finally {
-      setupSaving = false;
-      el.setup.querySelector('form').inert = false;
-      el.setup.removeAttribute('aria-busy');
-      updateSetupActions();
-    }
-  });
+}
+
+/** The stored data: the cache cleared, and everything reset, which asks twice. */
+function wireMaintenance() {
   $('f-clear').addEventListener('click', async () => {
     if (setupDirty()) { setupError('setup.maintenance.pending'); return; }
     await cacheClear();
@@ -1109,5 +988,157 @@ export function wireSetup() {
       toast(t('setup.reset.failed'), { kind: 'error' });
     });
   });
+}
 
+/**
+ * Save: the draft is checked, the connection tried when it changed, and the
+ * settings and the account written.
+ * @param {SubmitEvent} event
+ */
+async function saveSetup(event) {
+  event.preventDefault();
+  // A portal's address typed into the playlist's field and then Save:
+  // the field's `change` comes before that press in a browser, but not
+  // in the iPhone and iPad app, where a press on a dialog's button with
+  // the keyboard up is made without the field losing the focus
+  // (js/iosapp.js), and the portal would be saved as a playlist. Asked
+  // here as well; the viewer is then at the portal's form, where the MAC
+  // address is wanted.
+  if (toPortal($input('f-paste'))) return;
+  if (setupSaving || (configured() && !setupAdding && !setupDirty())) return;
+  const other = editingOther();
+  const connectionEdited = setupConnectionChanged() || !configured() || setupAdding;
+  // An Xtream account entered as its address can save other preferences
+  // without pasting the address again. Any newly entered address must be
+  // complete: an Xtream subscription's is read into the fields, any other
+  // is a playlist.
+  const pasted = $input('f-paste').value.trim();
+  if (sourceMode() === 'm3u' && (connectionEdited || pasted) && (pasted || !playlistFile())) {
+    const parsed = parsePlaylistUrl(pasted);
+    if (parsed) {
+      for (const f of FIELDS) if (parsed[f] != null) $input(`f-${f}`).value = parsed[f];
+    } else if (!playlistAddress(pasted)) { setupError('setup.m3u.bad', 'f-paste'); return; }
+    const guide = $input('f-epgurl').value.trim();
+    if (!parsed && guide && !playlistAddress(guide)) { setupError('setup.epgurl.bad', 'f-epgurl'); return; }
+  }
+  const patch = readConnection();
+  const changed = setupAdding || connectionTargetChanged();
+  if (connectionEdited && !store.isConfigured(patch)) {
+    if (patch.type === 'm3u') setupError('setup.m3u.bad', 'f-paste');
+    else if (patch.type === 'stalker') {
+      if (!normalizePortal(patch.url)) setupError('stalker.badurl', 'f-portal');
+      else setupError('stalker.badmac', 'f-mac');
+    }
+    else setupError('setup.incomplete', !patch.host ? 'f-host' : !patch.username ? 'f-username' : 'f-password');
+    return;
+  }
+  if (connectionEdited && patch.type === 'xtream' && !store.validPort(patch.port)) { setupError('setup.port.bad', 'f-port'); return; }
+  // The same account a second time made two rows of one name, alike in
+  // everything, that shared their favourites and history.
+  if (setupAdding && (state.accounts || []).some((a) => store.accountKey(a) === store.accountKey({ ...store.blankConfig(), ...patch }))) { setupError('accounts.exists'); return; }
+  const settingsPatch = setupSettingsPatch();
+  $('setup-error').hidden = true;
+  setupSaving = true;
+  updateSetupActions();
+  el.setup.querySelector('form').inert = true;
+  el.setup.setAttribute('aria-busy', 'true');
+  let saved = false;
+  try {
+    // Permission must be requested before the first await, while the
+    // submit still carries the user's gesture. Denial leaves the draft.
+    // A playlist and its guide are often on different hosts: one dialog
+    // asks for both.
+    const granted = !changed || (patch.type === 'm3u'
+      ? await requestAccessFor([patch.url, patch.epgUrl].filter(Boolean))
+      : await requestAccess(accountAddress(patch)));
+    if (!granted) {
+      // Named as the button reads, which is Connect for a new account
+      // and Save for a changed one.
+      setupError('setup.nogrant', null, { button: t(!configured() || setupAdding ? 'setup.connect' : 'setup.save') });
+      return;
+    }
+    // A file is read into the account's cache before the account is
+    // saved, so that what it connects to is there; what was cached of
+    // the account before (its lists, the old file) goes first.
+    if (picked && patch.fileId === picked.fileId) {
+      const scope = `${store.accountKey(patch)}|`;
+      await cacheClear(scope);
+      try {
+        await importPlaylistFile(picked.file, /** @type {any} */ (patch), scope);
+      } catch (err) {
+        $('setup-error').textContent = err.message || t('m3u.notplaylist');
+        $('setup-error').hidden = false;
+        return;
+      }
+      picked = null;
+    }
+    const previous = state.config;
+    // A new account is a whole configuration of its own, with an id of
+    // its own; the one in use keeps its id and is changed in place.
+    // Another account of the list is changed in the list only: the one
+    // in use stays, and nothing reconnects.
+    const configPatch = other ? null : setupAdding ? { ...store.blankConfig(), ...patch } : connectionEdited ? patch : null;
+    const next = await store.saveSetup(configPatch, settingsPatch, { replace: setupAdding });
+    if (other && connectionEdited) await store.recordAccount({ ...setupBase, ...patch });
+    saved = true;
+    // Another account: what is playing stops before anything else of
+    // the new one is in place, so that no retry, wait or history entry
+    // of the old stream is made against the new account.
+    const moved = Boolean(next.config) && store.accountKey(next.config) !== store.accountKey(previous);
+    if (moved) await adoptAccount(next.config);
+    else if (next.config) state.config = next.config;
+    state.settings = next.settings;
+    el.setup.close();
+    if (state.epg) state.epg.enabled = state.settings.epgEnabled;
+    applySubtitleLook(state.settings);
+    renderStatBadge();
+    renderRecordingState();
+    refreshGuidePreview();
+    if (!state.playing && !el.overlay.hidden && el.overlayTitle.textContent === t('player.idle')) renderIdleOverlay();
+    if (settingsPatch.theme) applyTheme(state.settings.theme);
+    if (settingsPatch.lang || settingsPatch.clock) await applyLanguage(store.interfaceLanguage(state.settings));
+    // The international channels shown or hidden repaint the channel
+    // list where it stands; a changed connection is about to load it
+    // again anyway.
+    // A film's details under the picture gain or lose their technical lines.
+    if ('techDetails' in settingsPatch) renderInfoStrip();
+    // The covers gain or lose their "New" marks where they stand.
+    if ('showNew' in settingsPatch && (!changed || other)) await refreshRows({ keepScroll: true });
+    // Adult content hidden or shown likewise, in the sidebar too.
+    if (('showInternational' in settingsPatch || 'hideAdult' in settingsPatch) && (!changed || other)) {
+      renderSidebar();
+      await refreshRows({ keepScroll: true });
+    }
+    state.accounts = await store.loadAccounts();
+    // The address an account had before this change, when no entry of
+    // the list has it any more: the app's notifications scheduled under
+    // it go (js/remindersui.js). They stayed with the system, and a
+    // reminder was said twice or for an account that no longer was.
+    const left = connectionEdited && store.accountKey(other ? setupBase : previous);
+    if (left && store.isConfigured(other ? setupBase : previous) && !state.accounts.some((a) => store.accountKey(a) === left)) await forgetNotifications(left);
+    if (changed && !other) {
+      await connect();
+      if (moved && !setupAdding) offerLists(previous, state.config);
+    } else {
+      toast(other ? t('accounts.saved', { name: store.accountLabel({ ...setupBase, ...patch }) }) : t('setup.saved'));
+    }
+  } catch (err) {
+    console.error('[iptv] settings save failed', err);
+    if (!saved) setupError('setup.failed');
+    else toast(t('error.unexpected', { message: err.message }), { kind: 'error' });
+  } finally {
+    setupSaving = false;
+    el.setup.querySelector('form').inert = false;
+    el.setup.removeAttribute('aria-busy');
+    updateSetupActions();
+  }
+}
+
+export function wireSetup() {
+  wireSetupPanels();
+  wireSubtitleLook();
+  wireConnectionFields();
+  wireSetupNavigation();
+  el.setup.querySelector('form').addEventListener('submit', saveSetup);
+  wireMaintenance();
 }

@@ -2114,7 +2114,8 @@ function playLastChannel() {
   playItem(target);
 }
 
-function wireUi() {
+/** The lists' own controls: the skip link, the tabs, the groups and their picker, the filter over the groups. */
+function wireLists() {
   // The skip link's way to the list: the guide covers it and a narrow
   // window may show the player's pane instead, so both make way first.
   $('skip-list').addEventListener('click', () => {
@@ -2200,7 +2201,10 @@ function wireUi() {
     el.categoryFilter.blur();
     if (remote && el.groups.children.length) { el.groups.focus({ preventScroll: true }); moveGroupCursor(0); }
   });
+}
 
+/** The header's buttons and what follows the system: Settings, help, the theme, the screen, the top menu, a load's Cancel. */
+function wireHeader() {
   // In Settings, among the stored data: the dialog gives way to the list's
   // progress, unless something in it is still unsaved.
   $('btn-refresh').addEventListener('click', () => {
@@ -2226,7 +2230,10 @@ function wireUi() {
   // The strip goes when the load stops, not when the key is pressed: a strip
   // that vanished on Esc would look as if the loading had finished.
   $('lp-cancel').addEventListener('click', cancelProgress);
+}
 
+/** The player's bar and the guide's: the format, the tracks, the picture's click, the guide's own buttons, copying and handing on. */
+function wirePlayerBar() {
   fitNowbar();
   el.mode.addEventListener('change', () => {
     store.saveConfig({ streamMode: el.mode.value });
@@ -2250,6 +2257,10 @@ function wireUi() {
   $('btn-ext').addEventListener('click', playExternal);
   $('btn-record').addEventListener('click', toggleRecordNow);
   $('btn-recordings-menu').addEventListener('click', openRecordings);
+}
+
+/** The recordings' dialog and its consent, the format's field in Settings, and the reminders' switch. */
+function wireRecordingControls() {
   $('recordings-close').addEventListener('click', () => $dialog('recordings').close());
   $('f-record').addEventListener('change', askRecordingConsent);
   $select('f-recformat').addEventListener('change', () => { $('recquality-field').hidden = $select('f-recformat').value === 'source'; });
@@ -2266,6 +2277,10 @@ function wireUi() {
   $('rec-consent-cancel').addEventListener('click', () => closeRecordingConsent(false));
   wireModal($('rec-consent'), () => closeRecordingConsent(false));
   wireModal($('recordings'), () => $dialog('recordings').close());
+}
+
+/** Casting, picture in picture and the More menu with its keys, and the press outside that closes a panel. */
+function wireMoreMenu() {
   $('btn-cast-top').addEventListener('click', castCurrent);
   $('btn-pip').addEventListener('click', async () => {
     // The app's own player has the picture (js/nativeplayer.js): it takes it out itself.
@@ -2322,7 +2337,10 @@ function wireUi() {
     if (!el.sublookPop.hidden && !el.sublookPop.contains(/** @type {Node} */ (e.target)) && !el.sublook.contains(/** @type {Node} */ (e.target))) toggleSubtitleLook(false);
     if (!el.morePop.hidden && !el.morePop.contains(/** @type {Node} */ (e.target)) && !el.more.contains(/** @type {Node} */ (e.target))) toggleMoreMenu(false);
   });
+}
 
+/** Where the focus goes after a mouse click, so that the keys stay the player's. */
+function wireFocusManners() {
   // A mouse click leaves the focus on the button or the select it landed
   // on, and from then on the keys would go there: Space would press the
   // button again — reload the stream, say — and an arrow would change the
@@ -2342,118 +2360,132 @@ function wireUi() {
     mousedSelects.delete(select);
     select.blur();
   });
+}
 
-  document.addEventListener('keydown', (e) => {
-    if ($dialog('countries').open || $dialog('hidden').open) return;
-    const tag = /** @type {HTMLElement} */ (e.target).tagName;
-    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
-    // A key pressed with Ctrl, Cmd or Alt down belongs to the browser or to
-    // the system, not to the app: Cmd+F and Ctrl+F open the browser's search
-    // box and must not throw the picture to full screen the way a bare f
-    // does. So every shortcut below answers to the plain key alone.
-    const plain = !e.ctrlKey && !e.metaKey && !e.altKey;
-    if (e.key === 'Escape' && !el.sublookPop.hidden) { toggleSubtitleLook(false); el.sublook.focus(); return; }
-    if (e.key === 'Escape' && !el.morePop.hidden) { toggleMoreMenu(false, { focusButton: true }); return; }
-    // While the menu has the focus the keys are its own: an arrow steps
-    // between its items rather than down the channel list.
-    if (!el.morePop.hidden && el.morePop.contains(/** @type {Node} */ (e.target))) return;
-    if (e.key === '/' && !typing && plain) { e.preventDefault(); el.search.focus(); el.search.select(); return; }
-    // Under a finger Return is the keyboard's Search (enterkeyhint): the
-    // list has followed every letter, so it puts the keyboard away.
-    // Under a remote the results take the focus then: left on nothing, the
-    // arrows still walked the rows, but without the ring a television's
-    // viewer follows (css/last.css).
-    // The first result has the cursor, when there is one, so that OK plays
-    // what was searched for and Down goes on from there.
-    if (e.target === el.search && e.key === 'Enter' && !caretWelcome()) {
-      el.search.blur();
-      if (remote) {
-        el.list.focus({ preventScroll: true });
-        if (state.rows.length) { state.cursor = -1; moveCursor(1); }
-      }
-      return;
+/**
+ * The player's keys, wherever the focus is but in a field or a dialog.
+ * @param {KeyboardEvent} e
+ */
+function onKey(e) {
+  if ($dialog('countries').open || $dialog('hidden').open) return;
+  const tag = /** @type {HTMLElement} */ (e.target).tagName;
+  const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+  // A key pressed with Ctrl, Cmd or Alt down belongs to the browser or to
+  // the system, not to the app: Cmd+F and Ctrl+F open the browser's search
+  // box and must not throw the picture to full screen the way a bare f
+  // does. So every shortcut below answers to the plain key alone.
+  const plain = !e.ctrlKey && !e.metaKey && !e.altKey;
+  if (e.key === 'Escape' && !el.sublookPop.hidden) { toggleSubtitleLook(false); el.sublook.focus(); return; }
+  if (e.key === 'Escape' && !el.morePop.hidden) { toggleMoreMenu(false, { focusButton: true }); return; }
+  // While the menu has the focus the keys are its own: an arrow steps
+  // between its items rather than down the channel list.
+  if (!el.morePop.hidden && el.morePop.contains(/** @type {Node} */ (e.target))) return;
+  if (e.key === '/' && !typing && plain) { e.preventDefault(); el.search.focus(); el.search.select(); return; }
+  // Under a finger Return is the keyboard's Search (enterkeyhint): the
+  // list has followed every letter, so it puts the keyboard away.
+  // Under a remote the results take the focus then: left on nothing, the
+  // arrows still walked the rows, but without the ring a television's
+  // viewer follows (css/last.css).
+  // The first result has the cursor, when there is one, so that OK plays
+  // what was searched for and Down goes on from there.
+  if (e.target === el.search && e.key === 'Enter' && !caretWelcome()) {
+    el.search.blur();
+    if (remote) {
+      el.list.focus({ preventScroll: true });
+      if (state.rows.length) { state.cursor = -1; moveCursor(1); }
     }
-    if (e.target === el.search && e.key === 'Escape') {
-      e.preventDefault(); catalogueSearch.clear(); el.list.focus(); return;
-    }
-    // The guide's search the same way: the first Escape clears it and gives
-    // the keys back to the grid, the next one closes the guide. The
-    // browser's own clearing of a search field emptied the words and left
-    // the results on screen.
-    if (e.target === $('programme-query') && e.key === 'Escape' && guideOpen) {
+    return;
+  }
+  if (e.target === el.search && e.key === 'Escape') {
+    e.preventDefault(); catalogueSearch.clear(); el.list.focus(); return;
+  }
+  // The guide's search the same way: the first Escape clears it and gives
+  // the keys back to the grid, the next one closes the guide. The
+  // browser's own clearing of a search field emptied the words and left
+  // the results on screen.
+  if (e.target === $('programme-query') && e.key === 'Escape' && guideOpen) {
+    e.preventDefault();
+    if (programmeSearch.active) { programmeSearch.clear(); focusGrid(); } else closeGuide();
+    return;
+  }
+  // The list's own load answers Escape wherever the focus is, which the
+  // dialog used to do for us by being modal.
+  if (e.key === 'Escape' && !el.listProgress.hidden) { cancelProgress(); return; }
+  // The app's own full screen (js/playercontrols.js) has no browser
+  // behind it to leave it at Escape, on a keyboard joined to an iPad.
+  if (e.key === 'Escape' && ios && pictureFull()) { toggleFullscreen(); return; }
+  // The video's own controls take the keys while the video has the
+  // focus — after a click on the picture — except f, which used to be
+  // the browser's full-screen key there and is now the app's.
+  if (e.target === el.video && e.key === 'f' && plain) { toggleFullscreen(); return; }
+  if (typing || e.target === el.video) return;
+  if (el.setup.open || $dialog('countries').open || $dialog('hidden').open || $dialog('help').open) return;
+  // A strip of tiles with the focus takes the keys that would otherwise
+  // move or change the list: its own arrows, its tile's star and Delete.
+  if (plain && handleTileKey(e)) { e.preventDefault(); return; }
+  // The menu of the row the list stands on: the context-menu key, or
+  // Shift+F10 where a keyboard has none.
+  if (e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey)) {
+    const item = state.rows[state.cursor];
+    if (item && hasItemMenu(item)) {
       e.preventDefault();
+      const node = vlist.nodes.get(state.cursor);
+      openItemMenu(item, node?.querySelector('.row-more') || node || el.list);
+    }
+    return;
+  }
+  if (!plain) return;
+  // A focused button takes Space and Enter itself; every other key is the player's.
+  // So does a fold's heading and a link: Enter on "Filter channels"
+  // folded it and opened the row under the cursor as well, which on the
+  // channel that played connected its stream again (seen on a television,
+  // where OK is Enter).
+  if ((tag === 'BUTTON' || tag === 'SUMMARY' || tag === 'A') && (e.key === ' ' || e.key === 'Enter')) return;
+  if (guideOpen) {
+    if (e.key === 'Escape') {
       if (programmeSearch.active) { programmeSearch.clear(); focusGrid(); } else closeGuide();
       return;
     }
-    // The list's own load answers Escape wherever the focus is, which the
-    // dialog used to do for us by being modal.
-    if (e.key === 'Escape' && !el.listProgress.hidden) { cancelProgress(); return; }
-    // The app's own full screen (js/playercontrols.js) has no browser
-    // behind it to leave it at Escape, on a keyboard joined to an iPad.
-    if (e.key === 'Escape' && ios && pictureFull()) { toggleFullscreen(); return; }
-    // The video's own controls take the keys while the video has the
-    // focus — after a click on the picture — except f, which used to be
-    // the browser's full-screen key there and is now the app's.
-    if (e.target === el.video && e.key === 'f' && plain) { toggleFullscreen(); return; }
-    if (typing || e.target === el.video) return;
-    if (el.setup.open || $dialog('countries').open || $dialog('hidden').open || $dialog('help').open) return;
-    // A strip of tiles with the focus takes the keys that would otherwise
-    // move or change the list: its own arrows, its tile's star and Delete.
-    if (plain && handleTileKey(e)) { e.preventDefault(); return; }
-    // The menu of the row the list stands on: the context-menu key, or
-    // Shift+F10 where a keyboard has none.
-    if (e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey)) {
-      const item = state.rows[state.cursor];
-      if (item && hasItemMenu(item)) {
-        e.preventDefault();
-        const node = vlist.nodes.get(state.cursor);
-        openItemMenu(item, node?.querySelector('.row-more') || node || el.list);
-      }
-      return;
-    }
-    if (!plain) return;
-    // A focused button takes Space and Enter itself; every other key is the player's.
-    // So does a fold's heading and a link: Enter on "Filter channels"
-    // folded it and opened the row under the cursor as well, which on the
-    // channel that played connected its stream again (seen on a television,
-    // where OK is Enter).
-    if ((tag === 'BUTTON' || tag === 'SUMMARY' || tag === 'A') && (e.key === ' ' || e.key === 'Enter')) return;
-    if (guideOpen) {
-      if (e.key === 'Escape') {
-        if (programmeSearch.active) { programmeSearch.clear(); focusGrid(); } else closeGuide();
-        return;
-      }
-      if (!$('programme-panel').hidden && e.key !== 'g') return;
-      if (grid.handleKey(e)) { e.preventDefault(); return; }
-    }
-    switch (e.key) {
-      // Among covers, up and down go a line and left and right a cover.
-      case 'ArrowDown': e.preventDefault(); moveCursor(gridColumns); break;
-      case 'ArrowUp': e.preventDefault(); moveCursor(-gridColumns); break;
-      case 'ArrowRight': if (gridColumns > 1) { e.preventDefault(); moveCursor(1); } break;
-      case 'ArrowLeft': if (gridColumns > 1) { e.preventDefault(); moveCursor(-1); } break;
-      case 'PageDown': e.preventDefault(); moveCursor(gridColumns > 1 ? gridColumns * 3 : 10); break;
-      case 'PageUp': e.preventDefault(); moveCursor(gridColumns > 1 ? -gridColumns * 3 : -10); break;
-      case 'Enter': if (state.rows[state.cursor]) openItem(state.rows[state.cursor]); break;
-      case 'Backspace': if (state.detail) closeDetail(); break;
-      case ' ': e.preventDefault(); togglePause(); break;
-      case 'f': toggleFullscreen(); break;
-      case 'm': el.video.muted = !el.video.muted; break;
-      case 'a': cycleAudio(); break;
-      case 's': toggleFavoriteAtCursor(); break;
-      case '+': case '=': e.preventDefault(); stepSubtitleSize(1); break;
-      case '-': e.preventDefault(); stepSubtitleSize(-1); break;
-      case '?': openHelp(); break;
-      case 'Delete': removeAtCursor(); break;
-      case 'n': playRelative(1); break;
-      case 'p': playRelative(-1); break;
-      case 'l': playLastChannel(); break;
-      case 'g': toggleGuide(); break;
-      case 'x': askExternal(); break;
-      case 'c': castCurrent(); break;
-      default: break;
-    }
-  });
+    if (!$('programme-panel').hidden && e.key !== 'g') return;
+    if (grid.handleKey(e)) { e.preventDefault(); return; }
+  }
+  switch (e.key) {
+    // Among covers, up and down go a line and left and right a cover.
+    case 'ArrowDown': e.preventDefault(); moveCursor(gridColumns); break;
+    case 'ArrowUp': e.preventDefault(); moveCursor(-gridColumns); break;
+    case 'ArrowRight': if (gridColumns > 1) { e.preventDefault(); moveCursor(1); } break;
+    case 'ArrowLeft': if (gridColumns > 1) { e.preventDefault(); moveCursor(-1); } break;
+    case 'PageDown': e.preventDefault(); moveCursor(gridColumns > 1 ? gridColumns * 3 : 10); break;
+    case 'PageUp': e.preventDefault(); moveCursor(gridColumns > 1 ? -gridColumns * 3 : -10); break;
+    case 'Enter': if (state.rows[state.cursor]) openItem(state.rows[state.cursor]); break;
+    case 'Backspace': if (state.detail) closeDetail(); break;
+    case ' ': e.preventDefault(); togglePause(); break;
+    case 'f': toggleFullscreen(); break;
+    case 'm': el.video.muted = !el.video.muted; break;
+    case 'a': cycleAudio(); break;
+    case 's': toggleFavoriteAtCursor(); break;
+    case '+': case '=': e.preventDefault(); stepSubtitleSize(1); break;
+    case '-': e.preventDefault(); stepSubtitleSize(-1); break;
+    case '?': openHelp(); break;
+    case 'Delete': removeAtCursor(); break;
+    case 'n': playRelative(1); break;
+    case 'p': playRelative(-1); break;
+    case 'l': playLastChannel(); break;
+    case 'g': toggleGuide(); break;
+    case 'x': askExternal(); break;
+    case 'c': castCurrent(); break;
+    default: break;
+  }
+}
+
+function wireUi() {
+  wireLists();
+  wireHeader();
+  wirePlayerBar();
+  wireRecordingControls();
+  wireMoreMenu();
+  wireFocusManners();
+  document.addEventListener('keydown', onKey);
 }
 
 /* ================================================================== start */
