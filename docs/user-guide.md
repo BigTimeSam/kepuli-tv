@@ -737,7 +737,10 @@ interrupted channel-list load restores the previous list.
   so once, after it connects, with **Connect as Xtream Codes**: the server
   becomes an account of its own beside the playlist, with the server's
   categories, covers and guide. The `m3u_plus` list carries the groups,
-  logos and guide ids itself — see
+  logos and guide ids itself, and a panel's address that asks for the plain
+  list (`get.php?…&type=m3u`) is asked for as that fuller one, so the
+  covers are there without changing the address; a panel that has no
+  fuller list gives the plain one — see
   [Connection mode](internals.md#connection-mode). A group written as
   several tags joined by semicolons ("Animation;Kids", as public lists
   write them) is each of its tags: the channel is under **Animation** and

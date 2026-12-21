@@ -1154,6 +1154,10 @@ function handle(req, res) {
   if (path === '/get.php') {
     if (url.searchParams.get('username') !== USER || url.searchParams.get('password') !== PASS) return send(res, 401, '', 'text/html');
     if (expired()) return send(res, 451, '', 'text/html');
+    // type=m3u is the plain list, as a panel gives it. KEPULI_MOCK_NO_PLUS:
+    // a panel that has no fuller one.
+    if (url.searchParams.get('type') === 'm3u') return send(res, 200, playlistPlain(originOf(req)), 'audio/x-mpegurl; charset=utf-8');
+    if (url.searchParams.get('type') === 'm3u_plus' && process.env.KEPULI_MOCK_NO_PLUS) return send(res, 404, '', 'text/html');
     return send(res, 200, playlistM3u(originOf(req)), 'audio/x-mpegurl; charset=utf-8');
   }
   if (path === '/playlist.m3u') return send(res, 200, playlistM3u(originOf(req)), 'audio/x-mpegurl; charset=utf-8');

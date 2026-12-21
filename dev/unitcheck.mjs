@@ -43,7 +43,7 @@ import { neighbourTile, scrubStep, towards } from '../js/listnavigation.js';
 import { LIST_ORDERS, ORDER_SETTINGS, listOrder, orderTitles } from '../js/listorder.js';
 import { titleWithoutYear, nameHasYear, nameTags, qualityMark, versionChoices, versionLabels, franchiseKey, relatedTitles, isNew, oneCopyEach } from '../js/titlemeta.js';
 import { audioSpecificConfig, boxHeader, parseMoov } from '../js/mp4file.js';
-import { parseM3u, parseExtinf, classify, dividerTitle, episodeOf, isDivider, nameCode, shortHash, xtreamPanel, fillCatchup, catchupAddress, playlistAddress } from '../js/m3u.js';
+import { parseM3u, parseExtinf, classify, dividerTitle, episodeOf, isDivider, nameCode, shortHash, xtreamPanel, fillCatchup, catchupAddress, playlistAddress, fullerList } from '../js/m3u.js';
 import { parseXmltv, parseXmltvTime, decodeXml, settle, channelMatchKey } from '../js/xmltv.js';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -1851,6 +1851,14 @@ check('m3u: a playlist address is any http(s) address', [playlistAddress(' http:
     { scheme: 'http', host: 'tv.example', port: '8080', username: 'u1', password: 'p@ss' });
   check('m3u: a list of other addresses is no panel\'s', [xtreamPanel(['http://cdn.example/a/b.m3u8', 'https://x.example/live/stream.m3u8']),
     xtreamPanel(['http://a.example/u/p/1', 'http://b.example/u/p/2'])], [null, null]);
+  check('m3u: a panel\'s plain list is asked for as its fuller one, the address otherwise as written', [
+    fullerList('http://tv.example:8080/get.php?username=u%2B1&password=p%26x&type=m3u'),
+    fullerList('http://tv.example/get.php?type=m3u&username=u&password=p&output=ts'),
+  ], ['http://tv.example:8080/get.php?username=u%2B1&password=p%26x&type=m3u_plus', 'http://tv.example/get.php?type=m3u_plus&username=u&password=p&output=ts']);
+  check('m3u: the fuller list, no type, another page and a list without an account are left as they are', [
+    fullerList('http://tv.example/get.php?username=u&password=p&type=m3u_plus'), fullerList('http://tv.example/get.php?username=u&password=p'),
+    fullerList('http://tv.example/lists/get.php.m3u?type=m3u'), fullerList('http://tv.example/get.php?type=m3u'), fullerList('not an address'),
+  ], [null, null, null, null, null]);
   {
     const films = Array.from({ length: 25 }, (_, i) => `#EXTINF:-1,FI:Elokuva ${i}\nhttp://p/movie/u/p/${i}.mkv\n`).join('')
       + Array.from({ length: 3 }, (_, i) => `#EXTINF:-1,TR:Film ${i}\nhttp://p/movie/u/p/t${i}.mkv\n`).join('')

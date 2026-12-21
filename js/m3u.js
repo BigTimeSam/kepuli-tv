@@ -328,6 +328,26 @@ export function shortHash(text) {
 }
 
 /**
+ * A panel's plain list asked for as its fuller one: get.php?type=m3u gives
+ * names and addresses only, and the same address with type=m3u_plus gives
+ * the groups, the covers and the guide ids too. Null for any other
+ * address, and for one that asks for the fuller list already or names no
+ * type (a panel then chooses, and some choose the plain one: left alone,
+ * as the address may be a provider's own that only looks like a panel's).
+ * @param {string} address
+ * @returns {string | null}
+ */
+export function fullerList(address) {
+  let url;
+  try { url = new URL(address); } catch { return null; }
+  if (!/\/get\.php$/.test(url.pathname) || url.searchParams.get('type') !== 'm3u') return null;
+  if (!url.searchParams.get('username') || !url.searchParams.get('password')) return null;
+  // The address as it was written, but for the one word: a password is not
+  // encoded again, which a panel may read differently.
+  return address.replace(/([?&]type=)m3u(?=&|#|$)/, '$1m3u_plus');
+}
+
+/**
  * Whether a pasted address is an M3U playlist rather than an Xtream
  * server: anything http(s) is taken; whether it holds a playlist is found
  * out by fetching it.

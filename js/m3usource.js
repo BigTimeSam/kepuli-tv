@@ -35,7 +35,7 @@ import { t } from './i18n.js';
 import { cacheEntry, cacheGet, cachePutMany } from './db.js';
 import { safeUrl, ApiError } from './api.js';
 import { streamText } from './fetchtext.js';
-import { M3uParser, classify, dividerTitle, episodeOf, extensionOf, isDivider, nameCode, shortHash, catchupAddress, xtreamPanel } from './m3u.js';
+import { M3uParser, classify, dividerTitle, episodeOf, extensionOf, isDivider, nameCode, shortHash, catchupAddress, xtreamPanel, fullerList } from './m3u.js';
 import { XmltvGuide } from './guide.js';
 import { releaseYear } from './mediafilters.js';
 import { providerRating } from './rating.js';
@@ -350,11 +350,19 @@ export class M3uSource {
         return this.catalogue;
       }
     }
-    const { value, episodes } = await readPlaylist(source, this.scope, (onText) => streamText(this.config.url, {
+    const read = (address) => readPlaylist(source, this.scope, (onText) => streamText(address, {
       signal,
       onProgress: this.onProgress,
       onText,
     }));
+    // A panel's plain list (type=m3u) has no covers, groups or guide ids:
+    // a viewer with such an address saw films without pictures and could
+    // not tell why. The fuller list of the same address is asked for in
+    // its place, and the address as it was given when the panel has none.
+    const fuller = fullerList(this.config.url);
+    let made = null;
+    if (fuller) made = await read(fuller).catch((err) => { if (signal?.aborted) throw err; return null; });
+    const { value, episodes } = made || await read(this.config.url);
     this.episodes = episodes;
     this.useCatalogue(value, Date.now());
     return this.catalogue;

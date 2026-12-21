@@ -64,6 +64,10 @@
 //                                     not shown under another
 //   node dev/playcheck.mjs listerror  a group that cannot be fetched while a
 //                                     channel plays: a toast, not the overlay
+//   node dev/playcheck.mjs plainpanel a panel's plain list (type=m3u) is asked
+//                                     for as its fuller one, with the covers
+//                                     and the groups, and as given when the
+//                                     panel has no fuller one
 //   node dev/playcheck.mjs expired    a subscription that has run out is said
 //                                     to have, for a server and a playlist,
 //                                     rather than the status of the refusal
@@ -6428,6 +6432,45 @@ async function xtreamoffer(page, { target, requests }) {
 }
 
 /**
+ * A panel's playlist address that asks for the plain list (type=m3u): a
+ * viewer with one saw films without covers and channels without their
+ * groups, as that list has neither. The player asks the same address for
+ * the fuller list (type=m3u_plus); a panel that has none gives the plain
+ * one, as before.
+ */
+async function plainpanel(page, { target, requests }) {
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const origin = target.url.match(/^(?:chrome|moz)-extension:\/\/[^/]+/)[0];
+  const PANEL = { ...M3U_ACCOUNT, url: `http://127.0.0.1:${MOCK_PORT}/get.php?username=demo&password=demo&type=m3u`, name: 'Panel list', id: 'ppanel' };
+  const open = async (what) => {
+    await page.call('Page.navigate', { url: `${origin}/css/player.css` });
+    await sleep(500);
+    await evaluate(page, `chrome.storage.local.set({ config: ${JSON.stringify(PANEL)}, accounts: ${JSON.stringify([PANEL])}, ui: { tab: 'movie', xtreamOffered: ['${'m3u:' + PANEL.url}'] } })`);
+    await evaluate(page, `indexedDB.databases().then((dbs) => Promise.all(dbs.map((d) => new Promise((resolve) => {
+      const req = indexedDB.deleteDatabase(d.name); req.onsuccess = req.onerror = req.onblocked = () => resolve(d.name); }))))`);
+    requests.length = 0;
+    await page.call('Page.navigate', { url: bare(target.url) });
+    await sleep(1000);
+    await waitFor(page, CONNECTED, what, 30000);
+    return evaluate(page, `({ groups: [...document.querySelectorAll('#groups .group')].map((g) => g.textContent.trim()) })`);
+  };
+  const full = await open('the panel\'s list');
+  const lists = requests.filter((r) => r.startsWith('/get.php'));
+  assert(lists.length === 1 && /type=m3u_plus/.test(lists[0]), `the list asked for: ${JSON.stringify(lists.map((r) => r.replace(/.*type=/, 'type=')))}`);
+  process.env.KEPULI_MOCK_NO_PLUS = '1';
+  let plain;
+  try {
+    plain = await open('the list of a panel without a fuller one');
+  } finally {
+    process.env.KEPULI_MOCK_NO_PLUS = '';
+  }
+  const again = requests.filter((r) => r.startsWith('/get.php')).map((r) => r.replace(/.*type=/, 'type='));
+  assert(again.join() === 'type=m3u_plus,type=m3u', `a panel without the fuller list was asked: ${JSON.stringify(again)}`);
+  assert(full.groups.join() !== plain.groups.join(), `the films' groups are the same from both lists: ${JSON.stringify(full.groups.slice(0, 6))}`);
+  return { ok: true, detail: `the fuller list asked for once (${full.groups.length} film groups, the plain list's ${plain.groups.length}); a panel without it gives the plain list` };
+}
+
+/**
  * A channel whose address redirects to a host the browser has not allowed:
  * the request fails there with nothing to read, which was said as "the
  * server did not answer" and left at that. Now nothing is said to have
@@ -11999,7 +12042,7 @@ async function appplayer(page, { target }) {
   }
 }
 
-const SCENARIOS = { buffering, livebuffering, filmbuffering, emptyfile, tsasmp4, refusedfile, badgateway, livebadgateway, channelrefused, noanswer, longfilm, catalogUi, setupClarity, welcome, fullscreenControl, blockedplay, clickpause, pickers, touchcaret, touchsizes, screenbutton, topmenu, scrollbars, channelorder, lengthfilter, nowlogo, channels, home, resumemkv, restore, programmes, catchup, seek, death, cancel, timeout, search, paste, keys, switching, resume, connections, livezap, livequiet, reconnect, accounts, listerror, expired, a11y, subtitles, audio, wasmaudio, settings,
+const SCENARIOS = { plainpanel, buffering, livebuffering, filmbuffering, emptyfile, tsasmp4, refusedfile, badgateway, livebadgateway, channelrefused, noanswer, longfilm, catalogUi, setupClarity, welcome, fullscreenControl, blockedplay, clickpause, pickers, touchcaret, touchsizes, screenbutton, topmenu, scrollbars, channelorder, lengthfilter, nowlogo, channels, home, resumemkv, restore, programmes, catchup, seek, death, cancel, timeout, search, paste, keys, switching, resume, connections, livezap, livequiet, reconnect, accounts, listerror, expired, a11y, subtitles, audio, wasmaudio, settings,
   lastchannel, nextepisode, continuewatching, reminders, update, seeklag, cuesretry, quota, catchupfreeze, catchupfull, twotabs, switchstop, resettabs,
   refresh, restorenav, guidekeep, removeaccount, m3u, relinker, redirectaway, dash, sync, holes, picks, flakyserver, accountform, stalker, record, recordcompress, recordsoft, softplay, recordold, appcodec, guidefavs, guidenames, categories, chosengroup, clearfields, homecountry, noleak, perf, pseudo, startup, soak, phone, headline, accountnow, onerow, nowbarfit, subsize, arrowmiddle, idlelight, iossubs, starquiet, phonestar, pickertouch, pickerkeyboard, phonescroll, menutap, wakelock, livecut, livefile, episodenames, gotochannel, filmdetails, favorder, countryfilter, tilekeys, routes, programmekeys, searchlimit, filterfolds, focusrings, xtreamoffer, guideclick, filmaddress, filmfacts, playlistfile, perflive, perfplaylist, remoteimages, phoneguide, handoff, closedplan, secondpicture, liverewind, upcoming,
   polish, iosapp,
