@@ -163,6 +163,12 @@ const SCENARIOS = {
   async record() {
     // The channel as one endless MPEG-TS connection, counted against the
     // account, and the app's HLS viewer counted with it.
+    // From nothing playing and no connection counted: the film before
+    // this was still the account's one connection on CI's runner when the
+    // channel was asked for, which the mock then refused; the app's player
+    // failed on it and the page played it, twice (2026-12-21).
+    await page(`(async () => { (await import('./js/tracksui.js')).leavePlayback(); return true; })()`).catch(() => {});
+    for (let i = 0; i < 40 && mock.connectionStats().counted > 0; i++) await sleep(500);
     process.env.KEPULI_MOCK_LIVE_TS = '1';
     try {
       assert(await play('live', '(c) => c.k === 0'), 'no channel in the mock\'s list');
