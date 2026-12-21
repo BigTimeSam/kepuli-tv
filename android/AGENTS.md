@@ -341,8 +341,10 @@ classes are stubs on the build machine.
 debug build installed, plays the mock's channel and film in the app's own
 player and reads from the page where the app's picture has got to: `live`,
 `wound` (a channel whose playlist lists five minutes, wound back and
-taken to the present), `film`, `record` and `compress` (a recording
-compressed through the device's encoder). It is the one test in which
+taken to the present), `ended` (a channel answered with a clip that ends:
+the app's player plays it out and the page says "No broadcast right
+now"), `film`, `record` and `compress` (a recording compressed through
+the device's encoder). It is the one test in which
 Media3 itself runs; run it after a change to `NativePlayer`,
 `PlayerControls` or `js/nativeplayer.js`. The place of a live picture is a
 place in the playlist's few segments and does not grow with time. A

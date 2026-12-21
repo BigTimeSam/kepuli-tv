@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The Android phone app's own player, run in an emulator against the mock.
 //
-//   node android/emucheck.mjs [scenario …]     live, wound, film, record, compress (all by default)
+//   node android/emucheck.mjs [scenario …]     live, ended, wound, film, record, compress (all by default)
 //
 // Everything else that is tested of the Android apps is the page in desktop
 // Chrome with the app's side played by the scenario (dev/playcheck.mjs
@@ -96,6 +96,31 @@ const SCENARIOS = {
     const own = await page(`Boolean(document.getElementById('video').currentSrc)`);
     assert(!own, 'the page has a picture of its own beside the app\'s');
     return 'a channel ran in the app\'s player for five seconds, the page\'s own picture empty';
+  },
+  /**
+   * A channel answered with a clip in place of its broadcast, as a
+   * provider answers a dead one: a playlist of one segment with its end
+   * said. The app's player plays it to that end, and the page then says
+   * "No broadcast right now" and asks for nothing more; before, playback
+   * was just left and the viewer stood at the list without a word.
+   */
+  async ended() {
+    process.env.KEPULI_MOCK_LIVE_FILE = '1';
+    try {
+      const before = mock.liveFiles.lists + mock.liveFiles.asked;
+      assert(await play('live', '(c) => c.k === 0'), 'no channel in the mock\'s list');
+      await until(`(async () => { const o = document.getElementById('overlay'); return !o.hidden && document.getElementById('overlay-title').textContent === 'No broadcast right now'; })()`,
+        '"No broadcast right now" after the clip', 60000);
+      await sleep(6000);
+      const after = await page(`(async () => ({ app: Boolean(${N}.nativePlace()), own: (await import('./js/playing.js')).playback.engineKey, title: document.getElementById('overlay-title').textContent, shown: !document.getElementById('overlay').hidden }))()`);
+      const asked = mock.liveFiles.lists + mock.liveFiles.asked - before;
+      assert(!after.app && after.own === null && after.shown && after.title === 'No broadcast right now', `after the clip: ${JSON.stringify(after)}`);
+      assert(asked >= 1 && asked <= 3, `the clip was asked for ${asked} times`);
+      return `the app's player played the channel's clip to its end and the page said "No broadcast right now", the clip asked for ${asked} time(s)`;
+    } finally {
+      delete process.env.KEPULI_MOCK_LIVE_FILE;
+      await page(`(async () => { (await import('./js/tracksui.js')).leavePlayback?.(); return true; })()`).catch(() => {});
+    }
   },
   /** A live channel whose playlist lists five minutes: wound back, and back to the present. */
   async wound() {
