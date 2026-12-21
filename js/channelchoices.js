@@ -1,3 +1,4 @@
+// @ts-check
 // The two dialogs a viewer arranges the channels with: the countries they
 // watch, and what they have hidden.
 //
@@ -16,7 +17,16 @@ import { poster } from './poster.js';
 import { caretWelcome } from './caret.js';
 import { emptyState } from './rows.js';
 
+/** @param {string} id */
 const $ = (id) => document.getElementById(id);
+/** @param {string} id */
+const $input = (id) => /** @type {HTMLInputElement} */ ($(id));
+/** @param {string} id */
+const $dialog = (id) => /** @type {HTMLDialogElement} */ ($(id));
+/** @param {string} id */
+const $button = (id) => /** @type {HTMLButtonElement} */ ($(id));
+/** A list's rows, which are elements of the page and nothing less. @param {string} id @returns {HTMLElement[]} */
+const rowsOf = (id) => /** @type {HTMLElement[]} */ ([...$(id).children]);
 
 /**
  * "Which countries do you watch?" Every live group with a box; what is left
@@ -25,21 +35,21 @@ const $ = (id) => document.getElementById(id);
  */
 export class CountryPicker {
   constructor(onSave) {
-    this.dialog = $('countries');
+    this.dialog = $dialog('countries');
     this.onSave = onSave;
     this.chosen = new Set();
     wireModal(this.dialog, () => this.dialog.close());
     $('countries-cancel').addEventListener('click', () => this.dialog.close());
     $('countries-filter').addEventListener('input', () => this.filter());
-    for (const radio of this.dialog.querySelectorAll('input[name="countries-mode"]')) {
+    for (const radio of this.modes()) {
       radio.addEventListener('change', () => { if (radio.checked) this.setMode(radio.value); });
     }
     $('countries-toggle').addEventListener('change', () => {
       // Read before the mode changes: choosing the mode sets the box from
       // the rows, none of them ticked yet, and the first click was undone.
-      const tick = $('countries-toggle').checked;
+      const tick = $input('countries-toggle').checked;
       if (this.mode !== 'chosen') this.setMode('chosen');
-      for (const row of $('countries-list').children) {
+      for (const row of rowsOf('countries-list')) {
         if (row.hidden) continue;
         const box = row.querySelector('input');
         box.checked = tick;
@@ -49,7 +59,7 @@ export class CountryPicker {
       this.status();
     });
     $('countries-save').addEventListener('click', async () => {
-      const button = $('countries-save');
+      const button = $button('countries-save');
       button.disabled = true;
       try {
         // Every country ticked is the same as none: all of them, and a
@@ -65,12 +75,21 @@ export class CountryPicker {
     });
   }
 
+  /** The three ways to choose, as their radio buttons. @returns {NodeListOf<HTMLInputElement>} */
+  modes() { return this.dialog.querySelectorAll('input[name="countries-mode"]'); }
+
   /**
-   * @param {{ name: string }[]} groups the live groups
-   * @param {Map<string, number> | null} counts channels per group, when known
-   * @param {string[]} chosen the groups chosen now
-   * @param {string[]} suggested groups to offer first: the browser's country
+   * @param {object} asked
+   * @param {{ name: string }[]} asked.groups the live groups
+   * @param {Map<string, number> | null} asked.counts channels per group, when known
+   * @param {string[]} asked.chosen the groups chosen now
+   * @param {string} [asked.mode]
+   * @param {string[]} [asked.favorites]
+   * @param {string[]} [asked.suggested] groups to offer first: the browser's country
    *        or countries, ticked as an offer while nothing has been chosen
+   * @param {((choice: { mode: string, chosen: string[] }) => any) | null} [asked.onSave]
+   * @param {Record<string, string> | null} [asked.texts]
+   * @param {(name: string) => string} [asked.label]
    */
   show({ groups, counts, chosen, mode = 'chosen', favorites = [], suggested = [], onSave = null, texts = null, label = (name) => name }) {
     // What a group is shown as (a country in the viewer's language); it
@@ -84,13 +103,13 @@ export class CountryPicker {
     this.favorites = favorites.filter((name) => groups.some((g) => g.name === name));
     $('countries-title').textContent = t(this.texts.title);
     this.dialog.querySelector('.editor-help').textContent = t(this.texts.help);
-    $('countries-filter').placeholder = t(this.texts.filter);
+    $input('countries-filter').placeholder = t(this.texts.filter);
     $('countries-filter').setAttribute('aria-label', t(this.texts.filter));
     this.groups = groups;
     this.counts = counts;
     this.suggested = new Set(suggested.filter((name) => groups.some((g) => g.name === name)));
     this.chosen = new Set(chosen.length ? chosen : this.suggested);
-    $('countries-filter').value = '';
+    $input('countries-filter').value = '';
     $('countries-status').textContent = '';
     this.render();
     this.reserveStatus();
@@ -146,15 +165,15 @@ export class CountryPicker {
    */
   setMode(mode) {
     this.mode = ['all', 'favorites', 'chosen'].includes(mode) ? mode : 'all';
-    for (const radio of this.dialog.querySelectorAll('input[name="countries-mode"]')) radio.checked = radio.value === this.mode;
+    for (const radio of this.modes()) radio.checked = radio.value === this.mode;
     this.dialog.classList.toggle('choosing', this.mode === 'chosen');
     this.status();
   }
 
   filter() {
-    const terms = searchTerms($('countries-filter').value);
+    const terms = searchTerms($input('countries-filter').value);
     let shown = 0;
-    for (const row of $('countries-list').children) {
+    for (const row of rowsOf('countries-list')) {
       row.hidden = terms.length > 0 && !matchesTerms(row.dataset.key, terms);
       if (!row.hidden) shown++;
     }
@@ -164,7 +183,7 @@ export class CountryPicker {
     $('countries-empty').hidden = !none;
     // "Select all shown" over no rows at all offered a box that did nothing.
     $('countries-all-row').hidden = none;
-    $('countries-empty').replaceChildren(...(none ? [emptyState(t('empty.nohits'), t('empty.nohits.text', { query: $('countries-filter').value.trim() }), null, 'search')] : []));
+    $('countries-empty').replaceChildren(...(none ? [emptyState(t('empty.nohits'), t('empty.nohits.text', { query: $input('countries-filter').value.trim() }), null, 'search')] : []));
     $('countries-toggle-label').textContent = t(terms.length ? 'countries.toggle.shown' : 'countries.toggle');
     this.status();
   }
@@ -203,9 +222,9 @@ export class CountryPicker {
     $('countries-status').textContent = this.chosen.size ? this.chosenText(this.chosen.size) : t(this.texts.all);
     // The box over the list says what the rows it reaches hold: all of
     // them ticked, none, or some (the dash).
-    const shown = [...$('countries-list').children].filter((row) => !row.hidden);
+    const shown = rowsOf('countries-list').filter((row) => !row.hidden);
     const ticked = shown.filter((row) => this.chosen.has(row.dataset.name)).length;
-    const toggle = $('countries-toggle');
+    const toggle = $input('countries-toggle');
     toggle.disabled = !shown.length;
     toggle.checked = shown.length > 0 && ticked === shown.length;
     toggle.indeterminate = ticked > 0 && ticked < shown.length;
@@ -218,7 +237,7 @@ export class CountryPicker {
  */
 export class HiddenList {
   constructor(onChange) {
-    this.dialog = $('hidden');
+    this.dialog = $dialog('hidden');
     this.onChange = onChange;
     wireModal(this.dialog, () => this.dialog.close());
     $('hidden-close').addEventListener('click', () => this.dialog.close());
@@ -273,6 +292,6 @@ export class HiddenList {
       return row;
     }));
     $('hidden-empty').hidden = rows.length > 0;
-    $('hidden-all').disabled = !rows.length;
+    $button('hidden-all').disabled = !rows.length;
   }
 }

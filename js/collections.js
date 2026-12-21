@@ -1,3 +1,4 @@
+// @ts-check
 // Favourites and History as the player's own collections, mixing the four
 // kinds, and a whole category kept as a favourite: its row, opening it, and
 // its place in the address.
@@ -124,7 +125,11 @@ export function favCategoryEntry(type, groupName, cat) {
 
 export const isFavorite = (entry) => state.favorites.has(`${entry.k}:${entry.id}`);
 
-/** A topic's name on its chip and wherever it is named: its part after the country, or General. */
+/**
+ * A topic's name on its chip and wherever it is named: its part after the country, or General.
+ * @param {{ sub?: string | null }} cat
+ * @param {'live' | 'movie' | 'series'} [type]
+ */
 export const topicLabel = (cat, type = 'live') => (cat.sub && topicName(cat.sub, type, localeTag())) || t('subcats.general');
 
 // Several categories behind one chip: the topics that read alike once the
@@ -540,7 +545,7 @@ export function renderSubcats() {
   }
   el.subcats.replaceChildren(frag);
   // One Tab stop for the whole bar, on the chosen chip (wireSubcatsKeys).
-  const chips = [...el.subcats.querySelectorAll('.chip-main')];
+  const chips = /** @type {HTMLElement[]} */ ([...el.subcats.querySelectorAll('.chip-main')]);
   const chosen = el.subcats.querySelector('.chip.active .chip-main') || chips[0];
   for (const chip of chips) chip.tabIndex = chip === chosen ? 0 : -1;
   showSubcats(true);

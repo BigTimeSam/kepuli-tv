@@ -1,3 +1,4 @@
+// @ts-check
 // What narrows the list, gathered under one fold above it.
 //
 // The list column used to stack up to three bands above the rows: the
@@ -14,7 +15,7 @@
 // tabs (the favourites, the history, a series' page) they return to where
 // the page first had them.
 
-import { $, el } from './dom.js';
+import { $, el, $input } from './dom.js';
 import { t } from './i18n.js';
 import { filterChip, foldOpen, foldSummary, resetButton } from './mediafilters.js';
 import * as store from './config.js';
@@ -51,7 +52,7 @@ export function resetChannelFilters() {
 
 function setChannelFavs(on) {
   channelFavsOnly = on;
-  $('channel-favs').checked = on;
+  $input('channel-favs').checked = on;
   store.saveUiState({ channelFavsOnly: on });
 }
 
@@ -99,7 +100,7 @@ export function wireListFilters(ui, mediaFilters) {
   // The films' fold used to open itself on every visit to Movies and Series
   // and take about 140 px off the top of the list, whether or not anyone
   // was filtering. It stays however it was left (foldOpen).
-  const titles = $('media-filters');
+  const titles = /** @type {HTMLDetailsElement} */ ($('media-filters'));
   const narrow = matchMedia('(max-width: 600px)').matches;
   titles.open = foldOpen(ui.filtersOpen, narrow);
   titles.addEventListener('toggle', () => { store.saveUiState({ filtersOpen: titles.open }); applySubcatsHeight(); });
@@ -112,7 +113,7 @@ export function wireListFilters(ui, mediaFilters) {
   titles.querySelector('summary').after(titleBody);
   mediaFilters.restore(ui.mediaFilters);
   mediaFilters.persist = (values) => store.saveUiState({ mediaFilters: values });
-  panel = $('channel-filters');
+  panel = /** @type {HTMLDetailsElement} */ ($('channel-filters'));
   body = $('channel-filters-body');
   count = $('channel-filters-count');
   caption = $('channel-filters-label');
@@ -123,7 +124,7 @@ export function wireListFilters(ui, mediaFilters) {
   panel.open = foldOpen(ui.channelFiltersOpen, narrow);
   panel.addEventListener('toggle', () => { store.saveUiState({ channelFiltersOpen: panel.open }); applySubcatsHeight(); });
   channelFavsOnly = ui.channelFavsOnly === true;
-  $('channel-favs').checked = channelFavsOnly;
+  $input('channel-favs').checked = channelFavsOnly;
   $('channel-favs').addEventListener('change', (event) => showChannelFavs(/** @type {HTMLInputElement} */ (event.target).checked));
 }
 

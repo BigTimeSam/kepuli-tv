@@ -1,3 +1,4 @@
+// @ts-check
 import { VirtualList } from './vlist.js';
 import { t } from './i18n.js';
 import { clock, shortDay, progressOf, nf, wholePercent } from './format.js';
@@ -9,7 +10,16 @@ import { searchKey, searchTerms } from './name.js';
 /** Explicit, cancellable full-guide search. Four requests at most; completed
  * full tables are shared with the grid, which keeps only so many of them
  * (js/epg.js, remember). Partial failures never look like a complete empty
- * result. No media connection is opened by a search. */
+ * result. No media connection is opened by a search.
+ * @param {any} epg the programme data (js/epg.js)
+ * @param {any[]} channels
+ * @param {string} query
+ * @param {object} [options]
+ * @param {AbortSignal} [options.signal]
+ * @param {number} [options.from] only programmes that end after this
+ * @param {number} [options.to] only programmes that start before this
+ * @param {(progress: { results: any[], done: number, total: number, failed: number }) => void} [options.onProgress]
+ */
 export async function searchProgrammes(epg, channels, query, { signal, from = -Infinity, to = Infinity, onProgress = () => {} } = {}) {
   const words = searchTerms(query);
   const eligible = searchableChannels(channels);
@@ -127,7 +137,14 @@ export function mergeSorted(a, b, compare) {
 // choose rather than set off with a word typed into the guide.
 export const MANY_CHANNELS = 500;
 
+// The look-ups are this module's own and not dom.js's: dom.js reads the
+// page as it loads, and the search above is tested without a page.
+/** @param {string} id */
 const $ = (id) => document.getElementById(id);
+/** @param {string} id */
+const $input = (id) => /** @type {HTMLInputElement} */ ($(id));
+/** @param {string} id */
+const $select = (id) => /** @type {HTMLSelectElement} */ ($(id));
 // A channel's heading and a programme's row, in pixels; .psr-head and
 // .psr-row in css/guide.css are as tall.
 const HEAD_H = 52, ROW_H = 60, MORE_H = 44;
@@ -135,8 +152,30 @@ const HEAD_H = 52, ROW_H = 60, MORE_H = 44;
 const TYPING_MS = 350;
 
 export class ProgrammeSearch {
+  /**
+   * What the guide lends the search. A channel and a programme are the
+   * catalogue's and the guide's own objects, passed through as they are.
+   * @param {object} wiring
+   * @param {(scope: string, signal: AbortSignal, options?: { everyGroup?: boolean }) => Promise<any[]>} wiring.getChannels
+   * @param {() => any} wiring.getEpg
+   * @param {(channel: any, programme: any) => void} wiring.onSelect the programme the focus is on
+   * @param {(channel: any, programme: any) => void} wiring.onActivate
+   * @param {(searching: boolean) => void} wiring.onMode
+   * @param {(channel: any, programme: any) => void} [wiring.onPick]
+   * @param {(channel: any) => string} [wiring.label]
+   * @param {() => any} [wiring.limit] what "Filter countries" left out of the search, or null
+   * @param {() => void} [wiring.onLeave]
+   */
   constructor({ getChannels, getEpg, onSelect, onActivate, onMode, onPick = () => {}, label = (channel) => channel.n, limit = () => null, onLeave = () => {} }) {
-    Object.assign(this, { getChannels, getEpg, onSelect, onActivate, onMode, onPick, label, limit, onLeave });
+    this.getChannels = getChannels;
+    this.getEpg = getEpg;
+    this.onSelect = onSelect;
+    this.onActivate = onActivate;
+    this.onMode = onMode;
+    this.onPick = onPick;
+    this.label = label;
+    this.limit = limit;
+    this.onLeave = onLeave;
     this.results = [];
     // What the list shows: the results grouped by channel (groupResults),
     // and the channels opened in full in this search, by id.
@@ -164,7 +203,8 @@ export class ProgrammeSearch {
     // Whatever the focus lands on, by the arrows or by Tab, is the
     // programme the panel beside describes, as the grid's cursor is.
     $('programme-results').addEventListener('focusin', (e) => {
-      const item = this.items[Number(e.target.closest?.('.psr-row')?.dataset.index)];
+      const row = /** @type {HTMLElement | null} */ (/** @type {HTMLElement} */ (e.target).closest?.('.psr-row'));
+      const item = this.items[Number(row?.dataset.index)];
       if (item?.programme) this.onSelect(item.channel, item.programme);
     });
     $('programme-query').addEventListener('keydown', (e) => {
@@ -185,7 +225,7 @@ export class ProgrammeSearch {
       this.cancel();
       this.offerAll(null);
       if (this.status?.kind === 'many') { this.status = null; this.renderStatus(); }
-      const length = $('programme-query').value.trim().length;
+      const length = $input('programme-query').value.trim().length;
       if (!length) this.clear();
       else if (length >= 2) typed = window.setTimeout(() => this.search(), TYPING_MS);
     });
@@ -196,7 +236,7 @@ export class ProgrammeSearch {
 
   /** Whether a search is on show, or typed and not yet cleared: Escape clears it before it closes the guide. */
   get active() {
-    return !$('programme-panel').hidden || Boolean($('programme-query').value);
+    return !$('programme-panel').hidden || Boolean($input('programme-query').value);
   }
 
   /**
@@ -216,7 +256,7 @@ export class ProgrammeSearch {
   focusAt(index) {
     this.list.scrollToIndex(index);
     this.list.paint({ reuse: true });
-    $('programme-results').querySelector(`[data-index="${index}"]`)?.focus();
+    /** @type {HTMLElement | null} */ ($('programme-results').querySelector(`[data-index="${index}"]`))?.focus();
   }
 
   key(e) {
@@ -252,7 +292,7 @@ export class ProgrammeSearch {
 
   /** The search the form asks for, as one string, to tell one from the next. */
   asked() {
-    return [$('programme-query').value.trim(), $('programme-scope').value, $('programme-period').value].join('\n');
+    return [$input('programme-query').value.trim(), $select('programme-scope').value, $select('programme-period').value].join('\n');
   }
 
   cancel() {
@@ -270,7 +310,7 @@ export class ProgrammeSearch {
     this.status = null;
     this.everyGroup = null;
     this.offerAll(null);
-    $('programme-query').value = '';
+    $input('programme-query').value = '';
     $('programme-panel').hidden = true;
     this.onMode(false);
   }
@@ -333,7 +373,7 @@ export class ProgrammeSearch {
     const actions = [];
     if (limit) {
       actions.push({ label: t('search.all'), onClick: () => {
-        $('programme-scope').value = 'all';
+        $select('programme-scope').value = 'all';
         this.everyGroup = this.asked();
         this.search();
       } });
@@ -354,7 +394,7 @@ export class ProgrammeSearch {
   async search() {
     this.cancel();
     this.offerAll(null);
-    const query = $('programme-query').value.trim();
+    const query = $input('programme-query').value.trim();
     if (!query) { this.clear(); return; }
     const asked = this.asked();
     const run = new AbortController();
@@ -366,7 +406,7 @@ export class ProgrammeSearch {
     this.renderStatus();
     this.onMode(true);
     try {
-      const scope = $('programme-scope').value;
+      const scope = $select('programme-scope').value;
       const channels = await this.getChannels(scope, run.signal, { everyGroup: this.everyGroup === asked });
       if (run.signal.aborted) return;
       const count = searchableChannels(channels).length;
@@ -377,7 +417,7 @@ export class ProgrammeSearch {
         return;
       }
       const now = Date.now();
-      const period = $('programme-period').value;
+      const period = $select('programme-period').value;
       const from = period === 'upcoming' ? now : now - archiveDays(channels) * 86400e3;
       const to = period === 'past' ? now : now + 5 * 86400e3;
       await searchProgrammes(this.getEpg(), channels, query, { signal: run.signal, from, to,
@@ -414,7 +454,7 @@ export class ProgrammeSearch {
     if (at < 0) return;
     if (!this.expanded.has(id)) this.list.scrollToIndex(at);
     const target = focusHead ? at : at + 1 + FIRST_FEW;
-    requestAnimationFrame(() => $('programme-results').querySelector(`[data-index="${target}"]`)?.focus());
+    requestAnimationFrame(() => /** @type {HTMLElement | null} */ ($('programme-results').querySelector(`[data-index="${target}"]`))?.focus());
   }
 
   row(index) {
@@ -439,7 +479,7 @@ export class ProgrammeSearch {
       head.className = 'psr-head';
       head.dataset.index = String(index);
       if (folds) {
-        head.type = 'button';
+        /** @type {HTMLButtonElement} */ (head).type = 'button';
         head.setAttribute('aria-expanded', String(open));
         head.addEventListener('click', () => this.toggle(channel, true));
       }

@@ -127,23 +127,18 @@ with the console open and run the scenarios of that feature. A
 
 ## How code is written here
 
-- **Typed modules stay clean.** Most modules without DOM wiring begin with
-  `// @ts-check` and carry JSDoc types; the list is `TYPED` in
-  `dev/typecheck.mjs` (59 modules: settings and storage, the data layer and
-  all three providers, the parsers and formatters, MKV and MP4, the
-  playback engine, starting playback, recording and the shared connection,
-  the guide's grid, the subtitles' layer, the address, the app's port, `dom.js` and `state.js`). The shared shapes are typedefs: `Config`, `Settings`, `ListItem`
-  in `config.js`; `CatalogueItem`, `Category`, `Programme`, `RequestOptions`,
-  `StreamOptions` in `api.js`; `Provider`, `Group` in `library.js`;
-  `PlaySpec`, `LoadInfo` in `playback.js`. New code in them gets its JSDoc
-  too, and `node dev/typecheck.mjs` must report nothing: it counts every
-  error the checker finds there. A cast is written `/** @type {T} */ (expr)`
-  with a comment saying why the declared type is wrong; no `any` where the
-  shape is known. A module joins the list once it is clean. The modules
-  that wire the page (`app.js`, `setupui.js`, the other `*ui.js` and a few
-  more) are not typed yet: what is left there is mostly elements looked up
-  by id that the checker takes for a plain HTMLElement, and `namecheck.mjs`
-  covers them for names and imports.
+- **Every module is typed.** Each file here begins with `// @ts-check`
+  and carries JSDoc types, and `node dev/typecheck.mjs` checks all of
+  them and must report nothing. The shared shapes are typedefs: `Config`,
+  `Settings`, `ListItem` in `config.js`; `CatalogueItem`, `Category`,
+  `Programme`, `RequestOptions`, `StreamOptions` in `api.js`; `Provider`,
+  `Group` in `library.js`; `PlaySpec`, `LoadInfo` in `playback.js`. A cast
+  is written `/** @type {T} */ (expr)`, with a comment saying why the
+  declared type is wrong unless it only names what an element is; no `any`
+  where the shape is known. An element looked up by id and read as what it
+  is comes from `dom.js`: `$input`, `$select`, `$dialog`, `$button`. A
+  class names its fields in its constructor (not `Object.assign(this, …)`,
+  which the checker cannot follow).
 - **Extension APIs through `browser.js`** (`api.storage…`), never a bare
   `chrome.` in shared code: Firefox runs the same file.
 - **Per-account lists only through `config.js`**: `updatePersonal` takes a

@@ -1,3 +1,4 @@
+// @ts-check
 // The tracks while watching: the subtitle and audio selectors, the
 // languages they remember, the subtitles' look and size, the picture's
 // size, and leaving playback for the empty player.
@@ -8,7 +9,7 @@
 
 import { resetChannelFilters } from './listfilters.js';
 import { caretWelcome } from './caret.js';
-import { $, el } from './dom.js';
+import { $, el, $input, $select } from './dom.js';
 import { SCALE_BASE, stepScale, subtitleLook } from './subdisplay.js';
 import { label as audioLabel } from './audio.js';
 import { closeGuide, grid, guideOpen } from './guideui.js';
@@ -159,14 +160,14 @@ const sizeText = (scale) => wholePercent(scale / 100);
 
 /** One form's size and height controls: the sliders, what they say, and the ways back to the defaults. */
 export function showSubtitleSize(form, look) {
-  $(`${form}-subsize`).value = String(look.scale);
+  $input(`${form}-subsize`).value = String(look.scale);
   $(`${form}-subsize-value`).textContent = sizeText(look.scale);
-  $(`${form}-sublift`).value = String(look.lift);
+  $input(`${form}-sublift`).value = String(look.lift);
   $(`${form}-sublift-value`).textContent = sizeText(look.lift);
 }
 
 /** The look as one form's controls hold it. */
-export const lookOf = (form) => ({ subtitleStyle: $(`${form}-substyle`).value, subtitleScale: Number($(`${form}-subsize`).value), subtitleScaleBase: SCALE_BASE, subtitleLift: Number($(`${form}-sublift`).value) });
+export const lookOf = (form) => ({ subtitleStyle: $input(`${form}-substyle`).value, subtitleScale: Number($input(`${form}-subsize`).value), subtitleScaleBase: SCALE_BASE, subtitleLift: Number($input(`${form}-sublift`).value) });
 
 export function applySubtitleLook(settings) {
   const look = subtitleLook(settings);
@@ -176,7 +177,7 @@ export function applySubtitleLook(settings) {
   // The app's own player draws a stream's own subtitles itself.
   nativeLook(settings);
   for (const form of LOOK_FORMS) {
-    $(`${form}-substyle`).value = look.style;
+    $input(`${form}-substyle`).value = look.style;
     showSubtitleSize(form, look);
   }
 }
@@ -399,5 +400,5 @@ export function toggleSubtitleLook(open) {
   // Not under a finger (js/caret.js): the picker's own menu sprang open
   // over the panel at every tap on Aa. Esc and a press outside close the
   // panel wherever the focus is.
-  if (show && caretWelcome()) $('p-substyle').focus();
+  if (show && caretWelcome()) $select('p-substyle').focus();
 }

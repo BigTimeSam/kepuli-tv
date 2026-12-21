@@ -16,3 +16,11 @@ declare const mpegts: any;
 interface FileSystemDirectoryHandle {
   entries(): AsyncIterableIterator<[string, FileSystemHandle]>;
 }
+
+// WebKit's own picture in picture, older than the standard one and the
+// only one on the iPhone; TypeScript's DOM library leaves it out.
+interface HTMLVideoElement {
+  webkitSupportsPresentationMode?(mode: string): boolean;
+  webkitSetPresentationMode?(mode: string): void;
+  webkitPresentationMode?: string;
+}

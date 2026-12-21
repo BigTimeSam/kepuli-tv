@@ -1,3 +1,4 @@
+// @ts-check
 // Recording in the player: the Record button and the reminder that turns
 // recording on, the list of recordings and their playback, plans from the
 // guide, and catch-up playback, which shares the guide's programme handling.
@@ -24,7 +25,7 @@ import { channelKey, itemAddress, newPlayRun, playItem, renderNowLogo, renderNow
 import { ios } from './platform.js';
 import { nativeYield, pageShares } from './nativeplayer.js';
 import { toast } from './toast.js';
-import { $, el } from './dom.js';
+import { $, el, $dialog, $input } from './dom.js';
 import { emptyState, icon } from './rows.js';
 import { grid, guideOpen, refreshGuidePreview } from './guideui.js';
 import { listName, shownName, stripItem } from './coversui.js';
@@ -83,7 +84,7 @@ function showRecordings(list) {
   recordings = Array.isArray(list) ? list : [];
   armRecordings();
   renderRecordingState();
-  if ($('recordings').open) renderRecordingsList();
+  if ($dialog('recordings').open) renderRecordingsList();
   refreshGuidePreview();
 }
 
@@ -174,17 +175,17 @@ async function endRecording(entry) {
  * moment it is turned on is the moment it matters.
  */
 export function askRecordingConsent() {
-  if (!$('f-record').checked) return;
-  $('f-record').checked = false;
+  if (!$input('f-record').checked) return;
+  $input('f-record').checked = false;
   updateSetupActions();
-  $('rec-consent').showModal();
+  $dialog('rec-consent').showModal();
   $('rec-consent-cancel').focus();
 }
 
 export function closeRecordingConsent(accepted) {
-  if (!$('rec-consent').open) return;
-  $('rec-consent').close();
-  $('f-record').checked = accepted;
+  if (!$dialog('rec-consent').open) return;
+  $dialog('rec-consent').close();
+  $input('f-record').checked = accepted;
   $('f-record').focus();
   updateSetupActions();
 }
@@ -271,12 +272,12 @@ export function renderRecordingState() {
   more.setAttribute('aria-label', more.title);
   // The list stays reachable while there is anything in it, turned off or not.
   $('btn-recordings-menu').hidden = !recordingOn() && !recordings.length;
-  if ($('recordings').open) renderRecordingsList();
+  if ($dialog('recordings').open) renderRecordingsList();
 }
 
 export function openRecordings() {
   renderRecordingsList();
-  if (!$('recordings').open) $('recordings').showModal();
+  if (!$dialog('recordings').open) $dialog('recordings').showModal();
 }
 
 /** When, how long and how much: "Today 20.00–21.05", "1 h 5 min", "1.2 GB". */
@@ -431,7 +432,7 @@ async function playRecording(r) {
     toast(t('rec.missing'), { kind: 'error' });
     return;
   }
-  $('recordings').close();
+  $dialog('recordings').close();
   if (recordingUrl) URL.revokeObjectURL(recordingUrl);
   recordingUrl = URL.createObjectURL(blob);
   cancelAutoNext();

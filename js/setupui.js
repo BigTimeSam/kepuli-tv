@@ -1,3 +1,4 @@
+// @ts-check
 // Settings: the dialog's form (the connection, its kinds and fields, the
 // settings, the subtitles' preview), Account & data (sync between
 // computers, the storage used, the version and its update, resetting
@@ -9,7 +10,7 @@
 // player calls in.
 
 import { remote } from './platform.js';
-import { $, el } from './dom.js';
+import { $, el, $button, $input, $select } from './dom.js';
 import { caretWelcome } from './caret.js';
 import { SCALE_BASE, pictureHeight, subtitleLook } from './subdisplay.js';
 import { LANGUAGES, localeTag, t } from './i18n.js';
@@ -47,7 +48,7 @@ export const configured = () => store.isConfigured(state.config);
 
 /** "Automatic (dark)": the theme the system's mode comes to now, said again when it changes. */
 export function renderThemeAuto() {
-  $('f-theme').options[0].textContent = t('setup.theme.auto', { example: t(`setup.theme.${resolveTheme('system')}`).toLocaleLowerCase(localeTag()) });
+  $select('f-theme').options[0].textContent = t('setup.theme.auto', { example: t(`setup.theme.${resolveTheme('system')}`).toLocaleLowerCase(localeTag()) });
 }
 
 /**
@@ -58,41 +59,44 @@ export function renderThemeAuto() {
  *
  * Every open reads a fresh draft from saved values. Tab changes retain
  * it; Save commits it and Cancel discards it.
+ * @param {object} [options]
+ * @param {string} [options.section] the section to open on, when not the one last shown
+ * @param {boolean} [options.adding] a new account's form
  */
 export function openSetup({ section, adding = false } = {}) {
   editAccount(adding ? 'new' : 'current', { render: false });
   renderLanguageOptions();
-  $('f-lang').value = state.settings.lang in LANGUAGES ? state.settings.lang : 'auto';
+  $select('f-lang').value = state.settings.lang in LANGUAGES ? state.settings.lang : 'auto';
   renderThemeAuto();
-  $('f-theme').value = THEMES.includes(state.settings.theme) ? state.settings.theme : 'system';
+  $select('f-theme').value = THEMES.includes(state.settings.theme) ? state.settings.theme : 'system';
   renderClockOptions();
-  $('f-clock').value = ['24', '12'].includes(state.settings.clock) ? state.settings.clock : 'auto';
-  $('f-epg').checked = state.settings.epgEnabled;
-  $('f-resume').checked = state.settings.resumeEnabled;
-  $('f-autonext').checked = state.settings.autoNext;
-  $('f-stats').checked = state.settings.statsEnabled;
-  $('f-tech').checked = state.settings.techDetails;
-  $('f-shownew').checked = state.settings.showNew === true;
-  $('f-record').checked = state.settings.recordingEnabled === true;
-  $('f-home-picks').checked = state.settings.homePicks !== false;
-  $('f-home-continue').checked = state.settings.homeContinue !== false;
-  $('f-home-recent').checked = state.settings.homeRecent !== false;
-  $('f-record').disabled = !canRecord;
+  $select('f-clock').value = ['24', '12'].includes(state.settings.clock) ? state.settings.clock : 'auto';
+  $input('f-epg').checked = state.settings.epgEnabled;
+  $input('f-resume').checked = state.settings.resumeEnabled;
+  $input('f-autonext').checked = state.settings.autoNext;
+  $input('f-stats').checked = state.settings.statsEnabled;
+  $input('f-tech').checked = state.settings.techDetails;
+  $input('f-shownew').checked = state.settings.showNew === true;
+  $input('f-record').checked = state.settings.recordingEnabled === true;
+  $input('f-home-picks').checked = state.settings.homePicks !== false;
+  $input('f-home-continue').checked = state.settings.homeContinue !== false;
+  $input('f-home-recent').checked = state.settings.homeRecent !== false;
+  $input('f-record').disabled = !canRecord;
   // The formats this browser can encode, asked when the player started.
-  const format = $('f-recformat');
+  const format = $select('f-recformat');
   while (format.options.length > 1) format.remove(1);
   for (const f of compressible) format.add(new Option(FORMAT_NAMES[f], f));
   format.value = compressible.includes(state.settings.recordingFormat) ? state.settings.recordingFormat : 'source';
-  $('f-recquality').value = QUALITIES.includes(state.settings.recordingQuality) ? state.settings.recordingQuality : 'medium';
+  $select('f-recquality').value = QUALITIES.includes(state.settings.recordingQuality) ? state.settings.recordingQuality : 'medium';
   $('record-format').hidden = !canRecord || !compressible.length;
   $('recquality-field').hidden = format.value === 'source';
-  $('f-notify').checked = notifying;
+  $input('f-notify').checked = notifying;
   // Not offered where it can never be turned on (Safari; js/remindersui.js).
-  $('f-notify').closest('.toggle').hidden = !canNotify;
+  /** @type {HTMLElement} */ ($('f-notify').closest('.toggle')).hidden = !canNotify;
   // What an earlier press of the switch was answered is not said again.
   showRefusal(false);
-  $('f-international').checked = state.settings.showInternational;
-  $('f-hideadult').checked = state.settings.hideAdult === true;
+  $input('f-international').checked = state.settings.showInternational;
+  $input('f-hideadult').checked = state.settings.hideAdult === true;
   setupInitial = { ...state.settings, subtitleStyle: subtitleLook(state.settings).style, subtitleScale: subtitleLook(state.settings).scale, subtitleScaleBase: SCALE_BASE, subtitleLift: subtitleLook(state.settings).lift };
   applySubtitleLook(state.settings);
   previewSetupLook();
@@ -224,15 +228,15 @@ export function editAccount(target, { render = true } = {}) {
   // ...and an Xtream one waits on the server's form, where the password
   // is, even when it was made from a playlist address (sourceMode m3u).
   else if (!configured() && setupBase.host && (setupBase.type || 'xtream') === 'xtream') setupBase = { ...setupBase, sourceMode: 'xtream' };
-  for (const f of FIELDS) $(`f-${f}`).value = setupBase[f] ?? '';
-  $('f-name').value = setupBase.name || '';
-  $('f-paste').value = setupBase.type === 'm3u' ? setupBase.url || '' : '';
+  for (const f of FIELDS) $input(`f-${f}`).value = setupBase[f] ?? '';
+  $input('f-name').value = setupBase.name || '';
+  $input('f-paste').value = setupBase.type === 'm3u' ? setupBase.url || '' : '';
   picked = null;
-  $('f-file').value = '';
+  $input('f-file').value = '';
   showPickedFile();
-  $('f-epgurl').value = setupBase.epgUrl || '';
-  $('f-portal').value = setupBase.type === 'stalker' ? setupBase.url || '' : '';
-  $('f-mac').value = setupBase.type === 'stalker' ? setupBase.mac || '' : '';
+  $input('f-epgurl').value = setupBase.epgUrl || '';
+  $input('f-portal').value = setupBase.type === 'stalker' ? setupBase.url || '' : '';
+  $input('f-mac').value = setupBase.type === 'stalker' ? setupBase.mac || '' : '';
   // The permission prompt to come is said beforehand (updateGrantNote).
   $('setup-grant-note').hidden = !making;
   showPlaylistError(false);
@@ -263,28 +267,28 @@ let setupSaving = false;
 
 function readSetupSettings() {
   return {
-    lang: $('f-lang').value,
-    theme: $('f-theme').value,
-    clock: $('f-clock').value,
-    epgEnabled: $('f-epg').checked,
-    resumeEnabled: $('f-resume').checked,
-    autoNext: $('f-autonext').checked,
-    statsEnabled: $('f-stats').checked,
-    techDetails: $('f-tech').checked,
-    showNew: $('f-shownew').checked,
-    recordingEnabled: $('f-record').checked,
-    recordingFormat: $('f-recformat').value,
-    recordingQuality: $('f-recquality').value,
-    homePicks: $('f-home-picks').checked,
-    homeContinue: $('f-home-continue').checked,
-    homeRecent: $('f-home-recent').checked,
-    showInternational: $('f-international').checked,
-    hideAdult: $('f-hideadult').checked,
-    subtitleStyle: $('f-substyle').value,
-    subtitleScale: Number($('f-subsize').value),
+    lang: $select('f-lang').value,
+    theme: $select('f-theme').value,
+    clock: $select('f-clock').value,
+    epgEnabled: $input('f-epg').checked,
+    resumeEnabled: $input('f-resume').checked,
+    autoNext: $input('f-autonext').checked,
+    statsEnabled: $input('f-stats').checked,
+    techDetails: $input('f-tech').checked,
+    showNew: $input('f-shownew').checked,
+    recordingEnabled: $input('f-record').checked,
+    recordingFormat: $select('f-recformat').value,
+    recordingQuality: $select('f-recquality').value,
+    homePicks: $input('f-home-picks').checked,
+    homeContinue: $input('f-home-continue').checked,
+    homeRecent: $input('f-home-recent').checked,
+    showInternational: $input('f-international').checked,
+    hideAdult: $input('f-hideadult').checked,
+    subtitleStyle: $select('f-substyle').value,
+    subtitleScale: Number($input('f-subsize').value),
     // The slider's value is on the present scale (js/subdisplay.js).
     subtitleScaleBase: SCALE_BASE,
-    subtitleLift: Number($('f-sublift').value),
+    subtitleLift: Number($input('f-sublift').value),
   };
 }
 
@@ -298,20 +302,22 @@ function setupSettingsPatch() {
  * a playlist. An Xtream subscription's address is read into the fields, as
  * it always was: its server answers one list at a time, which a playlist
  * of the same account cannot.
+ * @returns {{ type: string, name: string, sourceMode: string, [field: string]: any }} a configuration's
+ *   fields as the form has them now, which of them depending on the kind
  */
 function readConnection() {
-  const name = $('f-name').value.trim();
-  const pasted = $('f-paste').value.trim();
+  const name = $input('f-name').value.trim();
+  const pasted = $input('f-paste').value.trim();
   if (sourceMode() === 'stalker') {
-    const typed = $('f-portal').value.trim();
-    return { type: 'stalker', url: normalizePortal(typed) || typed, mac: normalizeMac($('f-mac').value) || $('f-mac').value.trim(), name, sourceMode: 'stalker' };
+    const typed = $input('f-portal').value.trim();
+    return { type: 'stalker', url: normalizePortal(typed) || typed, mac: normalizeMac($input('f-mac').value) || $input('f-mac').value.trim(), name, sourceMode: 'stalker' };
   }
   if (sourceMode() === 'm3u' && pasted && !parsePlaylistUrl(pasted)) {
-    return { type: 'm3u', url: playlistAddress(pasted) || pasted, epgUrl: $('f-epgurl').value.trim(), file: '', fileId: '', name, sourceMode: 'm3u' };
+    return { type: 'm3u', url: playlistAddress(pasted) || pasted, epgUrl: $input('f-epgurl').value.trim(), file: '', fileId: '', name, sourceMode: 'm3u' };
   }
   const file = playlistFile();
   if (sourceMode() === 'm3u' && !pasted && file) {
-    return { type: 'm3u', url: '', epgUrl: $('f-epgurl').value.trim(), ...file, name, sourceMode: 'm3u' };
+    return { type: 'm3u', url: '', epgUrl: $input('f-epgurl').value.trim(), ...file, name, sourceMode: 'm3u' };
   }
   return { type: 'xtream', ...readSetup(), name, sourceMode: sourceMode() };
 }
@@ -326,7 +332,7 @@ function playlistFile() {
 /** The chosen file's name under the button, or the edited account's. */
 function showPickedFile() {
   const file = playlistFile();
-  $('f-file-name').hidden = !file || Boolean($('f-paste').value.trim());
+  $('f-file-name').hidden = !file || Boolean($input('f-paste').value.trim());
   $('f-file-name').textContent = file ? t('setup.m3u.file.chosen', { name: file.file }) : '';
 }
 
@@ -356,11 +362,11 @@ function setupConnectionChanged() {
   const base = setupBase || state.config;
   if (setupAdding) {
     const c = readConnection();
-    return Boolean(c.name || (c.type === 'm3u' || c.type === 'stalker' ? c.url || c.mac || picked : c.host || c.username || c.password) || $('f-paste').value.trim());
+    return Boolean(c.name || (c.type === 'm3u' || c.type === 'stalker' ? c.url || c.mac || picked : c.host || c.username || c.password) || $input('f-paste').value.trim());
   }
-  return connectionTargetChanged() || $('f-name').value.trim() !== (base.name || '')
+  return connectionTargetChanged() || $input('f-name').value.trim() !== (base.name || '')
     || sourceMode() !== baseMode(base)
-    || (base.type !== 'm3u' && sourceMode() !== 'stalker' && Boolean($('f-paste').value.trim()));
+    || (base.type !== 'm3u' && sourceMode() !== 'stalker' && Boolean($input('f-paste').value.trim()));
 }
 
 export function setupDirty() {
@@ -371,7 +377,7 @@ export function updateSetupActions() {
   const dirty = setupDirty();
   const first = !configured();
   const reconnect = setupAdding || connectionTargetChanged();
-  $('f-save').disabled = setupSaving || (!first && !dirty);
+  $button('f-save').disabled = setupSaving || (!first && !dirty);
   $('f-save').textContent = t(setupSaving ? 'setup.saving' : first || setupAdding ? 'setup.connect' : 'setup.save');
   // Account & data holds sync, which acts at once where it is offered, so
   // the line under it must not promise that nothing does; where it is not
@@ -409,7 +415,7 @@ async function updateGrantNote() {
 
 function previewSetupLook() {
   const look = subtitleLook(readSetupSettings());
-  const preview = document.querySelector('#panel-subs .sublook');
+  const preview = /** @type {HTMLElement} */ (document.querySelector('#panel-subs .sublook'));
   preview.dataset.substyle = look.style;
   preview.style.setProperty('--sub-scale', String(look.scale / 100));
   preview.style.setProperty('--sub-lift', String(look.lift / 100));
@@ -429,9 +435,9 @@ const PREVIEW_LOW = 136;
  * the text did not look the share of it that it is of a film's.
  */
 function fitSubtitlePreview() {
-  const frame = document.querySelector('#panel-subs .sublook-preview');
+  const frame = /** @type {HTMLElement} */ (document.querySelector('#panel-subs .sublook-preview'));
   const room = frame.parentElement;
-  const sample = frame.querySelector('.subdisplay');
+  const sample = /** @type {HTMLElement} */ (frame.querySelector('.subdisplay'));
   // The room less the controls and the heading above the frame, and their gaps.
   const above = [...room.children].filter((node) => node !== frame);
   const gap = parseFloat(getComputedStyle(room).rowGap) || 0;
@@ -473,7 +479,7 @@ export function setupError(key, field, params) {
 
 export function showSetupSection(name) {
   setupSection = name;
-  for (const button of el.setupTabs.children) {
+  for (const button of /** @type {HTMLCollectionOf<HTMLElement>} */ (el.setupTabs.children)) {
     const on = button.dataset.panel === name;
     button.classList.toggle('active', on);
     button.setAttribute('aria-selected', String(on));
@@ -483,7 +489,7 @@ export function showSetupSection(name) {
     // brought in whole (js/sidescroll.js).
     if (on && el.setup.open) reveal(el.setupTabs, button);
   }
-  for (const panel of document.querySelectorAll('.setup-panel')) {
+  for (const panel of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('.setup-panel'))) {
     panel.hidden = panel.id !== `panel-${name}`;
   }
   updateSetupActions();
@@ -506,14 +512,14 @@ function focusSetupSection() {
   // every single time.
   // The account's name is optional and never where the caret starts. A new
   // account's first field is the playlist's address.
-  const field = [...panel.querySelectorAll('input:not([type="radio"]):not(#f-name)')].find(shown)
+  const field = [.../** @type {NodeListOf<HTMLElement>} */ (panel.querySelectorAll('input:not([type="radio"]):not(#f-name)'))].find(shown)
     ?? [...panel.querySelectorAll('select')].find(shown);
   if (field) field.focus();
 }
 
 /** The password in the clear, or back behind its dots. */
 function showPassword(on) {
-  const input = $('f-password');
+  const input = $input('f-password');
   const button = $('f-password-show');
   input.type = on ? 'text' : 'password';
   button.setAttribute('aria-pressed', String(on));
@@ -531,7 +537,7 @@ function showPassword(on) {
  */
 function showSourceMode(mode) {
   const chosen = mode === 'm3u' || mode === 'stalker' ? mode : 'xtream';
-  for (const radio of document.querySelectorAll('input[name="source"]')) {
+  for (const radio of sourceRadios()) {
     radio.checked = radio.value === chosen;
   }
   $('src-xtream').hidden = chosen !== 'xtream';
@@ -544,7 +550,7 @@ function showSourceMode(mode) {
 
 /** The guide's address belongs to a playlist, not to an Xtream subscription's address. */
 function showGuideField() {
-  const pasted = $('f-paste').value.trim();
+  const pasted = $input('f-paste').value.trim();
   $('src-epg').hidden = sourceMode() !== 'm3u' || (pasted ? Boolean(parsePlaylistUrl(pasted)) : !playlistFile());
 }
 
@@ -556,7 +562,9 @@ function showPlaylistError(bad) {
   $('f-paste').setAttribute('aria-invalid', String(bad));
 }
 
-const sourceMode = () => (document.querySelector('input[name="source"]:checked') || {}).value || 'xtream';
+/** The kinds of source, as their radio buttons. @returns {NodeListOf<HTMLInputElement>} */
+function sourceRadios() { return document.querySelectorAll('input[name="source"]'); }
+const sourceMode = () => [...sourceRadios()].find((radio) => radio.checked)?.value || 'xtream';
 
 /* ---------------------------------------------------------------- sync */
 
@@ -568,9 +576,9 @@ export async function renderSyncBox() {
   box.hidden = !syncAvailable();
   if (box.hidden) return;
   const { prefs, status } = await loadSyncInfo();
-  $('f-sync').checked = prefs.enabled;
-  $('f-sync-passwords').checked = prefs.passwords;
-  $('f-sync-passwords').disabled = !prefs.enabled;
+  $input('f-sync').checked = prefs.enabled;
+  $input('f-sync-passwords').checked = prefs.passwords;
+  $input('f-sync-passwords').disabled = !prefs.enabled;
   const line = $('sync-status');
   line.classList.toggle('error', Boolean(prefs.enabled && status.error));
   line.textContent = !prefs.enabled ? ''
@@ -721,7 +729,7 @@ async function resetEverything() {
 
 function readSetup() {
   const patch = {};
-  for (const f of FIELDS) patch[f] = $(`f-${f}`).value.trim();
+  for (const f of FIELDS) patch[f] = $input(`f-${f}`).value.trim();
   // A whole address in the Server field is split into its parts here as
   // well as on leaving the field, so that Connect never sees one.
   Object.assign(patch, parseServer(patch.host) || {});
@@ -730,9 +738,9 @@ function readSetup() {
 
 /** An address pasted into the Server field lands in the fields it belongs in. */
 function splitServerField() {
-  const parsed = parseServer($('f-host').value);
+  const parsed = parseServer($input('f-host').value);
   if (!parsed) return;
-  for (const f of FIELDS) if (parsed[f] != null) $(`f-${f}`).value = parsed[f];
+  for (const f of FIELDS) if (parsed[f] != null) $input(`f-${f}`).value = parsed[f];
 }
 
 /**
@@ -743,7 +751,7 @@ function splitServerField() {
 function renderLanguageOptions() {
   const option = (value, label) => Object.assign(document.createElement('option'), { value, textContent: label });
   const languages = Object.entries(LANGUAGES).sort((a, b) => a[1].localeCompare(b[1], localeTag()));
-  $('f-lang').replaceChildren(
+  $select('f-lang').replaceChildren(
     option('auto', t('setup.language.auto', { name: LANGUAGES[store.browserLanguage()] })),
     ...languages.map(([value, label]) => option(value, label)),
   );
@@ -757,7 +765,7 @@ function renderClockOptions() {
   const option = (value, label) => Object.assign(document.createElement('option'), { value, textContent: label });
   const evening = new Date(2026, 0, 1, 22, 30);
   const sample = (cycle) => new Intl.DateTimeFormat(localeTag(), { hour: cycle === 'h12' ? 'numeric' : '2-digit', minute: '2-digit', hourCycle: cycle }).format(evening);
-  $('f-clock').replaceChildren(
+  $select('f-clock').replaceChildren(
     option('auto', t('setup.clock.auto', { example: sample(store.hourCycle({ ...state.settings, clock: 'auto' })) })),
     option('24', t('setup.clock.24', { example: sample('h23') })),
     option('12', t('setup.clock.12', { example: sample('h12') })),
@@ -814,16 +822,16 @@ export function wireSetup() {
     });
   }
   // The player's Aa popover remains a direct adjustment during playback.
-  $('p-substyle').addEventListener('change', () => chooseSubtitleLook('p'));
+  $select('p-substyle').addEventListener('change', () => chooseSubtitleLook('p'));
   $('p-sublift').addEventListener('input', () => applySubtitleLook(lookOf('p')));
   $('p-sublift').addEventListener('change', () => chooseSubtitleLook('p'));
   $('p-subsize').addEventListener('input', () => applySubtitleLook({
-    subtitleStyle: $('p-substyle').value, subtitleScale: Number($('p-subsize').value), subtitleScaleBase: SCALE_BASE, subtitleLift: Number($('p-sublift').value),
+    subtitleStyle: $select('p-substyle').value, subtitleScale: Number($input('p-subsize').value), subtitleScaleBase: SCALE_BASE, subtitleLift: Number($input('p-sublift').value),
   }));
   $('p-subsize').addEventListener('change', () => chooseSubtitleLook('p'));
   el.sublook.addEventListener('click', () => toggleSubtitleLook());
 
-  for (const radio of document.querySelectorAll('input[name="source"]')) {
+  for (const radio of sourceRadios()) {
     radio.addEventListener('change', () => showSourceMode(radio.value));
   }
 
@@ -835,7 +843,7 @@ export function wireSetup() {
   // (change, which also comes before a press of Save takes the focus).
   const toPortal = (field) => {
     if (parsePlaylistUrl(field.value) || pastedKind(field.value) !== 'stalker') return false;
-    $('f-portal').value = field.value.trim();
+    $input('f-portal').value = field.value.trim();
     field.value = '';
     showPlaylistError(false);
     showSourceMode('stalker');
@@ -852,25 +860,26 @@ export function wireSetup() {
     if (!file) return;
     const base = setupBase || state.config;
     picked = { file, fileId: !setupAdding && base?.type === 'm3u' && base.fileId ? base.fileId : crypto.randomUUID() };
-    $('f-paste').value = '';
+    $input('f-paste').value = '';
     showPlaylistError(false);
-    if (!$('f-name').value.trim()) $('f-name').value = file.name.replace(/\.(m3u8?|txt)(\.gz)?$/i, '');
+    if (!$input('f-name').value.trim()) $input('f-name').value = file.name.replace(/\.(m3u8?|txt)(\.gz)?$/i, '');
     showPickedFile();
     showGuideField();
     updateSetupActions();
   });
   $('f-paste').addEventListener('input', () => {
-    if (picked && $('f-paste').value.trim()) { picked = null; $('f-file').value = ''; }
+    if (picked && $input('f-paste').value.trim()) { picked = null; $input('f-file').value = ''; }
     showPickedFile();
   });
-  $('f-paste').addEventListener('input', (e) => {
+  $('f-paste').addEventListener('input', (event) => {
+    const e = /** @type {InputEvent & { target: HTMLInputElement }} */ (event);
     const parsed = parsePlaylistUrl(e.target.value);
     // An address with no credentials in it is a playlist of its own, kept
     // as it is; only text that is no address at all is wrong.
     showPlaylistError(Boolean(e.target.value.trim()) && !parsed && !playlistAddress(e.target.value));
     if ((e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop') && toPortal(e.target)) return;
     if (!parsed) return;
-    for (const f of FIELDS) if (parsed[f] != null) $(`f-${f}`).value = parsed[f];
+    for (const f of FIELDS) if (parsed[f] != null) $input(`f-${f}`).value = parsed[f];
     // An address that arrived whole has been said in full. One being typed
     // parses at the first letter of its password already, and taking the
     // field away then would swallow the rest of it.
@@ -885,22 +894,22 @@ export function wireSetup() {
   $('f-add-account').addEventListener('click', () => pickAccount('new'));
   // Sync is a choice about this browser and acts at once (see player.html).
   $('f-sync').addEventListener('change', async (e) => {
-    await sync.setPrefs({ enabled: e.target.checked });
+    await sync.setPrefs({ enabled: /** @type {HTMLInputElement} */ (e.target).checked });
     renderSyncBox();
   });
   $('f-sync-passwords').addEventListener('change', async (e) => {
-    await sync.setPrefs({ passwords: e.target.checked });
+    await sync.setPrefs({ passwords: /** @type {HTMLInputElement} */ (e.target).checked });
     renderSyncBox();
   });
-  $('f-password-show').addEventListener('click', () => showPassword($('f-password').type === 'password'));
+  $('f-password-show').addEventListener('click', () => showPassword($input('f-password').type === 'password'));
   wireModal(el.setup, closeSetup);
   $('f-done').addEventListener('click', () => { if (!setupSaving) el.setup.close(); });
   $('f-keep').addEventListener('click', () => { $('setup-discard').hidden = true; focusSetupSection(); });
   $('f-discard').addEventListener('click', () => el.setup.close());
   el.setup.addEventListener('close', () => { $('setup-discard').hidden = true; });
   el.setupTabs.addEventListener('keydown', (event) => {
-    const tabs = [...el.setupTabs.querySelectorAll('[role="tab"]')];
-    const index = tabs.indexOf(event.target);
+    const tabs = [.../** @type {NodeListOf<HTMLElement>} */ (el.setupTabs.querySelectorAll('[role="tab"]'))];
+    const index = tabs.indexOf(/** @type {HTMLElement} */ (event.target));
     if (index < 0) return;
     let next;
     if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
@@ -918,7 +927,7 @@ export function wireSetup() {
   // a ring's room.
   sideScroll(el.setupTabs, { compact: true, className: 'setup-tabs-scroll' });
   el.setupTabs.addEventListener('click', (e) => {
-    const button = e.target.closest('button[data-panel]');
+    const button = /** @type {HTMLElement | null} */ (/** @type {HTMLElement} */ (e.target).closest('button[data-panel]'));
     if (!button) return;
     showSetupSection(button.dataset.panel);
   });
@@ -939,13 +948,13 @@ export function wireSetup() {
     // without pasting the address again. Any newly entered address must be
     // complete: an Xtream subscription's is read into the fields, any other
     // is a playlist.
-    const pasted = $('f-paste').value.trim();
+    const pasted = $input('f-paste').value.trim();
     if (sourceMode() === 'm3u' && (connectionEdited || pasted) && (pasted || !playlistFile())) {
       const parsed = parsePlaylistUrl(pasted);
       if (parsed) {
-        for (const f of FIELDS) if (parsed[f] != null) $(`f-${f}`).value = parsed[f];
+        for (const f of FIELDS) if (parsed[f] != null) $input(`f-${f}`).value = parsed[f];
       } else if (!playlistAddress(pasted)) { setupError('setup.m3u.bad', 'f-paste'); return; }
-      const guide = $('f-epgurl').value.trim();
+      const guide = $input('f-epgurl').value.trim();
       if (!parsed && guide && !playlistAddress(guide)) { setupError('setup.epgurl.bad', 'f-epgurl'); return; }
     }
     const patch = readConnection();
@@ -991,7 +1000,7 @@ export function wireSetup() {
         const scope = `${store.accountKey(patch)}|`;
         await cacheClear(scope);
         try {
-          await importPlaylistFile(picked.file, patch, scope);
+          await importPlaylistFile(picked.file, /** @type {any} */ (patch), scope);
         } catch (err) {
           $('setup-error').textContent = err.message || t('m3u.notplaylist');
           $('setup-error').hidden = false;
@@ -1082,7 +1091,7 @@ export function wireSetup() {
   };
   $('f-reset').addEventListener('click', (e) => {
     if (setupDirty()) { setupError('setup.maintenance.pending'); return; }
-    const button = e.currentTarget;
+    const button = /** @type {HTMLButtonElement} */ (e.currentTarget);
     if (!armed) {
       button.textContent = t('setup.reset.confirm');
       button.classList.add('armed');

@@ -493,6 +493,18 @@ function badges(item, ctx) {
  * A category row for the sidebar. onFavorite is given only for browsable
  * groups — a collection's type filters are not something that could be
  * marked as a favourite.
+ * @param {object} row
+ * @param {string | number | null} row.id what onSelect is told
+ * @param {string} row.name
+ * @param {string} [row.mark] an age limit after the name
+ * @param {number | string | null} [row.count]
+ * @param {boolean} [row.active]
+ * @param {boolean} [row.all] the row that stands for every group
+ * @param {boolean} [row.favorite]
+ * @param {() => void} [row.onFavorite]
+ * @param {boolean} [row.indent]
+ * @param {string} [row.icon]
+ * @param {(id: any) => void} onSelect
  */
 export function categoryRow({ id, name, mark, count, active, all, favorite, onFavorite, indent, icon }, onSelect) {
   const row = el('div', 'group' + (active ? ' active' : '') + (all ? ' all' : ''));
@@ -526,6 +538,14 @@ export function categoryRow({ id, name, mark, count, active, all, favorite, onFa
 /**
  * A topic chip. The star makes the chip a container for two buttons: the
  * name you press, and the star, which must not select the topic with it.
+ * @param {object} chip
+ * @param {string} chip.label
+ * @param {number | string | null} [chip.count]
+ * @param {boolean} [chip.active]
+ * @param {string} [chip.title]
+ * @param {boolean} [chip.favorite]
+ * @param {() => void} [chip.onFavorite] with it the chip has a star
+ * @param {() => void} onSelect
  */
 export function chipRow({ label, count, active, title, favorite, onFavorite }, onSelect) {
   const box = el('span', 'chip' + (active ? ' active' : '') + (onFavorite ? '' : ' plain'));

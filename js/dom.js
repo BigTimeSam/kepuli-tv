@@ -6,6 +6,17 @@
 
 /** @param {string} id */
 export const $ = (id) => document.getElementById(id);
+// The same by what the element is, for the callers that read what only that
+// kind has: a field's value, a dialog's showModal(). The page's markup
+// decides the kind, so these say what player.html says and test nothing.
+/** A field a form reads: an input, or a select or a text area asked only for its value. @param {string} id */
+export const $input = (id) => /** @type {HTMLInputElement} */ ($(id));
+/** @param {string} id */
+export const $select = (id) => /** @type {HTMLSelectElement} */ ($(id));
+/** @param {string} id */
+export const $dialog = (id) => /** @type {HTMLDialogElement} */ ($(id));
+/** @param {string} id */
+export const $button = (id) => /** @type {HTMLButtonElement} */ ($(id));
 export const el = {
   tabs: $('tabs'), search: /** @type {HTMLInputElement} */ ($('search')), groups: $('groups'), groupsCol: $('groups-col'),
   categoryFilter: /** @type {HTMLInputElement} */ ($('category-filter')), groupsFilter: /** @type {HTMLInputElement} */ ($('groups-filter')),

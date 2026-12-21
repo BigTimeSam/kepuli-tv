@@ -1,3 +1,4 @@
+// @ts-check
 import './testclock.js';
 import './nohover.js';
 import { XtreamApi, ApiError } from './api.js';
@@ -60,7 +61,7 @@ import { closeGuide, favoritesChanged, focusGrid, grid, guideFavorites, guideOpe
 import { armClearHistory, ensureFull, orderList, renderEmptyState, renderListInfo, wireSubcatsKeys, wireSubcatsResize } from './topicbar.js';
 import { askExternal, nameExternalItem, playExternal } from './externalui.js';
 import { keepScreenOnWhilePlaying } from './wakelock.js';
-import { $, el } from './dom.js';
+import { $, el, $button, $dialog, $input, $select } from './dom.js';
 import { state, TYPE_KIND, unit, kindLabel, KIND_ORDER, KIND_INDEX, kindGroup, ROW_H, setRowHeight, listNavigation, isCollection, tabType, isAbort, same, resetting, startReset, connecting, setConnecting, provide } from './state.js';
 import { categoryCountsFor, codeTopicLabel, collectionItems, favCategoryEntry, historyToClear, isFavorite, isUnfinished, kindIndex, loadGroupItems, openFavCategory, refreshCatalogue, refreshWhenStale, removeFromHistory, removeUpcoming, renderSubcats, upcomingCount, sectionsFor, toggleFavCategory, shownTopic, topicCats, underTopic } from './collections.js';
 import { renderSecondItem, secondFor, secondOffered } from './secondui.js';
@@ -91,7 +92,7 @@ const catalogueSearch = new CatalogueSearch(el.search, $('search-clear'), {
   onSearch: () => { if (!guideOpen) playerLayout.showBrowse(); },
 });
 const playerLayout = new PlayerLayout(el.main, {
-  browse: $('compact-browse'), watch: $('compact-player'), list: el.list, video: el.video, closeGuide,
+  browse: $button('compact-browse'), watch: $button('compact-player'), list: el.list, video: el.video, closeGuide,
 });
 function updatePlayerLayout() {
   playerLayout.update({ connected: Boolean(state.lib), playing: Boolean(state.playing), session: sessionFound() });
@@ -134,7 +135,7 @@ async function connect({ silent = false } = {}) {
     dropConnectedView();
 
     if (!silent) showProgress(t(playlist ? 'progress.playlist' : 'progress.connecting'), store.accountLabel(config));
-    if (playlist && !silent) source.onProgress = (received, total) => { if (!stale()) updateProgress(received, total); };
+    if (source instanceof M3uSource && !silent) source.onProgress = (received, total) => { if (!stale()) updateProgress(received, total); };
     account = await source.account({ signal: progressSignal() });
     if (stale()) return false;
     state.account = account;
@@ -172,7 +173,7 @@ async function connect({ silent = false } = {}) {
     if (problem) toast(problem, { long: true, kind: 'warn' });
     if (!state.playing && !el.overlay.hidden) renderIdleOverlay();
     if (playlist) warmGuide(source);
-    if (playlist && !problem) offerXtream(source.catalogue?.xtream).catch(() => {});
+    if (source instanceof M3uSource && !problem) offerXtream(source.catalogue?.xtream).catch(() => {});
     // A reminder's notification may be what opened this player, or was
     // clicked while this connection waited for the provider: the record
     // is not played before the lists are there (js/remindersui.js), so
@@ -348,7 +349,8 @@ async function accountBehind(err, config, account) {
   const panel = !account && config.type === 'm3u' && config.url ? parsePlaylistUrl(config.url) : null;
   if (panel) {
     const signal = AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined;
-    account = await new XtreamApi(panel).account({ signal }).catch(() => null);
+    // The address's parts are all of a configuration the client reads.
+    account = await new XtreamApi(/** @type {any} */ (panel)).account({ signal }).catch(() => null);
   }
   return accountProblem(account);
 }
@@ -906,7 +908,7 @@ function groupHasTopic(type, groupName, id) {
  * in one place.
  */
 function markTabs(tab) {
-  for (const button of el.tabs.children) {
+  for (const button of /** @type {HTMLCollectionOf<HTMLElement>} */ (el.tabs.children)) {
     const on = button.dataset.tab === tab;
     button.classList.toggle('active', on);
     button.setAttribute('aria-selected', String(on));
@@ -982,6 +984,10 @@ async function activateTab(tab, { restore = false, keepPane = false } = {}) {
  * for. Told apart because a search must not be cleared for the second: a
  * filter changed, or a favourite starred, while the search's whole list was
  * still on its way used to throw the typed words away (js/cataloguesearch.js).
+ * @param {object} [options]
+ * @param {boolean} [options.keepScroll]
+ * @param {any} [options.returnPosition] where the list was, to go back to
+ * @param {boolean | (() => any)} [options.restoreFocus] whether the focus goes back with it, or what says so once the rows are there
  */
 async function refreshRows({ keepScroll = false, returnPosition = null, restoreFocus = false } = {}) {
   const type = tabType();
@@ -1472,7 +1478,7 @@ function fillGroupPicker(options, chosen, starred = new Set(), restLabel = '') {
   // said "AG" and "ASIA" where the sidebar said the countries' names, chose
   // a group by its label, which is no group, and stood empty on a tab whose
   // group had a label of its own.
-  const picker = $('group-select');
+  const picker = $select('group-select');
   const option = ([label, value]) => new Option(label, value);
   // The favourites first, under a heading of their own, as the sidebar's
   // stars are seen at a glance: on a phone the menu is the only list of the
@@ -2120,8 +2126,8 @@ function wireUi() {
   // a tab strip promises the moment it calls itself one. The same keys are
   // the list's while the focus is elsewhere, so they are taken only here.
   el.tabs.addEventListener('keydown', (e) => {
-    const tabs = [...el.tabs.children];
-    const at = tabs.indexOf(e.target);
+    const tabs = /** @type {HTMLElement[]} */ ([...el.tabs.children]);
+    const at = tabs.indexOf(/** @type {HTMLElement} */ (e.target));
     if (at < 0) return;
     const next = e.key === 'ArrowRight' ? (at + 1) % tabs.length
       : e.key === 'ArrowLeft' ? (at + tabs.length - 1) % tabs.length
@@ -2138,14 +2144,14 @@ function wireUi() {
   });
 
   el.tabs.addEventListener('click', (e) => {
-    const button = e.target.closest('button[data-tab]');
+    const button = /** @type {HTMLElement | null} */ (/** @type {HTMLElement} */ (e.target).closest('button[data-tab]'));
     if (!button) return;
     closeGuide();
     activateTab(button.dataset.tab, { restore: true });
   });
 
   el.groups.addEventListener('keydown', (e) => {
-    const rows = el.groups.children;
+    const rows = /** @type {HTMLCollectionOf<HTMLElement>} */ (el.groups.children);
     if (!rows.length) return;
     const last = rows.length - 1;
     if (e.key === 'ArrowDown') moveGroupCursor(state.groupCursor + 1);
@@ -2170,8 +2176,8 @@ function wireUi() {
     toggleFavCategory(entry);
     toast(t(isFavorite(entry) ? 'fav.added' : 'fav.removed', { name: state.lib.label(type, state.group) }));
   });
-  $('group-select').addEventListener('change', (e) => {
-    const value = e.target.value;
+  $select('group-select').addEventListener('change', (e) => {
+    const value = /** @type {HTMLSelectElement} */ (e.target).value;
     if (!isCollection()) return selectGroup(value || null);
     // The collections filter by type, and a type is 'c', 0, 1 or 2 — the
     // menu carries them as text and they go back as they came.
@@ -2198,12 +2204,12 @@ function wireUi() {
   // In Settings, among the stored data: the dialog gives way to the list's
   // progress, unless something in it is still unsaved.
   $('btn-refresh').addEventListener('click', () => {
-    if ($('setup').open && !setupDirty()) $('setup').close();
+    if ($dialog('setup').open && !setupDirty()) $dialog('setup').close();
     return state.lib ? refreshCatalogue() : connect();
   });
   document.addEventListener('visibilitychange', refreshWhenStale);
 
-  $('btn-settings').addEventListener('click', openSetup);
+  $('btn-settings').addEventListener('click', () => openSetup());
   $('btn-help').addEventListener('click', openHelp);
   $('btn-home').addEventListener('click', goHome);
   restClearHistory = armClearHistory($('btn-clear-history'), $('btn-clear-history-text'));
@@ -2216,7 +2222,7 @@ function wireUi() {
   wireScrollHints();
   document.addEventListener('fullscreenchange', renderScreenButton);
   renderScreenButton();
-  wireModal($('help'), () => $('help').close());
+  wireModal($('help'), () => $dialog('help').close());
   // The strip goes when the load stops, not when the key is pressed: a strip
   // that vanished on Esc would look as if the loading had finished.
   $('lp-cancel').addEventListener('click', cancelProgress);
@@ -2238,25 +2244,28 @@ function wireUi() {
   $('epg-next').addEventListener('click', () => { grid.nudge(30); focusGrid(); });
   $('epg-in').addEventListener('click', () => { grid.zoomBy(1); focusGrid(); });
   $('epg-out').addEventListener('click', () => { grid.zoomBy(-1); focusGrid(); });
-  $('epg-group').addEventListener('change', (e) => selectGroup(e.target.value || null));
+  $select('epg-group').addEventListener('change', (e) => selectGroup(/** @type {HTMLSelectElement} */ (e.target).value || null));
   $('epg-favs').addEventListener('click', () => setGuideFavorites(!guideFavorites));
   $('btn-copy').addEventListener('click', copyUrl);
   $('btn-ext').addEventListener('click', playExternal);
   $('btn-record').addEventListener('click', toggleRecordNow);
   $('btn-recordings-menu').addEventListener('click', openRecordings);
-  $('recordings-close').addEventListener('click', () => $('recordings').close());
+  $('recordings-close').addEventListener('click', () => $dialog('recordings').close());
   $('f-record').addEventListener('change', askRecordingConsent);
-  $('f-recformat').addEventListener('change', () => { $('recquality-field').hidden = $('f-recformat').value === 'source'; });
+  $select('f-recformat').addEventListener('change', () => { $('recquality-field').hidden = $select('f-recformat').value === 'source'; });
   // The switch is the permission itself, asked of the browser in the click
   // and not kept with the settings: it shows what the browser answered.
-  $('f-notify').addEventListener('change', async (event) => { event.target.checked = await setNotifying(event.target.checked); });
+  $('f-notify').addEventListener('change', async (event) => {
+    const box = /** @type {HTMLInputElement} */ (event.target);
+    box.checked = await setNotifying(box.checked);
+  });
   // The system's leave changed in the device's settings while the app
   // lived (js/remindersui.js): the switch of an open dialog follows.
-  onNotifying((on) => { $('f-notify').checked = on; });
+  onNotifying((on) => { $input('f-notify').checked = on; });
   $('rec-consent-ok').addEventListener('click', () => closeRecordingConsent(true));
   $('rec-consent-cancel').addEventListener('click', () => closeRecordingConsent(false));
   wireModal($('rec-consent'), () => closeRecordingConsent(false));
-  wireModal($('recordings'), () => $('recordings').close());
+  wireModal($('recordings'), () => $dialog('recordings').close());
   $('btn-cast-top').addEventListener('click', castCurrent);
   $('btn-pip').addEventListener('click', async () => {
     // The app's own player has the picture (js/nativeplayer.js): it takes it out itself.
@@ -2288,11 +2297,11 @@ function wireUi() {
   // and none of them awaits before it spends the gesture — the clipboard,
   // the cast picker and the hand-off all need it.
   el.morePop.addEventListener('click', (e) => {
-    if (e.target.closest('.popitem')) toggleMoreMenu(false, { focusButton: e.detail === 0 });
+    if (/** @type {HTMLElement} */ (e.target).closest('.popitem')) toggleMoreMenu(false, { focusButton: e.detail === 0 });
   });
   el.morePop.addEventListener('keydown', (e) => {
     const items = moreItems();
-    const at = items.indexOf(document.activeElement);
+    const at = items.indexOf(/** @type {HTMLElement} */ (document.activeElement));
     const step = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
     if (step) { e.preventDefault(); items[(at + step + items.length) % items.length]?.focus(); }
     else if (e.key === 'Home') { e.preventDefault(); items[0]?.focus(); }
@@ -2305,13 +2314,13 @@ function wireUi() {
   // the same tap's click opened it again, so the button never closed it
   // (Orion). A press outside closes it below.
   el.morePop.addEventListener('focusout', (e) => {
-    if (e.relatedTarget && !el.morePop.contains(e.relatedTarget) && e.relatedTarget !== el.more) toggleMoreMenu(false);
+    if (e.relatedTarget && !el.morePop.contains(/** @type {Node} */ (e.relatedTarget)) && e.relatedTarget !== el.more) toggleMoreMenu(false);
   });
   // Outside either panel closes it, as it does the dialog. The button that
   // opened it is excluded, or its own click would reopen what it closed.
   document.addEventListener('pointerdown', (e) => {
-    if (!el.sublookPop.hidden && !el.sublookPop.contains(e.target) && !el.sublook.contains(e.target)) toggleSubtitleLook(false);
-    if (!el.morePop.hidden && !el.morePop.contains(e.target) && !el.more.contains(e.target)) toggleMoreMenu(false);
+    if (!el.sublookPop.hidden && !el.sublookPop.contains(/** @type {Node} */ (e.target)) && !el.sublook.contains(/** @type {Node} */ (e.target))) toggleSubtitleLook(false);
+    if (!el.morePop.hidden && !el.morePop.contains(/** @type {Node} */ (e.target)) && !el.more.contains(/** @type {Node} */ (e.target))) toggleMoreMenu(false);
   });
 
   // A mouse click leaves the focus on the button or the select it landed
@@ -2321,22 +2330,22 @@ function wireUi() {
   // click carries no detail and keeps the focus, and the dialogs keep
   // theirs as well.
   document.addEventListener('click', (e) => {
-    const button = e.target.closest('button');
+    const button = /** @type {HTMLElement} */ (e.target).closest('button');
     if (!button || e.detail === 0 || button.closest('dialog')) return;
     setTimeout(() => { if (document.activeElement === button) button.blur(); }, 0);
   });
   const mousedSelects = new WeakSet();
-  document.addEventListener('mousedown', (e) => { if (e.target.tagName === 'SELECT') mousedSelects.add(e.target); });
+  document.addEventListener('mousedown', (e) => { if (/** @type {HTMLElement} */ (e.target).tagName === 'SELECT') mousedSelects.add(e.target); });
   document.addEventListener('change', (e) => {
-    const select = e.target;
+    const select = /** @type {HTMLElement} */ (e.target);
     if (select.tagName !== 'SELECT' || !mousedSelects.has(select) || select.closest('dialog')) return;
     mousedSelects.delete(select);
     select.blur();
   });
 
   document.addEventListener('keydown', (e) => {
-    if ($('countries').open || $('hidden').open) return;
-    const tag = e.target.tagName;
+    if ($dialog('countries').open || $dialog('hidden').open) return;
+    const tag = /** @type {HTMLElement} */ (e.target).tagName;
     const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
     // A key pressed with Ctrl, Cmd or Alt down belongs to the browser or to
     // the system, not to the app: Cmd+F and Ctrl+F open the browser's search
@@ -2347,7 +2356,7 @@ function wireUi() {
     if (e.key === 'Escape' && !el.morePop.hidden) { toggleMoreMenu(false, { focusButton: true }); return; }
     // While the menu has the focus the keys are its own: an arrow steps
     // between its items rather than down the channel list.
-    if (!el.morePop.hidden && el.morePop.contains(e.target)) return;
+    if (!el.morePop.hidden && el.morePop.contains(/** @type {Node} */ (e.target))) return;
     if (e.key === '/' && !typing && plain) { e.preventDefault(); el.search.focus(); el.search.select(); return; }
     // Under a finger Return is the keyboard's Search (enterkeyhint): the
     // list has followed every letter, so it puts the keyboard away.
@@ -2387,7 +2396,7 @@ function wireUi() {
     // the browser's full-screen key there and is now the app's.
     if (e.target === el.video && e.key === 'f' && plain) { toggleFullscreen(); return; }
     if (typing || e.target === el.video) return;
-    if (el.setup.open || $('countries').open || $('hidden').open || $('help').open) return;
+    if (el.setup.open || $dialog('countries').open || $dialog('hidden').open || $dialog('help').open) return;
     // A strip of tiles with the focus takes the keys that would otherwise
     // move or change the list: its own arrows, its tile's star and Delete.
     if (plain && handleTileKey(e)) { e.preventDefault(); return; }
@@ -2464,7 +2473,7 @@ wireClearFields();
 if (ios) {
   // In the app the help leads to the app's own guide: the README and the
   // user guide the two links name otherwise are about browsers.
-  for (const link of document.querySelectorAll('a.setup-help:not(.ios-only)')) link.href = 'https://bigtimesam.github.io/kepuli-tv/iptv-app-iphone-ipad/';
+  for (const link of /** @type {NodeListOf<HTMLAnchorElement>} */ (document.querySelectorAll('a.setup-help:not(.ios-only)'))) link.href = 'https://bigtimesam.github.io/kepuli-tv/iptv-app-iphone-ipad/';
   // The page is the app's whole screen already. Hidden as an attribute,
   // not by the stylesheet alone: the top bar's menu is made of the buttons
   // that are not hidden (js/topmenu.js).

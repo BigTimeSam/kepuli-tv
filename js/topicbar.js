@@ -1,3 +1,4 @@
+// @ts-check
 // The topic bar above the channel list: the chips of a country's topics,
 // its height that the viewer can drag, and the counts on the chips.
 //
@@ -62,7 +63,7 @@ export function applySubcatsHeight() {
   // hidden state, as a ceiling left over from the bar's own place wins over
   // the stylesheet and let a long country's chips run under "Show only
   // favourites".
-  const fold = el.subcats.closest('details.media-filters');
+  const fold = /** @type {HTMLElement | null} */ (el.subcats.closest('details.media-filters'));
   if (fold) { fitSubcatsInFold(fold); return; }
   el.subcats.classList.remove('capped');
   if (el.subcats.hidden) return;
@@ -185,8 +186,8 @@ export function wireSubcatsResize() {
  */
 export function wireSubcatsKeys() {
   el.subcats.addEventListener('keydown', (e) => {
-    const chips = [...el.subcats.querySelectorAll('.chip-main')];
-    const at = chips.indexOf(e.target);
+    const chips = /** @type {HTMLElement[]} */ ([...el.subcats.querySelectorAll('.chip-main')]);
+    const at = chips.indexOf(/** @type {HTMLElement} */ (e.target));
     if (at < 0 || e.ctrlKey || e.metaKey || e.altKey) return;
     const next = e.key === 'ArrowRight' ? Math.min(at + 1, chips.length - 1)
       : e.key === 'ArrowLeft' ? Math.max(at - 1, 0)

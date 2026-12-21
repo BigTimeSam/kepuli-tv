@@ -1,9 +1,26 @@
+// @ts-check
 import { t } from './i18n.js';
 
 // One owner for the debounce, search scope, and the filters a search borrows.
 export class CatalogueSearch {
+  /**
+   * @param {HTMLInputElement} input the search field
+   * @param {HTMLElement} clearButton
+   * @param {object} wiring what the player lends the search
+   * @param {typeof import('./state.js').state} wiring.state
+   * @param {() => Promise<any>} wiring.refresh draws the list for the query; what it answers is passed on
+   * @param {() => void} wiring.renderSidebar
+   * @param {() => boolean} wiring.isCollection
+   * @param {() => void} wiring.onSearch
+   */
   constructor(input, clearButton, { state, refresh, renderSidebar, isCollection, onSearch }) {
-    Object.assign(this, { input, clearButton, state, refresh, renderSidebar, isCollection, onSearch });
+    this.input = input;
+    this.clearButton = clearButton;
+    this.state = state;
+    this.refresh = refresh;
+    this.renderSidebar = renderSidebar;
+    this.isCollection = isCollection;
+    this.onSearch = onSearch;
     this.timer = null;
     this.generation = 0;
     this.returnView = null;

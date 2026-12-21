@@ -1,3 +1,4 @@
+// @ts-check
 // A narrow window gives either browsing or playback the full width. Switching
 // panes only changes layout; it never pauses or replaces the playing stream.
 //
@@ -17,8 +18,22 @@
 // are there, so the pane is shown for it once and the switch stays while
 // it lasts.
 export class PlayerLayout {
+  /**
+   * @param {HTMLElement} main the page's two panes
+   * @param {object} parts
+   * @param {HTMLButtonElement} parts.browse the switch to the list
+   * @param {HTMLButtonElement} parts.watch the switch to the player
+   * @param {HTMLElement} parts.list
+   * @param {HTMLElement} parts.video
+   * @param {() => void} parts.closeGuide
+   */
   constructor(main, { browse, watch, list, video, closeGuide }) {
-    Object.assign(this, { main, browse, watch, list, video, closeGuide });
+    this.main = main;
+    this.browse = browse;
+    this.watch = watch;
+    this.list = list;
+    this.video = video;
+    this.closeGuide = closeGuide;
     this.narrow = matchMedia('(max-width: 600px)');
     this.watching = false;
     this.home = false;

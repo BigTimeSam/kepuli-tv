@@ -89,10 +89,9 @@ data, so never point it at a profile someone uses.
 
 - `node dev/unitcheck.mjs`: pure functions in Node, a few seconds. Run it
   after every change.
-- `node dev/typecheck.mjs`: every error TypeScript finds in the typed
-  modules (91 of 110, listed in `TYPED` at its top: everything but twelve of
-  the modules that wire the page), all kinds counted. A few seconds; run it after changing one of them, or
-  the JSDoc of something they import.
+- `node dev/typecheck.mjs`: every error TypeScript finds in the modules
+  under `js/` (all of them: each begins with `// @ts-check`), all kinds
+  counted. A few seconds; run it after changing a module or its JSDoc.
 - `node dev/namecheck.mjs`: undefined names, missing imports and exports,
   use before declaration: what would be a `ReferenceError` or a module that
   does not load. Two seconds; run it after moving or renaming anything.

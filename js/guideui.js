@@ -1,3 +1,4 @@
+// @ts-check
 // The programme guide in the player: opening and closing it over the list,
 // its column with the channel's programmes and the small picture, the
 // programme search, and the guide's favourites switch. The grid itself is
@@ -22,7 +23,7 @@ import { emptyState } from './rows.js';
 import { openSetup } from './setupui.js';
 import { playItem } from './playing.js';
 import { toast } from './toast.js';
-import { $, el } from './dom.js';
+import { $, el, $select } from './dom.js';
 import { sideScroll } from './sidescroll.js';
 
 // A phone's guide (css/last.css): a tap on a programme opens its panel as a
@@ -233,7 +234,7 @@ function renderGuideFavorites() {
   const button = $('epg-favs');
   button.setAttribute('aria-pressed', String(guideFavorites));
   // A group means nothing while the favourites are shown.
-  $('epg-group').disabled = guideFavorites;
+  $select('epg-group').disabled = guideFavorites;
 }
 
 /**
@@ -281,7 +282,7 @@ export function favoritesChanged() {
 }
 
 export function renderGuideGroups() {
-  const select = $('epg-group');
+  const select = $select('epg-group');
   const frag = document.createDocumentFragment();
   const all = document.createElement('option');
   all.value = '';
@@ -390,6 +391,7 @@ export function renderGuidePreview(channel, programme, { upcoming = false } = {}
   const actions = $('epgv-actions');
   // The channel is playing already, in the corner, since it was chosen;
   // the way on is to its own list, where the big player has it.
+  /** @type {{ label: string, primary?: boolean, onClick: () => any }[]} */
   const buttons = [{ label: t('guide.gotochannel'), primary: true, onClick: () => goToChannel(channel) }];
   if (catchupAvailable(channel, programme, now)) {
     buttons.unshift({ label: t(programme.stop > now ? 'guide.startover' : 'guide.watch.recording'), primary: true, onClick: () => playCatchup(channel, programme) });
