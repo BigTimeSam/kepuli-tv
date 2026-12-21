@@ -4,7 +4,7 @@
     "description": "The extension's name in the store and the browser. Written from store/listings/ by dev/listings.mjs."
   },
   "appDesc": {
-    "message": "Vlastné IPTV v prehliadači: Xtream Codes, M3U alebo portál Stalker. Kanály sa otvoria za sekundy, MKV hrá a môžeš aj nahrávať.",
+    "message": "Pozerajte, vracajte sa a nahrávajte vlastné IPTV v prehliadači. Xtream Codes, M3U alebo Stalker, s programom, MKV a Chromecastom.",
     "description": "The short description. Written from store/listings/ by dev/listings.mjs."
   }
 }

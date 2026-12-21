@@ -4,7 +4,7 @@
     "description": "The extension's name in the store and the browser. Written from store/listings/ by dev/listings.mjs."
   },
   "appDesc": {
-    "message": "Ton IPTV dans le navigateur : Xtream Codes, M3U ou portail Stalker. Les chaînes s'ouvrent vite, le MKV se lit et tu enregistres.",
+    "message": "Regardez, revenez en arrière et enregistrez votre IPTV dans le navigateur. Xtream Codes, M3U ou Stalker, grille TV, MKV, Chromecast.",
     "description": "The short description. Written from store/listings/ by dev/listings.mjs."
   }
 }

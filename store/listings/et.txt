@@ -1,11 +1,12 @@
 === NAME ===
 Kepuli-TV – IPTV-mängija
 === SHORT DESCRIPTION ===
-Sinu IPTV brauseris: Xtream Codes, M3U või Stalkeri portaal. Kanalid avanevad sekunditega, MKV mängib ja saad salvestada.
+Vaata, keri tagasi ja salvesta oma IPTV-d brauseris. Xtream Codes, M3U või Stalker, telekava, järelvaatamise, MKV ja Chromecastiga.
 === DETAILED DESCRIPTION ===
-Vaata oma IPTV-tellimust brauseris, ilma rakendusega maadlemata.
-Kepuli-TV mängib Xtream Codesi kontosid, M3U-esitusloendeid ja Stalkeri
-portaale ning on ehitatud ühe mõtte ümber: tohutu valik peab tunduma väike.
+Enamik IPTV-mängijaid esitab voogu. Kepuli-TV annab sulle televisiooni:
+telekava, milles saab tagasi kerida, salvestised, mis võtavad poole vähem
+ruumi, MKV-filmid subtiitrite ja ruumilise heliga ning vanemad saatevormingud,
+mida brauser ise ei esita.
 
 → Kanalid avanevad sekundi või kahega, ka väga suure valiku korral
 → Sadade segaste kategooriate asemel korralik riikide loend

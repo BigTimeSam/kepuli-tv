@@ -1,12 +1,12 @@
 === NAME ===
 Kepuli-TV – Trình phát IPTV
 === SHORT DESCRIPTION ===
-IPTV của bạn ngay trên trình duyệt: Xtream Codes, M3U hay cổng Stalker. Kênh mở trong vài giây, phát được MKV và ghi lại được.
+Xem, tua lại và ghi IPTV của riêng bạn ngay trong trình duyệt. Xtream Codes, M3U hoặc Stalker, có lịch phát sóng, MKV và Chromecast.
 === DETAILED DESCRIPTION ===
-Xem gói IPTV của riêng bạn ngay trên trình duyệt, mà chẳng phải vật lộn với
-ứng dụng. Kepuli-TV chạy tài khoản Xtream Codes, danh sách phát M3U
-và cổng Stalker, xây quanh một ý tưởng: kho kênh khổng lồ cũng phải gọn nhẹ
-khi dùng.
+Hầu hết ứng dụng phát IPTV chỉ phát một luồng. Kepuli-TV mang đến cho bạn
+truyền hình: lịch phát sóng có thể xem lùi lại, bản ghi chỉ chiếm một nửa dung
+lượng, phim MKV có phụ đề và âm thanh vòm, cùng các định dạng phát sóng cũ mà
+trình duyệt chưa tự phát được.
 
 → Kênh mở sau một, hai giây, kể cả với kho kênh đồ sộ
 → Hàng trăm danh mục lộn xộn gọn lại thành danh sách theo quốc gia

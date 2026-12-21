@@ -4,7 +4,7 @@
     "description": "The extension's name in the store and the browser. Written from store/listings/ by dev/listings.mjs."
   },
   "appDesc": {
-    "message": "Din egen IPTV i browseren: Xtream Codes, M3U og Stalker-portaler. Kanaler åbner på sekunder, MKV kører, og du kan optage.",
+    "message": "Se, spol tilbage og optag din egen IPTV i browseren. Xtream Codes, M3U og Stalker med tv-guide, catch-up, MKV og Chromecast.",
     "description": "The short description. Written from store/listings/ by dev/listings.mjs."
   }
 }

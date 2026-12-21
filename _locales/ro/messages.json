@@ -4,7 +4,7 @@
     "description": "The extension's name in the store and the browser. Written from store/listings/ by dev/listings.mjs."
   },
   "appDesc": {
-    "message": "IPTV-ul tău în browser: Xtream Codes, M3U sau un portal Stalker. Canalele pornesc în secunde, MKV merge și poți înregistra.",
+    "message": "Urmărește, derulează și înregistrează propriul IPTV în browser. Xtream Codes, M3U sau Stalker, ghid TV, catch-up, MKV, Chromecast.",
     "description": "The short description. Written from store/listings/ by dev/listings.mjs."
   }
 }

@@ -1,12 +1,12 @@
 === NAME ===
 Kepuli-TV – IPTV Oynatıcı
 === SHORT DESCRIPTION ===
-Kendi IPTV'n tarayıcıda: Xtream Codes, M3U ya da Stalker portalı. Kanallar saniyeler içinde açılır, MKV oynar, kayıt da alırsın.
+Kendi IPTV’nizi tarayıcıda izleyin, geri sarın ve kaydedin. Xtream Codes, M3U veya Stalker; TV rehberi, catch-up, MKV, Chromecast.
 === DETAILED DESCRIPTION ===
-Kendi IPTV aboneliğini tarayıcıda, uygulamayla uğraşmadan izle.
-Kepuli-TV; Xtream Codes hesaplarını, M3U oynatma listelerini ve Stalker portallarını
-oynatır. Temelindeki fikir şu: devasa bir katalog küçükmüş gibi
-hissettirmeli.
+Çoğu IPTV oynatıcı sadece bir akışı oynatır. Kepuli-TV size televizyon verir:
+geriye sarabildiğiniz bir yayın rehberi, yarı yarıya az yer kaplayan kayıtlar,
+altyazılı ve surround sesli MKV filmler ve tarayıcının kendi başına
+oynatmadığı eski yayın biçimleri.
 
 → Kanallar, devasa bir katalogda bile bir iki saniyede açılır
 → Yüzlerce dağınık kategori, derli toplu bir ülke listesine dönüşür

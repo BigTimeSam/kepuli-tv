@@ -1,11 +1,12 @@
 === NAME ===
 Kepuli-TV – IPTV atskaņotājs
 === SHORT DESCRIPTION ===
-Tavs IPTV pārlūkā: Xtream Codes, M3U vai Stalker portāls. Kanāli atveras sekundēs, MKV tiek atskaņots, un vari arī ierakstīt.
+Skatieties, attiniet un ierakstiet savu IPTV pārlūkā. Xtream Codes, M3U vai Stalker, ar TV programmu, catch-up, MKV un Chromecast.
 === DETAILED DESCRIPTION ===
-Skaties savu IPTV abonementu pārlūkā un necīnies ar lietotni.
-Kepuli-TV atskaņo Xtream Codes kontus, M3U atskaņošanas sarakstus un Stalker
-portālus, un tas radīts ap vienu domu: milzīgam katalogam jāliekas mazam.
+Vairums IPTV atskaņotāju atskaņo straumi. Kepuli-TV dod jums televīziju:
+programmu ceļvedi, kurā var attīt atpakaļ, ierakstus, kas aizņem uz pusi mazāk
+vietas, MKV ar subtitriem un telpisko skaņu, kā arī vecākus apraides formātus,
+kurus pārlūks pats neatskaņo.
 
 → Kanāli atveras sekundes vai divu laikā pat no milzīga piedāvājuma
 → Simtiem juceklīgu kategoriju kļūst par kārtīgu valstu sarakstu

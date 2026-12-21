@@ -1,11 +1,12 @@
 === NAME ===
 Kepuli-TV – IPTV přehrávač
 === SHORT DESCRIPTION ===
-Vlastní IPTV v prohlížeči: Xtream Codes, M3U nebo portál Stalker. Kanály naskočí za pár vteřin, MKV hraje a můžeš nahrávat.
+Sledujte, vracejte se a nahrávejte vlastní IPTV v prohlížeči. Xtream Codes, M3U nebo Stalker, s programem, MKV a Chromecastem.
 === DETAILED DESCRIPTION ===
-Sleduj své IPTV předplatné přímo v prohlížeči a nebojuj s aplikací.
-Kepuli-TV přehraje účty Xtream Codes, playlisty M3U i portály Stalker a je
-postavený na jediné myšlence: obrovský katalog má působit jako malý.
+Většina IPTV přehrávačů přehrává stream. Kepuli-TV vám dá televizi:
+programového průvodce, ve kterém se dá vracet, nahrávky, které zaberou
+polovinu místa, filmy MKV s titulky a prostorovým zvukem a starší vysílací
+formáty, které prohlížeč sám nepřehraje.
 
 → Kanály se otevřou za vteřinu nebo dvě, i z gigantické nabídky
 → Stovky nepřehledných kategorií se promění v úhledný seznam zemí

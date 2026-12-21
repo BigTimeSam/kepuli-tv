@@ -1,11 +1,12 @@
 === NAME ===
 Kepuli-TV – IPTV-spelare
 === SHORT DESCRIPTION ===
-Din egen IPTV i webbläsaren: Xtream Codes, M3U eller en Stalker-portal. Kanaler öppnas på sekunder, MKV spelas och du kan spela in.
+Titta, spola tillbaka och spela in din egen IPTV i webbläsaren. Xtream Codes, M3U eller Stalker, med tv-guide, MKV och Chromecast.
 === DETAILED DESCRIPTION ===
-Se din egen IPTV-prenumeration i webbläsaren utan att kämpa med appen.
-Kepuli-TV spelar upp innehåll från Xtream Codes-konton, M3U-spellistor och
-Stalker-portaler och bygger på en enda idé: ett enormt utbud ska kännas litet.
+De flesta IPTV-spelare spelar upp en ström. Kepuli-TV ger dig tv: en
+programguide som du kan bläddra bakåt i, inspelningar som tar halva utrymmet,
+MKV-filmer med undertexter och surroundljud, och de äldre sändningsformat som
+en webbläsare inte spelar upp själv.
 
 → Kanaler öppnas på en sekund eller två, även från ett enormt utbud
 → Hundratals röriga kategorier blir en prydlig lista över länder

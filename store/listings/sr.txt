@@ -1,11 +1,12 @@
 === NAME ===
 Kepuli-TV – IPTV plejer
 === SHORT DESCRIPTION ===
-Tvoj IPTV u pregledaču: Xtream Codes, M3U ili Stalker portal. Kanali se otvaraju za sekund, MKV radi, a možeš i da snimaš.
+Gledajte, vraćajte i snimajte sopstveni IPTV u pregledaču. Xtream Codes, M3U ili Stalker, uz TV vodič, catch-up, MKV i Chromecast.
 === DETAILED DESCRIPTION ===
-Gledaj svoju IPTV pretplatu u pregledaču, bez borbe sa aplikacijom. Kepuli-TV
-pušta Xtream Codes naloge, M3U plejliste i Stalker portale, a zasnovan je na
-jednoj ideji: džinovski katalog treba da deluje mali.
+Većina IPTV plejera pušta strim. Kepuli-TV vam daje televiziju: programski
+vodič u kojem možete da se vratite unazad, snimke koji zauzimaju upola manje
+mesta, MKV filmove sa titlovima i surround zvukom, i starije formate
+emitovanja koje pregledač sam ne pušta.
 
 → Kanali se otvaraju za sekund-dva, čak i iz ogromne ponude
 → Stotine zbrkanih kategorija postaju uredan spisak zemalja

@@ -1,11 +1,12 @@
 === NAME ===
 Kepuli-TV – Pemutar IPTV
 === SHORT DESCRIPTION ===
-IPTV milikmu di peramban: Xtream Codes, M3U, atau portal Stalker. Saluran terbuka dalam sekejap, MKV lancar, dan bisa merekam.
+Tonton, putar ulang, dan rekam IPTV Anda di browser. Xtream Codes, M3U, atau Stalker; jadwal TV, catch-up, MKV, dan Chromecast.
 === DETAILED DESCRIPTION ===
-Nikmati langganan IPTV-mu langsung di browser, lancar dari awal. Kepuli-TV
-memutar akun Xtream Codes, daftar putar M3U, dan portal Stalker, dan lahir
-dari satu prinsip: katalog sebesar apa pun harus terasa ringan.
+Kebanyakan pemutar IPTV sekadar memutar stream. Kepuli-TV memberi Anda
+televisi: jadwal program yang bisa digulir mundur, rekaman yang memakan
+setengah ruang, film MKV lengkap subtitle dan suara surround, serta format
+penyiaran lama yang tidak bisa dimainkan peramban sendiri.
 
 → Siaran terbuka dalam satu-dua detik, bahkan dari katalog raksasa
 → Ratusan kategori yang berantakan berubah jadi daftar negara yang rapi

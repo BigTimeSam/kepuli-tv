@@ -1,11 +1,12 @@
 === NAME ===
 Kepuli-TV – IPTV grotuvas
 === SHORT DESCRIPTION ===
-Tavo IPTV naršyklėje: Xtream Codes, M3U ar Stalker portalas. Kanalai atsidaro per sekundes, MKV groja, o įrašyti irgi gali.
+Žiūrėkite, atsukite ir įrašykite savo IPTV naršyklėje. Xtream Codes, M3U ar Stalker, su TV programa, catch-up, MKV ir Chromecast.
 === DETAILED DESCRIPTION ===
-Žiūrėk savo IPTV prenumeratą naršyklėje be kovos su programa.
-Kepuli-TV groja Xtream Codes paskyras, M3U grojaraščius ir Stalker portalus,
-sukurtas vienos minties pagrindu: didžiulis katalogas turi atrodyti mažas.
+Dauguma IPTV grotuvų tiesiog leidžia srautą. Kepuli-TV duoda jums televiziją:
+programų gidą, kuriame galima grįžti atgal, įrašus, užimančius perpus mažiau
+vietos, MKV filmus su subtitrais ir erdviniu garsu bei senesnius transliavimo
+formatus, kurių naršyklė pati neatkuria.
 
 → Kanalai atsidaro per sekundę ar dvi, net iš milžiniško katalogo
 → Šimtai chaotiškų kategorijų virsta tvarkingu šalių sąrašu

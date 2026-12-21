@@ -1,11 +1,12 @@
 === NAME ===
 Kepuli-TV – IPTV-Player
 === SHORT DESCRIPTION ===
-Dein IPTV im Browser: Xtream Codes, M3U oder ein Stalker-Portal. Kanäle öffnen sich in Sekunden, MKV läuft, und du kannst aufnehmen.
+Sieh, spule zurück und nimm dein IPTV im Browser auf. Xtream Codes, M3U oder Stalker, mit TV-Guide, Catch-up, MKV und Chromecast.
 === DETAILED DESCRIPTION ===
-Sieh dein eigenes IPTV-Abo im Browser, ohne dich mit der App zu ärgern.
-Kepuli-TV spielt Konten für Xtream Codes, M3U-Playlists und Stalker-Portale ab,
-entwickelt mit einer einzigen Idee: Ein riesiger Katalog soll sich klein anfühlen.
+Die meisten IPTV-Player spielen nur Streams ab. Kepuli-TV gibt dir Fernsehen:
+Programmführer zum Zurückblättern, Aufnahmen, die halb so viel Platz brauchen,
+MKV-Filme mit Untertiteln und Surround-Ton und die älteren Sendeformate, die
+ein Browser allein nicht abspielt.
 
 → Kanäle öffnen sich in ein, zwei Sekunden, selbst bei riesigem Angebot
 → Hunderte wirre Kategorien werden zu einer übersichtlichen Länderliste

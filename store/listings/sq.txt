@@ -1,11 +1,12 @@
 === NAME ===
 Kepuli-TV – Luajtës IPTV
 === SHORT DESCRIPTION ===
-IPTV-ja jote në shfletues: Xtream Codes, M3U ose portal Stalker. Kanalet hapen për sekonda, MKV luhet dhe mund të incizosh.
+Shikoni, ktheni pas dhe regjistroni IPTV-në tuaj në shfletues. Xtream Codes, M3U ose Stalker, me guidë TV, MKV dhe Chromecast.
 === DETAILED DESCRIPTION ===
-Shiko abonimin tënd IPTV në shfletues, pa u zënë me aplikacionin. Kepuli-TV
-luan llogari Xtream Codes, lista M3U dhe portale Stalker, i ndërtuar mbi një
-ide: një katalog i stërmadh duhet të të duket i vogël.
+Shumica e luajtësve IPTV luajnë një transmetim. Kepuli-TV ju jep televizion:
+një guidë programesh ku mund të ktheheni pas, regjistrime që zënë gjysmën e
+hapësirës, filma MKV me titra dhe zë surround, si dhe formatet më të vjetra të
+transmetimit që shfletuesi nuk i luan vetë.
 
 → Kanalet hapen për një-dy sekonda, edhe nga një katalog gjigant
 → Qindra kategori të çrregullta bëhen një listë e rregullt vendesh

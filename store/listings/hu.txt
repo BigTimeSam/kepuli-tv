@@ -1,12 +1,12 @@
 === NAME ===
 Kepuli-TV – IPTV-lejátszó
 === SHORT DESCRIPTION ===
-Saját IPTV a böngészőben: Xtream Codes, M3U vagy Stalker portál. A csatornák másodpercek alatt nyílnak, az MKV szól, és rögzíthetsz.
+Nézd, tekerd vissza és rögzítsd saját IPTV-det a böngészőben. Xtream Codes, M3U vagy Stalker, műsorújság, catch-up, MKV, Chromecast.
 === DETAILED DESCRIPTION ===
-Nézd a saját IPTV-előfizetésedet a böngészőben, anélkül, hogy az
-alkalmazással kellene hadakoznod. A Kepuli-TV Xtream Codes fiókokat, M3U
-listákat és Stalker portálokat játszik le, egyetlen gondolatra épülve: egy
-óriási kínálatnak kicsinek kell hatnia.
+A legtöbb IPTV-lejátszó egy streamet játszik le. A Kepuli-TV televíziót ad:
+műsorújságot, amelyben vissza lehet lapozni, feleakkora helyet foglaló
+felvételeket, MKV-filmeket felirattal és térhangzással, valamint a régebbi
+sugárzási formátumokat, amelyeket a böngésző magától nem játszik le.
 
 → A csatornák egy-két másodperc alatt megnyílnak, hatalmas listánál is
 → Több száz kusza kategóriából rendezett országlista lesz

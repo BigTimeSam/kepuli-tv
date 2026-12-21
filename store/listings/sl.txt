@@ -1,12 +1,12 @@
 === NAME ===
 Kepuli-TV – Predvajalnik IPTV
 === SHORT DESCRIPTION ===
-Tvoj IPTV v brskalniku: Xtream Codes, M3U ali portal Stalker. Kanali se odprejo v sekundi, MKV teče, lahko pa tudi snemaš.
+Glejte, previjajte nazaj in snemajte svoj IPTV v brskalniku. Xtream Codes, M3U ali Stalker, s TV-sporedom, MKV in Chromecastom.
 === DETAILED DESCRIPTION ===
-Gledaj svojo naročnino IPTV v brskalniku, brez boja z aplikacijo.
-Kepuli-TV predvaja račune Xtream Codes, sezname predvajanja M3U in portale
-Stalker, zasnovan pa je okoli ene same ideje: velikanski katalog naj deluje
-majhen.
+Večina predvajalnikov IPTV predvaja tok. Kepuli-TV vam da televizijo: spored,
+po katerem se lahko vrnete nazaj, posnetke, ki zasedejo pol manj prostora,
+filme MKV s podnapisi in prostorskim zvokom ter starejše oblike oddajanja, ki
+jih brskalnik sam ne predvaja.
 
 → Kanali se odprejo v sekundi ali dveh, tudi pri ogromni ponudbi
 → Na stotine neurejenih kategorij postane pregleden seznam držav
