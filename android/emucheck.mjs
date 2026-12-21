@@ -244,6 +244,11 @@ try {
   }
 } catch (err) {
   console.log(`FAIL  the app did not come up: ${err.message}`);
+  // What the device has of the app, read before it is stopped: on CI's
+  // runner the page never came and nothing said whether the engine ran.
+  try {
+    console.log(adb('shell', `ps -A | grep ${PACKAGE}; echo "sockets:"; cat /proc/net/unix 2>&1 | grep -i 'debugger\\|denied' | head -n 5; dumpsys activity activities | grep -m 2 'ResumedActivity'`));
+  } catch (e) { console.log(`(the device said nothing: ${e.message})`); }
   failed++;
 } finally {
   server.close();

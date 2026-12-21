@@ -301,7 +301,14 @@ jobs:
         # adb waits for a device before it answers: with the emulator gone
         # this step sat until the job's 45 minutes were up, and GitHub
         # gives no job's log before the whole run has ended.
-        run: tail -n 40 /tmp/emulator.log; timeout 30 "$ANDROID_HOME/platform-tools/adb" logcat -d -t 300 | grep -i 'kepuli\|ExoPlayer\|GeckoConsole' | tail -n 80 || true
+        # The whole log is read, not its last 300 lines: when the app's page
+        # never came, what the engine said at its start was long gone from
+        # those, and the run told nothing of why.
+        run: |
+          tail -n 15 /tmp/emulator.log
+          adb="$ANDROID_HOME/platform-tools/adb"
+          timeout 30 "$adb" shell 'ps -A | grep -i kepuli; echo "debugger sockets: $(cat /proc/net/unix 2>&1 | grep -c debugger)"; getprop ro.build.type' || true
+          timeout 60 "$adb" logcat -d | grep -i 'kepuli\|ExoPlayer\|Gecko\|AndroidRuntime\|libxul\|linker\|DEBUG   ' | grep -v 'services-settings\|Remote Settings' | tail -n 200 || true
 
   ios:
     name: iOS
