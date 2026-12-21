@@ -262,7 +262,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      # The mock's media too: without it every channel and film answered
+      # 404 and nothing played, in the app's player or the page's.
       - uses: ./.github/actions/setup
+        with:
+          media: 'true'
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           distribution: temurin
