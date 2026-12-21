@@ -23,7 +23,7 @@
 // when a feature gains a second implementation, and a file when one moves.
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -106,7 +106,9 @@ const say = (/** @type {Cell} */ cell) => (cell === 'page' ? 'the page' : 'none'
 
 /** Every file the table names is there, and every scenario is one of its tool's. */
 export function problems() {
-  const sources = { playcheck: readFileSync(join(ROOT, 'dev/playcheck.mjs'), 'utf8'), simcheck: readFileSync(join(ROOT, 'ios/simcheck.mjs'), 'utf8'), emucheck: readFileSync(join(ROOT, 'android/emucheck.mjs'), 'utf8') };
+  // playcheck's scenarios are in dev/scenarios/, a file an area.
+  const scenarios = readdirSync(join(ROOT, 'dev/scenarios')).map((name) => readFileSync(join(ROOT, 'dev/scenarios', name), 'utf8')).join('\n');
+  const sources = { playcheck: scenarios, simcheck: readFileSync(join(ROOT, 'ios/simcheck.mjs'), 'utf8'), emucheck: readFileSync(join(ROOT, 'android/emucheck.mjs'), 'utf8') };
   const out = [];
   for (const row of TABLE) {
     for (const cell of [row.page, ...APPS.map((app) => row[app])]) {

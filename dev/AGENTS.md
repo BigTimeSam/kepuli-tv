@@ -95,11 +95,14 @@ data, so never point it at a profile someone uses.
 - `node dev/namecheck.mjs`: undefined names, missing imports and exports,
   use before declaration: what would be a `ReferenceError` or a module that
   does not load. Two seconds; run it after moving or renaming anything.
-- `node dev/playcheck.mjs [scenario …]`: about 95 browser scenarios (playback,
+- `node dev/playcheck.mjs [scenario …]`: about 150 browser scenarios (playback,
   recovery, guide, accounts, recording, the start page…), each against a fresh
   mock server. Run the scenarios near your change while working, and the full
   suite before a release. The scenario list and what each asserts is at the top
-  of the file and in `SCENARIOS` at its end. `iosapp` is the page as the
+  of the file and in `SCENARIOS` at its end; the scenarios themselves are in
+  `dev/scenarios/`, a file an area (`playback`, `live`, `recording`,
+  `accounts`, `guide`, `browse`, `ui`, `apps`), with what more than one
+  area uses in `shared.mjs`. `iosapp` is the page as the
   iPhone and iPad app shows it: it opens `player.html?ios=1`, attaches a
   fake native port to `js/host.js`, and holds when what the app does not
   offer is hidden, the help speaks of an app, `awake`, the reminders and
@@ -323,10 +326,12 @@ is settled by a run of it there.
 
 ## Writing a scenario
 
-Copy the shape of a neighbour in `dev/playcheck.mjs`: an `async function name(page)`
-that drives the page with `evaluate`, `click`, `waitFor`, asserts with a
-message that says what was seen, returns `{ ok: true, detail }`, and is added
-to `SCENARIOS`. Clean up what it changed (settings, storage) in a `finally`.
+Copy the shape of a neighbour in its area's file under `dev/scenarios/`: an
+`export async function name(page)` that drives the page with `evaluate`,
+`click`, `waitFor`, asserts with a message that says what was seen, returns
+`{ ok: true, detail }`, and is imported into `dev/playcheck.mjs` and added
+last to `SCENARIOS` there. A helper two areas need goes to
+`dev/scenarios/shared.mjs`. Clean up what it changed (settings, storage) in a `finally`.
 A regression test must fail without the fix: run it once on the old code.
 
 Interaction details that have mattered:

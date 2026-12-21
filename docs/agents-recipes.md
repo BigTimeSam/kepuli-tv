@@ -27,7 +27,7 @@ the two differ. Every change ends the same way, so it is said once here:
 4. Its label and any hint in all 30 languages: the recipe below.
 5. A line in `docs/user-guide.md` where that panel is described
    (**Settings › Viewing**, **Settings → Connection** …).
-6. The `settings` scenario in `dev/playcheck.mjs` or a new one asserts that
+6. The `settings` scenario in `dev/scenarios/accounts.mjs` or a new one asserts that
    the setting is kept and does what it says:
    `node dev/playcheck.mjs settings`.
 7. If the control changed one of the five store views, `node dev/visualcheck.mjs`
@@ -56,7 +56,9 @@ the two differ. Every change ends the same way, so it is said once here:
    for the shape), with a comment beside it saying what it imitates, and
    into the list in `dev/mock/AGENTS.md`. Off by default; everything else
    stays deterministic.
-2. The scenario is an `async function name(page)` in `dev/playcheck.mjs`
+2. The scenario is an `export async function name(page)` in its area's
+   file under `dev/scenarios/`, imported into `dev/playcheck.mjs` and
+   added last to `SCENARIOS` there,
    shaped like `badgateway`: set the variable, drive the page with
    `evaluate`, `click` and `waitFor`, and clear the variable in a `finally`.
    The mock server runs in the same process, so the variable takes effect
@@ -79,7 +81,7 @@ the two differ. Every change ends the same way, so it is said once here:
 3. The new module gets a header comment saying what it is for, and a line
    in `js/AGENTS.md` (`node dev/docscheck.mjs` fails without it).
 4. `node dev/namecheck.mjs`, load the player, and run the scenarios of the
-   area in `dev/playcheck.mjs`; the checklist is in `js/AGENTS.md`.
+   area in `dev/scenarios/`; the checklist is in `js/AGENTS.md`.
 
 ## Change the store listings
 
