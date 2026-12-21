@@ -64,6 +64,8 @@
 //                                     not shown under another
 //   node dev/playcheck.mjs listerror  a group that cannot be fetched while a
 //                                     channel plays: a toast, not the overlay
+//   node dev/playcheck.mjs recordbehind a recording stopped while its compressing
+//                                     is behind is over at once
 //   node dev/playcheck.mjs plainpanel a panel's plain list (type=m3u) is asked
 //                                     for as its fuller one, with the covers
 //                                     and the groups, and as given when the
@@ -7334,20 +7336,29 @@ async function recordsoft(page) {
     await evaluate(page, `document.querySelectorAll('#list .row')[0].click()`, { gesture: true });
     await waitFor(page, PLAYING, 'the channel', 40000);
     await recordingFormat(page, 'h264');
-    // As Chrome's decoder does with a channel sent as fields: a picture or
-    // two at every start, then no more. A file begun from those few could
-    // not be begun again (the stream behind it is deleted): the whole
-    // length, asserted below, is what tells.
-    await evaluate(page, `(() => { window.__refused = 0; const decode = VideoDecoder.prototype.decode; const taken = new WeakMap(); VideoDecoder.prototype.decode = function (chunk) { const n = (taken.get(this) || 0) + 1; taken.set(this, n); if (n > 3) { window.__refused++; throw new Error('refused for the test'); } return decode.call(this, chunk); }; return true; })()`);
+    // As Chrome's decoder does with a channel sent as fields: a few
+    // pictures at every start, then no more. Its refusals do not all come
+    // at once: for twelve seconds from the first picture, the pictures
+    // past the fifteenth are only lost here, and they are refused after
+    // that, in the recording's third part. By then the second part has
+    // been done with, with the first part's few pictures waiting to be
+    // written. A file begun from them could not be begun again, as the
+    // stream behind it is deleted, so nothing is begun before the decoder
+    // has handed a steady run of pictures: the whole length, asserted
+    // below, is what tells.
+    await evaluate(page, `(() => { window.__refused = 0; let first = 0; const decode = VideoDecoder.prototype.decode; const taken = new WeakMap();
+      VideoDecoder.prototype.decode = function (chunk) { first ||= Date.now(); const n = (taken.get(this) || 0) + 1; taken.set(this, n); if (n <= 15) return decode.call(this, chunk); if (Date.now() - first < 12000) return; window.__refused++; throw new Error('refused for the test'); };
+      return true; })()`);
     await waitFor(page, `!document.getElementById('btn-record').hidden`, 'the Record button');
     await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
     await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).some((r) => r.state === 'recording'))`, 'the recording under way');
-    await sleep(16000);
+    // Three parts, one every ten seconds: the pictures of the first are there when the second is done with.
+    await sleep(24000);
     await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
     await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).every((r) => r.state === 'done' && r.comp && r.comp.state !== 'running'))`, 'the compressing done', 90000);
     const r = await evaluate(page, `chrome.storage.local.get('recordings').then((d) => d.recordings[0])`);
     const wasm = await evaluate(page, `({ refused: window.__refused, playing: (() => { const v = document.getElementById('video'); return v.readyState >= 2 && !v.paused; })() })`);
-    assert(wasm.refused >= 4, `the browser's decoder was asked ${wasm.refused} times before the other took over`);
+    assert(wasm.refused >= 1, `the browser's decoder refused nothing (${wasm.refused}): the other decoder was not what read the stream`);
     assert(r.comp.state === 'done' && r.ext === 'mp4' && r.bytes < r.comp.total, `the recording: ${JSON.stringify({ comp: r.comp, ext: r.ext, bytes: r.bytes })}`);
     assert(wasm.playing, 'the channel stopped while its recording was decoded');
     // The whole of it: its length is the recording's, not what was left after the first tries.
@@ -7358,10 +7369,85 @@ async function recordsoft(page) {
     const length = await evaluate(page, `document.getElementById('video').duration`);
     const recorded = (r.endedAt - r.startedAt) / 1000;
     assert(length > recorded - 6 && length < recorded + 6, `the compressed recording is ${length.toFixed(1)} s long, the recording ${recorded.toFixed(1)} s`);
-    return { ok: true, detail: `the browser's decoder refused ${wasm.refused} pictures, FFmpeg's read the stream again from its beginning: ${r.comp.total} bytes became ${r.bytes} of MP4, ${length.toFixed(1)} s long of ${recorded.toFixed(1)} s recorded, the channel playing on beside it` };
+    // And its picture is all there. The sound alone made the file as long
+    // when the picture was the fifteen frames the browser's decoder had
+    // handed before it gave up (123 kB of a recording of 5.9 MB).
+    await waitFor(page, `document.getElementById('video').currentTime > 6`, 'six seconds of the recording played', 30000);
+    const frames = await evaluate(page, `document.getElementById('video').getVideoPlaybackQuality().totalVideoFrames`);
+    assert(frames > 75, `six seconds of the compressed recording showed ${frames} pictures: the file was begun from the few the first decoder gave`);
+    return { ok: true, detail: `the browser's decoder refused ${wasm.refused} pictures, FFmpeg's read the stream again from its beginning: ${r.comp.total} bytes became ${r.bytes} of MP4, ${length.toFixed(1)} s long of ${recorded.toFixed(1)} s recorded, ${frames} pictures in its first six seconds, the channel playing on beside it` };
   } finally {
     process.env.KEPULI_MOCK_LIVE_TS = '';
     process.env.KEPULI_MOCK_LIMIT = '';
+    await evaluate(page, `chrome.storage.local.get('settings').then((d) => chrome.storage.local.set({ recordings: [], settings: { ...d.settings, recordingFormat: 'source' } }))`).catch(() => {});
+    // The decoder as the browser has it, for the scenarios after this one.
+    await page.call('Page.reload').catch(() => {});
+    await waitFor(page, CONNECTED, 'the connection after the reload').catch(() => {});
+  }
+}
+
+/**
+ * A compressing that cannot keep up: the recording is over when it is
+ * stopped, and says so then, while what is left of it is compressed.
+ * The list said "Recording…" until the compressing had caught up, half a
+ * minute with AV1 in Firefox, with Stop already pressed and nothing more
+ * being recorded. The browser's decoder is slowed here to eight pictures a
+ * second, a third of what the channel sends.
+ */
+async function recordbehind(page) {
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const first = () => evaluate(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || [])[0] || null)`);
+  process.env.KEPULI_MOCK_LIVE_TS = '1';
+  process.env.KEPULI_MOCK_LIMIT = '1';
+  try {
+    await evaluate(page, `chrome.storage.local.remove('recordings')`);
+    await openLiveList(page, 2);
+    await click(page, '#groups', 'Finland');
+    await waitFor(page, `document.querySelectorAll('#list .row').length > 2`, 'the channels');
+    await evaluate(page, `document.querySelectorAll('#list .row')[0].click()`, { gesture: true });
+    await waitFor(page, PLAYING, 'the channel', 40000);
+    await recordingFormat(page, 'h264');
+    // Each picture waits an eighth of a second for the one before it, a
+    // flush waits for them all, and the ones waiting count in the
+    // decoder's queue, which is what the compressor holds its reading by:
+    // as a slow decoder's do.
+    await evaluate(page, `(() => { const decode = VideoDecoder.prototype.decode, flush = VideoDecoder.prototype.flush; const line = new WeakMap(), waiting = new WeakMap();
+      const queue = Object.getOwnPropertyDescriptor(VideoDecoder.prototype, 'decodeQueueSize').get;
+      Object.defineProperty(VideoDecoder.prototype, 'decodeQueueSize', { configurable: true, get() { return queue.call(this) + (waiting.get(this) || 0); } });
+      VideoDecoder.prototype.decode = function (chunk) {
+        waiting.set(this, (waiting.get(this) || 0) + 1);
+        line.set(this, (line.get(this) || Promise.resolve()).then(() => new Promise((r) => setTimeout(r, 120))).then(() => {
+          waiting.set(this, waiting.get(this) - 1);
+          if (this.state === 'configured') decode.call(this, chunk); else this.dispatchEvent(new Event('dequeue'));
+        }));
+      };
+      VideoDecoder.prototype.flush = function () { return (line.get(this) || Promise.resolve()).then(() => flush.call(this)); };
+      return true; })()`);
+    await waitFor(page, `!document.getElementById('btn-record').hidden`, 'the Record button');
+    await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).some((r) => r.state === 'recording'))`, 'the recording under way');
+    // Two parts, the first of them read ten seconds in: the compressing is well behind when Stop is pressed.
+    await sleep(14000);
+    await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
+    const stopped = Date.now();
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).every((r) => r.state !== 'recording'))`, 'the recording said to be over, with its compressing still behind', 5000);
+    const over = await first();
+    const said = (Date.now() - stopped) / 1000;
+    // Its compressing has not come to an end: no state yet, before the file is begun, or running.
+    assert(over.state === 'done' && over.comp?.format === 'h264' && !['done', 'kept'].includes(over.comp.state), `the recording when it was stopped: ${JSON.stringify({ state: over.state, comp: over.comp })} (the test's decoder was not slow enough if the compressing was done already)`);
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).every((r) => ['done', 'kept'].includes(r.comp?.state)))`, 'the compressing done', 240000);
+    const r = await first();
+    const took = (Date.now() - stopped) / 1000;
+    assert(r.state === 'done' && r.comp.state === 'done' && r.ext === 'mp4', `the recording in the end: ${JSON.stringify({ state: r.state, comp: r.comp, ext: r.ext })}`);
+    return { ok: true, detail: `stopped, the recording was said to be over in ${said.toFixed(1)} s; its compressing went on for ${took.toFixed(0)} s more and left an MP4 of ${r.bytes} bytes` };
+  } finally {
+    process.env.KEPULI_MOCK_LIVE_TS = '';
+    process.env.KEPULI_MOCK_LIMIT = '';
+    // A failure above leaves the slowed compressing under way, and a page
+    // loaded again in the middle of it did not answer the scenario after
+    // this one: it is seen to its end first.
+    await evaluate(page, `document.getElementById('btn-record').getAttribute('aria-pressed') === 'true' && document.getElementById('btn-record').click()`, { gesture: true }).catch(() => {});
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).every((r) => r.state !== 'recording' && (!r.comp || ['done', 'kept'].includes(r.comp.state))))`, 'the slowed compressing over', 240000).catch(() => {});
     await evaluate(page, `chrome.storage.local.get('settings').then((d) => chrome.storage.local.set({ recordings: [], settings: { ...d.settings, recordingFormat: 'source' } }))`).catch(() => {});
     // The decoder as the browser has it, for the scenarios after this one.
     await page.call('Page.reload').catch(() => {});
@@ -12088,7 +12174,7 @@ const SCENARIOS = { buffering, livebuffering, filmbuffering, emptyfile, tsasmp4,
   polish, iosapp,
   remote, remotescrub, appback, appturn, appcast, appplayer, androidplayer,
   // Last, as every new one is: the parts of a CI run are the list's every nth, and one put first moved them all.
-  plainpanel };
+  plainpanel, recordbehind };
 
 // The mock's whole-list answers stall for these, longer than the request limit.
 const SLOW_LIST_MS = { cancel: 60000, timeout: 60000 };

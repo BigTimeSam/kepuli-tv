@@ -2803,6 +2803,27 @@ check('VLC for iOS is handed the stream address, encoded whole',
   const pieces = [...cut.push(new Uint8Array([...tables, ...before, whole[0], whole[1], ...next].flatMap((p) => [...p]))), ...cut.flush()];
   check('a piece whose last packet was lost is dropped though the next one starts whole', pieces.map((u) => [u.pts, u.data.length, u.gap]), [[14400, 2, false], [18000, 3, true]]);
 
+  // The sound's place in a compressed recording (Compressor.frames): each
+  // frame is laid in once. A break in the broadcast is seen in the picture
+  // a moment after its sound has begun, and a compressing gone on with
+  // reads again what it had read: the frames from before what is written
+  // were laid in a second time, a fifth of a second of sound over itself.
+  {
+    const { Compressor } = await import('../js/compress.js');
+    const comp = new Compressor({ format: 'h264', quality: 'medium', io: {} });
+    comp.shift = 0;
+    const track = { pid: 0x101, kind: 'audio', codec: 'aac', language: '' };
+    // A frame is 1024 samples at 48 kHz: 1920 of the stream's ticks.
+    const sound = (first, count) => ({ pid: 0x101, pts: first * 1920, dts: null, gap: false,
+      data: new Uint8Array(Array.from({ length: count }, (_, i) => adts(first + i)).flat()) });
+    comp.frames(sound(0, 5), track);
+    comp.frames(sound(3, 4), track);       // frames 3 and 4 again, then 5 and 6
+    const laid = () => comp.sound.get(0x101).samples.map((x) => [x.dts / 1024, x.data[x.data.length - 1]]);
+    check('sound that comes again is laid in once: frames 0 to 6, each its own', laid(), [0, 1, 2, 3, 4, 5, 6].map((n) => [n, n]));
+    comp.frames(sound(60, 2), track);      // a hole of over a second: the count goes over it
+    check('and a hole in the sound is left a hole', laid().slice(7), [[60, 60], [61, 61]]);
+  }
+
   // The Android apps' borrowed encoder (js/appcodec.js): a piece of the picture as an MP4 for the app.
   {
     const { videoPiece, lend, lent } = await import('../js/appcodec.js');
