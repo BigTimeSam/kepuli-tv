@@ -356,7 +356,8 @@ lost its own (seen with the mock, 2026-12-18). An emulator's decoders are softwa
 the one for H.264 failed once on a seek in a real channel
 (`c2.goldfish.h264.decoder`), so a scenario is tried twice. The CI's
 `android-emulator` job runs it with the whole suite on demand, on an
-x86_64 emulator, from a debug package built with `-PemulatorAbi`; it has
+x86_64 emulator, from a debug package built with `-PemulatorAbi`, without
+`compress` (that emulator's H.264 encoder ends with a codec exception); it has
 not yet been seen to run on the runner, and "CI passed" does not wait for
 it.
 

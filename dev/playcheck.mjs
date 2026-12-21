@@ -7071,7 +7071,8 @@ async function softplay(page) {
     await evaluate(page, `(() => { const add = MediaSource.prototype.addSourceBuffer; window.__own = 0; MediaSource.prototype.addSourceBuffer = function (type) { if (/^audio\\//.test(type)) window.__own++; return add.call(this, type); }; return true; })()`);
     const before = connectionStats();
     await evaluate(page, `document.querySelectorAll('#list .row')[0].click()`, { gesture: true });
-    await waitFor(page, `${look}.then((s) => s.engine === 'soft' && s.w > 0 && s.t > 3 && !s.paused)`, 'the picture from the player\'s own decoder', 70000)
+    // Long: CI's runner in Firefox had got 2.4 s of picture in the 70 s once given, twice in four full runs (2026-12-21).
+    await waitFor(page, `${look}.then((s) => s.engine === 'soft' && s.w > 0 && s.t > 3 && !s.paused)`, 'the picture from the player\'s own decoder', 180000)
       .catch(async (err) => { throw new Error(`${err.message}: ${JSON.stringify(await evaluate(page, look))}`); });
     const first = await evaluate(page, look);
     const comb = await evaluate(page, COMB_ON_SCREEN);

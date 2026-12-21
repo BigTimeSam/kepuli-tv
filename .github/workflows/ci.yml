@@ -298,8 +298,12 @@ jobs:
           timeout 180 "$ANDROID_HOME/platform-tools/adb" wait-for-device || { cat /tmp/emulator.log; df -h / | tail -n 1; exit 1; }
           timeout 600 bash -c 'until [ "$("$ANDROID_HOME/platform-tools/adb" shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 5; done' || { tail -n 60 /tmp/emulator.log; exit 1; }
           "$ANDROID_HOME/platform-tools/adb" install -r android/app/build/outputs/apk/mobile/debug/app-mobile-x86_64-debug.apk
+      # Without `compress`: the runner's emulator has no working H.264
+      # encoder (Media3's Transformer ends with a codec exception at
+      # 1280 x 720, and the recording is rightly kept as it was), so that
+      # scenario is a laptop's emulator's and a device's.
       - name: The app's own player against the mock
-        run: node android/emucheck.mjs
+        run: node android/emucheck.mjs live wound film record
       - name: The emulator's last words, when it failed
         if: failure()
         # adb waits for a device before it answers: with the emulator gone
