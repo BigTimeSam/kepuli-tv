@@ -254,6 +254,10 @@ jobs:
     timeout-minutes: 45
     env:
       IMAGE: system-images;android-34;google_apis;x86_64
+      # Where both tools keep the device: left to themselves on the runner,
+      # avdmanager made it in one directory and the emulator looked in
+      # another ("Unknown AVD name [kepuli-ci]").
+      ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -276,6 +280,7 @@ jobs:
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" emulator platform-tools "$IMAGE" > /dev/null
+          mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n kepuli-ci -k "$IMAGE" -d pixel_6
       - name: Build the phone's debug package for the emulator's processor
         working-directory: android
