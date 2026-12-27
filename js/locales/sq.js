@@ -129,6 +129,7 @@ export default {
  "help.guide.keys": "Në udhëzues, shigjetat lëvizin mes kanaleve dhe programeve, PgUp dhe PgDn lëvizin një ekran, Home kthen te tani, + dhe − ndryshojnë shkallën e boshtit kohor, Enter nis luajtjen dhe Esc e mbyll udhëzuesin.",
  "help.back": "Butoni «prapa» i shfletuesit del nga luajtësi në vend që të kthehet brenda tij. Shiriti i adresës tregon gjithmonë ku je, prandaj rifreskimi të kthen në të njëjtin vend dhe «prapa» mbetet dalje. Brenda aplikacionit, një nivel pas e kthejnë lidhja ← Prapa mbi listë dhe tasti Backspace.",
  "help.full": "Udhëzuesi i plotë i përdorimit",
+ "help.star": "Jep një yll në GitHub",
  "help.privacy": "Politika e privatësisë",
  "help.licences": "Licencat",
  "help.touch.full": "Prek dy herë figurën, ose prek butonin në cepin e saj, për ekran të plotë. Rrëshqit poshtë mbi figurë për të dalë.",

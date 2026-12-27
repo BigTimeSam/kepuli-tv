@@ -129,6 +129,7 @@ export default {
  "help.guide.keys": "In der Programmübersicht wechseln die Pfeiltasten zwischen Kanälen und Sendungen, PgUp und PgDn blättern bildschirmweise, Home springt zur Gegenwart, + und − ändern den Zeitmaßstab, Enter startet die Wiedergabe und Esc schließt die Übersicht.",
  "help.back": "Die Zurück-Taste des Browsers verlässt den Player, statt darin einen Schritt zurückzugehen. Die Adressleiste nennt immer den aktuellen Ort, ein Neuladen führt also an dieselbe Stelle, und Zurück bleibt der Ausweg. In der App gehen der Link ← Zurück über der Liste und die Taste Backspace eine Ebene zurück.",
  "help.full": "Die vollständige Anleitung",
+ "help.star": "Auf GitHub einen Stern geben",
  "help.privacy": "Datenschutzerklärung",
  "help.licences": "Lizenzen",
  "help.touch.full": "Doppelt auf das Bild tippen oder auf die Taste in seiner Ecke, um das Vollbild zu öffnen. Auf dem Bild nach unten wischen, um es zu beenden.",

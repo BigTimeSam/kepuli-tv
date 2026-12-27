@@ -131,6 +131,7 @@ export default {
  "help.guide.keys": "U vodiču strelice prelaze između kanala i emisija, PgUp i PgDn listaju za jedan ekran, Home vraća na sadašnji trenutak, + i − menjaju razmeru vremenske ose, Enter pokreće reprodukciju, a Esc zatvara vodič.",
  "help.back": "Dugme „nazad” u pregledaču napušta plejer umesto da se vraća unutar njega. Adresna traka uvek pokazuje gde si, pa ponovno učitavanje vraća na isto mesto, a „nazad” ostaje izlaz. U aplikaciji za jedan nivo nazad vode link ← Nazad iznad liste i taster Backspace.",
  "help.full": "Kompletno uputstvo",
+ "help.star": "Daj zvezdicu na GitHubu",
  "help.privacy": "Politika privatnosti",
  "help.licences": "Licence",
  "help.touch.full": "Dvaput dodirni sliku ili dodirni dugme u njenom uglu za pun ekran. Prevuci nadole preko slike za izlaz.",

@@ -129,6 +129,7 @@ export default {
  "help.guide.keys": "En la guía de programación, las flechas se mueven entre canales y programas, PgUp y PgDn avanzan una pantalla, Home vuelve al presente, + y − cambian la escala de la línea de tiempo, Enter inicia la reproducción y Esc cierra la guía.",
  "help.back": "El botón Atrás del navegador sale del reproductor en lugar de retroceder dentro de él. La barra de direcciones siempre indica dónde estás, así que al recargar vuelves al mismo sitio, y Atrás sigue siendo la salida. Dentro de la aplicación, el enlace ← Atrás sobre la lista y la tecla Retroceso suben un nivel.",
  "help.full": "La guía de usuario completa",
+ "help.star": "Dar una estrella en GitHub",
  "help.privacy": "Política de privacidad",
  "help.licences": "Licencias",
  "help.touch.full": "Toca dos veces la imagen, o toca el botón de su esquina, para verla a pantalla completa. Desliza hacia abajo sobre la imagen para salir.",

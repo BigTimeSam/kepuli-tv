@@ -127,6 +127,7 @@ export default {
  "help.guide.keys": "Di panduan, tombol panah berpindah antarsaluran dan acara, PgUp dan PgDn menggulir satu layar, Home kembali ke waktu sekarang, + dan − mengubah skala garis waktu, Enter mulai memutar, dan Esc menutup panduan.",
  "help.back": "Tombol \"kembali\" peramban keluar dari pemutar, bukan mundur di dalamnya. Bilah alamat selalu menunjukkan posisimu, jadi memuat ulang membawamu ke tempat yang sama dan \"kembali\" tetap berarti keluar. Di dalam aplikasi, tautan ← Kembali di atas daftar dan tombol Backspace mundur satu tingkat.",
  "help.full": "Panduan lengkap",
+ "help.star": "Beri bintang di GitHub",
  "help.privacy": "Kebijakan privasi",
  "help.licences": "Lisensi",
  "help.touch.full": "Ketuk dua kali gambar, atau ketuk tombol di sudutnya, untuk layar penuh. Usap ke bawah pada gambar untuk keluar.",

@@ -226,6 +226,7 @@ input[type="search"], input[type="text"], input[type="url"], input:not([type]) {
   :is(.ios, .app) main:not(.guide) .stage:has(> .videowrap.sized:not(:fullscreen, .full)) > .infostrip { flex: 1 1 0; }
 }
 html:not(.ios) .ios-only { display: none; }
+.ios .help-star { display: none; }
 /* The guide's days under a finger, in a window wider than a phone's:
    the strip has all of the bar's row that the selector and the marks
    before it leave. It kept a third of the window, and an iPad lying down

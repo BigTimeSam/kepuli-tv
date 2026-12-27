@@ -326,7 +326,7 @@ const PICKER = {};
 for (const code of Object.keys(LANGUAGES)) {
   await loadLanguage(code);
   setLanguage(code);
-  PICKER[code] = { filter: t('picker.filter'), none: t('picker.none') };
+  PICKER[code] = { filter: t('picker.filter'), none: t('picker.none'), star: t('help.star') };
 }
 
 // The words of the page around the texts, in English. Another language's
@@ -1249,7 +1249,7 @@ ${main}
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 BigTimeSam, ${esc(S.licence)}. <a href="${local('privacy/')}">${esc(S.privacy)}</a>, <a href="${local('terms/')}">${esc(S.terms)}</a>, <a href="${REPO}" target="_blank" rel="noopener">${esc(S.source)}</a>. ${esc(S.version.replace('{version}', version))}.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, ${esc(S.licence)}. <a href="${local('privacy/')}">${esc(S.privacy)}</a>, <a href="${local('terms/')}">${esc(S.terms)}</a>, <a href="${REPO}" target="_blank" rel="noopener">${esc(S.source)}</a>, <a href="${REPO}" target="_blank" rel="noopener">${esc(PICKER[lang].star)}</a>. ${esc(S.version.replace('{version}', version))}.</p>
   <p>${esc(S.affiliation)}</p>
 </footer>
 

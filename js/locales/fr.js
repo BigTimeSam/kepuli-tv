@@ -129,6 +129,7 @@ export default {
  "help.guide.keys": "Dans le guide des programmes, les flèches se déplacent entre chaînes et programmes, PgUp et PgDn d’un écran à la fois, Home revient à l’instant présent, + et − changent l’échelle de la frise, Enter lance la lecture et Esc ferme le guide.",
  "help.back": "Le bouton Précédent du navigateur quitte le lecteur au lieu de revenir en arrière dans celui-ci. La barre d’adresse indique toujours où vous êtes : recharger la page ramène au même endroit, et Précédent reste la sortie. Dans l’application, le lien ← Retour au-dessus de la liste et la touche Retour arrière remontent d’un niveau.",
  "help.full": "Le guide d’utilisation complet",
+ "help.star": "Mettre une étoile sur GitHub",
  "help.privacy": "Politique de confidentialité",
  "help.licences": "Licences",
  "help.touch.full": "Touchez deux fois l’image, ou touchez le bouton dans son coin, pour le plein écran. Balayez l’image vers le bas pour le quitter.",

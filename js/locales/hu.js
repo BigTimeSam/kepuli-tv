@@ -129,6 +129,7 @@ export default {
  "help.guide.keys": "A műsorfüzetben a nyilak a csatornák és műsorok között lépkednek, a PgUp és a PgDn egy képernyőnyit görget, a Home visszaugrik a jelenre, a + és a − az idővonal léptékét állítja, az Enter elindítja a lejátszást, az Esc pedig bezárja a műsorfüzetet.",
  "help.back": "A böngésző „vissza” gombja kilép a lejátszóból, ahelyett hogy a belsejében lépne vissza. A címsor mindig mutatja, hol vagy, így az újratöltés ugyanoda visz vissza, a „vissza” pedig kilépés marad. Az alkalmazáson belül a lista feletti ← Vissza link és a Backspace billentyű lép egy szintet.",
  "help.full": "Teljes használati útmutató",
+ "help.star": "Csillagozás a GitHubon",
  "help.privacy": "Adatvédelmi irányelvek",
  "help.licences": "Licencek",
  "help.touch.full": "Koppints duplán a képre, vagy koppints a sarkában lévő gombra a teljes képernyőhöz. A képen lefelé húzva léphetsz ki belőle.",

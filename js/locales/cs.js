@@ -133,6 +133,7 @@ export default {
  "help.guide.keys": "V průvodci šipky přecházejí mezi kanály a pořady, PgUp a PgDn posouvají o obrazovku, Home se vrací k přítomnosti, + a − mění měřítko časové osy, Enter spustí přehrávání a Esc průvodce zavře.",
  "help.back": "Tlačítko Zpět v prohlížeči opouští přehrávač, místo aby couvalo uvnitř něj. Adresní řádek vždy ukazuje, kde jsi, takže po obnovení stránky skončíš na stejném místě a Zpět zůstává cestou ven. V aplikaci se o jednu úroveň vracíš odkazem ← Zpět nad seznamem a klávesou Backspace.",
  "help.full": "Úplná uživatelská příručka",
+ "help.star": "Dej hvězdičku na GitHubu",
  "help.privacy": "Zásady ochrany soukromí",
  "help.licences": "Licence",
  "help.touch.full": "Poklepej na obraz nebo klepni na tlačítko v jeho rohu a obraz se zobrazí na celou obrazovku. Přejetím dolů po obrazu ji ukončíš.",

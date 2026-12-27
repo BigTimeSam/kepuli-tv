@@ -133,6 +133,7 @@ export default {
  "help.guide.keys": "Gide rodyklės keičia kanalus ir laidas, PgUp ir PgDn slenka ekranu, Home grįžta į dabartį, + ir − keičia laiko juostos mastelį, Enter pradeda atkūrimą, o Esc uždaro gidą.",
  "help.back": "Naršyklės mygtukas „atgal“ išeina iš grotuvo, o ne grįžta jo viduje. Adreso juosta visada rodo, kur esi, todėl perkrovus grįžti į tą pačią vietą, o „atgal“ lieka išėjimu. Programoje vienu lygiu atgal grąžina nuoroda ← Atgal virš sąrašo ir klavišas Backspace.",
  "help.full": "Pilna naudojimo instrukcija",
+ "help.star": "Skirti žvaigždutę „GitHub“",
  "help.privacy": "Privatumo politika",
  "help.licences": "Licencijos",
  "help.touch.full": "Dukart bakstelėk vaizdą arba bakstelėk mygtuką jo kampe, kad vaizdas užimtų visą ekraną. Norėdamas išeiti, perbrauk vaizdą žemyn.",

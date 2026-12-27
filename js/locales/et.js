@@ -129,6 +129,7 @@ export default {
  "help.guide.keys": "Saatekavas liiguvad nooleklahvid kanalite ja saadete vahel, PgUp ja PgDn kerivad ekraani võrra, Home viib tagasi praegusesse hetke, + ja − muudavad ajatelje mõõtkava, Enter alustab esitust ja Esc sulgeb saatekava.",
  "help.back": "Brauseri nupp „tagasi“ väljub mängijast, mitte ei liigu selle sees tagasi. Aadressiriba näitab alati, kus oled, nii et lehe uuesti laadimine toob sama kohta tagasi ja „tagasi“ jääb väljapääsuks. Rakenduses viivad ühe taseme võrra tagasi loendi kohal olev link ← Tagasi ja klahv Backspace.",
  "help.full": "Täielik kasutusjuhend",
+ "help.star": "Anna GitHubis tärn",
  "help.privacy": "Privaatsuspoliitika",
  "help.licences": "Litsentsid",
  "help.touch.full": "Topeltpuuduta pilti või puuduta selle nurgas olevat nuppu, et avada täisekraan. Väljumiseks libista pildil alla.",

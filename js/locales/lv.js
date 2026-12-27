@@ -131,6 +131,7 @@ export default {
  "help.guide.keys": "Ceļvedī bultiņas pārvietojas starp kanāliem un raidījumiem, PgUp un PgDn ritina par ekrānu, Home atgriež pie šī brīža, + un − maina laika joslas mērogu, Enter sāk atskaņošanu, bet Esc aizver ceļvedi.",
  "help.back": "Pārlūka poga „atpakaļ“ iziet no atskaņotāja, nevis atgriežas tā iekšienē. Adreses josla vienmēr rāda, kur tu esi, tāpēc pēc pārlādes nonāc tajā pašā vietā, un „atpakaļ“ paliek izeja. Lietotnē vienu līmeni atpakaļ ved saite ← Atpakaļ virs saraksta un taustiņš Backspace.",
  "help.full": "Pilna lietošanas pamācība",
+ "help.star": "Piešķirt zvaigznīti vietnē GitHub",
  "help.privacy": "Privātuma politika",
  "help.licences": "Licences",
  "help.touch.full": "Divreiz pieskaries attēlam vai pieskaries pogai tā stūrī, lai atvērtu pilnekrāna režīmu. Lai izietu, velc pa attēlu uz leju.",

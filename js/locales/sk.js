@@ -133,6 +133,7 @@ export default {
  "help.guide.keys": "V sprievodcovi šípky prechádzajú medzi kanálmi a reláciami, PgUp a PgDn posúvajú o obrazovku, Home vráti na súčasnosť, + a − menia mierku časovej osi, Enter spustí prehrávanie a Esc zavrie sprievodcu.",
  "help.back": "Tlačidlo „späť“ v prehliadači opúšťa prehrávač namiesto kroku späť v ňom. Panel s adresou vždy ukazuje, kde si, takže po opätovnom načítaní sa vrátiš na to isté miesto a „späť“ zostáva východom. V aplikácii o jednu úroveň späť vedie odkaz ← Späť nad zoznamom a kláves Backspace.",
  "help.full": "Úplný návod na použitie",
+ "help.star": "Daj hviezdičku na GitHube",
  "help.privacy": "Zásady ochrany súkromia",
  "help.licences": "Licencie",
  "help.touch.full": "Dvakrát ťukni na obraz alebo ťukni na tlačidlo v jeho rohu a obraz sa zobrazí na celú obrazovku. Potiahnutím nadol po obraze ju ukončíš.",

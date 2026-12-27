@@ -129,6 +129,7 @@ export default {
  "help.guide.keys": "Nella guida programmi le frecce si spostano tra canali e programmi, PgUp e PgDn scorrono una schermata alla volta, Home torna al presente, + e − cambiano la scala della timeline, Enter avvia la riproduzione ed Esc chiude la guida.",
  "help.back": "Il pulsante Indietro del browser esce dal player invece di tornare indietro al suo interno. La barra degli indirizzi indica sempre dove ti trovi, quindi ricaricando torni nello stesso punto, e Indietro resta la via d'uscita. Nell'app, il link ← Indietro sopra l'elenco e il tasto Backspace tornano indietro di un livello.",
  "help.full": "La guida completa per l'utente",
+ "help.star": "Metti una stella su GitHub",
  "help.privacy": "Informativa sulla privacy",
  "help.licences": "Licenze",
  "help.touch.full": "Tocca due volte l'immagine, o tocca il pulsante nel suo angolo, per lo schermo intero. Scorri verso il basso sull'immagine per uscirne.",

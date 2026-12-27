@@ -131,6 +131,7 @@ export default {
  "help.guide.keys": "În ghidul de programe, săgețile se mută între canale și emisiuni, PgUp și PgDn derulează câte un ecran, Home revine la prezent, + și − schimbă scara cronologiei, Enter pornește redarea, iar Esc închide ghidul.",
  "help.back": "Butonul Înapoi al browserului părăsește playerul, în loc să facă un pas înapoi în el. Bara de adrese arată mereu unde te afli, așa că reîncărcarea te readuce în același loc, iar Înapoi rămâne calea de ieșire. În aplicație, linkul ← Înapoi de deasupra listei și tasta Backspace fac un pas înapoi.",
  "help.full": "Ghidul complet de utilizare",
+ "help.star": "Dă o stea pe GitHub",
  "help.privacy": "Politica de confidențialitate",
  "help.licences": "Licențe",
  "help.touch.full": "Atinge de două ori imaginea sau atinge butonul din colțul ei pentru ecran complet. Glisează în jos peste imagine ca să ieși.",

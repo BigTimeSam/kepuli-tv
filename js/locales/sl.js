@@ -133,6 +133,7 @@ export default {
  "help.guide.keys": "V vodiču puščice premikajo med kanali in oddajami, PgUp in PgDn listata po zaslon, Home vrne v sedanjost, + in − spreminjata merilo časovnice, Enter začne predvajanje, Esc pa zapre vodič.",
  "help.back": "Gumb »nazaj« v brskalniku zapusti predvajalnik, namesto da bi se vračal znotraj njega. Naslovna vrstica vedno kaže, kje si, zato ponovno nalaganje vrne na isto mesto, »nazaj« pa ostane izhod. V aplikaciji za eno raven nazaj vodita povezava ← Nazaj nad seznamom in tipka Backspace.",
  "help.full": "Celotna navodila za uporabo",
+ "help.star": "Dodeli zvezdico na GitHubu",
  "help.privacy": "Pravilnik o zasebnosti",
  "help.licences": "Licence",
  "help.touch.full": "Dvakrat se dotakni slike ali se dotakni gumba v njenem kotu za celozaslonski način. Za izhod podrsaj po sliki navzdol.",

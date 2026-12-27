@@ -129,6 +129,7 @@ export default {
  "help.guide.keys": "Program rehberinde ok tuşları kanallar ve programlar arasında gezinir, PgUp ve PgDn bir ekran atlar, Home şimdiye döner, + ve − zaman çizelgesinin ölçeğini değiştirir, Enter oynatmayı başlatır, Esc rehberi kapatır.",
  "help.back": "Tarayıcının geri düğmesi oynatıcının içinde geri gitmek yerine oynatıcıdan çıkar. Adres çubuğu her zaman nerede olduğunuzu gösterir; sayfayı yenilemek sizi aynı yere getirir ve Geri çıkış yolu olarak kalır. Uygulama içinde listenin üstündeki ← Geri bağlantısı ve Backspace tuşu bir seviye geri gider.",
  "help.full": "Tam kullanım kılavuzu",
+ "help.star": "GitHub’da yıldız verin",
  "help.privacy": "Gizlilik politikası",
  "help.licences": "Lisanslar",
  "help.touch.full": "Tam ekran için görüntüye iki kez dokunun veya köşesindeki düğmeye dokunun. Çıkmak için görüntünün üzerinde aşağı kaydırın.",

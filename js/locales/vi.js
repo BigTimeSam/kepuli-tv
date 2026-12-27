@@ -127,6 +127,7 @@ export default {
  "help.guide.keys": "Trong lịch phát sóng, phím mũi tên di chuyển giữa các kênh và chương trình, PgUp và PgDn cuộn từng màn hình, Home quay về hiện tại, + và − đổi tỉ lệ dòng thời gian, Enter bắt đầu phát và Esc đóng lịch.",
  "help.back": "Nút “quay lại” của trình duyệt sẽ thoát khỏi trình phát thay vì lùi lại bên trong. Thanh địa chỉ luôn cho biết bạn đang ở đâu, nên tải lại trang sẽ đưa bạn về đúng chỗ đó, còn “quay lại” vẫn là lối thoát. Trong ứng dụng, liên kết ← Quay lại phía trên danh sách và phím Backspace lùi một cấp.",
  "help.full": "Hướng dẫn sử dụng đầy đủ",
+ "help.star": "Gắn sao trên GitHub",
  "help.privacy": "Chính sách quyền riêng tư",
  "help.licences": "Giấy phép",
  "help.touch.full": "Chạm hai lần vào hình, hoặc chạm vào nút ở góc hình, để xem toàn màn hình. Vuốt xuống trên hình để thoát.",

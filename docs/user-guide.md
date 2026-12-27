@@ -1027,7 +1027,9 @@ fetched until a reload — drops the series' episode lists, and empties the
 programme cache; the list on screen is repainted in place. The same refresh
 runs quietly, without the strip or the programme cache, when a tab is
 shown again after its lists have outlived their cache time (categories a
-day, lists six hours). **Help** opens this user guide. Full screen is the
+day, lists six hours). **Help** lists the shortcuts, and its foot leads
+to this user guide and to the project's page on GitHub, where a star helps
+others to find the player. Full screen is the
 browser's own button at the right end of its control bar, in Chrome and
 Firefox alike: it takes the bare video full screen, where the browser draws the
 subtitles itself, at the chosen height. `f` takes the picture full screen with

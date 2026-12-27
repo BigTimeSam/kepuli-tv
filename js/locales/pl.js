@@ -133,6 +133,7 @@ export default {
  "help.guide.keys": "W przewodniku strzałki przechodzą między kanałami i programami, PgUp i PgDn przewijają o ekran, Home wraca do teraźniejszości, + i − zmieniają skalę osi czasu, Enter rozpoczyna odtwarzanie, a Esc zamyka przewodnik.",
  "help.back": "Przycisk „wstecz” przeglądarki opuszcza odtwarzacz zamiast cofać się w jego wnętrzu. Pasek adresu zawsze wskazuje, gdzie jesteś, więc przeładowanie wraca w to samo miejsce, a „wstecz” pozostaje wyjściem. W aplikacji o jeden poziom cofają link ← Wstecz nad listą i klawisz Backspace.",
  "help.full": "Pełna instrukcja obsługi",
+ "help.star": "Daj gwiazdkę na GitHubie",
  "help.privacy": "Polityka prywatności",
  "help.licences": "Licencje",
  "help.touch.full": "Stuknij dwukrotnie obraz albo stuknij przycisk w jego rogu, aby włączyć pełny ekran. Przesuń palcem w dół po obrazie, aby go zamknąć.",

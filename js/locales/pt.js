@@ -129,6 +129,7 @@ export default {
  "help.guide.keys": "No guia de programação, as setas se movem entre canais e programas, PgUp e PgDn avançam uma tela por vez, Home volta ao presente, + e − mudam a escala da linha do tempo, Enter inicia a reprodução e Esc fecha o guia.",
  "help.back": "O botão Voltar do navegador sai do player em vez de voltar dentro dele. A barra de endereços sempre mostra onde você está, então recarregar leva ao mesmo lugar, e Voltar continua sendo a saída. Dentro do app, o link ← Voltar acima da lista e a tecla Backspace sobem um nível.",
  "help.full": "O guia completo do usuário",
+ "help.star": "Dar uma estrela no GitHub",
  "help.privacy": "Política de privacidade",
  "help.licences": "Licenças",
  "help.touch.full": "Toque duas vezes na imagem, ou toque no botão no canto dela, para a tela cheia. Deslize para baixo sobre a imagem para sair.",

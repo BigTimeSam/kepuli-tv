@@ -129,6 +129,7 @@ export default {
  "help.guide.keys": "I programguiden flytter piltastene mellom kanaler og programmer, PgUp og PgDn blar én skjerm om gangen, Home går tilbake til nåtid, + og − endrer tidslinjens skala, Enter starter avspilling og Esc lukker guiden.",
  "help.back": "Nettleserens tilbakeknapp forlater spilleren i stedet for å gå tilbake inni den. Adressefeltet viser alltid hvor du er, så en omlasting tar deg til samme sted, og Tilbake er fortsatt veien ut. Inne i appen går du ett steg tilbake med lenken ← Tilbake over listen eller med Backspace.",
  "help.full": "Hele brukerveiledningen",
+ "help.star": "Gi en stjerne på GitHub",
  "help.privacy": "Personvernerklæring",
  "help.licences": "Lisenser",
  "help.touch.full": "Dobbelttrykk på bildet, eller trykk på knappen i hjørnet av det, for fullskjerm. Sveip ned over bildet for å avslutte fullskjerm.",

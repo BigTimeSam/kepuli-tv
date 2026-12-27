@@ -129,6 +129,7 @@ export default {
  "help.guide.keys": "I programguiden flyttar piltangenterna mellan kanaler och program, PgUp och PgDn bläddrar en skärm i taget, Home går tillbaka till nutid, + och − ändrar tidslinjens skala, Enter startar uppspelning och Esc stänger guiden.",
  "help.back": "Webbläsarens bakåtknapp lämnar spelaren i stället för att gå tillbaka inuti den. Adressfältet visar alltid var du är, så en omladdning tar dig till samma ställe, och Bakåt är fortfarande vägen ut. Inne i appen går du ett steg tillbaka med länken ← Tillbaka ovanför listan eller med Backspace.",
  "help.full": "Hela användarguiden",
+ "help.star": "Ge en stjärna på GitHub",
  "help.privacy": "Integritetspolicy",
  "help.licences": "Licenser",
  "help.touch.full": "Dubbeltryck på bilden, eller tryck på knappen i dess hörn, för helskärm. Svep nedåt över bilden för att lämna helskärm.",

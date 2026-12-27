@@ -129,6 +129,7 @@ export default {
  "help.guide.keys": "In de programmagids wisselen de pijltjes tussen zenders en programma’s, PgUp en PgDn bladeren een scherm per keer, Home keert terug naar het heden, + en − wijzigen de schaal van de tijdlijn, Enter start het afspelen en Esc sluit de gids.",
  "help.back": "De terugknop van de browser verlaat de speler in plaats van er een stap binnen terug te gaan. De adresbalk toont altijd waar je bent, dus opnieuw laden brengt je op dezelfde plek, en Terug blijft de uitweg. In de app gaan de link ← Terug boven de lijst en de toets Backspace één niveau terug.",
  "help.full": "De volledige handleiding",
+ "help.star": "Geef een ster op GitHub",
  "help.privacy": "Privacybeleid",
  "help.licences": "Licenties",
  "help.touch.full": "Dubbeltik op het beeld, of tik op de knop in de hoek ervan, voor volledig scherm. Veeg omlaag over het beeld om volledig scherm te verlaten.",
