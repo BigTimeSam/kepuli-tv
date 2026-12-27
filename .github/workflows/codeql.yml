@@ -40,8 +40,11 @@ jobs:
         include:
           - language: javascript-typescript
             build-mode: none
+          # Built for real: without a build CodeQL guesses at the libraries,
+          # could not fetch Android's (they are .aar, not .jar), and
+          # warned under Security that it had read the code only in part.
           - language: java-kotlin
-            build-mode: none
+            build-mode: manual
           - language: actions
             build-mode: none
     steps:
@@ -53,6 +56,22 @@ jobs:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
           config-file: .github/codeql.yml
+      - uses: ./.github/actions/setup
+        if: matrix.build-mode == 'manual'
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        if: matrix.build-mode == 'manual'
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Accept the Android SDK's licences
+        if: matrix.build-mode == 'manual'
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      # The debug build's Java alone; nothing taken from a cache, which
+      # would leave CodeQL no compiler to watch.
+      - name: Compile both apps' Java
+        if: matrix.build-mode == 'manual'
+        working-directory: android
+        run: ./gradlew --no-daemon --no-build-cache --rerun-tasks compileMobileDebugJavaWithJavac compileTvDebugJavaWithJavac
       - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4
         with:
           category: /language:${{ matrix.language }}
