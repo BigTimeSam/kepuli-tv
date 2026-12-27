@@ -50,8 +50,12 @@ CE PRIMEȘTI
 • Fiecare film o singură dată în listă, cu versiunile de limbă pe pagina lui.
 • Pagina unui titlu arată titluri asemănătoare și dacă fișierul rulează aici;
   un ✓ marchează ce ai văzut.
+• Alege rezoluția imaginii, până la 4K, când un canal vine în mai multe. Cea
+  mai bună este implicită.
 • Comprimă o înregistrare chiar în timp ce se face, la aproximativ jumătate
   din mărime: H.264, H.265, VP9, AV1.
+• Înregistrează direct în MP4 la calitatea originală sau creează unul dintr-o
+  înregistrare mai veche.
 • Merg și formatele de emisie mai vechi: imagine întrețesută, MPEG-2, sunet
   AC-3.
 
@@ -78,7 +82,8 @@ CUM ÎNCEPI
 Dă clic pe pictograma din bara de instrumente și introdu serverul și datele de
 autentificare, un link de playlist sau un portal cu adresa lui MAC, iar lista
 ta apare. Pe iPhone, o instalezi în browserul Orion din magazinul lui de
-extensii; pe un telefon Android, în Firefox.
+extensii. Pentru telefoane, tablete și televizoare Android există o aplicație,
+deschisă testerilor: https://kepuli.tv/iptv-app-android/
 
 
 VEZI-O ÎN ACȚIUNE

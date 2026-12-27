@@ -59,15 +59,19 @@ mbrëmje.
 • Çdo film një herë në listë, versionet e tij gjuhësore në faqen e tij.
 • Faqja e çdo titulli tregon të ngjashëm dhe nëse skedari luhet këtu; një ✓
   shënon atë që ke parë.
+• Zgjidh rezolucionin e figurës, deri në 4K, kur një kanal vjen në disa. Më i
+  miri është i parazgjedhur.
 • Ngjeshe një incizim ndërsa bëhet, në rreth gjysmën e madhësisë: H.264,
   H.265, VP9, AV1.
+• Incizo drejt e në MP4 me cilësinë origjinale, ose krijo një nga një incizim
+  i vjetër.
 • Punojnë edhe formatet më të vjetra të transmetimit: figurë e ndërthurur,
   MPEG-2, zë AC-3.
 
 
 PRIVATËSI NGA NDËRTIMI
 
-Pa gjurmim, pa reklama, pa regjistrim. Kepuli-TV flet vetëm me serverin tënd
+Pa gjurmim, pa reklama, pa regjistrim. Luajtësi flet vetëm me serverin tënd
 dhe kërkon leje për atë adresë dhe asnjë tjetër — qasje më të gjerë nëse e
 lejon ti, kur ofruesi i dërgon transmetimet gjetkë. Incizimet mbeten në
 pajisjen tënde. I vetmi përjashtim: logot e kanaleve mund të ngarkohen nga një
@@ -86,8 +90,9 @@ FILLO
 
 Kliko ikonën në shiritin e veglave dhe shkruaj serverin me kredencialet, një
 lidhje liste ose një portal me adresën e tij MAC, dhe lista shfaqet. Në
-iPhone, instaloje në shfletuesin Orion nga dyqani i tij i shtesave; në një
-telefon Android, në Firefox.
+iPhone, instaloje në shfletuesin Orion nga dyqani i tij i shtesave. Për
+telefona, tabletë dhe televizorë Android ka një aplikacion, të hapur për
+testues: https://kepuli.tv/iptv-app-android/
 
 
 SHIKOJE NË VEPRIM

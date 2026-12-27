@@ -50,8 +50,12 @@ WHAT YOU GET
 • Each film once in the list, its language versions on its own page.
 • A title's page shows others like it and whether its file plays here, and a ✓
   marks what you have seen.
+• Choose the picture's size, up to 4K, where several are sent. The best one
+  is the default.
 • Compress a recording as it is made, to about half the size: H.264, H.265,
   VP9, AV1.
+• Record straight into an MP4 with the original quality, or make one of an
+  older recording.
 • Older broadcast formats play too: interlaced picture, MPEG-2, AC-3 sound.
 
 
@@ -75,7 +79,8 @@ GET STARTED
 
 Click the toolbar icon and enter your server and credentials, a playlist link,
 or a portal with its MAC address, and your list appears. On an iPhone, install
-it in Orion from its extension store; on an Android phone, in Firefox.
+it in Orion from its extension store. For Android phones, tablets and TVs
+there is an app, open for testers: https://kepuli.tv/iptv-app-android/
 
 
 SEE IT IN ACTION

@@ -51,8 +51,12 @@ KĄ GAUSI
 • Kiekvienas filmas sąraše vieną kartą, jo kalbų versijos – jo puslapyje.
 • Pavadinimo puslapyje – panašūs ir ar failas čia paleidžiamas; ✓ pažymi, ką
   jau matei.
+• Pasirink vaizdo raišką, iki 4K, kai kanalas jų turi kelias. Numatytoji yra
+  geriausia.
 • Suglaudink įrašą jau įrašant maždaug iki pusės dydžio: H.264, H.265, VP9,
   AV1.
+• Įrašyk tiesiai į MP4 originalia kokybe arba sukurk tokį failą iš senesnio
+  įrašo.
 • Veikia ir senesni transliavimo formatai: pakaitinės skleistinės vaizdas,
   MPEG-2, AC-3 garsas.
 
@@ -78,7 +82,8 @@ PRADĖK
 Spustelėk įrankių juostos piktogramą ir įvesk serverį bei prisijungimo
 duomenis, grojaraščio nuorodą arba portalą su jo MAC adresu – ir tavo sąrašas
 pasirodys. iPhone telefone jį įdiegsi programėlėje Orion iš jos plėtinių
-parduotuvės, o Android telefone – Firefox.
+parduotuvės. Android telefonams, planšetėms ir televizoriams yra programėlė,
+atvira testuotojams: https://kepuli.tv/iptv-app-android/
 
 
 PAMATYK VEIKIANT

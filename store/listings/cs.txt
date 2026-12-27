@@ -50,8 +50,11 @@ CO ZÍSKÁŠ
 • Každý film v seznamu jen jednou, jeho jazykové verze na jeho stránce.
 • Stránka titulu ukazuje podobné a jestli se soubor tady přehraje; ✓ označí,
   co už máš za sebou.
+• Vyber rozlišení obrazu, až 4K, když kanál vysílá ve více. Výchozí je to
+  nejlepší.
 • Komprimuj nahrávku už při nahrávání přibližně na polovinu velikosti: H.264,
   H.265, VP9, AV1.
+• Nahrávej rovnou do MP4 v původní kvalitě, nebo ho vytvoř ze starší nahrávky.
 • Fungují i starší vysílací formáty: prokládaný obraz, MPEG-2, zvuk AC-3.
 
 
@@ -75,8 +78,9 @@ JAK ZAČÍT
 
 Klikni na ikonu na liště nástrojů a zadej server a přihlašovací údaje, odkaz
 na playlist nebo portál s jeho MAC adresou, a tvůj seznam se objeví. Na iPhonu
-ho nainstaluješ v prohlížeči Orion z jeho obchodu s rozšířeními, na telefonu s
-Androidem ve Firefoxu.
+ho nainstaluješ v prohlížeči Orion z jeho obchodu s rozšířeními. Pro telefony,
+tablety a televize s Androidem je tu aplikace, otevřená testerům:
+https://kepuli.tv/iptv-app-android/
 
 
 UKÁZKA V AKCI

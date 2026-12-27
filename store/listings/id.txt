@@ -53,8 +53,11 @@ YANG KAMU DAPATKAN
 • Setiap film muncul sekali, versi bahasanya ada di halamannya.
 • Halaman tiap judul menampilkan yang serupa dan apakah filenya bisa diputar
   di sini; ✓ menandai yang sudah ditonton.
+• Pilih resolusi gambar, hingga 4K, jika saluran menyediakan beberapa. Yang
+  terbaik adalah bawaannya.
 • Kompres rekaman saat dibuat, menjadi sekitar setengah ukuran: H.264, H.265,
   VP9, AV1.
+• Rekam langsung ke MP4 dalam kualitas asli, atau buat dari rekaman lama.
 • Format tayangan lama juga berjalan: gambar interlace, MPEG-2, suara AC-3.
 
 
@@ -79,7 +82,8 @@ MULAI DI SINI
 
 Klik ikon di bilah alat, isi server dan data login, tautan daftar putar, atau
 portal dengan alamat MAC-nya, lalu katalogmu muncul. Di iPhone, pasang di
-browser Orion dari toko ekstensinya; di ponsel Android, di Firefox.
+browser Orion dari toko ekstensinya. Untuk ponsel, tablet, dan TV Android ada
+aplikasi, terbuka bagi penguji: https://kepuli.tv/iptv-app-android/
 
 
 LIHAT CARA KERJANYA

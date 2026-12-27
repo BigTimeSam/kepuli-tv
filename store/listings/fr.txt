@@ -56,8 +56,12 @@ CE QUE TU OBTIENS
   page.
 • La page d'un titre montre des titres proches et si le fichier se lit ici ;
   un ✓ marque ce que tu as vu.
+• Choisis la définition de l'image, jusqu'à la 4K, quand une chaîne en propose
+  plusieurs. La meilleure est choisie par défaut.
 • Compressez un enregistrement pendant qu’il se fait, à environ la moitié de
   sa taille : H.264, H.265, VP9, AV1.
+• Enregistre directement en MP4 avec la qualité d'origine, ou crée un MP4 à
+  partir d'un ancien enregistrement.
 • Les formats de diffusion plus anciens passent aussi : image entrelacée,
   MPEG-2, son AC-3.
 
@@ -84,7 +88,8 @@ POUR COMMENCER
 Clique sur l'icône de la barre d'outils et saisis ton serveur et tes
 identifiants, un lien de playlist ou un portail avec son adresse MAC, et ta
 liste apparaît. Sur iPhone, installe-la dans Orion depuis sa boutique
-d'extensions ; sur un téléphone Android, dans Firefox.
+d'extensions. Pour les téléphones, tablettes et téléviseurs Android, il existe
+une application, ouverte aux testeurs : https://kepuli.tv/iptv-app-android/
 
 
 EN VIDÉO

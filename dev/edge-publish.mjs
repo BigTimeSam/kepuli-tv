@@ -83,9 +83,9 @@ export const otherBrowsers = (text) => [...new Set(text.match(/firefox|orion|saf
 /**
  * A listing's detailed description as this store takes it: the Chrome one
  * (no video section, the store has a field for the video), unwrapped, and
- * without the sentence that sends the reader to Orion and Firefox on a
- * phone. That sentence is the last of the last paragraph in every
- * language, and "Orion" is the one word of it no language declines.
+ * without the sentence that sends the reader to Orion on an iPhone. It is
+ * in the last paragraph in every language, with the Android app's after
+ * it, and "Orion" is the one word of it no language declines.
  */
 export function edgeDescription(detailed) {
   const paragraphs = unwrap(forChrome(detailed)).split('\n\n');
@@ -93,7 +93,10 @@ export function edgeDescription(detailed) {
   const at = last.indexOf('Orion');
   if (at < 0) return paragraphs.join('\n\n');
   const start = Math.max(last.lastIndexOf('. ', at), last.lastIndexOf('! ', at), last.lastIndexOf('? ', at));
-  if (start < 0) paragraphs.pop(); else paragraphs[paragraphs.length - 1] = last.slice(0, start + 1);
+  if (start < 0) paragraphs.pop(); else {
+    const end = last.indexOf('. ', at);
+    paragraphs[paragraphs.length - 1] = last.slice(0, start + 1) + (end < 0 ? '' : last.slice(end + 1));
+  }
   return paragraphs.join('\n\n').trimEnd();
 }
 

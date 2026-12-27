@@ -51,8 +51,12 @@ MITÄ SAAT
 • Jokainen elokuva listassa kerran, sen kieliversiot elokuvan omalla sivulla.
 • Nimikkeen sivulla näkyvät samankaltaiset ja se, toistuuko tiedosto täällä,
   ja ✓ merkitsee nähdyn.
+• Valitse kuvan tarkkuus, jopa 4K, kun kanava lähetetään usealla. Paras on
+  oletus.
 • Pakkaa tallenne jo tallennettaessa noin puoleen koosta: H.264, H.265, VP9,
   AV1.
+• Tallenna suoraan MP4-tiedostoksi alkuperäisellä laadulla, tai tee sellainen
+  vanhasta tallenteesta.
 • Myös vanhemmat lähetysmuodot toistuvat: lomitettu kuva, MPEG-2, AC-3-ääni.
 
 
@@ -77,8 +81,9 @@ ALKUUN
 
 Napsauta työkalupalkin kuvaketta ja syötä palvelimesi tunnuksineen,
 soittolistan linkki tai portaali MAC-osoitteineen, niin listasi ilmestyy.
-iPhonella asennat sen Orion-selaimeen sen laajennuskaupasta,
-Android-puhelimella Firefoxiin.
+iPhonella asennat sen Orion-selaimeen sen laajennuskaupasta.
+Android-puhelimille, tableteille ja televisioille on oma sovellus, johon voit
+liittyä testaajaksi: https://kepuli.tv/iptv-app-android/
 
 
 KATSO SE TOIMINNASSA

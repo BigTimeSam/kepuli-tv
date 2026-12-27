@@ -50,8 +50,12 @@ emitovanja koje pregledač sam ne pušta.
 • Svaki film jednom na listi, njegove jezičke verzije na njegovoj stranici.
 • Stranica naslova prikazuje slične i da li se datoteka ovde reprodukuje; ✓
   označava već pogledano.
+• Izaberi rezoluciju slike, do 4K, kad ih kanal ima više. Podrazumevana je
+  najbolja.
 • Komprimuj snimak već tokom snimanja na oko polovinu veličine: H.264, H.265,
   VP9, AV1.
+• Snimaj direktno u MP4 u originalnom kvalitetu ili ga napravi od starijeg
+  snimka.
 • Rade i stariji formati emitovanja: prepletena slika, MPEG-2, AC-3 zvuk.
 
 
@@ -75,8 +79,9 @@ KAKO DA POČNEŠ
 
 Klikni ikonicu na traci sa alatkama i upiši server i podatke za prijavu, link
 plejliste ili portal sa njegovom MAC adresom, i tvoja lista se pojavljuje. Na
-iPhone-u ga instaliraj u pregledač Orion iz njegove prodavnice dodataka, a na
-Android telefonu u Firefox.
+iPhone-u ga instaliraj u pregledač Orion iz njegove prodavnice dodataka. Za
+Android telefone, tablete i televizore postoji aplikacija, otvorena za
+testere: https://kepuli.tv/iptv-app-android/
 
 
 POGLEDAJ U AKCIJI

@@ -51,8 +51,12 @@ WAT JE KRIJGT
 • Elke film één keer in de lijst, met de taalversies op zijn pagina.
 • De pagina van een titel toont vergelijkbare titels en of het bestand hier
   afspeelt; een ✓ markeert wat je zag.
+• Kies de resolutie van het beeld, tot 4K, als een zender er meer heeft. De
+  beste is de standaard.
 • Comprimeer een opname terwijl die wordt gemaakt tot ongeveer de helft:
   H.264, H.265, VP9, AV1.
+• Neem direct op als MP4 in de oorspronkelijke kwaliteit, of maak er een van
+  een oudere opname.
 • Ook oudere uitzendformaten werken: interlaced beeld, MPEG-2, AC-3-geluid.
 
 
@@ -76,8 +80,9 @@ AAN DE SLAG
 
 Klik op het icoon in de werkbalk en vul je server en inloggegevens in, een
 afspeellijstlink of een portal met zijn MAC-adres, en je lijst verschijnt. Op
-een iPhone installeer je hem in Orion via de extensiewinkel ervan, op een
-Android-telefoon in Firefox.
+een iPhone installeer je hem in Orion via de extensiewinkel ervan. Voor
+Android-telefoons, tablets en tv's is er een app, open voor testers:
+https://kepuli.tv/iptv-app-android/
 
 
 ZIE HET IN ACTIE

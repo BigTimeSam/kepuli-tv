@@ -51,8 +51,11 @@ BẠN SẼ NHẬN ĐƯỢC
 • Mỗi phim xuất hiện một lần, các phiên bản ngôn ngữ ở trang riêng của phim.
 • Trang của mỗi tựa hiển thị các tựa tương tự và tệp có phát được ở đây hay
   chưa; dấu ✓ đánh dấu những gì bạn đã xem.
+• Chọn độ phân giải hình, tới 4K, khi kênh có nhiều mức. Mặc định là mức tốt
+  nhất.
 • Nén bản ghi ngay khi đang ghi, còn khoảng một nửa dung lượng: H.264, H.265,
   VP9, AV1.
+• Ghi thẳng ra MP4 với chất lượng gốc, hoặc tạo MP4 từ bản ghi cũ.
 • Các định dạng phát sóng cũ cũng chạy được: hình xen kẽ, MPEG-2, âm thanh
   AC-3.
 
@@ -77,8 +80,9 @@ BẮT ĐẦU
 
 Nhấp biểu tượng trên thanh công cụ rồi nhập máy chủ và thông tin đăng nhập,
 liên kết danh sách phát, hoặc cổng kèm địa chỉ MAC, và danh sách của bạn sẽ
-hiện ra. Trên iPhone, hãy cài vào Orion từ cửa hàng tiện ích của nó; trên điện
-thoại Android, cài vào Firefox.
+hiện ra. Trên iPhone, hãy cài vào Orion từ cửa hàng tiện ích của nó. Với điện
+thoại, máy tính bảng và TV Android đã có ứng dụng, đang mở cho người thử
+nghiệm: https://kepuli.tv/iptv-app-android/
 
 
 XEM THỬ

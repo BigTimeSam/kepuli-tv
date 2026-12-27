@@ -54,8 +54,12 @@ QUÉ OBTIENES
   página.
 • La página de cada título muestra otros parecidos y si el archivo se
   reproduce aquí; un ✓ marca lo que ya viste.
+• Elige la resolución de la imagen, hasta 4K, cuando un canal llega en varias.
+  La mejor es la predeterminada.
 • Comprime una grabación mientras se hace, a la mitad de su tamaño: H.264,
   H.265, VP9, AV1.
+• Graba directamente en MP4 con la calidad original, o crea uno a partir de
+  una grabación anterior.
 • También funcionan los formatos de emisión antiguos: imagen entrelazada,
   MPEG-2, sonido AC-3.
 
@@ -81,7 +85,8 @@ PRIMEROS PASOS
 Haz clic en el icono de la barra de herramientas e introduce tu servidor y tus
 credenciales, un enlace de suscripción o un portal con su dirección MAC, y
 aparecerá tu lista. En un iPhone, instálala en Orion desde su tienda de
-extensiones; en un móvil Android, en Firefox.
+extensiones. Para móviles, tabletas y televisores Android hay una aplicación,
+abierta a testers: https://kepuli.tv/iptv-app-android/
 
 
 MÍRALO EN ACCIÓN

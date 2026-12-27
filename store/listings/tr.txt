@@ -52,8 +52,11 @@ NELER SUNUYOR
 • Her film listede bir kez, dil sürümleri film sayfasında.
 • Her başlığın sayfası benzerlerini ve dosyanın burada oynayıp oynamadığını
   gösterir; ✓ izlediklerini işaretler.
+• Bir kanal birden çok çözünürlükte geliyorsa görüntününkini seç, 4K'ya kadar.
+  Varsayılan, en iyisidir.
 • Kaydı yapılırken sıkıştır, boyutu yaklaşık yarıya insin: H.264, H.265, VP9,
   AV1.
+• Özgün kalitede doğrudan MP4'e kaydet ya da eski bir kayıttan MP4 oluştur.
 • Eski yayın biçimleri de oynar: geçmeli görüntü, MPEG-2, AC-3 ses.
 
 
@@ -78,8 +81,9 @@ BAŞLARKEN
 
 Araç çubuğundaki simgeye tıkla; sunucunu ve giriş bilgilerini, bir oynatma
 listesi bağlantısını ya da MAC adresiyle bir portalı gir, listen karşına
-çıkar. iPhone'da Orion tarayıcısına onun eklenti mağazasından, Android
-telefonda Firefox'a kurarsın.
+çıkar. iPhone'da Orion tarayıcısına onun eklenti mağazasından kurarsın.
+Android telefonlar, tabletler ve TV'ler için test kullanıcılarına açık bir
+uygulama var: https://kepuli.tv/iptv-app-android/
 
 
 NASIL ÇALIŞTIĞINI GÖR

@@ -3390,6 +3390,8 @@ check('VLC for iOS is handed the stream address, encoded whole',
   const sample = 'First line.\n\n\nGET STARTED\n\nClick the icon, and your list appears. On an iPhone, install it in Orion; on an Android phone, in Firefox.\n\n\nSEE IT IN ACTION\n\nA tour: https://youtu.be/x';
   check('the Edge description drops the sentence about other browsers, and the video section',
     edgeDescription(sample), 'First line.\n\nGET STARTED\n\nClick the icon, and your list appears.');
+  check('what follows that sentence stays',
+    edgeDescription('First line.\n\nYour list appears. On an iPhone, install it in Orion from its store. On Android there is an app.'), 'First line.\n\nYour list appears. On Android there is an app.');
   check('a description without that sentence is left whole', edgeDescription('One.\n\nTwo. Three.'), 'One.\n\nTwo. Three.');
   const edge = readListings().filter((l) => !CHROME_UNSUPPORTED.includes(l.locale));
   check('no language\'s Edge description names another browser, and each is within the store\'s limits',

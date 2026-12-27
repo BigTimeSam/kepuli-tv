@@ -52,8 +52,12 @@ HVA DU FÅR
 • Hver film én gang i listen, med språkversjonene på sin egen side.
 • En tittels side viser lignende og om filen kan spilles av her, og en ✓
   markerer det du har sett.
+• Velg bildets oppløsning, opptil 4K, når en kanal sendes i flere. Den beste
+  er standard.
 • Komprimer et opptak mens det gjøres, til omtrent halv størrelse: H.264,
   H.265, VP9, AV1.
+• Ta opp rett til en MP4 med den opprinnelige kvaliteten. Et eldre opptak kan
+  også gjøres om til en.
 • Også eldre sendeformater fungerer: linjeflettet bilde, MPEG-2, AC-3-lyd.
 
 
@@ -78,7 +82,8 @@ KOM I GANG
 Klikk på ikonet i verktøylinjen og skriv inn server og innloggingsdetaljer, en
 lenke til spillelisten, eventuelt en portal med MAC-adressen, så dukker listen
 din opp. På en iPhone installerer du den i nettleseren Orion fra
-utvidelsesbutikken dens, og på en Android-telefon i Firefox.
+utvidelsesbutikken dens. For Android-telefoner, nettbrett og TV-er finnes det
+en app, åpen for testere: https://kepuli.tv/iptv-app-android/
 
 
 SE DET I BRUK

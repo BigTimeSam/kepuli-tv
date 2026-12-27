@@ -53,8 +53,12 @@ MIT KAPSZ
 • Minden film egyszer a listában, nyelvi változatai az oldalán.
 • Egy cím oldala hasonlókat mutat, és azt, hogy a fájl lejátszható-e itt; a ✓
   jelöli, amit már láttál.
+• Válaszd ki a kép felbontását, akár 4K-ig, ha egy csatorna többet is kínál.
+  Alapból a legjobbat kapod.
 • Tömörítsd a felvételt már készítés közben nagyjából a felére: H.264, H.265,
   VP9, AV1.
+• Rögzíts egyenesen MP4-be az eredeti minőségben, vagy készíts ilyet egy
+  régebbi felvételből.
 • A régebbi sugárzási formátumok is működnek: váltott soros kép, MPEG-2, AC-3
   hang.
 
@@ -80,8 +84,9 @@ ELINDULÁS
 
 Kattints az eszköztár ikonjára, és add meg a szervert és a belépési adatokat,
 egy lejátszási lista linkjét vagy egy portált a MAC-címével, és megjelenik a
-lista. iPhone-on az Orion böngészőbe telepítheted a bővítményboltjából,
-Android telefonon a Firefoxba.
+lista. iPhone-on az Orion böngészőbe telepítheted a bővítményboltjából.
+Androidos telefonra, táblagépre és tévére külön alkalmazás van, nyitva a
+tesztelők előtt: https://kepuli.tv/iptv-app-android/
 
 
 NÉZD MEG MŰKÖDÉS KÖZBEN

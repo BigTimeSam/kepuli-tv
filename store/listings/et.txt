@@ -48,8 +48,12 @@ MIDA SA SAAD
 • Iga film on loendis üks kord, keeleversioonid filmi lehel.
 • Pealkirja lehel on sarnased ja see, kas fail siin mängib; ✓ märgib, mida
   oled näinud.
+• Vali pildi eraldusvõime, kuni 4K, kui kanalil on neid mitu. Vaikimisi on
+  parim.
 • Tihenda salvestis juba salvestamise ajal umbes poole väiksemaks: H.264,
   H.265, VP9, AV1.
+• Salvesta otse MP4-failiks algse kvaliteediga või tee selline vanemast
+  salvestisest.
 • Töötavad ka vanemad edastusvormingud: ülerealaotusega pilt, MPEG-2, AC-3
   heli.
 
@@ -75,7 +79,8 @@ ALUSTA
 
 Klõpsa tööriistaribal ikooni ja sisesta server ja kasutajaandmed, esitusloendi
 link või portaal koos MAC-aadressiga ning sinu loend ilmub. iPhone'is paigalda
-see Orioni laienduste poest, Android-telefonis Firefoxi.
+see Orioni laienduste poest. Androidi telefonidele, tahvlitele ja teleritele
+on rakendus, mis on testijatele avatud: https://kepuli.tv/iptv-app-android/
 
 
 NÄE TÖÖS

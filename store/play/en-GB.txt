@@ -39,6 +39,8 @@ WHAT YOU GET
   app is closed.
 • The guide can show just your favourite channels.
 • Search the programmes of every channel at once.
+• Choose the picture's size, up to 4K, where several are sent. The best one
+  is the default.
 • Filter movies by year, rating and length, or show only your favourites.
 • Each film once in the list, its language versions on its own page.
 • A dark or a light look, upright or lying down.

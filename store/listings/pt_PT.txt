@@ -53,8 +53,12 @@ O QUE TENS
 • Cada filme aparece uma vez, com as versões de idioma na página dele.
 • A página de cada título mostra outros semelhantes e se o ficheiro é
   reproduzido aqui; um ✓ marca o que já viste.
+• Escolhe a resolução da imagem, até 4K, quando um canal vem em várias. A
+  melhor é a predefinida.
 • Comprima uma gravação enquanto é feita, para cerca de metade do tamanho:
   H.264, H.265, VP9, AV1.
+• Grava diretamente em MP4 com a qualidade original, ou cria um a partir de
+  uma gravação antiga.
 • Os formatos de emissão mais antigos também funcionam: imagem entrelaçada,
   MPEG-2, som AC-3.
 
@@ -80,7 +84,8 @@ COMO COMEÇAR
 Clica no ícone da barra de ferramentas e indica o teu servidor e as
 credenciais, uma ligação para a playlist ou um portal com o endereço MAC, e a
 lista aparece. No iPhone, instala-a no Orion a partir da loja de extensões
-dele; num telemóvel Android, no Firefox.
+dele. Para telemóveis, tablets e televisores Android há uma aplicação, aberta
+a testadores: https://kepuli.tv/iptv-app-android/
 
 
 VÊ EM AÇÃO

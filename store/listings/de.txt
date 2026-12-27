@@ -55,8 +55,12 @@ WAS DU BEKOMMST
 • Jeder Film einmal in der Liste, seine Sprachfassungen auf seiner Seite.
 • Die Seite eines Titels zeigt Ähnliches und ob die Datei hier läuft; ein ✓
   markiert, was du gesehen hast.
+• Wähle die Auflösung des Bildes, bis zu 4K, wenn ein Sender in mehreren
+  kommt. Die beste ist voreingestellt.
 • Aufnahmen schon beim Aufnehmen auf etwa die halbe Größe komprimieren: H.264,
   H.265, VP9, AV1.
+• Direkt als MP4 in Originalqualität aufnehmen oder eine ältere Aufnahme in
+  eine MP4 umwandeln.
 • Auch ältere Sendeformate laufen: Zeilensprungbild, MPEG-2, AC-3-Ton.
 
 
@@ -82,7 +86,8 @@ LOS GEHT'S
 Klicke auf das Symbol in der Symbolleiste und gib Server und Zugangsdaten,
 einen Playlist-Link oder ein Portal mit seiner MAC-Adresse ein, und schon
 erscheint deine Liste. Auf dem iPhone installierst du sie im Browser Orion aus
-dessen Erweiterungsstore, auf einem Android-Handy in Firefox.
+dessen Erweiterungsstore. Für Handys, Tablets und Fernseher mit Android gibt
+es eine App, offen für Tester: https://kepuli.tv/iptv-app-android/
 
 
 SO SIEHT ES AUS
