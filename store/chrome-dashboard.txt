@@ -375,10 +375,10 @@ Chrome asks for it when the user sets their first programme reminder in the guid
 
 DECLARATIVENETREQUESTWITHHOSTACCESS JUSTIFICATION
 -------------------------------------------------
-Asked for since 1.6.0, for Stalker portal accounts only; a release that
-leaves the permission alone leaves this field alone too.
+Asked for since 1.6.0, for Stalker portal accounts; since 1.21.0 for the
+headers a playlist names too, so this field is sent anew with that release.
 
-A Stalker (MAG set-top box) IPTV portal identifies the user's box by a MAC address cookie and a MAG User-Agent. A page cannot set those headers, so a session rule sets them on the extension's own requests to the portal host the user entered and granted, and to nothing else. The rule is removed when another account is used and when the browser closes.
+A Stalker (MAG set-top box) IPTV portal identifies the user's box by a MAC address cookie and a MAG User-Agent. A page cannot set those headers, so a session rule sets them on the extension's own requests to the portal host the user entered and granted, and to nothing else. An M3U playlist can also name the User-Agent and Referer its streams must be requested with (#EXTVLCOPT and similar lines), without which their servers answer 403: a session rule sets those two on the extension's own requests while such a stream is played or recorded. No request of any website or other tab is touched. The rules are removed when another account is used and when the browser closes.
 
 
 HOST PERMISSION JUSTIFICATION (686 characters)

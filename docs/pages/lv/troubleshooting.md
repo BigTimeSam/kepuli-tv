@@ -53,7 +53,7 @@ tur, kur tu atrodies.
 Adrese kaut kur ved, bet ne uz Xtream Codes serveri. Pārbaudi serveri un
 portu. Ja sniedzējs tev iedeva atskaņošanas saraksta adresi, izvēlies
 **Atskaņošanas saraksta adrese (M3U)** un ielīmē to tur pilnībā. No versijas
-1.20.1 jauns konts, kura serverim ir tikai atskaņošanas saraksts, tiek
+1.21.0 jauns konts, kura serverim ir tikai atskaņošanas saraksts, tiek
 savienots caur to pats. Skati [Xtream Codes](/xtream-codes-player/) un
 [M3U atskaņošanas saraksti](/m3u-playlist-player/).
 

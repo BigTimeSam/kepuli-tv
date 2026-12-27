@@ -53,7 +53,7 @@ yerden hangi adresi kullanman gerektiğini sor.
 Adres bir yere çıkıyor ama bir Xtream Codes sunucusuna değil. Sunucuyu ve
 bağlantı noktasını kontrol et. Sağlayıcın sana bir oynatma listesi adresi
 verdiyse **Oynatma listesi adresi (M3U)** seçeneğini seç ve adresin tamamını
-oraya yapıştır. 1.20.1 sürümünden itibaren, sunucusunda yalnızca oynatma
+oraya yapıştır. 1.21.0 sürümünden itibaren, sunucusunda yalnızca oynatma
 listesi bulunan yeni bir hesap kendiliğinden onun üzerinden bağlanır. Bkz.
 [Xtream Codes](/xtream-codes-player/) ve
 [M3U oynatma listeleri](/m3u-playlist-player/).

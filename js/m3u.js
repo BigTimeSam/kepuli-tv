@@ -17,6 +17,8 @@
 //  - attribute names come in any case (tvg-ID), quoted with " or ', or not
 //    quoted at all; a value may hold a comma, so the title is what follows
 //    the first comma outside quotes
+//  - what a stream must be asked with stands in #EXTVLCOPT, #KODIPROP or
+//    #EXTHTTP lines, in attributes, or after the address: "…|User-Agent=…"
 //  - #EXTGRP gives the group when group-title does not
 //  - a stream line is an address, relative ones against the playlist's own
 //  - lines end in \n or \r\n, and the file may start with a byte order mark
@@ -61,6 +63,50 @@ export function parseExtinf(line) {
   return { duration: Number.isFinite(duration) ? duration : -1, attrs, title };
 }
 
+/**
+ * A header's value as it may be sent, or '': one line of printable text.
+ * @param {unknown} value
+ */
+const headerValue = (value) => {
+  const text = String(value ?? '').trim();
+  return text.length <= 1024 && /^[\x20-\x7e]+$/.test(text) ? text : '';
+};
+
+/** "User-Agent=…&Referer=…", as Kodi writes headers: percent-encoded, or not. */
+function headerPairs(text) {
+  /** @type {Record<string, string>} */
+  const out = {};
+  // A Referer given as it is may hold an "&" of its own: a new pair starts
+  // only where a header's name does.
+  for (const part of String(text).split(/&(?=[A-Za-z][A-Za-z-]*=)/)) {
+    const at = part.indexOf('=');
+    if (at < 1) continue;
+    let value = part.slice(at + 1);
+    try { value = decodeURIComponent(value); } catch { /* as written */ }
+    out[part.slice(0, at).trim().toLowerCase()] = value;
+  }
+  return out;
+}
+
+/**
+ * The User-Agent and the Referer among headers named in any of the ways
+ * playlists name them, or null.
+ * @param {...Record<string, string>} sources the nearest to the address first
+ */
+function streamHeaders(...sources) {
+  const first = (...names) => {
+    for (const source of sources) for (const name of names) { const value = headerValue(source[name]); if (value) return value; }
+    return '';
+  };
+  const userAgent = first('user-agent', 'http-user-agent');
+  const referrer = first('referer', 'referrer', 'http-referrer', 'http-referer');
+  if (!userAgent && !referrer) return null;
+  return { ...(userAgent ? { userAgent } : {}), ...(referrer ? { referrer } : {}) };
+}
+
+// Streams that other players take and no browser has a way to open.
+const UNPLAYABLE = /^(rtmp[a-z]*|rtsp[a-z]*|rtp|udp|mms[a-z]*|srt|igmp):/i;
+
 /** The programme guide addresses an #EXTM3U line names. */
 function guideUrls(attrs) {
   const out = [];
@@ -86,11 +132,15 @@ export class M3uParser {
     this.base = base;
     this.onEntry = onEntry;
     this.entries = onEntry ? null : [];
-    this.header = { guides: [], catchup: null, catchupDays: 0, catchupSource: '' };
+    this.header = { guides: [], catchup: null, catchupDays: 0, catchupSource: '', skipped: { count: 0, kinds: [] } };
     this.rest = '';
     this.pending = null;      // the #EXTINF waiting for its address
     this.group = '';          // an #EXTGRP waiting for its entry
+    /** @type {Record<string, string>} */
     this.options = {};        // #EXTVLCOPT lines waiting for their entry
+    /** @type {Record<string, string>} */
+    this.props = {};          // headers of #KODIPROP and #EXTHTTP lines, the same
+    this.vod = false;         // an #EXT-X-PLAYLIST-TYPE:VOD, the same
     this.lines = 0;
     this.sawHeader = false;
     this.sawExtinf = false;
@@ -129,7 +179,7 @@ export class M3uParser {
         this.sawHeader = true;
         const attrs = parseAttributes(line.slice(7));
         for (const url of guideUrls(attrs)) if (!this.header.guides.includes(url)) this.header.guides.push(url);
-        if (attrs.catchup) this.header.catchup = attrs.catchup.toLowerCase();
+        if (attrs.catchup || attrs['catchup-type']) this.header.catchup = (attrs.catchup || attrs['catchup-type']).toLowerCase();
         if (attrs['catchup-days']) this.header.catchupDays = Number(attrs['catchup-days']) || 0;
         if (attrs['catchup-source']) this.header.catchupSource = attrs['catchup-source'];
       } else if (tag === '#EXTINF') {
@@ -140,6 +190,15 @@ export class M3uParser {
       } else if (tag === '#EXTVLCOPT') {
         const [key, ...value] = line.slice(line.indexOf(':') + 1).split('=');
         if (key && value.length) this.options[key.trim().toLowerCase()] = value.join('=').trim();
+      } else if (tag === '#KODIPROP') {
+        const m = /^#KODIPROP:\s*inputstream\.adaptive\.(?:stream|manifest|common)_headers\s*=(.*)$/i.exec(line);
+        if (m) Object.assign(this.props, headerPairs(m[1]));
+      } else if (tag === '#EXTHTTP') {
+        try {
+          for (const [key, value] of Object.entries(JSON.parse(line.slice(line.indexOf(':') + 1)))) this.props[key.toLowerCase()] = String(value);
+        } catch { /* no JSON after all */ }
+      } else if (tag === '#EXT-X-PLAYLIST-TYPE') {
+        this.vod = /:\s*VOD\b/i.test(line);
       }
       return;
     }
@@ -156,10 +215,23 @@ export class M3uParser {
     // written %3C), so a line with one is markup, wherever it stands, and
     // is passed over without taking the waiting #EXTINF's address.
     if (line.includes('<')) return;
-    const url = this.resolve(line);
-    if (!url) { this.pending = null; return; }
+    // The headers after the address, as Kodi takes them. A bar of an
+    // address's own has no "name=" after it.
+    const bar = /\|(?=[A-Za-z][A-Za-z-]*=)/.exec(line);
+    /** @type {Record<string, string>} */
+    const after = bar ? headerPairs(line.slice(bar.index + 1)) : {};
+    const url = this.resolve(bar ? line.slice(0, bar.index).trim() : line);
+    if (!url) {
+      const kind = UNPLAYABLE.exec(line)?.[1].toUpperCase();
+      if (kind) {
+        this.header.skipped.count++;
+        if (!this.header.skipped.kinds.includes(kind)) this.header.skipped.kinds.push(kind);
+      }
+      this.pending = null; this.group = ''; this.options = {}; this.props = {}; this.vod = false;
+      return;
+    }
     const info = this.pending || { duration: -1, attrs: {}, title: '' };
-    const attrs = info.attrs;
+    const attrs = /** @type {Record<string, string>} */ (/** @type {unknown} */ (info.attrs));
     const entry = {
       name: info.title || attrs['tvg-name'] || fileName(url),
       url,
@@ -167,11 +239,14 @@ export class M3uParser {
       duration: info.duration,
       attrs,
     };
-    if (this.options['http-user-agent']) entry.userAgent = this.options['http-user-agent'];
-    if (this.options['http-referrer']) entry.referrer = this.options['http-referrer'];
+    const headers = streamHeaders(after, this.props, this.options, attrs);
+    if (headers) entry.headers = headers;
+    if (this.vod) entry.vod = true;
     this.pending = null;
     this.group = '';
     this.options = {};
+    this.props = {};
+    this.vod = false;
     if (this.onEntry) this.onEntry(entry); else this.entries.push(entry);
   }
 
@@ -214,9 +289,16 @@ export function extensionOf(url) {
  * What an entry is: 'live', 'movie' or 'series'. A provider's panel says it
  * in the address (/movie/, /series/); a plain list says it by the file —
  * a film is a file of a film's kind, a channel a stream — and an episode by
- * its name.
+ * its name. A list that says it outright is believed first: tvg-type, or
+ * the marks Kodi's client reads (media, media-dir, media-size and
+ * #EXT-X-PLAYLIST-TYPE:VOD).
  */
 export function classify(entry) {
+  const a = entry.attrs || {};
+  const said = String(a['tvg-type'] || '').toLowerCase();
+  if (/^(live|stream|channel)s?$/.test(said)) return 'live';
+  if (/^(serie|serial|tvshow|tv-show|episode)s?$/.test(said)) return 'series';
+  if (/^(movie|film|vod)s?$/.test(said) || entry.vod || /^(true|1|yes)$/i.test(a.media || '') || a['media-dir'] || a['media-size']) return episodeOf(entry.name) ? 'series' : 'movie';
   let path = '';
   try { path = new URL(entry.url).pathname.toLowerCase(); } catch { /* not an address: live */ }
   if (path.includes('/series/')) return 'series';
@@ -406,13 +488,20 @@ export function fillCatchup(template, startMs, stopMs, nowMs = Date.now()) {
  * channel's (or the playlist's) catchup attribute: default and append use
  * the catchup-source template, the first in place of the address and the
  * second after it; shift adds utc and lutc to the query; flussonic and xc
- * rewrite the address the way those servers name their archives.
+ * rewrite the address the way those servers name their archives; vod gives
+ * each past programme an address by the catchup-id the guide has for it,
+ * which is the address itself when the channel has no template.
  */
-export function catchupAddress(item, startMs, stopMs, nowMs = Date.now()) {
+export function catchupAddress(item, startMs, stopMs, nowMs = Date.now(), catchupId = '') {
   const mode = String(item.cu?.mode || '').toLowerCase();
   const source = item.cu?.source || '';
   const url = item.direct;
   if (!url || !mode) return null;
+  if (mode === 'vod') {
+    if (!catchupId) return null;
+    const filled = fillCatchup((source || '{catchup-id}').replace(/\$?\{catchup-id\}/g, () => catchupId), startMs, stopMs, nowMs);
+    return /^https?:\/\//i.test(filled) ? filled : null;
+  }
   if ((mode === 'default' || mode === 'append') && source) {
     const filled = fillCatchup(source, startMs, stopMs, nowMs);
     if (mode === 'append' || !/^https?:\/\//i.test(filled)) return url + filled;

@@ -772,7 +772,10 @@ is used through the Xtream API, one list at a time, rather than as the playlist
 the same address would also give.
 
 **Any other address is an M3U playlist**, kept as it is, with an optional
-**Programme guide address (XMLTV)** for a playlist that does not name its own.
+**Programme guide address (XMLTV)** for a playlist that does not name its own,
+and an optional **Movie list address**: another M3U, or a JSON list, whose
+every row is a film (`js/filmlist.js`). When only that list fails, the account
+connects without its films and says so.
 Pasting does not save or connect; **Save** (or **Connect** on first use) does
 that, and asks the browser for access to the playlist's host and the guide's in
 one prompt.
@@ -788,11 +791,22 @@ IPTV Simple Client and TiviMate agree on:
 - `#EXTINF` attributes in any case (`tvg-ID`), quoted with `"` or `'` or bare,
   and a title that holds commas — the title is what follows the first comma
   outside quotes
-- `#EXTGRP` for a group when there is no `group-title`, `#EXTVLCOPT`
-  user agent and referrer kept with the entry, addresses relative to the
+- `#EXTGRP` for a group when there is no `group-title`, addresses relative to the
   playlist's own, a byte order mark, `\r\n` line ends, and plain M3U with no
   `#EXTINF` at all
 - headings in the list ("===== Sweden =====") left out
+- what a stream must be asked with, a User-Agent and a Referer: after the
+  address (`…|User-Agent=…&Referer=…`), in `#EXTVLCOPT`, `#KODIPROP`
+  (`inputstream.adaptive.stream_headers` and its like) or `#EXTHTTP` lines, or
+  as attributes. A page cannot set either, so `js/streamheaders.js` has the
+  browser do it: a session rule for the stream's host and one for the tab,
+  as an HLS channel's segments are often on another host. The rules go when a
+  stream that names none is played. Such a stream is not handed to an app's
+  own player or a Chromecast, which would ask without them
+- what a row is, when the list says it: `tvg-type`, `media`, `media-dir`,
+  `media-size` or `#EXT-X-PLAYLIST-TYPE:VOD`
+- rows of kinds no browser plays (RTMP, RTSP, RTP, UDP, MMS, SRT) counted and
+  left out; the player says so once for each such count of an account
 
 The playlist is read as it downloads, a piece at a time, so a provider's 78 MB
 list of 286,000 lines (measured) is never one string; it takes about three
@@ -833,7 +847,11 @@ archive, and the address of a past programme is built the way its mode says
 | `append` | the same template after the channel's own address |
 | `shift` | the channel's address with `utc=` and `lutc=` added |
 | `flussonic` | `…/index-<start>-<duration>.m3u8`, or `…/timeshift_abs-<start>.ts` |
+| `vod` | `catchup-source` with `{catchup-id}` filled in from the programme's `catchup-id` in the guide, or that id itself when there is no template; a programme without one has no archive |
 | `xc` | an Xtream panel's `/timeshift/<user>/<pass>/<minutes>/<date>/<id>.ts` |
+
+A channel with only `timeshift` or `tvg-rec` (the days) has `shift`, and a mode
+no address can be built for is no archive.
 
 ### Accounts
 

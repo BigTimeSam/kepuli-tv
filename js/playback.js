@@ -40,6 +40,7 @@ import { ReconnectingLiveLoader, PLAYLIST_ANSWER, FILE_ANSWER } from './liveload
  * @property {boolean} [catchup] an archive programme
  * @property {boolean} [recording] a recording from the disk, see js/recorder.js
  * @property {string|null} [ext] the container the provider names
+ * @property {import('./streamheaders.js').StreamHeaders} [headers] what a playlist says the address must be asked with
  * @property {number} [startAt] seconds
  * @property {'auto'|'ts'|'hls'|string} [mode] the stream mode setting
  * @property {boolean} [allowSilent] the viewer chose to play a file whose sound cannot be played

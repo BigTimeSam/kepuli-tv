@@ -53,7 +53,7 @@ osoitetta sijainnistasi kannattaa käyttää.
 
 Osoite johtaa jonnekin, mutta ei Xtream Codes -palvelimeen. Tarkista palvelin
 ja portti. Jos sait palveluntarjoajalta soittolistan osoitteen, valitse
-**Soittolistan osoite (M3U)** ja liitä osoite siihen kokonaan. Versiosta 1.20.1
+**Soittolistan osoite (M3U)** ja liitä osoite siihen kokonaan. Versiosta 1.21.0
 alkaen uusi tili, jonka palvelimella on pelkkä soittolista, yhdistetään
 siihen itsestään. Katso [Xtream Codes](/xtream-codes-player/) ja
 [M3U-soittolistat](/m3u-playlist-player/).

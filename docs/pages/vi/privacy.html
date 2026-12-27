@@ -5,7 +5,7 @@ note: Đây là bản dịch. Nếu bản dịch khác với văn bản tiếng 
 ---
 
 <h1>Chính sách quyền riêng tư</h1>
-<p class="meta">Áp dụng cho tiện ích trình duyệt Kepuli-TV dành cho Chrome, Firefox và Edge và cho các ứng dụng Kepuli-TV dành cho điện thoại, máy tính bảng và TV Android cũng như cho iPhone và iPad. Có hiệu lực từ ngày 28 tháng 12 năm 2026, phiên bản 1.10</p>
+<p class="meta">Áp dụng cho tiện ích trình duyệt Kepuli-TV dành cho Chrome, Firefox và Edge và cho các ứng dụng Kepuli-TV dành cho điện thoại, máy tính bảng và TV Android cũng như cho iPhone và iPad. Có hiệu lực từ ngày 28 tháng 12 năm 2026, phiên bản 1.11</p>
 
 <section class="summary">
   <h2>Tóm tắt</h2>
@@ -116,6 +116,7 @@ note: Đây là bản dịch. Nếu bản dịch khác với văn bản tiếng 
     tiện ích tải danh sách phát từ địa chỉ bạn nhập, và tải lịch phát sóng XMLTV
     từ địa chỉ bạn nhập hoặc địa chỉ mà danh sách phát nêu. Các máy chủ đó thấy yêu cầu,
     kể cả địa chỉ IP của bạn.
+    Địa chỉ danh sách phim, nếu bạn nhập, được lưu và sử dụng theo cách tương tự.
   </li>
   <li>
     <strong>Cổng Stalker của bạn.</strong> Với tài khoản cổng Stalker, tiện ích giao tiếp với
@@ -193,7 +194,7 @@ note: Đây là bản dịch. Nếu bản dịch khác với văn bản tiếng 
 <h2><span class="num">5.</span>Các quyền và lý do yêu cầu</h2>
 <ul>
   <li><strong><code>storage</code></strong> – để giữ cài đặt, thông tin đăng nhập, mục yêu thích, lịch sử và vị trí xem tiếp trên thiết bị, và, nếu bạn bật đồng bộ, trong bộ nhớ đồng bộ của trình duyệt.</li>
-  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – chỉ dành cho tài khoản cổng Stalker: một quy tắc có hiệu lực trong phiên trình duyệt đặt cookie chứa địa chỉ MAC và User-Agent của đầu thu MAG vào các yêu cầu gửi đến <strong>duy nhất địa chỉ của cổng đó</strong>, điều mà một trang không tự làm được. Quy tắc chỉ tác động lên các địa chỉ bạn đã cấp quyền truy cập, không thay đổi yêu cầu nào khác và biến mất khi đóng trình duyệt.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – dành cho tài khoản cổng Stalker: một quy tắc có hiệu lực trong phiên trình duyệt đặt cookie chứa địa chỉ MAC và User-Agent của đầu thu MAG vào các yêu cầu gửi đến <strong>duy nhất địa chỉ của cổng đó</strong>, điều mà một trang không tự làm được. Quy tắc chỉ tác động lên các địa chỉ bạn đã cấp quyền truy cập, không thay đổi yêu cầu nào khác và biến mất khi đóng trình duyệt. Khi một danh sách phát M3U nêu rằng các luồng của nó phải được yêu cầu với một User-Agent hoặc Referer nhất định, một quy tắc cùng loại đặt chúng vào các yêu cầu của chính tiện ích trong khi luồng đó được phát hoặc ghi.</li>
   <li><strong><code>alarms</code></strong> – để canh giờ của lời nhắc hoặc bản ghi hẹn trước trong khi trình phát đóng, để việc ghi bắt đầu và lời nhắc được báo. Không có gì rời khỏi thiết bị.</li>
   <li><strong><code>notifications</code></strong> (tùy chọn) – <em>không</em> được yêu cầu khi cài đặt. Trình duyệt hỏi khi bạn đặt lời nhắc đầu tiên, hoặc khi bạn bật thông báo trong phần cài đặt; sau đó lời nhắc hiện dưới dạng thông báo trong khi trình phát đóng hoặc khuất tầm nhìn. Thông báo nêu tên chương trình và kênh của nó và chỉ hiện trên thiết bị của bạn.</li>
   <li><strong><code>unlimitedStorage</code></strong> – cho bộ nhớ đệm danh mục và các bản ghi. Một danh mục IPTV thông thường nặng hàng chục megabyte và vượt quá hạn mức mặc định của trình duyệt.</li>

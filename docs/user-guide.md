@@ -639,6 +639,9 @@ interrupted channel-list load restores the previous list.
   plain list of full `http://` or `https://` stream addresses with no
   `#EXTM3U` line is still read (addresses relative to the playlist's own
   need the `#EXTM3U` line).
+- Rows of a playlist that a browser has no way to play (RTMP, RTSP, UDP
+  and the like) are left out of the lists, and a message says once how many
+  there were and of which kinds.
 - If cached information is outdated, clear the cache in Settings. Resetting
   everything also removes your saved connection details.
 - Report app bugs in [GitHub Issues](https://github.com/BigTimeSam/kepuli-tv/issues).
@@ -788,8 +791,8 @@ interrupted channel-list load restores the previous list.
   headings, and its films and series by the language or country code in
   their titles ("FI:", "SE - ", "(FR)") where a score of titles share one.
   Such a list has no categories, covers or guide ids of its own; when its
-  addresses show that it comes from an Xtream Codes server, the player says
-  so once, after it connects, with **Connect as Xtream Codes**: the server
+  addresses show that it comes from an Xtream Codes server, and the server
+  answers as one, the player says so once, after it connects, with **Connect as Xtream Codes**: the server
   becomes an account of its own beside the playlist, with the server's
   categories, covers and guide. The `m3u_plus` list carries the groups,
   logos and guide ids itself, and a panel's address that asks for the plain
@@ -804,7 +807,12 @@ interrupted channel-list load restores the previous list.
   channels with no group. A group or a topic that is a common subject in
   English ("News", "Kids", "Weather", "Shop") is named in the interface's
   language, in any list. A playlist file read before this takes the new
-  grouping when it is chosen again
+  grouping when it is chosen again. When your provider gives its movies at an
+  address of their own, put it in **Movie list address** in the same form: an
+  M3U playlist or a JSON list of films with their covers and descriptions.
+  A channel that its playlist says must be asked with a certain User-Agent or
+  Referer is played and recorded so; it cannot be sent to a Chromecast, which
+  would ask without them
 - **Stalker portals** by portal address and MAC address, as a MAG box sees
   them — see [Stalker portals](#stalker-portals)
 - **Recording** a live channel now or a programme from the guide, to the

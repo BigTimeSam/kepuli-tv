@@ -53,7 +53,7 @@ përdorësh aty ku je.
 
 Adresa çon diku, por jo te një server Xtream Codes. Kontrollo serverin dhe
 portën. Nëse ofruesi të ka dhënë adresën e një liste, zgjidh
-**Adresa e listës (M3U)** dhe ngjite të plotë atje. Nga versioni 1.20.1 e
+**Adresa e listës (M3U)** dhe ngjite të plotë atje. Nga versioni 1.21.0 e
 tutje, një llogari e re, serveri i së cilës ka vetëm listë, lidhet përmes saj
 vetvetiu. Shih [Xtream Codes](/xtream-codes-player/) dhe
 [Listat M3U](/m3u-playlist-player/).

@@ -5,7 +5,7 @@ note: See on tõlge. Kui see erineb ingliskeelsest tekstist, kehtib ingliskeelne
 ---
 
 <h1>Privaatsuspoliitika</h1>
-<p class="meta">Kehtib Kepuli-TV brauserilaienduse kohta Chrome'ile, Firefoxile ja Edge'ile ning Kepuli-TV rakenduste kohta Androidi telefonidele, tahvelarvutitele ja teleritele ning iPhone'ile ja iPadile. Jõustunud 28. detsembril 2026, versioon 1.10</p>
+<p class="meta">Kehtib Kepuli-TV brauserilaienduse kohta Chrome'ile, Firefoxile ja Edge'ile ning Kepuli-TV rakenduste kohta Androidi telefonidele, tahvelarvutitele ja teleritele ning iPhone'ile ja iPadile. Jõustunud 28. detsembril 2026, versioon 1.11</p>
 
 <section class="summary">
   <h2>Lühidalt</h2>
@@ -120,6 +120,7 @@ note: See on tõlge. Kui see erineb ingliskeelsest tekstist, kehtib ingliskeelne
     laiendus esitusloendi alla sinu sisestatud aadressilt ja XMLTV-saatekava sinu sisestatud või
     esitusloendis nimetatud aadressilt. Need serverid näevad päringut, sealhulgas sinu
     IP-aadressi.
+    Filmiloendi aadressi, kui sa selle sisestad, hoitakse ja kasutatakse samamoodi.
   </li>
   <li>
     <strong>Sinu Stalkeri portaal.</strong> Stalkeri portaali konto puhul suhtleb laiendus sinu
@@ -201,7 +202,7 @@ note: See on tõlge. Kui see erineb ingliskeelsest tekstist, kehtib ingliskeelne
 <h2><span class="num">5.</span>Load ja miks neid küsitakse</h2>
 <ul>
   <li><strong><code>storage</code></strong>: seadete, kasutajaandmete, lemmikute, ajaloo ja jätkamiskohtade hoidmiseks seadmes ning, kui lülitad sünkroonimise sisse, brauseri sünkroonimisruumis.</li>
-  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong>: ainult Stalkeri portaali konto jaoks: brauseriseansi ajaks kehtiv reegel lisab MAC-aadressi küpsise ja MAG-boksi User-Agenti päringutele, mis lähevad <strong>ainult selle portaali aadressile</strong>, mida leht ise teha ei saa. See toimib ainult aadressidel, millele oled juurdepääsu andnud, ei muuda ühtegi teist päringut ja kaob, kui brauser suletakse.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong>: Stalkeri portaali konto jaoks: brauseriseansi ajaks kehtiv reegel lisab MAC-aadressi küpsise ja MAG-boksi User-Agenti päringutele, mis lähevad <strong>ainult selle portaali aadressile</strong>, mida leht ise teha ei saa. See toimib ainult aadressidel, millele oled juurdepääsu andnud, ei muuda ühtegi teist päringut ja kaob, kui brauser suletakse. Kui M3U-esitusloend ütleb, et selle vooge tuleb küsida kindla User-Agenti või Refereriga, lisab samasugune reegel need laienduse enda päringutele, kuni sellist voogu esitatakse või salvestatakse.</li>
   <li><strong><code>alarms</code></strong>: meeldetuletuse või plaanitud salvestuse aja pidamiseks siis, kui mängija on suletud, et salvestus algaks ja meeldetuletus antaks. Midagi ei lahku seadmest.</li>
   <li><strong><code>notifications</code></strong> (valikuline): paigaldamisel seda <em>ei</em> küsita. Brauser küsib siis, kui lisad esimese meeldetuletuse või lülitad seadetes teavitused sisse; meeldetuletust näidatakse seejärel teavitusena, kui mängija on suletud või pole nähtaval. See nimetab saadet ja selle kanalit ning seda näidatakse ainult sinu seadmes.</li>
   <li><strong><code>unlimitedStorage</code></strong>: kataloogi vahemälu ja salvestiste jaoks. Tavaline IPTV-kataloog on kümneid megabaite suur ja ületab brauseri vaikekvoodi.</li>

@@ -16,6 +16,7 @@ import { poster } from './poster.js';
 import { ApiError } from './api.js';
 import { Playback } from './playback.js';
 import { StalkerSource } from './stalker.js';
+import { sendPlain, sendWith } from './streamheaders.js';
 import { TYPE_OF_KIND, listName, stripItem, withCurrentAddress } from './coversui.js';
 import { amount, clock, dateFmt, episodeCode, mbits, percent, seconds as secondsText, speed as speedText } from './format.js';
 import { toast } from './toast.js';
@@ -703,14 +704,16 @@ export function newPlayRun() { return ++playRun; }
  * The address to play an item from. A Stalker portal is asked for it now
  * (its links carry a token); everything else has it in the item already.
  */
-export async function itemAddress(item, config = state.config, source = state.source) {
+export async function itemAddress(item, config = state.config, source = state.source, hold = false) {
   if (config.type === 'stalker') {
     // The connected portal's session, when it is the same account: a new
     // one would shake hands again.
     const portal = source instanceof StalkerSource && store.accountKey(source.config) === store.accountKey(config) ? source : new StalkerSource(config);
     return portal.resolveUrl(item);
   }
-  return streamUrl(config, item, 'ts');
+  const url = streamUrl(config, item, 'ts');
+  if (item.headers) await sendWith(item.headers, url, hold);
+  return url;
 }
 
 /** A channel's place in the shared connections (js/streamhub.js). */
@@ -757,6 +760,8 @@ export async function playItem(item, { startAt, allowSilent } = {}) {
   }
   if (run !== playRun) return;
   if (!url) { toast(t('player.nourl'), { kind: 'error' }); return; }
+  if (!item.headers) await sendPlain(url);
+  if (run !== playRun) return;
   const key = `${item.k}:${item.id}`;
   const saved = state.resume.get(key);
   // A live channel's stream is read once for the player and a recording
@@ -780,6 +785,7 @@ export async function playItem(item, { startAt, allowSilent } = {}) {
     allowSilent: Boolean(allowSilent),
     subtitleLang: state.settings.subtitleLang,
     audioLang: state.settings.audioLang,
+    headers: item.headers,
     startAt: startAt ?? (state.settings.resumeEnabled && !live && saved ? saved.position : 0),
   };
 

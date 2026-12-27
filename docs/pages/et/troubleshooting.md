@@ -50,7 +50,7 @@ millist aadressi sinu asukohas kasutada.
 
 Aadress viib kuhugi, kuid mitte Xtream Codes serverisse. Kontrolli serverit ja
 porti. Kui pakkuja andis sulle esitusloendi aadressi, vali **Esitusloendi
-aadress (M3U)** ja kleebi see tervikuna sinna. Alates versioonist 1.20.1
+aadress (M3U)** ja kleebi see tervikuna sinna. Alates versioonist 1.21.0
 ühendatakse uus konto, mille serveris on ainult esitusloend, automaatselt selle
 kaudu. Vaata [Xtream Codes](/xtream-codes-player/) ja
 [M3U-esitusloendid](/m3u-playlist-player/).

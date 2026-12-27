@@ -51,7 +51,7 @@ kepada penyedia alamat mana yang dipakai di tempatmu.
 
 Alamatnya mengarah ke suatu tempat, tetapi bukan ke server Xtream Codes.
 Periksa server dan port. Jika penyedia memberimu alamat daftar putar, pilih
-**Alamat daftar putar (M3U)** dan tempel seluruhnya di sana. Mulai versi 1.20.1,
+**Alamat daftar putar (M3U)** dan tempel seluruhnya di sana. Mulai versi 1.21.0,
 akun baru yang servernya hanya punya daftar putar otomatis terhubung lewat
 daftar itu. Lihat [Xtream Codes](/xtream-codes-player/) dan
 [Daftar putar M3U](/m3u-playlist-player/).

@@ -169,12 +169,18 @@ export function buildCatalogue(entries, header = {}, noGroup = 'Other', only = n
       };
       if (a['tvg-name'] && a['tvg-name'] !== entry.name) item.tvgName = a['tvg-name'];
       if (a['tvg-shift']) item.shift = Number(a['tvg-shift']) || 0;
-      const mode = (a.catchup || a['catchup-type'] || header.catchup || '').toLowerCase();
+      // timeshift and tvg-rec, the days alone, are older than catchup and
+      // mean the utc and lutc of "shift".
+      const mode = (a.catchup || a['catchup-type'] || header.catchup || (a.timeshift || a['tvg-rec'] ? 'shift' : '')).toLowerCase();
       const days = Number(a['catchup-days'] || a.timeshift || a['tvg-rec'] || header.catchupDays) || 0;
       if (mode && days > 0) {
         item.archive = days;
         item.cu = { mode, source: a['catchup-source'] || header.catchupSource || '' };
+        // A way that no address can be made of is no archive: the guide
+        // offered the past programmes and each press said there was none.
+        if (!catchupAddress(item, Date.now() - 7200e3, Date.now() - 3600e3, Date.now(), 'http://a/')) { item.archive = 0; delete item.cu; }
       } else item.archive = 0;
+      if (entry.headers) item.headers = entry.headers;
       items.live.push(item);
     } else if (type === 'movie') {
       items.movie.push({
@@ -191,6 +197,7 @@ export function buildCatalogue(entries, header = {}, noGroup = 'Other', only = n
         ratingScale: 10,
         direct: entry.url,
         num: 0,
+        ...(entry.headers ? { headers: entry.headers } : {}),
       });
     } else {
       const ep = episodeOf(entry.name) || { series: entry.name, season: 0, episode: 0, title: '' };
@@ -232,6 +239,7 @@ export function buildCatalogue(entries, header = {}, noGroup = 'Other', only = n
         audio: null,
         bitrate: 0,
         direct: entry.url,
+        ...(entry.headers ? { headers: entry.headers } : {}),
       });
     }
   }
@@ -264,6 +272,7 @@ async function readPlaylist(source, scope, read) {
   await read((text) => { if (text) sawText = true; parser.push(text); });
   const { header } = parser.end();
   if (!entries.length) {
+    if (header.skipped.count) throw new ApiError('format', t('m3u.skipped.all', { kinds: header.skipped.kinds.join(', ') }));
     // A page of HTML, a JSON error, an empty answer: not a playlist.
     throw new ApiError('format', t(sawText ? 'm3u.notplaylist' : 'm3u.empty'));
   }
@@ -273,6 +282,7 @@ async function readPlaylist(source, scope, read) {
     categories: built.categories,
     items: built.items,
     guides: header.guides,
+    skipped: header.skipped,
     // The Xtream server behind a panel's list, offered as an account of
     // its own (js/accountsui.js): its categories, covers and guide are the
     // server's, and a list without groups has none of them.
@@ -593,7 +603,7 @@ export class M3uSource {
   }
 
   /** A programme's address in the channel's archive, or null. */
-  catchupUrl(item, startMs, minutes) {
-    return catchupAddress(item, startMs, startMs + minutes * 60000);
+  catchupUrl(item, startMs, minutes, catchupId = '') {
+    return catchupAddress(item, startMs, startMs + minutes * 60000, Date.now(), catchupId);
   }
 }

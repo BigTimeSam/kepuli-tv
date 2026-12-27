@@ -55,7 +55,7 @@ usare dove ti trovi.
 L'indirizzo porta da qualche parte, ma non a un server Xtream Codes. Controlla
 il server e la porta. Se il provider ti ha dato l'indirizzo di una playlist,
 scegli **Indirizzo della playlist (M3U)** e incollalo lì per intero. Dalla
-versione 1.20.1, un nuovo account il cui server ha solo una playlist viene
+versione 1.21.0, un nuovo account il cui server ha solo una playlist viene
 collegato automaticamente tramite questa. Vedi
 [Xtream Codes](/xtream-codes-player/) e [Playlist M3U](/m3u-playlist-player/).
 

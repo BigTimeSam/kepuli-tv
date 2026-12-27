@@ -1157,7 +1157,22 @@ function stalker(req, res, url) {
   }
 }
 
+const GUARD = { agent: 'Mozilla/5.0 (Demo; Box) Player/1.0', referer: 'http://portal.example/tv?a=1&b=2' };
+/** How /playlist-guarded.m3u's addresses were asked, for dev/playcheck.mjs. */
+export const guarded = { refused: 0, passed: 0, stray: 0, loose: 0 };
+
 function handle(req, res) {
+  // The headers of a guarded channel on a request of another.
+  if (/^\/live\//.test(req.url) && req.headers['user-agent'] === GUARD.agent) guarded.stray++;
+  if (req.url.startsWith('/guarded/') && req.method !== 'OPTIONS') {
+    if (req.headers['user-agent'] !== GUARD.agent || req.headers.referer !== GUARD.referer) {
+      // KEPULI_MOCK_GUARD_LOOSE: let in all the same, and counted.
+      if (!process.env.KEPULI_MOCK_GUARD_LOOSE) { guarded.refused++; return send(res, 403, 'forbidden', 'text/plain'); }
+      guarded.loose++;
+    } else guarded.passed++;
+    if (/\?away=1$/.test(req.url)) return send(res, 200, livePlaylist(0).replace(/^(?!#)(\S+)$/gm, `http://localhost:${req.socket.localPort}/guarded/$1`), 'application/vnd.apple.mpegurl');
+    req.url = req.url.replace(/^\/guarded\/(movie\/)?/, (_, movie) => `/${movie ? 'movie' : 'live'}/${USER}/${PASS}/`);
+  }
   // The addresses of KEPULI_MOCK_FILMS_APART say nothing of the account.
   if (process.env.KEPULI_MOCK_FILMS_APART) req.url = req.url.replace(/^\/(live|movie)-/, `/$1/${USER}/${PASS}/`);
   const url = new URL(req.url, `http://${req.headers.host}`);
@@ -1239,6 +1254,33 @@ function handle(req, res) {
   if (dashPart) {
     const data = dashFile(dashPart[1], dashPart[2]);
     return data ? send(res, 200, data, 'video/mp4') : send(res, 404, '', 'text/plain');
+  }
+  // A playlist that says what its channels and one film must be asked with,
+  // in the ways playlists do; two rows of kinds no browser plays; and an
+  // archive by the guide's ids. What it leads to is under /guarded/, which
+  // answers 403 to any other User-Agent or Referer. The second channel's
+  // segments are on another host.
+  if (path === '/playlist-guarded.m3u') {
+    const o = originOf(req);
+    const ids = liveChannels().slice(0, 3).map((c) => c.stream_id);
+    const film = vod.movies.find((v) => v.container_extension === 'mp4');
+    return send(res, 200, `#EXTM3U
+#EXTINF:-1 group-title="Guarded",After the address
+${o}/guarded/${ids[0]}.m3u8|User-Agent=${encodeURIComponent(GUARD.agent)}&Referer=${encodeURIComponent(GUARD.referer)}
+#EXTINF:-1 group-title="Guarded",In its own lines
+#EXTVLCOPT:http-user-agent=${GUARD.agent}
+#EXTVLCOPT:http-referrer=${GUARD.referer}
+${o}/guarded/${ids[1]}.m3u8?away=1
+#EXTINF:-1 group-title="Guarded",Without
+${o}/live/${USER}/${PASS}/${ids[2]}.m3u8
+#EXTINF:-1 group-title="Guarded",Over RTMP
+rtmp://127.0.0.1/live/1
+#EXTINF:-1 group-title="Guarded",Multicast
+udp://@239.0.0.1:1234
+#EXTINF:-1 group-title="Films" media="true",Guarded Film
+#KODIPROP:inputstream.adaptive.stream_headers=User-Agent=${encodeURIComponent(GUARD.agent)}&Referer=${encodeURIComponent(GUARD.referer)}
+${o}/guarded/movie/${film.stream_id}.mp4
+`, 'audio/x-mpegurl; charset=utf-8');
   }
   if (path === '/playlist-plain.m3u') return send(res, 200, playlistPlain(originOf(req)), 'audio/x-mpegurl; charset=utf-8');
   if (path === '/guide.xml') return send(res, 200, guideXml(), 'application/xml; charset=utf-8');

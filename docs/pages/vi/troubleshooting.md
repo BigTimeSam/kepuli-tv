@@ -51,7 +51,7 @@ bạn đang ở.
 Địa chỉ có dẫn tới đâu đó, nhưng không phải máy chủ Xtream Codes. Hãy kiểm tra
 máy chủ và cổng. Nếu nhà cung cấp đã đưa cho bạn địa chỉ danh sách phát, hãy
 chọn **Địa chỉ danh sách phát (M3U)** và dán toàn bộ địa chỉ vào đó. Từ phiên
-bản 1.20.1, tài khoản mới mà máy chủ chỉ có danh sách phát sẽ tự kết nối qua
+bản 1.21.0, tài khoản mới mà máy chủ chỉ có danh sách phát sẽ tự kết nối qua
 danh sách đó. Xem [Xtream Codes](/xtream-codes-player/) và
 [danh sách phát M3U](/m3u-playlist-player/).
 

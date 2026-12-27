@@ -5,7 +5,7 @@ note: Dies ist eine Übersetzung. Weicht sie vom englischen Text ab, gilt der en
 ---
 
 <h1>Datenschutzerklärung</h1>
-<p class="meta">Gilt für die Browsererweiterung Kepuli-TV für Chrome, Firefox und Edge und für die Kepuli-TV-Apps für Handys, Tablets und Fernseher mit Android sowie für das iPhone und das iPad. Gültig ab 28. Dezember 2026, Version 1.10</p>
+<p class="meta">Gilt für die Browsererweiterung Kepuli-TV für Chrome, Firefox und Edge und für die Kepuli-TV-Apps für Handys, Tablets und Fernseher mit Android sowie für das iPhone und das iPad. Gültig ab 28. Dezember 2026, Version 1.11</p>
 
 <section class="summary">
   <h2>Kurz gefasst</h2>
@@ -116,6 +116,7 @@ note: Dies ist eine Übersetzung. Weicht sie vom englischen Text ab, gilt der en
     Erweiterung die Playlist von der Adresse herunter, die du eingibst, und die XMLTV-Programmübersicht
     von der Adresse, die du eingibst oder die die Playlist nennt. Diese Server sehen die Anfrage,
     einschließlich deiner IP-Adresse.
+    Die Adresse einer Filmliste, falls du eine eingibst, wird ebenso gespeichert und abgefragt.
   </li>
   <li>
     <strong>Dein Stalker-Portal.</strong> Für ein Stalker-Portal-Konto kommuniziert die Erweiterung mit der
@@ -193,7 +194,7 @@ note: Dies ist eine Übersetzung. Weicht sie vom englischen Text ab, gilt der en
 <h2><span class="num">5.</span>Berechtigungen und warum sie verlangt werden</h2>
 <ul>
   <li><strong><code>storage</code></strong>: um Einstellungen, Zugangsdaten, Favoriten, Verlauf und Wiedergabepositionen auf dem Gerät zu speichern und, wenn du die Synchronisierung einschaltest, im Synchronisierungsspeicher des Browsers.</li>
-  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong>: nur für ein Stalker-Portal-Konto. Eine Regel für die Dauer der Browsersitzung setzt das Cookie mit der MAC-Adresse und den User-Agent einer MAG-Box in die Anfragen <strong>allein an die Adresse dieses Portals</strong>, was eine Seite nicht selbst tun kann. Sie wirkt nur bei Adressen, auf die du Zugriff gewährt hast, ändert keine andere Anfrage und ist weg, sobald der Browser geschlossen wird.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong>: für ein Stalker-Portal-Konto. Eine Regel für die Dauer der Browsersitzung setzt das Cookie mit der MAC-Adresse und den User-Agent einer MAG-Box in die Anfragen <strong>allein an die Adresse dieses Portals</strong>, was eine Seite nicht selbst tun kann. Sie wirkt nur bei Adressen, auf die du Zugriff gewährt hast, ändert keine andere Anfrage und ist weg, sobald der Browser geschlossen wird. Wenn eine M3U-Playlist angibt, dass ihre Streams mit einem bestimmten User-Agent oder Referer abgerufen werden müssen, setzt eine Regel derselben Art diese in die eigenen Anfragen der Erweiterung, solange ein solcher Stream abgespielt oder aufgenommen wird.</li>
   <li><strong><code>alarms</code></strong>: um den Zeitpunkt einer Erinnerung oder einer geplanten Aufnahme einzuhalten, während der Player geschlossen ist, damit die Aufnahme startet und die Erinnerung erscheint. Nichts verlässt das Gerät.</li>
   <li><strong><code>notifications</code></strong> (optional): wird bei der Installation <em>nicht</em> verlangt. Der Browser fragt, wenn du deine erste Erinnerung setzt oder wenn du die Benachrichtigungen in den Einstellungen einschaltest; eine Erinnerung wird dann als Benachrichtigung angezeigt, während der Player geschlossen oder nicht zu sehen ist. Sie nennt die Sendung und ihren Kanal und wird nur auf deinem Gerät angezeigt.</li>
   <li><strong><code>unlimitedStorage</code></strong>: für den Katalog-Cache und Aufnahmen. Ein typischer IPTV-Katalog ist einige Dutzend Megabyte groß und überschreitet das Standardkontingent des Browsers.</li>

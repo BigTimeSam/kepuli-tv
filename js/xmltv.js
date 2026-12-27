@@ -171,6 +171,8 @@ export class XmltvParser {
       // A programme with no stop runs until the next one starts; the caller
       // fills that in once the channel's programmes are sorted.
       stop: Number.isFinite(stop) ? stop : Number.NaN,
+      // What the archive of a catchup="vod" channel has it by (js/m3u.js).
+      ...(attrs['catchup-id'] ? { catchupId: attrs['catchup-id'] } : {}),
     });
   }
 }

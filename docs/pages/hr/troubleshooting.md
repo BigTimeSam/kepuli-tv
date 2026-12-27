@@ -52,7 +52,7 @@ koristiti tamo gdje jesi.
 
 Adresa vodi nekamo, ali ne na Xtream Codes poslužitelj. Provjeri poslužitelj i
 port. Ako ti je pružatelj dao adresu popisa za reprodukciju, odaberi **Adresa
-popisa za reprodukciju (M3U)** i tamo je zalijepi cijelu. Od verzije 1.20.1
+popisa za reprodukciju (M3U)** i tamo je zalijepi cijelu. Od verzije 1.21.0
 novi račun čiji poslužitelj ima samo popis za reprodukciju sam se povezuje
 preko njega. Vidi [Xtream Codes](/xtream-codes-player/) i
 [M3U popisi za reprodukciju](/m3u-playlist-player/).

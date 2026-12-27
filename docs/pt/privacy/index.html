@@ -131,7 +131,7 @@
 <section class="hero">
 <div class="hero-words">
 <h1>Política de Privacidade</h1>
-<p class="meta">Aplica-se à extensão de navegador Kepuli-TV para Chrome, Firefox e Edge e aos aplicativos Kepuli-TV para celulares, tablets e TVs Android e para o iPhone e o iPad. Em vigor desde 28 de dezembro de 2026, versão 1.10</p>
+<p class="meta">Aplica-se à extensão de navegador Kepuli-TV para Chrome, Firefox e Edge e aos aplicativos Kepuli-TV para celulares, tablets e TVs Android e para o iPhone e o iPad. Em vigor desde 28 de dezembro de 2026, versão 1.11</p>
 <p class="meta">Esta é uma tradução. Se ela divergir do texto em inglês, prevalece o texto em inglês: <a href="../../privacy/" lang="en">English</a></p>
 </div>
 </section>
@@ -248,6 +248,7 @@
     extensão baixa a playlist do endereço que você informa, e o guia de programação XMLTV
     do endereço que você informa ou do que a playlist indica. Esses servidores veem a solicitação,
     inclusive o seu endereço IP.
+    O endereço de uma lista de filmes, se você informar um, é guardado e consultado da mesma forma.
   </li>
   <li>
     <strong>O seu portal Stalker.</strong> Para uma conta de portal Stalker, a extensão se comunica com o
@@ -327,7 +328,7 @@
 <h2><span class="num">5.</span>As permissões e por que são solicitadas</h2>
 <ul>
   <li><strong><code>storage</code></strong>: para guardar as configurações, as credenciais, os favoritos, o histórico e os pontos de retomada no dispositivo e, se você ativar a sincronização, no armazenamento de sincronização do navegador.</li>
-  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong>: somente para uma conta de portal Stalker. Uma regra válida durante a sessão do navegador coloca o cookie do endereço MAC e o User-Agent de um aparelho MAG nas solicitações <strong>somente para o endereço desse portal</strong>, o que uma página não pode fazer por conta própria. Ela age apenas em endereços aos quais você concedeu acesso, não altera nenhuma outra solicitação e desaparece quando o navegador é fechado.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong>: para uma conta de portal Stalker. Uma regra válida durante a sessão do navegador coloca o cookie do endereço MAC e o User-Agent de um aparelho MAG nas solicitações <strong>somente para o endereço desse portal</strong>, o que uma página não pode fazer por conta própria. Ela age apenas em endereços aos quais você concedeu acesso, não altera nenhuma outra solicitação e desaparece quando o navegador é fechado. Quando uma playlist M3U indica que as suas transmissões devem ser pedidas com um User-Agent ou um Referer específico, uma regra do mesmo tipo os coloca nas solicitações da própria extensão enquanto essa transmissão é reproduzida ou gravada.</li>
   <li><strong><code>alarms</code></strong>: para marcar a hora de um lembrete ou de uma gravação agendada enquanto o player está fechado, para que a gravação comece e o lembrete seja dado. Nada sai do dispositivo.</li>
   <li><strong><code>notifications</code></strong> (opcional): <em>não</em> é solicitada na instalação. O navegador pergunta quando você define o seu primeiro lembrete ou quando ativa as notificações nas configurações; um lembrete é então mostrado como notificação enquanto o player está fechado ou fora de vista. Ela informa o programa e o canal dele e é mostrada somente no seu dispositivo.</li>
   <li><strong><code>unlimitedStorage</code></strong>: para o cache do catálogo e as gravações. Um catálogo de IPTV típico tem dezenas de megabytes e ultrapassa a cota padrão do navegador.</li>
@@ -537,7 +538,7 @@
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 BigTimeSam, Licença MIT. <a href="../../pt/privacy/">Política de Privacidade</a>, <a href="../../pt/terms/">Termos de Uso</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Código-fonte no GitHub</a>. Versão 1.20.0.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Licença MIT. <a href="../../pt/privacy/">Política de Privacidade</a>, <a href="../../pt/terms/">Termos de Uso</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Código-fonte no GitHub</a>. Versão 1.21.0.</p>
   <p>O Kepuli-TV é apenas um player: um projeto independente, sem vínculo com nenhum provedor de IPTV nem com qualquer outra empresa. Os nomes e logotipos dos navegadores são marcas de seus proprietários.</p>
 </footer>
 

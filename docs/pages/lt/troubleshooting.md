@@ -51,7 +51,7 @@ kur esi.
 
 Adresas kažkur veda, bet ne į Xtream Codes serverį. Patikrink serverį ir
 prievadą. Jei tiekėjas davė grojaraščio adresą, pasirink **Grojaraščio
-adresas (M3U)** ir ten įklijuok jį visą. Nuo 1.20.1 versijos nauja paskyra,
+adresas (M3U)** ir ten įklijuok jį visą. Nuo 1.21.0 versijos nauja paskyra,
 kurios serveris turi tik grojaraštį, per jį prijungiama savaime. Žr.
 [Xtream Codes](/xtream-codes-player/) ir
 [M3U grojaraščiai](/m3u-playlist-player/).

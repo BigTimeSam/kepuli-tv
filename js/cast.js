@@ -69,12 +69,13 @@ const FILE_TYPES = { mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/mp4', webm:
  * files a browser plays natively. A Stalker link is a token for one use,
  * already spent here; a recording is a blob in this page; MPEG-TS,
  * Matroska and AVI the device does not take, which leaves out a channel
- * with no HLS address and the archive.
- * @param {{url: string, live?: boolean, hlsUrl?: string | null, ext?: string, relink?: unknown}} spec
+ * with no HLS address and the archive. Nor one that must be asked with
+ * headers of its own (js/streamheaders.js), which this browser alone sends.
+ * @param {{url: string, live?: boolean, hlsUrl?: string | null, ext?: string, relink?: unknown, headers?: unknown}} spec
  * @returns {{url: string, contentType: string, live: boolean, hls?: 'ts'} | null}
  */
 export function castMedia(spec) {
-  if (!spec || spec.relink) return null;
+  if (!spec || spec.relink || spec.headers) return null;
   let path;
   try {
     const url = new URL(spec.url);

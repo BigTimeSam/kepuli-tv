@@ -53,7 +53,7 @@ import { nf } from './format.js';
 import { t, applyStatic, localeTag, setLanguage, loadLanguage } from './i18n.js';
 import { ageMark, isAdultGroup } from './grouplabel.js';
 import { askRecordingConsent, closeRecordingConsent, loadRecordingList, openRecordings, retryPlayback, toggleRecordNow } from './recordingsui.js';
-import { offerXtream, renderAccountList } from './accountsui.js';
+import { offerXtream, saySkipped, renderAccountList } from './accountsui.js';
 import { loadNotifying, loadReminders, onNotifying, reminders, setNotifying, showReminders, watchAsked } from './remindersui.js';
 import { renderInfoStrip } from './infostrip.js';
 import { applyListLayout, gridColumns, isWatched, nameCleanerFor, onEpgUpdated, renderRow, restoreListView, listName, shownName, toggleFavorite, toggleWatched, usesGrid, watchGridWidth } from './coversui.js';
@@ -186,7 +186,11 @@ async function connect({ silent = false, pasted } = {}) {
     else if (source instanceof M3uSource && source.filmsFailed) toast(t('m3u.movies.failed'), { long: true, kind: 'warn' });
     if (!state.playing && !el.overlay.hidden) renderIdleOverlay();
     if (playlist) warmGuide(source);
-    if (source instanceof M3uSource && !problem) offerXtream(source.catalogue?.xtream).catch(() => {});
+    if (source instanceof M3uSource && !problem && !source.filmsFailed) {
+      const said = await saySkipped(source.catalogue?.skipped);
+      if (stale()) return false;
+      if (!said) offerXtream(source.catalogue?.xtream, stale).catch(() => {});
+    }
     // A reminder's notification may be what opened this player, or was
     // clicked while this connection waited for the provider: the record
     // is not played before the lists are there (js/remindersui.js), so

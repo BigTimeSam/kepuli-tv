@@ -54,7 +54,7 @@ använda där du är.
 Adressen leder någonstans, men inte till en Xtream Codes-server. Kontrollera
 servern och porten. Om du fick en spellisteadress av leverantören, välj
 **Spellistans adress (M3U)** och klistra in hela adressen där. Från version
-1.20.1 ansluts ett nytt konto vars server bara har en spellista av sig självt
+1.21.0 ansluts ett nytt konto vars server bara har en spellista av sig självt
 via den. Se [Xtream Codes](/xtream-codes-player/) och
 [M3U-spellistor](/m3u-playlist-player/).
 

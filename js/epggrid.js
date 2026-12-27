@@ -66,6 +66,7 @@ export function catchupAvailable(channel, programme, now = Date.now()) {
   if (!channel || !programme || !(Number(channel.archive) > 0)) return false;
   if (!Number.isFinite(programme.start) || !Number.isFinite(programme.stop)
     || programme.stop <= programme.start || programme.start >= now) return false;
+  if (channel.cu?.mode === 'vod' && !programme.catchupId) return false;
   return programme.start >= now - channel.archive * 86400e3;
 }
 

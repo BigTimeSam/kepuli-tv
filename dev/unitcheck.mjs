@@ -1719,6 +1719,34 @@ const { buildCatalogue } = await import('../js/m3usource.js');
   check('film list: an error, an empty list and no JSON are no films', [{ error: 'Invalid login params' }, [], null, 'x', 5].map(read), [null, null, null, null, null]);
 }
 {
+  // What a stream must be asked with, in every way playlists say it.
+  const one = (lines, address = 'http://p.example/a.m3u8') => parseM3u(`#EXTM3U\n${lines}\n${address}\n#EXTINF:-1,Next\nhttp://p.example/b.ts\n`).entries;
+  const X = '#EXTINF:-1,One';
+  const both = { userAgent: 'Box/1 (x)', referrer: 'http://r.example/?a=1&b=2' };
+  const ways = {
+    'after the address, encoded': one(X, 'http://p.example/a.m3u8|User-Agent=Box%2F1%20(x)&Referer=http%3A%2F%2Fr.example%2F%3Fa%3D1%26b%3D2'),
+    '#EXTVLCOPT': one(`${X}\n#EXTVLCOPT:http-user-agent=Box/1 (x)\n#EXTVLCOPT:http-referrer=http://r.example/?a=1&b=2`),
+    '#KODIPROP before the row': one(`#KODIPROP:inputstream.adaptive.stream_headers=User-Agent=Box%2F1%20(x)&Referer=http%3A%2F%2Fr.example%2F%3Fa%3D1%26b%3D2\n${X}`),
+    '#EXTHTTP': one(`${X}\n#EXTHTTP:{"User-Agent":"Box/1 (x)","referer":"http://r.example/?a=1&b=2"}`),
+    attributes: one('#EXTINF:-1 user-agent="Box/1 (x)" http-referrer="http://r.example/?a=1&b=2",One'),
+  };
+  for (const [way, rows] of Object.entries(ways)) check(`m3u: the stream's headers: ${way}`, [rows[0].headers, rows[0].url, rows[1].headers ?? null], [both, 'http://p.example/a.m3u8', null]);
+  check('m3u: a header with a line break is none', one(X, 'http://p.example/a.m3u8|User-Agent=a%0d%0aCookie:x')[0].headers ?? null, null);
+  check('m3u: a bar of the address’s own stays', one(X, 'http://p.example/a|b.m3u8')[0].url, 'http://p.example/a|b.m3u8');
+  const kind = (lines, address = 'http://p.example/play/1') => classify(one(lines, address)[0]);
+  check('m3u: a list that says what its rows are', [
+    kind('#EXTINF:-1 media="true",One'), kind(`${X}\n#EXT-X-PLAYLIST-TYPE:VOD`), kind('#EXTINF:-1 tvg-type="movies",One'), kind('#EXTINF:-1 tvg-type="tvshows",One'),
+    kind('#EXTINF:-1 media="true",One S01 E02'), kind('#EXTINF:-1 tvg-type="live",One', 'http://p.example/a.mp4'), kind(X)],
+  ['movie', 'movie', 'movie', 'series', 'series', 'live', 'live']);
+  const channel = (attrs, address) => { const { entries: rows, header } = parseM3u(`#EXTM3U\n#EXTINF:-1 ${attrs},One\n${address || 'http://p.example/a.m3u8'}\n`); return buildCatalogue(rows, header).items.live[0]; };
+  const vod = channel('catchup="vod" catchup-days="3" catchup-source="http://p.example/v/{catchup-id}"');
+  check('catch-up: vod by the guide’s id, with and without a template', [catchupAddress(vod, 0, 1, 2, 'x$&9'), catchupAddress(vod, 0, 1, 2),
+    catchupAddress(channel('catchup="vod" catchup-days="3"'), 0, 1, 2, 'http://p.example/9.mp4')], ['http://p.example/v/x$&9', null, 'http://p.example/9.mp4']);
+  check('catch-up: the days alone mean shift; a way with no address is no archive',
+    ['timeshift="3"', 'tvg-rec="3"', 'catchup="xc" catchup-days="3"', 'catchup="odd" catchup-days="3"'].map((a) => { const c = channel(a); return [c.archive, c.cu?.mode ?? null]; }), [[3, 'shift'], [3, 'shift'], [0, null], [0, null]]);
+  check('guide: a programme’s catchup-id', parseXmltv('<tv><programme start="20260101000000 +0000" stop="20260101010000 +0000" channel="a" catchup-id="77"><title>T</title></programme></tv>').programmes.get('a')[0].catchupId, '77');
+}
+{
   const { entries } = parseM3u('#EXTM3U\n#EXTINF:-1 group-title="Drama",Static\nhttp://p.example/play/77\n');
   check('a films list’s row is a film whatever its address', [buildCatalogue(entries).items.movie.length, buildCatalogue(entries, {}, 'Other', 'movie').items.movie.length], [0, 1]);
 }
@@ -1772,7 +1800,8 @@ const { outgoingAccounts, incomingAccounts, joinRecents, joinResume, joinFavorit
   check('m3u: the header\'s catch-up', [header.catchup, header.catchupDays], ['shift', 2]);
   check('m3u: a title with a comma, a group with a comma', [entries[0].name, entries[0].group], ['FI: Yle TV1, HD', 'Finland, News']);
   check('m3u: attribute names in any case', entries[0].attrs['tvg-id'], 'yle1.fi');
-  check('m3u: #EXTVLCOPT goes with its entry', entries[0].userAgent, 'Kodi/20');
+  check('m3u: #EXTVLCOPT goes with its entry', entries[0].headers?.userAgent, 'Kodi/20');
+  check('m3u: an address no browser plays is counted, and its row left out', [header.skipped, entries.some((e) => e.url.startsWith('rtmp'))], [{ count: 1, kinds: ['RTMP'] }, false]);
   check('m3u: single quotes and bare values; a relative address against the playlist',
     [entries[1].attrs['tvg-id'], entries[1].group, entries[1].url], ['nordic.se', 'Sweden', 'http://p.example/list/stream/2.ts']);
   check('m3u: #EXTGRP when there is no group-title', entries[2].group, 'From EXTGRP');

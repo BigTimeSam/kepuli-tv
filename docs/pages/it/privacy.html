@@ -5,7 +5,7 @@ note: Questa è una traduzione. In caso di differenze rispetto al testo inglese,
 ---
 
 <h1>Informativa sulla privacy</h1>
-<p class="meta">Si applica all'estensione per browser Kepuli-TV per Chrome, Firefox ed Edge e alle app Kepuli-TV per telefoni, tablet e televisori Android e per iPhone e iPad. In vigore dal 28 dicembre 2026, versione 1.10</p>
+<p class="meta">Si applica all'estensione per browser Kepuli-TV per Chrome, Firefox ed Edge e alle app Kepuli-TV per telefoni, tablet e televisori Android e per iPhone e iPad. In vigore dal 28 dicembre 2026, versione 1.11</p>
 
 <section class="summary">
   <h2>In breve</h2>
@@ -150,6 +150,7 @@ note: Questa è una traduzione. In caso di differenze rispetto al testo inglese,
     l'estensione scarica la playlist dall'indirizzo che inserisci, e la guida programmi XMLTV
     dall'indirizzo che inserisci o da quello indicato dalla playlist. Quei server vedono la
     richiesta, compreso il tuo indirizzo IP.
+    L'indirizzo di un elenco di film, se ne inserisci uno, è conservato e consultato allo stesso modo.
   </li>
   <li>
     <strong>Il tuo portale Stalker.</strong> Per l'account di un portale Stalker, l'estensione
@@ -238,12 +239,12 @@ note: Questa è una traduzione. In caso di differenze rispetto al testo inglese,
     sincronizzazione del browser.
   </li>
   <li>
-    <strong><code>declarativeNetRequestWithHostAccess</code></strong>: solo per l'account di un
+    <strong><code>declarativeNetRequestWithHostAccess</code></strong>: per l'account di un
     portale Stalker: una regola valida per la durata della sessione del browser inserisce il cookie
     con l'indirizzo MAC e lo User-Agent di un decoder MAG nelle richieste <strong>al solo indirizzo
     di quel portale</strong>, cosa che una pagina non può fare da sé. Agisce solo sugli indirizzi a
     cui hai concesso l'accesso, non modifica nessun'altra richiesta e scompare quando il browser si
-    chiude.
+    chiude. Quando una playlist M3U indica che i suoi flussi vanno richiesti con un certo User-Agent o Referer, una regola dello stesso tipo li mette nelle richieste proprie dell'estensione mentre un tale flusso è riprodotto o registrato.
   </li>
   <li>
     <strong><code>alarms</code></strong>: per tenere l'ora di un promemoria o di una registrazione

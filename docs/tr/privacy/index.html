@@ -131,7 +131,7 @@
 <section class="hero">
 <div class="hero-words">
 <h1>Gizlilik Politikası</h1>
-<p class="meta">Chrome, Firefox ve Edge için Kepuli-TV tarayıcı eklentisi ile Android telefonlar, tabletler ve televizyonlar ve iPhone ve iPad için Kepuli-TV uygulamaları hakkında geçerlidir. Yürürlük tarihi 28 Aralık 2026, sürüm 1.10</p>
+<p class="meta">Chrome, Firefox ve Edge için Kepuli-TV tarayıcı eklentisi ile Android telefonlar, tabletler ve televizyonlar ve iPhone ve iPad için Kepuli-TV uygulamaları hakkında geçerlidir. Yürürlük tarihi 28 Aralık 2026, sürüm 1.11</p>
 <p class="meta">Bu bir çeviridir. İngilizce metinden farklı olduğu yerlerde İngilizce metin geçerlidir: <a href="../../privacy/" lang="en">English</a></p>
 </div>
 </section>
@@ -250,6 +250,7 @@
     <strong>Oynatma listen ve program rehberi.</strong> M3U oynatma listesi hesabında eklenti,
     oynatma listesini girdiğin adresten, XMLTV program rehberini ise girdiğin adresten ya da
     oynatma listesinin belirttiği adresten indirir. Bu sunucular, IP adresin dahil isteği görür.
+    Bir film listesi adresi girersen, o da aynı şekilde saklanır ve kullanılır.
   </li>
   <li>
     <strong>Stalker portalın.</strong> Stalker portalı hesabında eklenti, girdiğin portal
@@ -334,7 +335,7 @@
 <h2><span class="num">5.</span>İzinler ve neden istendikleri</h2>
 <ul>
   <li><strong><code>storage</code></strong>: ayarları, giriş bilgilerini, favorileri, geçmişi ve kaldığın yerleri cihazda ve eşitlemeyi açarsan tarayıcının eşitleme alanında tutmak için.</li>
-  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong>: yalnızca Stalker portalı hesabı için: tarayıcı oturumu boyunca geçerli bir kural, MAC adresi çerezini ve bir MAG kutusunun User-Agent bilgisini <strong>yalnızca o portalın adresine</strong> giden isteklere ekler; bir sayfa bunu kendisi yapamaz. Yalnızca erişim izni verdiğin adreslerde işler, başka hiçbir isteği değiştirmez ve tarayıcı kapandığında ortadan kalkar.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong>: Stalker portalı hesabı için: tarayıcı oturumu boyunca geçerli bir kural, MAC adresi çerezini ve bir MAG kutusunun User-Agent bilgisini <strong>yalnızca o portalın adresine</strong> giden isteklere ekler; bir sayfa bunu kendisi yapamaz. Yalnızca erişim izni verdiğin adreslerde işler, başka hiçbir isteği değiştirmez ve tarayıcı kapandığında ortadan kalkar. Bir M3U oynatma listesi, yayınlarının belirli bir User-Agent veya Referer ile istenmesi gerektiğini belirtiyorsa, aynı türden bir kural, böyle bir yayın oynatılırken veya kaydedilirken bunları eklentinin kendi isteklerine ekler.</li>
   <li><strong><code>alarms</code></strong>: oynatıcı kapalıyken bir hatırlatmanın ya da planlanmış bir kaydın zamanını tutmak için; böylece kayıt başlar ve hatırlatma verilir. Cihazdan hiçbir şey çıkmaz.</li>
   <li><strong><code>notifications</code></strong> (isteğe bağlı): kurulum sırasında <em>istenmez</em>. Tarayıcı, ilk hatırlatmanı kurduğunda ya da ayarlardan bildirimleri açtığında sorar; bundan sonra hatırlatma, oynatıcı kapalıyken ya da görünürde değilken bildirim olarak gösterilir. Programın ve kanalının adını içerir ve yalnızca senin cihazında gösterilir.</li>
   <li><strong><code>unlimitedStorage</code></strong>: katalog önbelleği ve kayıtlar için. Tipik bir IPTV kataloğu onlarca megabayttır ve tarayıcının varsayılan kotasını aşar.</li>
@@ -554,7 +555,7 @@
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 BigTimeSam, MIT lisansı. <a href="../../tr/privacy/">Gizlilik Politikası</a>, <a href="../../tr/terms/">Kullanım Koşulları</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">GitHub’da kaynak kodu</a>. Sürüm 1.20.0.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, MIT lisansı. <a href="../../tr/privacy/">Gizlilik Politikası</a>, <a href="../../tr/terms/">Kullanım Koşulları</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">GitHub’da kaynak kodu</a>. Sürüm 1.21.0.</p>
   <p>Kepuli-TV yalnızca bir oynatıcıdır: hiçbir IPTV sağlayıcısıyla ya da başka bir şirketle bağlantısı olmayan bağımsız bir projedir. Tarayıcıların adları ve logoları, sahiplerinin ticari markalarıdır.</p>
 </footer>
 

@@ -56,7 +56,7 @@ jouw locatie moet gebruiken.
 Het adres leidt ergens heen, maar niet naar een Xtream Codes-server.
 Controleer de server en de poort. Heeft je aanbieder je een adres van een
 afspeellijst gegeven, kies dan **Adres van de afspeellijst (M3U)** en plak het
-daar in zijn geheel. Vanaf versie 1.20.1 wordt een nieuw account waarvan de
+daar in zijn geheel. Vanaf versie 1.21.0 wordt een nieuw account waarvan de
 server alleen een afspeellijst heeft, vanzelf daarmee verbonden. Zie
 [Xtream Codes](/xtream-codes-player/) en
 [M3U-afspeellijsten](/m3u-playlist-player/).

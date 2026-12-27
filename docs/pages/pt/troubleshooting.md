@@ -52,7 +52,7 @@ está.
 
 O endereço leva a algum lugar, mas não a um servidor Xtream Codes. Confira o
 servidor e a porta. Se o seu provedor deu a você um endereço de playlist,
-escolha **Endereço da playlist (M3U)** e cole-o inteiro ali. A partir da versão 1.20.1, uma conta
+escolha **Endereço da playlist (M3U)** e cole-o inteiro ali. A partir da versão 1.21.0, uma conta
 nova cujo servidor só tem uma playlist se conecta por ela sozinha. Veja
 [Xtream Codes](/xtream-codes-player/) e
 [playlists M3U](/m3u-playlist-player/).

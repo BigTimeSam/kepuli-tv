@@ -154,6 +154,7 @@ export async function playSecond(item, config = state.config) {
     hlsUrl: !item.direct && !stalker ? streamUrl(config, item, 'm3u8') : null,
     live: true,
     mode: 'auto',
+    headers: item.headers,
   };
   showing = { item, config, spec, epg: programmesOf(config) };
   $('second-name').textContent = item.displayName || item.n || '';

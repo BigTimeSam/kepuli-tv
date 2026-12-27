@@ -51,7 +51,7 @@ kde si.
 
 Adresa niekam vedie, ale nie na server Xtream Codes. Skontroluj server a port.
 Ak ti poskytovateľ dal adresu playlistu, vyber **Adresa playlistu (M3U)** a
-vlož ju tam celú. Od verzie 1.20.1 sa nový účet, ktorého server má len
+vlož ju tam celú. Od verzie 1.21.0 sa nový účet, ktorého server má len
 playlist, pripojí cez playlist sám. Pozri [Xtream Codes](/xtream-codes-player/)
 a [Playlisty M3U](/m3u-playlist-player/).
 

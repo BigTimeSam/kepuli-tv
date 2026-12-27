@@ -54,7 +54,7 @@ Adresse an deinem Standort zu verwenden ist.
 
 Die Adresse führt irgendwohin, aber nicht zu einem Server für Xtream Codes.
 Prüfe Server und Port. Hat dir dein Anbieter eine Playlist-Adresse gegeben, wähle
-**Playlist-Adresse (M3U)** und füge sie dort vollständig ein. Ab Version 1.20.1
+**Playlist-Adresse (M3U)** und füge sie dort vollständig ein. Ab Version 1.21.0
 wird ein neues Konto, dessen Server nur eine Playlist bietet, von selbst darüber
 verbunden. Siehe [Xtream Codes](/xtream-codes-player/) und
 [M3U-Playlists](/m3u-playlist-player/).

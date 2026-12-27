@@ -4,7 +4,7 @@ description: The privacy policy of the Kepuli-TV browser extension and of the Ke
 ---
 
 <h1>Privacy Policy</h1>
-<p class="meta">Applies to the Kepuli-TV browser extension for Chrome, Firefox and Edge and to the Kepuli-TV apps for Android phones, tablets and televisions and for the iPhone and the iPad. Effective 28 December 2026, version 1.10</p>
+<p class="meta">Applies to the Kepuli-TV browser extension for Chrome, Firefox and Edge and to the Kepuli-TV apps for Android phones, tablets and televisions and for the iPhone and the iPad. Effective 28 December 2026, version 1.11</p>
 
 <section class="summary">
   <h2>In short</h2>
@@ -115,6 +115,7 @@ description: The privacy policy of the Kepuli-TV browser extension and of the Ke
     extension downloads the playlist from the address you enter, and the XMLTV programme guide
     from the address you enter or the one the playlist names. Those servers see the request,
     including your IP address.
+    A movie list address, if you enter one, is kept and asked in the same way.
   </li>
   <li>
     <strong>Your Stalker portal.</strong> For a Stalker portal account, the extension talks to the
@@ -192,7 +193,7 @@ description: The privacy policy of the Kepuli-TV browser extension and of the Ke
 <h2><span class="num">5.</span>Permissions and why they are requested</h2>
 <ul>
   <li><strong><code>storage</code></strong> — to keep settings, credentials, favourites, history and resume positions on the device, and, if you turn sync on, in the browser's sync storage.</li>
-  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> — for a Stalker portal account only: a rule for the duration of the browser session puts the MAC address cookie and a MAG box's User-Agent on the requests to <strong>that portal's address alone</strong>, which a page cannot do itself. It acts only on addresses you have granted access to, changes no other request and is gone when the browser closes.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> — for a Stalker portal account: a rule for the duration of the browser session puts the MAC address cookie and a MAG box's User-Agent on the requests to <strong>that portal's address alone</strong>, which a page cannot do itself. It acts only on addresses you have granted access to, changes no other request and is gone when the browser closes. When an M3U playlist says that its streams must be asked with a certain User-Agent or Referer, a rule of the same kind puts those on the extension's own requests while such a stream is played or recorded.</li>
   <li><strong><code>alarms</code></strong> — to keep the time of a reminder or a planned recording while the player is closed, so that the recording starts and the reminder is said. Nothing leaves the device.</li>
   <li><strong><code>notifications</code></strong> (optional) — <em>not</em> requested at install time. The browser asks when you set your first reminder, or when you turn the notifications on in the settings; a reminder is then shown as a notification while the player is closed or out of view. It names the programme and its channel and is shown on your device only.</li>
   <li><strong><code>unlimitedStorage</code></strong> — for the catalogue cache and recordings. A typical IPTV catalogue is tens of megabytes and exceeds the browser's default quota.</li>

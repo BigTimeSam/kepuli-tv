@@ -131,7 +131,7 @@
 <section class="hero">
 <div class="hero-words">
 <h1>Politica de confidențialitate</h1>
-<p class="meta">Se aplică extensiei de browser Kepuli-TV pentru Chrome, Firefox și Edge și aplicațiilor Kepuli-TV pentru telefoane, tablete și televizoare cu Android și pentru iPhone și iPad. În vigoare de la 28 decembrie 2026, versiunea 1.10</p>
+<p class="meta">Se aplică extensiei de browser Kepuli-TV pentru Chrome, Firefox și Edge și aplicațiilor Kepuli-TV pentru telefoane, tablete și televizoare cu Android și pentru iPhone și iPad. În vigoare de la 28 decembrie 2026, versiunea 1.11</p>
 <p class="meta">Aceasta este o traducere. Dacă diferă de textul în engleză, se aplică textul în engleză: <a href="../../privacy/" lang="en">English</a></p>
 </div>
 </section>
@@ -280,6 +280,7 @@
     extensia descarcă playlistul de la adresa pe care o introduci, iar ghidul de programe XMLTV de
     la adresa pe care o introduci sau de la cea pe care o numește playlistul. Serverele respective
     văd cererea, inclusiv adresa ta IP.
+    Adresa unei liste de filme, dacă introduci una, este păstrată și folosită la fel.
   </li>
   <li>
     <strong>Portalul tău Stalker.</strong> Pentru contul unui portal Stalker, extensia comunică cu
@@ -369,11 +370,11 @@
     sincronizarea, în stocarea de sincronizare a browserului.
   </li>
   <li>
-    <strong><code>declarativeNetRequestWithHostAccess</code></strong>: numai pentru contul unui
+    <strong><code>declarativeNetRequestWithHostAccess</code></strong>: pentru contul unui
     portal Stalker: o regulă valabilă pe durata sesiunii de browser pune cookie-ul cu adresa MAC și
     User-Agent-ul unui receptor MAG pe cererile către <strong>adresa acelui portal și numai către
     ea</strong>, ceea ce o pagină nu poate face singură. Acționează numai asupra adreselor la care
-    ai acordat acces, nu modifică nicio altă cerere și dispare când se închide browserul.
+    ai acordat acces, nu modifică nicio altă cerere și dispare când se închide browserul. Când un playlist M3U spune că fluxurile lui trebuie cerute cu un anumit User-Agent sau Referer, o regulă de același fel le pune în cererile proprii ale extensiei cât timp un astfel de flux este redat sau înregistrat.
   </li>
   <li>
     <strong><code>alarms</code></strong>: pentru a ține ora unui memento sau a unei înregistrări
@@ -625,7 +626,7 @@
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 BigTimeSam, Licența MIT. <a href="../../ro/privacy/">Politica de confidențialitate</a>, <a href="../../ro/terms/">Condiții de utilizare</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Codul sursă pe GitHub</a>. Versiunea 1.20.0.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Licența MIT. <a href="../../ro/privacy/">Politica de confidențialitate</a>, <a href="../../ro/terms/">Condiții de utilizare</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Codul sursă pe GitHub</a>. Versiunea 1.21.0.</p>
   <p>Kepuli-TV este doar un player: un proiect independent, fără legătură cu vreun furnizor IPTV sau cu vreo altă companie. Numele și siglele browserelor sunt mărci ale proprietarilor lor.</p>
 </footer>
 

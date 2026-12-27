@@ -93,7 +93,7 @@ export function outgoingAccounts(accounts, passwords) {
 
 /**
  * A list's items as they go up without passwords: the stream addresses
- * left behind (direct, an archive's cu), since a provider's carry the user
+ * left behind (direct, an archive's cu, the stream's headers), since a provider's carry the user
  * name and the password in their path. The computer they come to finds them
  * again in its own catalogue when the item is played (withCurrentAddress in
  * js/app.js). A reminder's channel the same.
@@ -101,7 +101,7 @@ export function outgoingAccounts(accounts, passwords) {
 export function strippedItems(list, value) {
   const strip = (item) => {
     if (!item || typeof item !== 'object') return item;
-    const { direct, cu, ...rest } = item;
+    const { direct, cu, headers, ...rest } = item;
     return rest;
   };
   if (list === 'favorites' || list === 'recents') return (value || []).map(strip);
@@ -433,7 +433,7 @@ export function keepAddresses(list, remote, local) {
   const fill = (item) => {
     if (!item || item.direct) return item;
     const had = known.get(itemKey(item));
-    return had ? { ...item, direct: had.direct, ...(had.cu ? { cu: had.cu } : {}) } : item;
+    return had ? { ...item, direct: had.direct, ...(had.cu ? { cu: had.cu } : {}), ...(had.headers ? { headers: had.headers } : {}) } : item;
   };
   return remote.map((entry) => (list === 'reminders' ? (entry && entry.channel ? { ...entry, channel: fill(entry.channel) } : entry) : fill(entry)));
 }

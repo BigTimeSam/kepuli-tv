@@ -9,6 +9,7 @@
 
 import { t } from './i18n.js';
 import * as store from './config.js';
+import { ApiError, XtreamApi } from './api.js';
 import { accountAddress, adoptAccount, connect, startReset, state } from './state.js';
 import { requestAccess } from './permissions.js';
 import { cacheClear } from './db.js';
@@ -188,19 +189,51 @@ export async function switchAccount(id) {
  * The server becomes an account of its own beside the playlist, or the
  * one in the list already is taken into use; nothing changes unasked.
  * Once per account in this browser (the ui state), taken up or not.
+ *
+ * The addresses only suggest it: "/play/live/123" reads as a user "play"
+ * too. So the server is asked first, and offered when it has signed the
+ * account in. One that could not be reached is asked at the next connection.
  * @param {{ scheme: string, host: string, port: string, username: string, password: string } | null | undefined} panel
+ * @param {() => boolean} [stale] whether another connection has come since
  */
-export async function offerXtream(panel) {
+export async function offerXtream(panel, stale = () => false) {
   const config = state.config;
   if (!panel || config.type !== 'm3u') return;
   const playlist = store.accountKey(config);
   const ui = await store.loadUiState();
   const offered = Array.isArray(ui.xtreamOffered) ? ui.xtreamOffered : [];
   if (offered.includes(playlist)) return;
-  await store.saveUiState({ xtreamOffered: [...offered, playlist] });
   const server = { ...store.blankConfig(), type: 'xtream', sourceMode: 'xtream', ...panel };
+  let answers = true;
+  try {
+    await new XtreamApi(server).account({ signal: AbortSignal.timeout(10000) });
+  } catch (err) {
+    if (!(err instanceof ApiError) || (err.kind !== 'format' && err.kind !== 'auth')) return;
+    answers = false;
+  }
+  if (stale()) return;
+  await store.saveUiState({ xtreamOffered: [...offered, playlist] });
+  if (!answers) return;
   const offer = (text) => toast(text, { long: true, action: { label: t('m3u.xtream.use'), onClick: () => useXtream(server, offer) } });
   offer(t('m3u.xtream.offer', { host: panel.host }));
+}
+
+/**
+ * The rows of a playlist that were left out because no browser plays their
+ * kind of stream, said once for each such count of an account: they used to
+ * be missing without a word.
+ * @param {{ count: number, kinds: string[] } | null | undefined} skipped
+ * @returns {Promise<boolean>} whether it was said now
+ */
+export async function saySkipped(skipped) {
+  if (!skipped?.count) return false;
+  const key = `${store.accountKey(state.config)}|${skipped.count}`;
+  const ui = await store.loadUiState();
+  const said = Array.isArray(ui.skippedSaid) ? ui.skippedSaid : [];
+  if (said.includes(key)) return false;
+  await store.saveUiState({ skippedSaid: [...said, key].slice(-20) });
+  toast(t('m3u.skipped', { count: skipped.count, kinds: skipped.kinds.join(', ') }), { long: true });
+  return true;
 }
 
 async function useXtream(server, offer) {

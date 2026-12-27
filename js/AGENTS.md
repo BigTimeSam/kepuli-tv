@@ -34,6 +34,7 @@ lists, series info, stream URL) for its kind:
 | --- | --- |
 | `api.js`, `xtream.js` | Xtream Codes `player_api.php`, URL building |
 | `m3u.js`, `m3usource.js`, `filmlist.js`, `fetchtext.js` | M3U parsing, a playlist as a catalogue, films from an address of their own (M3U or JSON), streamed and gunzipped downloads |
+| `streamheaders.js` | the User-Agent and Referer a playlist names for a stream, set by `declarativeNetRequest` session rules |
 | `stalker.js` | Stalker/Ministra portals (MAC in a cookie set by a `declarativeNetRequest` session rule) |
 | `library.js` | the lazy data layer over them: load as little as possible, as late as possible |
 | `permissions.js` | optional host permissions, asked for per provider host |

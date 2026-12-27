@@ -78,7 +78,7 @@ export const APPROVED = {
   permissions: {
     storage: 'settings, accounts and lists in storage.local; storage.sync only when the user turns sync on',
     unlimitedStorage: "the catalogue cache in IndexedDB (js/db.js) and recordings in OPFS outgrow the default quota with a provider's tens of thousands of entries",
-    declarativeNetRequestWithHostAccess: "a Stalker portal needs a MAC cookie, a MAG User-Agent and a Referer that fetch cannot set; a session rule sets them on the portal's host alone, and only where host access was granted (js/stalker.js)",
+    declarativeNetRequestWithHostAccess: "a Stalker portal needs a MAC cookie, a MAG User-Agent and a Referer that fetch cannot set; a session rule sets them on the portal's host alone, and only where host access was granted (js/stalker.js); and a playlist may name the User-Agent and Referer its streams must be asked with, which a session rule sets on the extension's own requests while such a stream is played or recorded (js/streamheaders.js)",
     alarms: 'a reminder or a planned recording falls due with no player open: background.js keeps one alarm per stored list and opens the player for the recording, or says the reminder',
   },
   optional_permissions: {

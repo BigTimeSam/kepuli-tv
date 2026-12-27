@@ -131,7 +131,7 @@
 <section class="hero">
 <div class="hero-words">
 <h1>Zásady ochrany súkromia</h1>
-<p class="meta">Platia pre rozšírenie prehliadača Kepuli-TV pre Chrome, Firefox a Edge a pre aplikácie Kepuli-TV pre telefóny, tablety a televízory s Androidom a pre iPhone a iPad. Účinné od 28. decembra 2026, verzia 1.10</p>
+<p class="meta">Platia pre rozšírenie prehliadača Kepuli-TV pre Chrome, Firefox a Edge a pre aplikácie Kepuli-TV pre telefóny, tablety a televízory s Androidom a pre iPhone a iPad. Účinné od 28. decembra 2026, verzia 1.11</p>
 <p class="meta">Toto je preklad. Ak sa líši od anglického znenia, platí anglické znenie: <a href="../../privacy/" lang="en">English</a></p>
 </div>
 </section>
@@ -248,6 +248,7 @@
     rozšírenie sťahuje playlist z adresy, ktorú zadáš, a programového sprievodcu XMLTV
     z adresy, ktorú zadáš, alebo z tej, ktorú uvádza playlist. Tieto servery požiadavku vidia
     vrátane tvojej IP adresy.
+    Adresa zoznamu filmov, ak ju zadáš, sa ukladá a používa rovnako.
   </li>
   <li>
     <strong>Tvoj portál Stalker.</strong> Pri účte portálu Stalker rozšírenie komunikuje s adresou
@@ -327,7 +328,7 @@
 <h2><span class="num">5.</span>Povolenia a prečo sa o ne žiada</h2>
 <ul>
   <li><strong><code>storage</code></strong> – na uloženie nastavení, prihlasovacích údajov, obľúbených, histórie a miest, od ktorých sa má pokračovať, na zariadení, a ak zapneš synchronizáciu, aj v synchronizačnom úložisku prehliadača.</li>
-  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – iba pre účet portálu Stalker: pravidlo platné počas relácie prehliadača pridáva súbor cookie s adresou MAC a User-Agent boxu MAG k požiadavkám <strong>výhradne na adresu tohto portálu</strong>, čo stránka sama urobiť nemôže. Pôsobí iba na adresy, ku ktorým si udelil prístup, nemení žiadnu inú požiadavku a po zatvorení prehliadača zmizne.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – pre účet portálu Stalker: pravidlo platné počas relácie prehliadača pridáva súbor cookie s adresou MAC a User-Agent boxu MAG k požiadavkám <strong>výhradne na adresu tohto portálu</strong>, čo stránka sama urobiť nemôže. Pôsobí iba na adresy, ku ktorým si udelil prístup, nemení žiadnu inú požiadavku a po zatvorení prehliadača zmizne. Keď playlist M3U uvádza, že sa jeho streamy majú žiadať s určitým User-Agentom alebo Refererom, pravidlo rovnakého druhu ich pridáva k vlastným požiadavkám rozšírenia, kým sa taký stream prehráva alebo nahráva.</li>
   <li><strong><code>alarms</code></strong> – na stráženie času pripomienky alebo naplánovaného nahrávania, keď je prehrávač zatvorený, aby sa nahrávanie spustilo a pripomienka ohlásila. Zariadenie nič neopúšťa.</li>
   <li><strong><code>notifications</code></strong> (voliteľné) – pri inštalácii sa oň <em>nežiada</em>. Prehliadač sa opýta, keď nastavíš prvú pripomienku alebo keď v nastaveniach zapneš upozornenia; pripomienka sa potom zobrazí ako upozornenie, keď je prehrávač zatvorený alebo ho nevidno. Uvádza reláciu a jej kanál a zobrazuje sa iba na tvojom zariadení.</li>
   <li><strong><code>unlimitedStorage</code></strong> – pre vyrovnávaciu pamäť katalógu a záznamy. Bežný IPTV katalóg má desiatky megabajtov a prekračuje predvolený limit prehliadača.</li>
@@ -537,7 +538,7 @@
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 BigTimeSam, Licencia MIT. <a href="../../sk/privacy/">Zásady ochrany súkromia</a>, <a href="../../sk/terms/">Podmienky používania</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Zdrojový kód na GitHube</a>. Verzia 1.20.0.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Licencia MIT. <a href="../../sk/privacy/">Zásady ochrany súkromia</a>, <a href="../../sk/terms/">Podmienky používania</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Zdrojový kód na GitHube</a>. Verzia 1.21.0.</p>
   <p>Kepuli-TV je iba prehrávač: nezávislý projekt, ktorý nie je spojený so žiadnym poskytovateľom IPTV ani so žiadnou inou spoločnosťou. Názvy a logá prehliadačov sú ochranné známky ich vlastníkov.</p>
 </footer>
 

@@ -385,7 +385,7 @@ export function toggleFavorite(item) {
  * made when they were saved, and the provider moves on: a film re-encoded
  * from .mkv to .mp4, a channel given another guide id or catch-up window.
  */
-const ADDRESS_FIELDS = ['ext', 'direct', 'epgId', 'archive', 'cu', 'cmd'];
+const ADDRESS_FIELDS = ['ext', 'direct', 'epgId', 'archive', 'cu', 'cmd', 'headers'];
 
 /**
  * The item as the library holds it now, when the library has it in memory:
@@ -424,7 +424,8 @@ export function addressChanges(item, fresh) {
   const patch = {};
   for (const field of ADDRESS_FIELDS) {
     if (!(field in fresh) || fresh[field] === undefined) continue;
-    if ((fresh[field] ?? null) !== (item[field] ?? null)) patch[field] = fresh[field];
+    // cu and headers are objects, read anew from the cache each time.
+    if (JSON.stringify(fresh[field] ?? null) !== JSON.stringify(item[field] ?? null)) patch[field] = fresh[field];
   }
   return Object.keys(patch).length ? patch : null;
 }
@@ -463,8 +464,9 @@ export async function updateStoredItem(item, patch) {
 export function stripItem(item) {
   // cu, tvgName and shift are a playlist channel's (js/m3usource.js): its
   // archive's address and what its guide is found by.
+  // headers are what its stream is asked with (js/streamheaders.js).
   // cmd and part are a Stalker portal's (js/stalker.js): what its address
   // is asked for by when the item is played.
-  const { id, k, n, logo, ext, season, episode, archive, epgId, direct, cats, durationSec, seriesCover, seriesName, seriesId, displayName, rating, ratingScale, cu, tvgName, shift, cmd, part } = item;
-  return { id, k, n, logo, ext, season, episode, archive, epgId, direct, cats, durationSec, seriesCover, seriesName, seriesId, displayName, rating, ratingScale, cu, tvgName, shift, cmd, part };
+  const { id, k, n, logo, ext, season, episode, archive, epgId, direct, cats, durationSec, seriesCover, seriesName, seriesId, displayName, rating, ratingScale, cu, tvgName, shift, cmd, part, headers } = item;
+  return { id, k, n, logo, ext, season, episode, archive, epgId, direct, cats, durationSec, seriesCover, seriesName, seriesId, displayName, rating, ratingScale, cu, tvgName, shift, cmd, part, headers };
 }

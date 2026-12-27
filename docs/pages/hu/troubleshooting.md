@@ -54,7 +54,7 @@ melyik címet használd ott, ahol vagy.
 A cím elvisz valahová, de nem egy Xtream Codes szerverre. Ellenőrizd a szervert
 és a portot. Ha a szolgáltatótól lejátszási lista címét kaptad, válaszd a
 **Lejátszási lista címe (M3U)** lehetőséget, és illeszd be oda az egészet. Az
-1.20.1-es verziótól az a fiók, amelynek szerverén csak lejátszási lista van,
+1.21.0-es verziótól az a fiók, amelynek szerverén csak lejátszási lista van,
 magától azon keresztül csatlakozik. Lásd: [Xtream Codes](/xtream-codes-player/)
 és [M3U lejátszási listák](/m3u-playlist-player/).
 

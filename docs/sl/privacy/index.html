@@ -131,7 +131,7 @@
 <section class="hero">
 <div class="hero-words">
 <h1>Pravilnik o zasebnosti</h1>
-<p class="meta">Velja za razširitev za brskalnik Kepuli-TV za Chrome, Firefox in Edge ter za aplikacije Kepuli-TV za telefone, tablice in televizorje z Androidom ter za iPhone in iPad. Velja od 28. decembra 2026, različica 1.10</p>
+<p class="meta">Velja za razširitev za brskalnik Kepuli-TV za Chrome, Firefox in Edge ter za aplikacije Kepuli-TV za telefone, tablice in televizorje z Androidom ter za iPhone in iPad. Velja od 28. decembra 2026, različica 1.11</p>
 <p class="meta">To je prevod. Če se razlikuje od angleškega besedila, velja angleško besedilo: <a href="../../privacy/" lang="en">English</a></p>
 </div>
 </section>
@@ -248,6 +248,7 @@
     razširitev prenese seznam predvajanja z naslova, ki ga vneseš, programski vodič XMLTV pa
     z naslova, ki ga vneseš, ali s tistega, ki ga navaja seznam predvajanja. Ti strežniki vidijo zahtevo,
     vključno s tvojim naslovom IP.
+    Naslov seznama filmov, če ga vneseš, se hrani in uporablja enako.
   </li>
   <li>
     <strong>Tvoj portal Stalker.</strong> Pri računu portala Stalker razširitev z naslovom portala, ki ga
@@ -327,7 +328,7 @@
 <h2><span class="num">5.</span>Dovoljenja in zakaj se zahtevajo</h2>
 <ul>
   <li><strong><code>storage</code></strong> – za hrambo nastavitev, prijavnih podatkov, priljubljenih, zgodovine in mest za nadaljevanje na napravi ter, če vklopiš sinhronizacijo, v sinhronizacijski shrambi brskalnika.</li>
-  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – samo za račun portala Stalker: pravilo, ki velja za čas seje brskalnika, doda piškotek z naslovom MAC in User-Agent sprejemnika MAG zahtevam, poslanim <strong>izključno na naslov tega portala</strong>, česar stran sama ne more storiti. Deluje samo na naslovih, do katerih si odobril dostop, ne spreminja nobene druge zahteve in izgine, ko se brskalnik zapre.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – za račun portala Stalker: pravilo, ki velja za čas seje brskalnika, doda piškotek z naslovom MAC in User-Agent sprejemnika MAG zahtevam, poslanim <strong>izključno na naslov tega portala</strong>, česar stran sama ne more storiti. Deluje samo na naslovih, do katerih si odobril dostop, ne spreminja nobene druge zahteve in izgine, ko se brskalnik zapre. Kadar seznam predvajanja M3U navaja, da je treba njegove pretoke zahtevati z določenim User-Agentom ali Refererjem, pravilo iste vrste to doda lastnim zahtevam razširitve, dokler se tak pretok predvaja ali snema.</li>
   <li><strong><code>alarms</code></strong> – za spremljanje časa opomnika ali načrtovanega snemanja, ko je predvajalnik zaprt, da se snemanje začne in opomnik prikaže. Nič ne zapusti naprave.</li>
   <li><strong><code>notifications</code></strong> (izbirno) – ob namestitvi se <em>ne</em> zahteva. Brskalnik vpraša, ko nastaviš prvi opomnik ali ko v nastavitvah vklopiš obvestila; opomnik se nato prikaže kot obvestilo, ko je predvajalnik zaprt ali ni viden. Navaja oddajo in njen kanal ter se prikaže samo na tvoji napravi.</li>
   <li><strong><code>unlimitedStorage</code></strong> – za predpomnilnik kataloga in posnetke. Običajen katalog IPTV obsega več deset megabajtov in presega privzeto omejitev brskalnika.</li>
@@ -537,7 +538,7 @@
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 BigTimeSam, licenca MIT. <a href="../../sl/privacy/">Pravilnik o zasebnosti</a>, <a href="../../sl/terms/">Pogoji uporabe</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Izvorna koda na GitHubu</a>. Različica 1.20.0.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, licenca MIT. <a href="../../sl/privacy/">Pravilnik o zasebnosti</a>, <a href="../../sl/terms/">Pogoji uporabe</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Izvorna koda na GitHubu</a>. Različica 1.21.0.</p>
   <p>Kepuli-TV je samo predvajalnik: neodvisen projekt, ki ni povezan z nobenim ponudnikom IPTV niti z nobenim drugim podjetjem. Imena in logotipi brskalnikov so blagovne znamke njihovih lastnikov.</p>
 </footer>
 

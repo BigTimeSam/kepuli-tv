@@ -4,14 +4,14 @@
 
 import { createServer } from 'node:net';
 import { decodePng } from '../screenshot.mjs';
-import { startMockServer, connectionStats, liveCuts, liveFiles, MULTI_EPISODES, PORT as MOCK_PORT, STALKER_MAC, stalkerSeen, USER, PASS, TWIN, T0 as MOCK_T0 } from '../mock/server.mjs';
+import { startMockServer, connectionStats, liveCuts, liveFiles, guarded, MULTI_EPISODES, PORT as MOCK_PORT, STALKER_MAC, stalkerSeen, USER, PASS, TWIN, T0 as MOCK_T0 } from '../mock/server.mjs';
 // Run the same scenarios in Firefox with KEPULI_BROWSER=firefox.
 const { ensureChrome, openPlayer, session, sleep, evaluate, waitFor, PORT: CHROME_PORT } = await import(
   process.env.KEPULI_BROWSER === 'firefox' ? '../../firefox/playcheck-driver.mjs' : '../screenshot.mjs');
 // The DevTools port, for opening a second tab; the Firefox driver has none.
 const DEVTOOLS_PORT = process.env.KEPULI_BROWSER === 'firefox' ? null : CHROME_PORT;
 
-export { createServer, decodePng, startMockServer, connectionStats, liveCuts, liveFiles, MULTI_EPISODES, MOCK_PORT, STALKER_MAC, stalkerSeen, USER, PASS, TWIN, MOCK_T0,
+export { createServer, decodePng, startMockServer, connectionStats, liveCuts, liveFiles, guarded, MULTI_EPISODES, MOCK_PORT, STALKER_MAC, stalkerSeen, USER, PASS, TWIN, MOCK_T0,
   ensureChrome, openPlayer, session, sleep, evaluate, waitFor, CHROME_PORT, DEVTOOLS_PORT };
 
 // What a scenario leaves for the runner: newWindowAfter asks for a new

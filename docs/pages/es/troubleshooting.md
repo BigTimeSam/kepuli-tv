@@ -55,7 +55,7 @@ donde estás.
 La dirección lleva a algún sitio, pero no a un servidor Xtream Codes. Revisa el
 servidor y el puerto. Si tu proveedor te dio una dirección de lista, elige
 **Dirección de la lista (M3U)** y pégala entera allí. A partir de la versión
-1.20.1, una cuenta nueva cuyo servidor solo tiene una lista se conecta a través
+1.21.0, una cuenta nueva cuyo servidor solo tiene una lista se conecta a través
 de ella automáticamente. Consulta [Xtream Codes](/xtream-codes-player/) y
 [Listas M3U](/m3u-playlist-player/).
 

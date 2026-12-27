@@ -53,7 +53,7 @@ bruge, hvor du er.
 Adressen fører et sted hen, men ikke til en Xtream Codes-server. Tjek serveren
 og porten. Har din udbyder givet dig adressen på en afspilningsliste, så vælg
 **Afspilningslistens adresse (M3U)**, og indsæt hele adressen der. Fra version
-1.20.1 bliver en ny konto, hvis server kun har en afspilningsliste, af sig selv
+1.21.0 bliver en ny konto, hvis server kun har en afspilningsliste, af sig selv
 forbundet gennem den. Se [Xtream Codes](/xtream-codes-player/) og
 [M3U-afspilningslister](/m3u-playlist-player/).
 

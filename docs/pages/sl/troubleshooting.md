@@ -53,7 +53,7 @@ uporabiti tam, kjer si.
 Naslov nekam vodi, a ne do strežnika Xtream Codes. Preveri strežnik in vrata.
 Če ti je ponudnik dal naslov seznama predvajanja, izberi
 **Naslov seznama predvajanja (M3U)** in ga tja prilepi v celoti. Od različice
-1.20.1 naprej se nov račun, katerega strežnik ima samo seznam predvajanja,
+1.21.0 naprej se nov račun, katerega strežnik ima samo seznam predvajanja,
 poveže prek njega kar sam. Glej [Xtream Codes](/xtream-codes-player/) in
 [Seznami predvajanja M3U](/m3u-playlist-player/).
 

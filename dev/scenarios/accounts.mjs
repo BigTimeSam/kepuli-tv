@@ -834,7 +834,8 @@ export async function xtreamoffer(page, { target, requests }) {
   await waitFor(page, CONNECTED, 'the plain list');
   const groups = await evaluate(page, `[...document.querySelectorAll('#groups .group')].map((g) => g.dataset.id ?? g.textContent.trim())`);
   assert(groups.some((g) => /Finland/.test(g)) && !groups.some((g) => /^Other/.test(g) || /=====/.test(g)), `the channels' groups from the headings: ${JSON.stringify(groups)}`);
-  assert(!requests.some((r) => r.startsWith('/player_api.php')), 'the playlist asked the Xtream API before the offer was taken');
+  // The sign-in alone, which tells whether there is a server to offer.
+  assert(!requests.some((r) => /^\/player_api\.php.*action=/.test(r)), 'the playlist asked the Xtream API for lists before the offer was taken');
   await waitFor(page, `!document.getElementById('toast').hidden && document.querySelector('#toast .toast-action')?.textContent === 'Connect as Xtream Codes'`, 'the offer of the Xtream server');
   const said = await evaluate(page, `document.getElementById('toast-text')?.textContent || document.getElementById('toast').textContent`);
   assert(said.includes('Xtream Codes server 127.0.0.1'), `the offer: "${said}"`);
@@ -855,7 +856,18 @@ export async function xtreamoffer(page, { target, requests }) {
   await sleep(1500);
   const again = await evaluate(page, `document.querySelector('#toast .toast-action')?.textContent || ''`);
   assert(again !== 'Connect as Xtream Codes', 'the offer came again');
-  return { ok: true, detail: `${groups.length} groups from the headings; offered once, taken up: the server an account of its own in use` };
+  // The same addresses, and no such server behind them: nothing to offer.
+  process.env.KEPULI_MOCK_NO_XTREAM = '1';
+  try {
+    await evaluate(page, `chrome.storage.local.set({ ui: { tab: 'live' } })`);
+    requests.length = 0;
+    await page.call('Page.navigate', { url: bare(target.url) });
+    await sleep(1000);
+    await waitFor(page, CONNECTED, 'the plain list of a provider without the server');
+    await waitFor(page, `chrome.storage.local.get('ui').then(({ ui }) => ui.xtreamOffered?.length === 1)`, 'the answer noted', 8000);
+    assert(requests.some((r) => r.startsWith('/player_api.php')) && !(await evaluate(page, `document.querySelector('#toast .toast-action')?.textContent === 'Connect as Xtream Codes'`)), 'a server that is not there was offered');
+  } finally { process.env.KEPULI_MOCK_NO_XTREAM = ''; }
+  return { ok: true, detail: `${groups.length} groups from the headings; offered once, taken up: the server an account of its own in use; not offered where nothing answers` };
 }
 
 /**

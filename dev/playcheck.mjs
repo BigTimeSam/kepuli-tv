@@ -135,6 +135,8 @@
 //   node dev/playcheck.mjs phonestar  390 px: the country chosen in the menu is
 //                                     starred by the star beside it, and the
 //                                     menu lists the favourites first
+//   node dev/playcheck.mjs streamheaders  a playlist that says the User-Agent
+//                                       and Referer its streams are asked with
 //   node dev/playcheck.mjs relinker  a playlist channel whose address has no
 //                                     ".m3u8" and redirects to an HLS playlist
 //                                     plays, by the HLS engine; one listing
@@ -499,7 +501,7 @@
 // passes, 1 otherwise.
 import { startMockServer, connectionStats, MOCK_PORT, PASS, ensureChrome, openPlayer, session, sleep, DEVTOOLS_PORT, runner, THROTTLE, bare, freshPlayer } from './scenarios/shared.mjs';
 import { buffering, filmbuffering, emptyfile, tsasmp4, refusedfile, badgateway, noanswer, longfilm, blockedplay, clickpause, resumemkv, seek, death, resume, connections, reconnect, subtitles, audio, wasmaudio, nextepisode, continuewatching, seeklag, cuesretry, dash, quality, flakyserver, wakelock, filmaddress, redirectaway, fullscreenControl, screenbutton, subsize, iossubs } from './scenarios/playback.mjs';
-import { livebuffering, livebadgateway, channelrefused, channels, catchup, switching, livezap, livequiet, lastchannel, catchupfreeze, catchupfull, twotabs, switchstop, relinker, holes, livecut, livefile, liverewind, softplay, softslow, secondpicture, perflive } from './scenarios/live.mjs';
+import { livebuffering, livebadgateway, channelrefused, channels, catchup, switching, livezap, livequiet, lastchannel, catchupfreeze, catchupfull, twotabs, switchstop, relinker, streamheaders, holes, livecut, livefile, liverewind, softplay, softslow, secondpicture, perflive } from './scenarios/live.mjs';
 import { quota, record, recordtabs, recordcompress, recordmp4, recordsoft, recordold, appcodec, recordbehind, closedplan } from './scenarios/recording.mjs';
 import { setupClarity, welcome, accounts, expired, playlistonly, filmlist, settings, update, removeaccount, m3u, sync, accountform, stalker, accountnow, xtreamoffer, playlistfile, plainpanel, paste, resettabs, clearfields, perfplaylist } from './scenarios/accounts.mjs';
 import { programmes, reminders, guidekeep, guidefavs, guidenames, guideclick, programmekeys, searchlimit, phoneguide, upcoming, gotochannel, nowlogo, headline } from './scenarios/guide.mjs';
@@ -509,7 +511,7 @@ import { iosapp, remote, remotescrub, appback, appturn, appcast, appplayer, andr
 
 const SCENARIOS = { buffering, livebuffering, filmbuffering, emptyfile, tsasmp4, refusedfile, badgateway, livebadgateway, channelrefused, noanswer, longfilm, catalogUi, setupClarity, welcome, fullscreenControl, blockedplay, clickpause, pickers, touchcaret, touchsizes, screenbutton, topmenu, scrollbars, channelorder, lengthfilter, nowlogo, channels, home, resumemkv, restore, programmes, catchup, seek, death, cancel, timeout, search, paste, keys, switching, resume, connections, livezap, livequiet, reconnect, accounts, listerror, expired, playlistonly, filmlist, a11y, subtitles, audio, wasmaudio, settings,
   lastchannel, nextepisode, continuewatching, reminders, update, seeklag, cuesretry, quota, catchupfreeze, catchupfull, twotabs, switchstop, resettabs,
-  refresh, restorenav, guidekeep, removeaccount, m3u, relinker, redirectaway, dash, quality, sync, holes, picks, flakyserver, accountform, stalker, record, recordtabs, recordcompress, recordmp4, recordsoft, softplay, recordold, appcodec, guidefavs, guidenames, categories, chosengroup, clearfields, homecountry, noleak, perf, pseudo, startup, soak, phone, headline, accountnow, onerow, nowbarfit, subsize, arrowmiddle, idlelight, iossubs, starquiet, phonestar, pickertouch, pickerkeyboard, phonescroll, menutap, wakelock, livecut, livefile, episodenames, gotochannel, filmdetails, favorder, countryfilter, tilekeys, routes, programmekeys, searchlimit, filterfolds, focusrings, xtreamoffer, guideclick, filmaddress, filmfacts, playlistfile, perflive, perfplaylist, remoteimages, phoneguide, handoff, closedplan, secondpicture, liverewind, upcoming,
+  refresh, restorenav, guidekeep, removeaccount, m3u, relinker, streamheaders, redirectaway, dash, quality, sync, holes, picks, flakyserver, accountform, stalker, record, recordtabs, recordcompress, recordmp4, recordsoft, softplay, recordold, appcodec, guidefavs, guidenames, categories, chosengroup, clearfields, homecountry, noleak, perf, pseudo, startup, soak, phone, headline, accountnow, onerow, nowbarfit, subsize, arrowmiddle, idlelight, iossubs, starquiet, phonestar, pickertouch, pickerkeyboard, phonescroll, menutap, wakelock, livecut, livefile, episodenames, gotochannel, filmdetails, favorder, countryfilter, tilekeys, routes, programmekeys, searchlimit, filterfolds, focusrings, xtreamoffer, guideclick, filmaddress, filmfacts, playlistfile, perflive, perfplaylist, remoteimages, phoneguide, handoff, closedplan, secondpicture, liverewind, upcoming,
   polish, appnotice, iosapp,
   remote, remotescrub, appback, appturn, appcast, appplayer, androidplayer,
   // Last, as every new one is: the parts of a CI run are the list's every nth, and one put first moved them all.

@@ -83,7 +83,8 @@ let watching = null;
  * @param {import('./playback.js').PlaySpec} spec
  */
 function playable(spec, item) {
-  if (!offered || spec.recording || failed.has(spec.url)) return null;
+  // Headers of the stream's own are put on by the browser (js/streamheaders.js).
+  if (!offered || spec.recording || spec.headers || failed.has(spec.url)) return null;
   // A channel that is being recorded on an account's one connection is
   // the page's: its player and the recorder read one connection together
   // (js/streamhub.js), which the app's player cannot join.

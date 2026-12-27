@@ -51,7 +51,7 @@ gde si.
 
 Adresa vodi nekud, ali ne do Xtream Codes servera. Proveri server i port. Ako
 ti je provajder dao adresu plejliste, izaberi **Adresa plejliste (M3U)** i
-tamo je nalepi celu. Od verzije 1.20.1 nov nalog čiji server ima samo
+tamo je nalepi celu. Od verzije 1.21.0 nov nalog čiji server ima samo
 plejlistu povezuje se preko nje sam od sebe. Vidi
 [Xtream Codes](/xtream-codes-player/) i
 [M3U plejliste](/m3u-playlist-player/).

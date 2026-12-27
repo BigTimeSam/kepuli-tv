@@ -2,7 +2,7 @@
 // Run by name, `node dev/playcheck.mjs <name>`; what each one is for is said
 // over it, and in the list at the top of dev/playcheck.mjs.
 
-import { startMockServer, connectionStats, liveCuts, liveFiles, MOCK_PORT, TWIN, session, sleep, evaluate, waitFor, DEVTOOLS_PORT, COMB_ON_SCREEN, CONNECTED, FRAME, FRAME_BOUND, HEAP_MB, LIST_COUNT, M3U_ACCOUNT, NOW_TITLE, ORDER_PICK, OVERLAY_TITLE, PLAYING, WAIT_VIEW, bare, checkModal, click, clickFirstChannel, failureAfterClick, inFrame, mouseClick, openLiveList, openSecondPlayer, playEpisode, playFirstChannel, pressKey, scrollFrames, starRow, videoState, watchMessages } from './shared.mjs';
+import { startMockServer, connectionStats, liveCuts, liveFiles, MOCK_PORT, guarded, TWIN, session, sleep, evaluate, waitFor, DEVTOOLS_PORT, COMB_ON_SCREEN, CONNECTED, FRAME, FRAME_BOUND, HEAP_MB, LIST_COUNT, M3U_ACCOUNT, NOW_TITLE, ORDER_PICK, OVERLAY_TITLE, PLAYING, WAIT_VIEW, bare, checkModal, click, clickFirstChannel, failureAfterClick, inFrame, mouseClick, openLiveList, openSecondPlayer, playEpisode, playFirstChannel, pressKey, scrollFrames, starRow, videoState, watchMessages } from './shared.mjs';
 
 export async function livebuffering(page) {
   const problems = [];
@@ -1074,6 +1074,62 @@ export async function switchstop(page) {
     other.closeAllConnections();
     await new Promise((resolve) => other.close(resolve));
   }
+}
+
+/**
+ * A playlist that says what its streams must be asked with (User-Agent and
+ * Referer): a channel, one whose segments are on another host, a film in the
+ * page's own element and a recording all get past a server that answers 403
+ * to anything else, and a channel that names none is asked with none. The
+ * rows no browser can play are said once.
+ */
+export async function streamheaders(page, { target }) {
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const account = { ...M3U_ACCOUNT, url: `http://127.0.0.1:${MOCK_PORT}/playlist-guarded.m3u`, name: 'Guarded list', id: 'pguard' };
+  await evaluate(page, `chrome.storage.local.set({ config: ${JSON.stringify(account)}, accounts: ${JSON.stringify([account])}, ui: { tab: 'live' }, recordings: [],
+    settings: { lang: 'en', epgEnabled: false, resumeEnabled: false, recordingEnabled: true } })`);
+  // Only an extension with access to the hosts may set headers, and a test
+  // profile has none: the rules are then read back instead, and the mock lets
+  // the requests in. A copy of the checkout with "host_permissions":
+  // ["http://*/*"] in its manifest runs the whole of it.
+  const access = await evaluate(page, `chrome.permissions.contains({ origins: ['http://127.0.0.1/*', 'http://localhost/*'] })`);
+  process.env.KEPULI_MOCK_GUARD_LOOSE = access ? '' : '1';
+  Object.assign(guarded, { refused: 0, passed: 0, stray: 0, loose: 0 });
+  const rules = () => evaluate(page, `chrome.declarativeNetRequest.getSessionRules().then((all) => all.map((r) => ({ tab: Boolean(r.condition.tabIds), hosts: r.condition.requestDomains || [], headers: r.action.requestHeaders.map((h) => h.header + ': ' + h.value).join(' | ') })))`);
+  try {
+  await page.call('Page.navigate', { url: bare(target.url) });
+  await sleep(1000);
+  await waitFor(page, CONNECTED, 'the guarded list');
+  await waitFor(page, `/Left out of the playlist.*RTMP, UDP.*2/.test(document.getElementById('toast-text').textContent)`, 'the rows left out said', 5000);
+  const said = await evaluate(page, `document.getElementById('toast-text').textContent`);
+  await openLiveList(page, 1);
+  const press = (name) => evaluate(page, `[...document.querySelectorAll('#list .row')].find((r) => r.textContent.includes(${JSON.stringify(name)})).click()`, { gesture: true });
+  const plays = async (name) => {
+    await press(name);
+    await waitFor(page, `document.getElementById('now-title').textContent.includes(${JSON.stringify(name)}) && ${PLAYING}`, `"${name}" playing`, 25000);
+  };
+  await plays('After the address');
+  await plays('In its own lines');
+  assert(guarded.refused === 0 && (access ? guarded.passed > 2 : guarded.loose > 2), `asked: ${JSON.stringify(guarded)}`);
+  const set = await rules();
+  const right = 'User-Agent: Mozilla/5.0 (Demo; Box) Player/1.0 | Referer: http://portal.example/tv?a=1&b=2';
+  assert(set.length === 2 && set.every((r) => r.headers === right) && set.some((r) => r.tab) && set.some((r) => r.hosts.join() === '127.0.0.1'), `the rules: ${JSON.stringify(set)}`);
+  await plays('Without');
+  await sleep(1500);
+  assert(!(await rules()).some((r) => r.tab), 'the tab kept the headers of the channel before');
+  assert(guarded.stray === 0, `a channel that names no headers was asked with another's ${guarded.stray} times`);
+  await plays('After the address');
+  await waitFor(page, `!document.getElementById('btn-record').hidden`, 'the Record button');
+  await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
+  await waitFor(page, `chrome.storage.local.get('recordings').then((d) => d.recordings?.[0]?.bytes > 50000)`, 'the recording', 30000);
+  await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
+  await waitFor(page, `chrome.storage.local.get('recordings').then((d) => d.recordings[0].state === 'done')`, 'the recording stopped');
+  await evaluate(page, `document.querySelector('#tabs [data-tab="movie"]').click()`);
+  await waitFor(page, `[...document.querySelectorAll('#list .row')].some((r) => r.textContent.includes('Guarded Film'))`, 'the film the list says is one');
+  await plays('Guarded Film');
+  assert(guarded.refused === 0, `the film was asked without its headers: ${JSON.stringify(guarded)}`);
+  return { ok: true, detail: `${access ? `${guarded.passed} requests with the right headers, none without` : `the rules set (no host access in this profile, ${guarded.loose} requests let in without)`}, over two hosts; a recording and a film too; "${said}"` };
+  } finally { process.env.KEPULI_MOCK_GUARD_LOOSE = ''; }
 }
 
 /**

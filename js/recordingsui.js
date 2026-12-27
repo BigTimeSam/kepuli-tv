@@ -118,7 +118,7 @@ async function beginRecording(entry) {
   const xtream = config.type !== 'm3u' && config.type !== 'stalker';
   return recorder.start({ ...entry, comp: compressChoice() }, {
     key: entry.key,
-    openUrl: () => itemAddress(item, config, state.source),
+    openUrl: () => itemAddress(item, config, state.source, true),
     // An Xtream channel the server will not give as TS is tried as HLS,
     // as the player does.
     fallbackUrl: xtream && !item.direct ? streamUrl(config, item, 'm3u8') : null,
@@ -508,7 +508,7 @@ export function playCatchup(item, programme, { from = 0 } = {}) {
   // A playlist's channel says itself how its archive is addressed
   // (catchupAddress in js/m3u.js); an Xtream server has one way for all.
   const url = state.source?.catchupUrl
-    ? state.source.catchupUrl(item, programme.start + skip, minutes)
+    ? state.source.catchupUrl(item, programme.start + skip, minutes, programme.catchupId)
     : timeshiftUrl(state.config, item.id, programme.start + skip, minutes, state.account.serverUtcOffsetMs || 0, state.account.serverZone);
   if (!url) { toast(t('guide.norecording'), { kind: 'warn' }); return; }
   cancelAutoNext();
@@ -516,7 +516,7 @@ export function playCatchup(item, programme, { from = 0 } = {}) {
   sizePicture();
   updatePlayerLayout();
   playerLayout.showPlayer();
-  state.playingSpec = { url, live: false, catchup: true, ext: 'ts', mode: 'ts', skipped: skip / 1000 };
+  state.playingSpec = { url, live: false, catchup: true, ext: 'ts', mode: 'ts', skipped: skip / 1000, headers: item.headers };
   state.catchup = { ...programme, channel: item };
   renderSubtitles([], null);
   renderAudio([], null);

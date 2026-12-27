@@ -131,7 +131,7 @@
 <section class="hero">
 <div class="hero-words">
 <h1>Privatlivspolitik</h1>
-<p class="meta">Gælder for browserudvidelsen Kepuli-TV til Chrome, Firefox og Edge og for Kepuli-TV-apps til Android-telefoner, tablets og tv og til iPhone og iPad. Gælder fra den 28. december 2026, version 1.10</p>
+<p class="meta">Gælder for browserudvidelsen Kepuli-TV til Chrome, Firefox og Edge og for Kepuli-TV-apps til Android-telefoner, tablets og tv og til iPhone og iPad. Gælder fra den 28. december 2026, version 1.11</p>
 <p class="meta">Dette er en oversættelse. Hvis den afviger fra den engelske tekst, gælder den engelske tekst: <a href="../../privacy/" lang="en">English</a></p>
 </div>
 </section>
@@ -248,6 +248,7 @@
     udvidelsen afspilningslisten fra den adresse, du indtaster, og XMLTV-programguiden
     fra den adresse, du indtaster, eller den, som afspilningslisten angiver. Disse servere ser anmodningen,
     herunder din IP-adresse.
+    En filmlistes adresse, hvis du indtaster en, gemmes og bruges på samme måde.
   </li>
   <li>
     <strong>Din Stalker-portal.</strong> For en Stalker-portalkonto kommunikerer udvidelsen med den
@@ -327,7 +328,7 @@
 <h2><span class="num">5.</span>Tilladelser, og hvorfor der anmodes om dem</h2>
 <ul>
   <li><strong><code>storage</code></strong> – for at opbevare indstillinger, loginoplysninger, favoritter, historik og genoptagelsespunkter på enheden og, hvis du slår synkronisering til, i browserens synkroniseringslager.</li>
-  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – kun for en Stalker-portalkonto: en regel, der gælder, så længe browsersessionen varer, sætter cookien med MAC-adressen og en MAG-boks' User-Agent på anmodningerne til <strong>alene den portals adresse</strong>, hvilket en side ikke selv kan gøre. Den virker kun på adresser, du har givet adgang til, ændrer ingen anden anmodning og er væk, når browseren lukkes.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – for en Stalker-portalkonto: en regel, der gælder, så længe browsersessionen varer, sætter cookien med MAC-adressen og en MAG-boks' User-Agent på anmodningerne til <strong>alene den portals adresse</strong>, hvilket en side ikke selv kan gøre. Den virker kun på adresser, du har givet adgang til, ændrer ingen anden anmodning og er væk, når browseren lukkes. Når en M3U-afspilningsliste angiver, at dens streams skal hentes med en bestemt User-Agent eller Referer, sætter en regel af samme slags dem på udvidelsens egne anmodninger, mens sådan en stream afspilles eller optages.</li>
   <li><strong><code>alarms</code></strong> – for at holde styr på tidspunktet for en påmindelse eller en planlagt optagelse, mens afspilleren er lukket, så optagelsen starter, og påmindelsen gives. Intet forlader enheden.</li>
   <li><strong><code>notifications</code></strong> (valgfri) – der anmodes <em>ikke</em> om den ved installationen. Browseren spørger, når du indstiller din første påmindelse, eller når du slår notifikationerne til i indstillingerne; en påmindelse vises så som en notifikation, mens afspilleren er lukket eller ude af syne. Den nævner programmet og dets kanal og vises kun på din enhed.</li>
   <li><strong><code>unlimitedStorage</code></strong> – til katalogets cache og optagelser. Et typisk IPTV-katalog fylder flere tiere megabyte og overskrider browserens standardkvote.</li>
@@ -537,7 +538,7 @@
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 BigTimeSam, MIT-licens. <a href="../../da/privacy/">Privatlivspolitik</a>, <a href="../../da/terms/">Vilkår for brug</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Kildekode på GitHub</a>. Version 1.20.0.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, MIT-licens. <a href="../../da/privacy/">Privatlivspolitik</a>, <a href="../../da/terms/">Vilkår for brug</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Kildekode på GitHub</a>. Version 1.21.0.</p>
   <p>Kepuli-TV er kun en afspiller: et uafhængigt projekt uden tilknytning til nogen IPTV-udbyder eller nogen anden virksomhed. Browsernes navne og logoer er varemærker, der tilhører deres ejere.</p>
 </footer>
 

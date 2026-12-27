@@ -131,7 +131,7 @@
 <section class="hero">
 <div class="hero-words">
 <h1>Politika privatnosti</h1>
-<p class="meta">Odnosi se na proširenje za pregledače Kepuli-TV za Chrome, Firefox i Edge i na aplikacije Kepuli-TV za Android telefone, tablete i televizore i za iPhone i iPad. Na snazi od 28. decembra 2026, verzija 1.10</p>
+<p class="meta">Odnosi se na proširenje za pregledače Kepuli-TV za Chrome, Firefox i Edge i na aplikacije Kepuli-TV za Android telefone, tablete i televizore i za iPhone i iPad. Na snazi od 28. decembra 2026, verzija 1.11</p>
 <p class="meta">Ovo je prevod. Ako se razlikuje od engleskog teksta, važi engleski tekst: <a href="../../privacy/" lang="en">English</a></p>
 </div>
 </section>
@@ -248,6 +248,7 @@
     proširenje preuzima plejlistu sa adrese koju upišeš, a XMLTV vodič kroz program
     sa adrese koju upišeš ili one koju plejlista navodi. Ti serveri vide zahtev,
     uključujući tvoju IP adresu.
+    Adresa liste filmova, ako je upišeš, čuva se i koristi na isti način.
   </li>
   <li>
     <strong>Tvoj Stalker portal.</strong> Za nalog Stalker portala proširenje se obraća
@@ -327,7 +328,7 @@
 <h2><span class="num">5.</span>Dozvole i zašto se traže</h2>
 <ul>
   <li><strong><code>storage</code></strong> — da se podešavanja, podaci za prijavu, omiljeno, istorija i mesta nastavka čuvaju na uređaju i, ako uključiš sinhronizaciju, u skladištu za sinhronizaciju pregledača.</li>
-  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> — samo za nalog Stalker portala: pravilo koje važi tokom sesije pregledača stavlja kolačić sa MAC adresom i User-Agent MAG risivera u zahteve <strong>samo ka adresi tog portala</strong>, što sama stranica ne može da uradi. Deluje samo na adresama za koje si odobrio pristup, ne menja nijedan drugi zahtev i nestaje kada se pregledač zatvori.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> — za nalog Stalker portala: pravilo koje važi tokom sesije pregledača stavlja kolačić sa MAC adresom i User-Agent MAG risivera u zahteve <strong>samo ka adresi tog portala</strong>, što sama stranica ne može da uradi. Deluje samo na adresama za koje si odobrio pristup, ne menja nijedan drugi zahtev i nestaje kada se pregledač zatvori. Kada M3U plejlista navodi da se njeni strimovi moraju tražiti sa određenim User-Agentom ili Refererom, pravilo iste vrste stavlja ih u sopstvene zahteve proširenja dok se takav strim pušta ili snima.</li>
   <li><strong><code>alarms</code></strong> — da se prati vreme podsetnika ili zakazanog snimanja dok je plejer zatvoren, kako bi snimanje počelo i podsetnik stigao. Ništa ne napušta uređaj.</li>
   <li><strong><code>notifications</code></strong> (opciono) — <em>ne</em> traži se pri instalaciji. Pregledač pita kada postaviš prvi podsetnik ili kada uključiš obaveštenja u podešavanjima; podsetnik se zatim prikazuje kao obaveštenje dok je plejer zatvoren ili se ne vidi. U njemu su navedeni emisija i njen kanal, a prikazuje se samo na tvom uređaju.</li>
   <li><strong><code>unlimitedStorage</code></strong> — za keš kataloga i snimke. Uobičajen IPTV katalog ima desetine megabajta i premašuje podrazumevanu kvotu pregledača.</li>
@@ -537,7 +538,7 @@
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 BigTimeSam, Licenca MIT. <a href="../../sr/privacy/">Politika privatnosti</a>, <a href="../../sr/terms/">Uslovi korišćenja</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Izvorni kod na GitHubu</a>. Verzija 1.20.0.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Licenca MIT. <a href="../../sr/privacy/">Politika privatnosti</a>, <a href="../../sr/terms/">Uslovi korišćenja</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Izvorni kod na GitHubu</a>. Verzija 1.21.0.</p>
   <p>Kepuli-TV je samo plejer i nezavisan projekat, koji nije povezan ni sa IPTV provajderima ni sa bilo kojom drugom kompanijom. Imena i logotipi pregledača su žigovi svojih vlasnika.</p>
 </footer>
 

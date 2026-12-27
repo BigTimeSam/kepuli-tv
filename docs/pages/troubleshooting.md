@@ -57,7 +57,7 @@ where you are.
 
 The address leads somewhere, but not to an Xtream Codes server. Check the
 server and the port. If your provider gave you a playlist address, choose
-**Playlist address (M3U)** and paste the whole of it there. From version 1.20.1
+**Playlist address (M3U)** and paste the whole of it there. From version 1.21.0
 on, a new account whose server has only a playlist is connected through it by
 itself. See [Xtream Codes](/xtream-codes-player/) and
 [M3U playlists](/m3u-playlist-player/).

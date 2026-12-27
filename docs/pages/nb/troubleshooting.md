@@ -53,7 +53,7 @@ skal bruke der du er.
 
 Adressen fører et sted, men ikke til en Xtream Codes-server. Sjekk serveren og
 porten. Hvis leverandøren ga deg en spillelisteadresse, velg
-**Spillelisteadresse (M3U)** og lim inn hele der. Fra versjon 1.20.1 blir en ny
+**Spillelisteadresse (M3U)** og lim inn hele der. Fra versjon 1.21.0 blir en ny
 konto der serveren bare har en spilleliste, koblet til gjennom den av seg selv.
 Se [Xtream Codes](/xtream-codes-player/) og
 [M3U-spillelister](/m3u-playlist-player/).

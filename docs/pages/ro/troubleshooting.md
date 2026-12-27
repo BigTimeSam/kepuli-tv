@@ -53,7 +53,7 @@ folosești acolo unde ești.
 
 Adresa duce undeva, dar nu la un server Xtream Codes. Verifică serverul și
 portul. Dacă furnizorul ți-a dat o adresă de playlist, alege **Adresa playlistului (M3U)** și
-lipește-o întreagă acolo. Începând cu versiunea 1.20.1, un cont nou al cărui
+lipește-o întreagă acolo. Începând cu versiunea 1.21.0, un cont nou al cărui
 server are doar un playlist se conectează singur prin el. Vezi
 [Xtream Codes](/xtream-codes-player/) și
 [playlisturi M3U](/m3u-playlist-player/).
