@@ -644,8 +644,10 @@ function dashManifest() {
       });
     }
     return `<AdaptationSet mimeType="${track.mime}" segmentAlignment="true" startWithSAP="1">`
-      + `<SegmentTemplate timescale="${track.scale}" media="${track.id}/$Time$.m4s" initialization="${track.id}/init.m4s"><SegmentTimeline>${whole.slice(-6).join('')}</SegmentTimeline></SegmentTemplate>`
-      + `<Representation id="${track.id}" codecs="${track.codecs}" bandwidth="${track.id ? 96000 : 1500000}"/></AdaptationSet>`;
+      + `<SegmentTemplate timescale="${track.scale}" media="$RepresentationID$/$Time$.m4s" initialization="$RepresentationID$/init.m4s"><SegmentTimeline>${whole.slice(-6).join('')}</SegmentTimeline></SegmentTemplate>`
+      + `<Representation id="${track.id}" codecs="${track.codecs}" bandwidth="${track.id ? 96000 : 1500000}"${track.id ? '' : ' width="1280" height="720" frameRate="25"'}/>`
+      // KEPULI_MOCK_LADDER: the picture in a smaller size as well, the same one by another name.
+      + `${process.env.KEPULI_MOCK_LADDER && !track.id ? `<Representation id="2" codecs="${track.codecs}" bandwidth="1600000" width="640" height="360" frameRate="25"/>` : ''}</AdaptationSet>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>\n<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" minimumUpdatePeriod="PT2S" suggestedPresentationDelay="PT8S" `
     + `availabilityStartTime="${new Date(T0).toISOString()}" publishTime="${new Date().toISOString()}"><Period id="0" start="PT0S">${sets.join('')}</Period></MPD>\n`;
@@ -653,7 +655,7 @@ function dashManifest() {
 
 /** A track's initialisation section, or the segment of a time with that time written in it; null for neither. */
 function dashFile(id, name) {
-  const track = DASH_TRACKS.find((t) => String(t.id) === id);
+  const track = DASH_TRACKS.find((t) => String(t.id) === (id === '2' ? '0' : id));
   if (!track) return null;
   if (name === 'init') return track.init;
   const loop = LOOP_SECONDS * track.scale;
@@ -1240,7 +1242,9 @@ function handle(req, res) {
     return send(res, 404, 'the live channel is missing: run sh dev/mock/media.sh', 'text/plain');
   }
   if ((m = /^\/live\/[^/]+\/[^/]+\/(seg2?|segold)\/(\d+)\.ts$/.exec(path))) {
-    return sendFile(req, res, (m[1] === 'segold' ? SEGMENTS_OLD : m[1] === 'seg2' ? SEGMENTS_2 : SEGMENTS)[Number(m[2]) % SEGMENTS.length].file, 'video/mp2t');
+    const segment = () => sendFile(req, res, (m[1] === 'segold' ? SEGMENTS_OLD : m[1] === 'seg2' ? SEGMENTS_2 : SEGMENTS)[Number(m[2]) % SEGMENTS.length].file, 'video/mp2t');
+    if (process.env.KEPULI_MOCK_LADDER === 'slow' && url.searchParams.get('rung') === '2160') return void setTimeout(segment, 5000);
+    return segment();
   }
   // KEPULI_MOCK_LIVE_FILE, the channel asked for as HLS: the same file as
   // a playlist that ends, one segment and its end said, which is what the
@@ -1254,7 +1258,16 @@ function handle(req, res) {
   if ((m = /^\/live\/[^/]+\/[^/]+\/(\d+)\.m3u8$/.exec(path))) {
     if (!admitHls(req, res, m[1])) return;
     connections.hls++;
-    return send(res, 200, livePlaylist(m[1]), 'application/vnd.apple.mpegurl');
+    // KEPULI_MOCK_LADDER: every live channel in three sizes, by their names
+    // alone (the picture is the same), the largest claiming a bit rate no
+    // connection has, as a 4K channel's playlist does. "slow": the largest's
+    // segments take longer to come than they last.
+    const rung = url.searchParams.get('rung');
+    if (process.env.KEPULI_MOCK_LADDER && !rung) {
+      const rungs = [['1280x720', 1500000], ['3840x2160', 99000000], ['1920x1080', 99000001]];
+      return send(res, 200, `#EXTM3U\n${rungs.map(([size, rate]) => `#EXT-X-STREAM-INF:BANDWIDTH=${rate},RESOLUTION=${size},FRAME-RATE=25.000,CODECS="avc1.640033,mp4a.40.2"\n${m[1]}.m3u8?rung=${size.split('x')[1]}\n`).join('')}`, 'application/vnd.apple.mpegurl');
+    }
+    return send(res, 200, rung ? livePlaylist(m[1]).replace(/\.ts$/gm, `.ts?rung=${rung}`) : livePlaylist(m[1]), 'application/vnd.apple.mpegurl');
   }
   // KEPULI_MOCK_CHANNEL_REFUSED: every live channel is refused with 407 at
   // once, before any redirect — what a real provider answers for a channel

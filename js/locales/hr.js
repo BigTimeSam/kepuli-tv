@@ -276,6 +276,7 @@ export default {
  "player.disconnected": "Nema veze",
  "player.mode.title": "Način reprodukcije",
  "player.mode.auto": "Automatski",
+ "player.quality.best": "Najbolja",
  "player.audio.title": "Zvučna staza",
  "player.subs.look": "Izgled titlova",
  "player.subs.title": "Titlovi",

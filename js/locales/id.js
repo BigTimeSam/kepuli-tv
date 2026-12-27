@@ -260,6 +260,7 @@ export default {
  "player.disconnected": "Tidak terhubung",
  "player.mode.title": "Mode pemutaran",
  "player.mode.auto": "Otomatis",
+ "player.quality.best": "Terbaik",
  "player.audio.title": "Trek audio",
  "player.subs.look": "Tampilan subtitel",
  "player.subs.title": "Subtitel",

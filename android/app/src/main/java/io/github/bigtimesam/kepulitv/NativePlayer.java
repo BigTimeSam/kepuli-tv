@@ -184,6 +184,8 @@ final class NativePlayer {
         private String audio;
         private String text;
         private Map<String, String> labels = new HashMap<>();
+        /** The picture's sizes last said to the page, with whose they were. */
+        private String sizes = "";
         /** The box and the holes last asked for, in the frame's pixels: they outlive what plays. */
         private int[] box = { 0, 0, 0, 0 };
         private List<float[]> holes = new ArrayList<>();
@@ -212,6 +214,7 @@ final class NativePlayer {
                     sound();
                     break;
                 case "player.look": look(word); break;
+                case "player.quality": if (word.optInt("id", 0) == id) quality(word.optInt("group", -1), word.optInt("track", -1)); break;
                 case "player.stop": stop(); break;
                 // At the page's word the controls show, as at a touch: what
                 // was paused from elsewhere says so.
@@ -332,6 +335,7 @@ final class NativePlayer {
 
                 @Override
                 public void onTracksChanged(Tracks tracks) {
+                    qualities(tracks);
                     // A picture or a sound the device has no decoder for (AC-3
                     // on many phones): the player would go on without it, a
                     // film with no sound. The page's own player has decoders
@@ -524,6 +528,44 @@ final class NativePlayer {
                 return true;
             });
             menu.show();
+        }
+
+        /**
+         * The sizes the picture is sent in, said to the page, which picks one
+         * (js/quality.js): this player's own choice goes by the bit rate a
+         * playlist claims, and a 4K channel that claimed five times its own
+         * was never shown in 4K.
+         */
+        private void qualities(Tracks tracks) {
+            JSONArray list = new JSONArray();
+            List<Tracks.Group> groups = tracks.getGroups();
+            try {
+                for (int g = 0; g < groups.size(); g++) {
+                    Tracks.Group group = groups.get(g);
+                    if (group.getType() != C.TRACK_TYPE_VIDEO) continue;
+                    for (int i = 0; i < group.length; i++) {
+                        Format format = group.getTrackFormat(i);
+                        if (!group.isTrackSupported(i) || format.height <= 0) continue;
+                        list.put(new JSONObject().put("group", g).put("track", i).put("width", format.width).put("height", format.height)
+                                .put("fps", Math.max(0, Math.round(format.frameRate))).put("bitrate", Math.max(0, format.bitrate)));
+                    }
+                }
+                // The same list comes again with every change of track.
+                if (list.length() < 2 || (id + list.toString()).equals(sizes)) return;
+                sizes = id + list.toString();
+                host.say(new JSONObject().put("type", "player.qualities").put("slot", number).put("id", id).put("list", list));
+            } catch (JSONException e) {
+                Log.w(TAG, "the picture's sizes not said", e);
+            }
+        }
+
+        /** The picture in the size the page picked, and no other. */
+        private void quality(int g, int track) {
+            if (player == null) return;
+            List<Tracks.Group> groups = player.getCurrentTracks().getGroups();
+            if (g < 0 || g >= groups.size() || groups.get(g).getType() != C.TRACK_TYPE_VIDEO || track < 0 || track >= groups.get(g).length) return;
+            player.setTrackSelectionParameters(player.getTrackSelectionParameters().buildUpon()
+                    .setOverrideForType(new TrackSelectionOverride(groups.get(g).getMediaTrackGroup(), track)).build());
         }
 
         private String word(String key, String or) {

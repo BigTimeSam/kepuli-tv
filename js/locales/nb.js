@@ -268,6 +268,7 @@ export default {
  "player.disconnected": "Ikke tilkoblet",
  "player.mode.title": "Avspillingsmodus",
  "player.mode.auto": "Automatisk",
+ "player.quality.best": "Beste",
  "player.audio.title": "Lydspor",
  "player.subs.look": "Undertekstens utseende",
  "player.subs.title": "Undertekster",

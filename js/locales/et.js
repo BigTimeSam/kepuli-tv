@@ -268,6 +268,7 @@ export default {
  "player.disconnected": "Ühendus puudub",
  "player.mode.title": "Esitusrežiim",
  "player.mode.auto": "Automaatne",
+ "player.quality.best": "Parim",
  "player.audio.title": "Helirada",
  "player.subs.look": "Subtiitrite välimus",
  "player.subs.title": "Subtiitrid",

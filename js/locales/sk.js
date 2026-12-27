@@ -284,6 +284,7 @@ export default {
  "player.disconnected": "Bez pripojenia",
  "player.mode.title": "Režim prehrávania",
  "player.mode.auto": "Automaticky",
+ "player.quality.best": "Najlepšia",
  "player.audio.title": "Zvuková stopa",
  "player.subs.look": "Vzhľad titulkov",
  "player.subs.title": "Titulky",

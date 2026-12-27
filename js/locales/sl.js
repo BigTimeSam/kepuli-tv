@@ -284,6 +284,7 @@ export default {
  "player.disconnected": "Brez povezave",
  "player.mode.title": "Način predvajanja",
  "player.mode.auto": "Samodejno",
+ "player.quality.best": "Najboljša",
  "player.audio.title": "Zvočna sled",
  "player.subs.look": "Videz podnapisov",
  "player.subs.title": "Podnapisi",

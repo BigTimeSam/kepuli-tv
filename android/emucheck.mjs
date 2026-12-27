@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The Android phone app's own player, run in an emulator against the mock.
 //
-//   node android/emucheck.mjs [scenario …]     live, ended, wound, film, record, compress (all by default)
+//   node android/emucheck.mjs [scenario …]     live, sizes, ended, wound, film, record, compress (all by default)
 //
 // Everything else that is tested of the Android apps is the page in desktop
 // Chrome with the app's side played by the scenario (dev/playcheck.mjs
@@ -96,6 +96,34 @@ const SCENARIOS = {
     const own = await page(`Boolean(document.getElementById('video').currentSrc)`);
     assert(!own, 'the page has a picture of its own beside the app\'s');
     return 'a channel ran in the app\'s player for five seconds, the page\'s own picture empty';
+  },
+  /**
+   * A channel sent in several sizes: Media3's own choice goes by the bit
+   * rate the playlist claims. The page is told the sizes, asks for the
+   * largest this device plays, and for another when the viewer picks it.
+   */
+  async sizes() {
+    process.env.KEPULI_MOCK_LADDER = '1';
+    const asked = [];
+    const note = (/** @type {any} */ req) => { const rung = /\.ts\?rung=(\d+)/.exec(req.url)?.[1]; if (rung) asked.push(rung); };
+    server.on('request', note);
+    try {
+      assert(await play('live', '(c) => c.k === 0'), 'no channel in the mock\'s list');
+      await place('a channel in several sizes');
+      const texts = await until(`(() => { const q = document.getElementById('quality'); return !q.hidden && [...q.options].map((o) => o.text); })()`, 'the selector of sizes');
+      await sleep(9000);
+      const best = texts[1].replace('p', '');
+      assert(asked.at(-1) === best, `the largest is ${best}, asked for ${asked}`);
+      await page(`(() => { const q = document.getElementById('quality'); q.value = '720p'; q.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
+      const end = Date.now() + 25000;
+      while (asked.at(-1) !== '720' && Date.now() < end) await sleep(500);
+      assert(asked.at(-1) === '720', `720p picked, asked for ${asked}`);
+      await place('the channel going on in 720p');
+      return `of ${texts.slice(1).join(', ')} the app played ${best}p, and 720p when picked`;
+    } finally {
+      server.off('request', note);
+      delete process.env.KEPULI_MOCK_LADDER;
+    }
   },
   /**
    * A channel answered with a clip in place of its broadcast, as a

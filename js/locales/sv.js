@@ -268,6 +268,7 @@ export default {
  "player.disconnected": "Inte ansluten",
  "player.mode.title": "Uppspelningsläge",
  "player.mode.auto": "Automatisk",
+ "player.quality.best": "Bästa",
  "player.audio.title": "Ljudspår",
  "player.subs.look": "Undertextens utseende",
  "player.subs.title": "Undertexter",

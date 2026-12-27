@@ -41,9 +41,10 @@ import { shortLanguage } from './lang.js';
 import { noteEnded, notePlace, startAutoNext } from './nextepisode.js';
 import { ios, native, remote } from './platform.js';
 import { nowPlace, playback } from './playing.js';
+import { QualityKeeper } from './quality.js';
 import { playRelative, state } from './state.js';
 import * as store from './config.js';
-import { leavePlayback, sizePicture } from './tracksui.js';
+import { leavePlayback, renderQuality, sizePicture } from './tracksui.js';
 import { SIZE_SHARE, subtitleLook } from './subdisplay.js';
 
 /** Whether the app around the page has a player of its own (its greeting says). */
@@ -57,6 +58,8 @@ let offered = false;
  * @type {{ item: any, spec: import('./playback.js').PlaySpec, id: number, page: boolean, position: number, duration: number | null, running: boolean, width: number, height: number } | null}
  */
 let showing = null;
+/** The size of the app's picture on a stream sent in several (js/quality.js). @type {QualityKeeper | null} */
+let quality = null;
 /** What the app's player itself plays, or null: also while its controls lie over the page's picture. */
 const held = () => (showing && !showing.page ? showing : null);
 let nextId = 1;
@@ -237,6 +240,29 @@ export const nativeSize = () => { const now = held(); return now && now.width > 
  * @returns {{ width: number, height: number, engine: string, kbps?: number } | null}
  */
 export const nativeStats = () => { const size = nativeSize(); return size && { ...size, engine: ios ? 'AVPlayer' : 'ExoPlayer' }; };
+
+/** The size picked under the picture: true when the app's player has it. */
+export function nativeQuality(/** @type {string | null} */ label) {
+  if (!held()) return false;
+  quality?.choose(label);
+  return true;
+}
+
+/**
+ * The sizes the app's player found in the stream: the page picks among
+ * them by the same rules as for its own engines, and says which.
+ * @param {Record<string, any>} word
+ */
+function sizesHeard(word) {
+  const now = held();
+  if (word.slot === 2 || !now || word.id !== now.id || !Array.isArray(word.list)) return;
+  now.spec.quality ||= { chosen: null, steps: 0 };
+  quality?.stop();
+  quality = new QualityKeeper({ kept: now.spec.quality, show: renderQuality,
+    set: (id) => { if (held() === now) send('player.quality', { id: now.id, ...id }); } });
+  if (now.running) quality.started();
+  quality.offer(word.list.map((/** @type {any} */ v) => ({ id: { group: v.group, track: v.track }, width: v.width, height: v.height, fps: v.fps, bitrate: v.bitrate })));
+}
 
 /**
  * Pause and play at the page's word (the space bar, a media key, a
@@ -510,6 +536,8 @@ export function nativeOrPlay(item, spec) {
   renderInfoStrip();
   el.overlay.hidden = true;
   el.overlay.classList.remove('loading');
+  quality?.stop();
+  quality = null;
   showing = { item, spec, id: nextId++, page: false, position: spec.startAt || 0, duration: null, running: false, width: 0, height: 0 };
   send('player.load', {
     id: showing.id, url: media.url, live: media.live, startAt: media.live ? 0 : spec.startAt || 0,
@@ -552,6 +580,11 @@ function heard(word) {
   if (!showing || showing.page || word.id !== showing.id) return;
   const { item, spec } = showing;
   if (word.state !== 'idle') {
+    // The picture stopped to wait for the stream, or got going again. A
+    // seek waits as well, and says nothing of the connection: the place
+    // has moved further than between two words, which come every two seconds.
+    if (word.state === 'loading' && showing.running && Math.abs(word.position - showing.position) < 4) quality?.strain();
+    if (word.state === 'playing') quality?.started();
     showing.running = word.state === 'playing';
     showing.duration = word.duration ?? null;
     if (word.width > 0 && word.height > 0 && (word.width !== showing.width || word.height !== showing.height)) {
@@ -567,6 +600,8 @@ function heard(word) {
   }
   const left = showing;
   showing = null;
+  quality?.stop();
+  quality = null;
   unwatch();
   if (word.reason === 'error') {
     // The page's own player takes it, from where the app's had got to;
@@ -649,6 +684,7 @@ if (native || remote) {
     video2.addEventListener(type, sayPageBeside);
   }
   on('player.track', choseTrack);
+  on('player.qualities', sizesHeard);
   // A modal dialog dims the page behind it, and the Android apps' picture
   // lies over the page: the app is told the backdrop's colour while a
   // dialog is open, dims its pictures with it and lets no touch through

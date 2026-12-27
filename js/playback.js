@@ -21,6 +21,7 @@ import { Remuxer } from './remux.js';
 import { Mp4Player } from './mp4play.js';
 import { DashPlayer } from './dash.js';
 import { SoftPlayer, softPlayable } from './softplay.js';
+import { QualityKeeper } from './quality.js';
 import { isGecko, nativeHls } from './browser.js';
 import { ReconnectingLiveLoader, PLAYLIST_ANSWER, FILE_ANSWER } from './liveloader.js';
 
@@ -44,6 +45,7 @@ import { ReconnectingLiveLoader, PLAYLIST_ANSWER, FILE_ANSWER } from './liveload
  * @property {boolean} [allowSilent] the viewer chose to play a file whose sound cannot be played
  * @property {string|null} [subtitleLang]
  * @property {string|null} [audioLang]
+ * @property {import('./quality.js').Kept} [quality] the picture size picked or come down to, kept over a restart
  * @property {() => Promise<string|null>} [relink] a new address for each start, see restart()
  * @property {any} [probe] the header read's result, see probe() in js/probe.js
  * @property {any} [verdict] what the header says of it, see verdict() in js/probe.js
@@ -244,9 +246,15 @@ export class Playback {
    * @param {HTMLVideoElement} video
    * @param {(state: Record<string, any>) => void} onState the playback's
    *        state as it changes: { status, … }, see app.js
+   * @param {{ sizes?: boolean }} [opts] sizes: the best picture of a stream
+   *        sent in several, and the viewer's choice of them; without it (the
+   *        second picture, half the size) the engine chooses for itself
    */
-  constructor(video, onState) {
+  constructor(video, onState, { sizes = false } = {}) {
     this.video = video;
+    this.sizes = sizes;
+    /** @type {QualityKeeper|null} */
+    this.quality = null;
     this.onState = onState || (() => {});
     // mpegts.js's or hls.js's player, the MKV unpacker, the MP4 reader or
     // startNative()'s stand-in: each has its own few members, and they
@@ -335,6 +343,8 @@ export class Playback {
   stop() {
     this.token++;
     this.stopMeter();
+    this.quality?.stop();
+    this.quality = null;
     this.stalls = [];
     this.stopWatchdog();
     this.detachGuards();
@@ -406,6 +416,7 @@ export class Playback {
 
   /** The engine let go of, and the moment noted as a release. */
   dropEngine() {
+    this.quality?.stop();
     const engine = this.engine;
     this.engine = null;
     if (engine) { this.releasedAt = Date.now(); try { engine.destroy(); } catch { /* already torn down */ } }
@@ -995,6 +1006,18 @@ export class Playback {
     const hls = new Hls(HLS_CONFIG);
     this.engine = hls;
     let recovered = 0;
+    // hls.js numbers its levels anew when it leaves one out: they are kept
+    // here by themselves.
+    const quality = this.keepQuality((id, now) => {
+      const at = this.engine === hls ? hls.levels.indexOf(id) : -1;
+      if (at < 0) return;
+      // Before the first part is asked for, the choice is where it starts.
+      if (!load.frag && !load.done) hls.startLevel = hls.loadLevel = at;
+      // At once empties the buffer, which a picture that waits has none of.
+      else if (now) hls.currentLevel = at; else hls.nextLevel = at;
+    });
+    const offer = () => quality?.offer(hls.levels.map((level) => ({ id: level, width: level.width, height: level.height, fps: level.frameRate, bitrate: level.bitrate })));
+    let drawn = 0, dropped = 0;
     // The segment being read says its size as it comes: until the picture
     // starts, the first segment is what the start waits for.
     const load = { done: 0, frag: null };
@@ -1014,18 +1037,36 @@ export class Playback {
       const stats = data.frag && data.frag.stats;
       load.done += stats ? stats.loaded || 0 : 0;
       if (load.frag === data.frag) load.frag = null;
+      if (!quality || !stats || data.frag.type !== 'main') return;
+      // A part that takes longer to come than it lasts, or a picture whose
+      // every fourth is not drawn: a computer too slow for the size.
+      const shown = this.video.getVideoPlaybackQuality?.();
+      const total = (shown?.totalVideoFrames || 0) - drawn, lost = (shown?.droppedVideoFrames || 0) - dropped;
+      drawn += total; dropped += lost;
+      const slow = stats.loading.end - stats.loading.start > data.frag.duration * 1000;
+      quality.started();
+      if (slow || (!document.hidden && total > 40 && lost > total / 4)) quality.strain();
+      else quality.calm();
     });
+    hls.on(Hls.Events.LEVELS_UPDATED, offer);
     hls.on(Hls.Events.MANIFEST_LOADED, () => onData());
     hls.on(Hls.Events.ERROR, (_e, data) => {
       const status = Number(data.response && data.response.code);
       const unreached = data.details === Hls.ErrorDetails.MANIFEST_LOAD_ERROR && !status;
       if (live && (CHANNEL_REFUSED.hls.has(status) || unreached)) { finish(false, `${data.type}/${data.details} ${status}`, { channel: status > 0 ? status : true }); return; }
+      if (data.details === Hls.ErrorDetails.BUFFER_STALLED_ERROR) quality?.strain();
       if (!data.fatal) return;
       if (data.type === Hls.ErrorTypes.MEDIA_ERROR && recovered < 2) { recovered++; hls.recoverMediaError(); return; }
+      // One size that does not play is not the channel: the next one is
+      // tried, as hls.js does itself where the choice is its own.
+      if (quality?.stepDown()) {
+        if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError(); else hls.startLoad();
+        return;
+      }
       if (serverFault(status) || (!live && providerError(status))) { finish(false, `${data.type}/${data.details} ${status}`, { unavailable: status }); return; }
       finish(false, `${data.type}/${data.details}`);
     });
-    hls.on(Hls.Events.MANIFEST_PARSED, () => this.tryPlay());
+    hls.on(Hls.Events.MANIFEST_PARSED, () => { offer(); this.tryPlay(); });
     hls.attachMedia(this.video);
     hls.loadSource(url);
   }
@@ -1103,6 +1144,9 @@ export class Playback {
       },
     });
     this.engine = player;
+    const quality = this.keepQuality((id) => player.choosePicture(id));
+    player.onPictures = (variants) => quality?.offer(variants);
+    player.onPace = (inTime) => { quality?.started(); if (inTime) quality?.calm(); else quality?.strain(); };
     player.start();
   }
 
@@ -1182,6 +1226,19 @@ export class Playback {
     const engine = this.engine;
     if (!engine || !engine.selectAudio) return null;
     return engine.selectAudio(number);
+  }
+
+  /**
+   * The keeper of the picture's size for an engine just started.
+   * @param {(id: any, now: boolean) => void} set
+   */
+  keepQuality(set) {
+    this.quality?.stop();
+    this.quality = null;
+    if (!this.sizes || !this.spec) return null;
+    this.spec.quality ||= { chosen: null, steps: 0 };
+    this.quality = new QualityKeeper({ kept: this.spec.quality, set, show: (list, chosen, active) => this.onState({ status: 'quality', list, chosen, active }) });
+    return this.quality;
   }
 
   tryPlay() {

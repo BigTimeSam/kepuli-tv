@@ -276,6 +276,7 @@ export default {
  "player.disconnected": "Nav savienojuma",
  "player.mode.title": "Atskaņošanas režīms",
  "player.mode.auto": "Automātisks",
+ "player.quality.best": "Labākā",
  "player.audio.title": "Audio celiņš",
  "player.subs.look": "Subtitru izskats",
  "player.subs.title": "Subtitri",

@@ -20,7 +20,7 @@ import * as store from './config.js';
 import { playerLayout, state, updateAddress, updatePlayerLayout, vlist } from './state.js';
 import { updateSetupActions } from './setupui.js';
 import { cancelAutoNext } from './nextepisode.js';
-import { renderAudio, renderSubtitles, sizePicture } from './tracksui.js';
+import { renderAudio, renderQuality, renderSubtitles, sizePicture } from './tracksui.js';
 import { channelKey, itemAddress, newPlayRun, playItem, renderNowLogo, renderNowSub, startPlayback } from './playing.js';
 import { ios } from './platform.js';
 import { nativeYield, pageShares } from './nativeplayer.js';
@@ -446,6 +446,7 @@ async function playRecording(r) {
   state.playingSpec = { url: recordingUrl, live: false, recording: true, ext: r.ext || 'ts', mode: 'ts' };
   renderSubtitles([], null);
   renderAudio([], null);
+  renderQuality([], null, null);
   state.subtitleInfo = null;
   el.mode.disabled = true;
   $('btn-live').hidden = true;
@@ -498,6 +499,7 @@ export function playCatchup(item, programme, { from = 0 } = {}) {
   state.catchup = { ...programme, channel: item };
   renderSubtitles([], null);
   renderAudio([], null);
+  renderQuality([], null, null);
   state.subtitleInfo = null;
   el.mode.disabled = true;
   $('btn-live').hidden = false;

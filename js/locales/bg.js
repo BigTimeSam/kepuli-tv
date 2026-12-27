@@ -268,6 +268,7 @@ export default {
  "player.disconnected": "Няма връзка",
  "player.mode.title": "Режим на възпроизвеждане",
  "player.mode.auto": "Автоматичен",
+ "player.quality.best": "Най-добро",
  "player.audio.title": "Звукова пътека",
  "player.subs.look": "Вид на субтитрите",
  "player.subs.title": "Субтитри",

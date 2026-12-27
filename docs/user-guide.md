@@ -778,6 +778,15 @@ interrupted channel-list load restores the previous list.
 - **A one-question form when the extension is removed** (`runtime.setUninstallURL` in
   `background.js`): why the viewer left, one click and Submit, on Google Forms. The
   address carries only the version, the browser and the interface language, pre-filled
+- **Picture quality** is chosen beside the playback mode on a channel or a
+  film that is sent in several picture sizes (HLS and MPEG-DASH). It starts
+  on **Best**, which names the size that plays, *Best (2160p)*, and takes the
+  largest whatever bit rate the stream claims for it. If the picture does not
+  keep up with the connection or the computer, the next smaller size is taken
+  until the channel is chosen again. A size you pick yourself is kept as it
+  is while the channel is on. It works in the Android apps too; in the
+  iPhone and iPad app the system still chooses the size by itself. A
+  recording always takes the largest.
 - **Automatic reconnection** when a live stream drops — the death of a source
   is recognised in three ways: the server cuts the connection, the buffer is
   played out, or the picture freezes while the connection stays open. The

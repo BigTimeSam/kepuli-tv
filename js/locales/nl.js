@@ -268,6 +268,7 @@ export default {
  "player.disconnected": "Niet verbonden",
  "player.mode.title": "Afspeelmodus",
  "player.mode.auto": "Automatisch",
+ "player.quality.best": "Beste",
  "player.audio.title": "Audiospoor",
  "player.subs.look": "Uiterlijk ondertitels",
  "player.subs.title": "Ondertitels",

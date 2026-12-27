@@ -17,9 +17,8 @@
 //    ($Time$, or $Number$ counted along it)
 //
 // Not read: protected tracks (ContentProtection), which an extension
-// cannot play in any case, SegmentBase and SegmentList, and a change of
-// quality while playing. A manifest with nothing readable fails as a
-// stream whose data cannot be read.
+// cannot play in any case, SegmentBase and SegmentList. A manifest with
+// nothing readable fails as a stream whose data cannot be read.
 
 import { newMediaSource, attachMediaSource, appendOnce, removeNow, timeRanges, mse } from './mp4.js';
 import { decodeXml } from './xmltv.js';
@@ -27,7 +26,7 @@ import { decodeXml } from './xmltv.js';
 /**
  * @typedef {{name: string, attrs: Record<string, string>, children: XmlNode[], text: string}} XmlNode
  * @typedef {{url: string, key: number, start: number, duration: number}} DashSegment
- * @typedef {{id: string, kind: string, mime: string, bandwidth: number, init: string, segments: DashSegment[]}} DashTrack
+ * @typedef {{id: string, kind: string, mime: string, bandwidth: number, width: number, height: number, fps: number, init: string, segments: DashSegment[]}} DashTrack
  * @typedef {{live: boolean, refresh: number, delay: number, tracks: DashTrack[]}} Manifest
  */
 
@@ -70,6 +69,9 @@ function parseXml(text) {
   }
   return root;
 }
+
+/** A frame rate as a manifest says it, "25" or "30000/1001"; 0 for none. */
+const rate = (/** @type {string} */ text) => { const [n, d] = text.split('/').map(Number); return n / (d || 1) || 0; };
 
 /** An XML duration ("PT4H24M0S", "PT2.661S") in seconds. */
 const seconds = (/** @type {string|undefined} */ text) => {
@@ -149,7 +151,7 @@ export function parseMpd(text, base, now = Date.now()) {
         }
       }
       const codecs = attr('codecs');
-      tracks.push({ id: `${kind}:${rep.attrs.id || tracks.length}`, kind, mime: codecs ? `${mime}; codecs="${codecs}"` : mime, bandwidth: Number(rep.attrs.bandwidth) || 0, init: fill(tpl.initialization, 0, 0), segments });
+      tracks.push({ id: `${kind}:${rep.attrs.id || tracks.length}`, kind, mime: codecs ? `${mime}; codecs="${codecs}"` : mime, bandwidth: Number(rep.attrs.bandwidth) || 0, width: Number(attr('width')) || 0, height: Number(attr('height')) || 0, fps: rate(attr('frameRate')), init: fill(tpl.initialization, 0, 0), segments });
     }
   }
   return { live, refresh: seconds(mpd.attrs.minimumUpdatePeriod), delay: seconds(mpd.attrs.suggestedPresentationDelay), tracks };
@@ -165,7 +167,7 @@ export function parseMpd(text, base, now = Date.now()) {
  */
 export function trackOf(manifest, kind, { id = '', plays = () => true } = {}) {
   const own = manifest.tracks.filter((t) => t.kind === kind && t.segments.length);
-  return own.find((t) => t.id === id) || own.filter((t) => plays(t.mime)).sort((a, b) => b.bandwidth - a.bandwidth)[0] || null;
+  return own.find((t) => t.id === id) || own.filter((t) => plays(t.mime)).sort((a, b) => b.width * b.height - a.width * a.height || b.bandwidth - a.bandwidth)[0] || null;
 }
 
 /**
@@ -219,10 +221,22 @@ export class DashPlayer {
     this.ms = null;
     /** @type {string|null} */
     this.objectUrl = null;
-    /** @type {{id: string, sb: SourceBuffer, last: number, misses: number}[]} */
+    /** @type {{id: string, mime: string, sb: SourceBuffer, last: number, misses: number}[]} */
     this.streams = [];
     this.placed = false;
+    // What js/playback.js hangs here: the pictures the channel is sent in
+    // that this browser plays, and whether each segment came in its time.
+    /** @type {(variants: import('./quality.js').Variant[]) => void} */
+    this.onPictures = () => {};
+    /** @type {(inTime: boolean) => void} */
+    this.onPace = () => {};
+    this.picture = '';      // the picture track asked for, by its id
+    /** @type {DashTrack[]} */
+    this.pictures = [];
   }
+
+  /** Another size of the picture, from the next segment on. */
+  choosePicture(/** @type {string} */ id) { this.picture = id; }
 
   /** Runs until destroy(); what stops it is told to onError. */
   async start() {
@@ -250,11 +264,13 @@ export class DashPlayer {
       manifest = await loadMpd(this.url, signal);
     }
     const plays = (/** @type {string} */ mime) => Boolean(Source?.isTypeSupported(mime));
-    const chosen = ['video', 'audio'].map((kind) => trackOf(manifest, kind, { plays })).filter((t) => t !== null);
+    this.pictures = manifest.tracks.filter((t) => t.kind === 'video' && t.segments.length && plays(t.mime));
+    this.onPictures(this.pictures.map((t) => ({ id: t.id, width: t.width, height: t.height, fps: t.fps, bitrate: t.bandwidth })));
+    const chosen = ['video', 'audio'].map((kind) => trackOf(manifest, kind, { id: kind === 'video' ? this.picture : '', plays })).filter((t) => t !== null);
     if (chosen[0]?.kind !== 'video') throw new Error('the manifest names no picture this browser plays');
     // Every buffer before the first byte: a MediaSource that has been
     // given data takes no more of them.
-    for (const track of chosen) this.streams.push({ id: track.id, sb: ms.addSourceBuffer(track.mime), last: joinKey(track, manifest.delay), misses: 0 });
+    for (const track of chosen) this.streams.push({ id: track.id, mime: track.mime, sb: ms.addSourceBuffer(track.mime), last: joinKey(track, manifest.delay), misses: 0 });
     for (const [i, track] of chosen.entries()) await appendOnce(this.streams[i].sb, /** @type {Uint8Array} */ (await this.bytes(track.init, true)));
     while (!this.destroyed) {
       await this.feed(manifest);
@@ -275,8 +291,26 @@ export class DashPlayer {
     return res.ok ? new Uint8Array(await res.arrayBuffer()) : null;
   }
 
+  /**
+   * The picture's buffer turned to the size asked for: its initialisation
+   * section goes in before its first segment, and the segments go on from
+   * the same key, which the sizes of one picture share.
+   */
+  async turn() {
+    const stream = this.streams.find((s) => this.pictures.some((t) => t.id === s.id));
+    const track = this.pictures.find((t) => t.id === this.picture);
+    if (!stream || !track || stream.id === track.id) return;
+    const init = await this.bytes(track.init);
+    if (!init || this.destroyed) return;
+    if (track.mime !== stream.mime) stream.sb.changeType(track.mime);
+    await this.append(stream.sb, init);
+    stream.id = track.id;
+    stream.mime = track.mime;
+  }
+
   /** The manifest's new segments into the buffers, the picture's and the sound's in the order of their times. */
   async feed(/** @type {Manifest} */ manifest) {
+    await this.turn();
     const waiting = this.streams.flatMap((stream) => {
       const track = manifest.tracks.find((t) => t.id === stream.id);
       return (track ? track.segments.filter((s) => s.key > stream.last) : []).map((segment) => ({ stream, segment }));
@@ -285,6 +319,7 @@ export class DashPlayer {
     for (const { stream, segment } of waiting) {
       if (this.destroyed) return;
       if (stuck.has(stream)) continue;
+      const asked = performance.now();
       const data = await this.bytes(segment.url);
       if (!data) {
         // Not there yet (a manifest that counts by the clock runs a
@@ -298,6 +333,7 @@ export class DashPlayer {
       await this.append(stream.sb, data);
       stream.last = segment.key;
       this.place();
+      this.onPace(performance.now() - asked < segment.duration * 1000);
     }
     const behind = this.video.currentTime - KEEP_BEHIND;
     for (const { sb } of this.streams) {

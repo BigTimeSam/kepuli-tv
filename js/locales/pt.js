@@ -268,6 +268,7 @@ export default {
  "player.disconnected": "Desconectado",
  "player.mode.title": "Modo de reprodução",
  "player.mode.auto": "Automático",
+ "player.quality.best": "A melhor",
  "player.audio.title": "Faixa de áudio",
  "player.subs.look": "Aparência da legenda",
  "player.subs.title": "Legendas",

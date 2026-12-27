@@ -268,6 +268,7 @@ export default {
  "player.disconnected": "Bağlı değil",
  "player.mode.title": "Oynatma modu",
  "player.mode.auto": "Otomatik",
+ "player.quality.best": "En iyi",
  "player.audio.title": "Ses parçası",
  "player.subs.look": "Altyazı görünümü",
  "player.subs.title": "Altyazılar",

@@ -284,6 +284,7 @@ export default {
  "player.disconnected": "Brak połączenia",
  "player.mode.title": "Tryb odtwarzania",
  "player.mode.auto": "Automatyczny",
+ "player.quality.best": "Najlepsza",
  "player.audio.title": "Ścieżka dźwiękowa",
  "player.subs.look": "Wygląd napisów",
  "player.subs.title": "Napisy",

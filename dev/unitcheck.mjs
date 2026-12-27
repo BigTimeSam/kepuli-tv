@@ -2335,6 +2335,28 @@ check('accounts: what it takes to connect', [isConfigured({ type: 'm3u', url: 'h
     check('dash: segments counted from the clock end at the last whole one', [best.segments.length, best.segments.at(-1), trackOf(clocked, 'audio').segments.at(-1).url],
       [16, { url: 'http://cdn.tv/ch/Live-720-_000000025.mp4', key: 25, start: 96, duration: 4 }, 'http://cdn.tv/ch/Audio-_25.mp4']);
     check('dash: a track is joined as far behind as the manifest suggests, half a minute at the most', [joinKey(best, clocked.delay), joinKey(best, 0)], [18, 22]);
+    // The sizes of the picture (js/quality.js).
+    {
+      const { QualityKeeper, qualitiesOf, qualityLabel } = await import('../js/quality.js');
+      const v = (height, bitrate, fps = 25) => ({ id: `${height}/${bitrate}`, width: height * 16 / 9, height, fps, bitrate });
+      check('quality: the largest first, one of a size, none without one', qualitiesOf([v(720, 1), v(2160, 9), v(1440, 10), v(720, 3), v(720, 2, 50), v(0, 1)]).map((q) => [qualityLabel(q), q.bitrate]),
+        [['2160p', 9], ['1440p', 10], ['720p50', 2], ['720p', 3]]);
+      const keep = (kept) => { const seen = []; const k = new QualityKeeper({ kept, set: (id) => seen.push(id), show: () => {} }); k.offer([v(720, 1), v(2160, 9), v(1080, 5)]); k.started(); return { k, seen }; };
+      const kept = { chosen: null, steps: 0 };
+      const one = keep(kept);
+      one.k.strain(); one.k.calm(); one.k.strain();
+      const held = [...one.seen];
+      one.k.strain(); one.k.strain(); one.k.strain(); one.k.strain(); one.k.strain();
+      check('quality: the best, a size down after two strains in a row, and no lower than the least', [held, one.seen, kept.steps], [['2160/9'], ['2160/9', '1080/5', '720/1'], 2]);
+      const apart = keep({ chosen: null, steps: 0 });
+      apart.k.strain(1e6); apart.k.strain(1e6 + 61000);
+      check('quality: two waits far apart take nothing down', apart.seen, ['2160/9']);
+      check('quality: a restart keeps the size come down to', keep(kept).seen, ['720/1']);
+      one.k.choose('1080p');
+      for (let i = 0; i < 6; i++) one.k.strain();
+      check('quality: the viewer\'s own is kept, and the best again starts from the top', [one.seen.at(-1), one.k.stepDown(), (one.k.choose(null), one.seen.at(-1))], ['1080/5', false, '2160/9']);
+      one.k.stop();
+    }
     // The first segments of the picture and the sound with no moment in
     // common: the element dropped the seek, and the channel stood at zero.
     {

@@ -77,6 +77,7 @@ export const state = {
   catCounts: null,        // the sizes of favourite categories, when known
   playing: null, playingSpec: null, catchup: null,
   subtitles: [],          // the subtitle tracks of the file being played
+  qualities: { list: [], chosen: null, active: null },  // the sizes the picture is sent in, see js/quality.js
   audioTracks: [],        // the audio tracks of the file being played, see js/audio.js
   activeAudio: null,      // the track confirmed by the playback engine
   playbackInfoLoading: false,

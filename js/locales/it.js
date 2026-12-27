@@ -268,6 +268,7 @@ export default {
  "player.disconnected": "Non connesso",
  "player.mode.title": "Modalità di riproduzione",
  "player.mode.auto": "Automatico",
+ "player.quality.best": "La migliore",
  "player.audio.title": "Traccia audio",
  "player.subs.look": "Aspetto dei sottotitoli",
  "player.subs.title": "Sottotitoli",

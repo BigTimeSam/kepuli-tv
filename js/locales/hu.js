@@ -268,6 +268,7 @@ export default {
  "player.disconnected": "Nincs kapcsolat",
  "player.mode.title": "Lejátszási mód",
  "player.mode.auto": "Automatikus",
+ "player.quality.best": "Legjobb",
  "player.audio.title": "Hangsáv",
  "player.subs.look": "Feliratok megjelenése",
  "player.subs.title": "Feliratok",

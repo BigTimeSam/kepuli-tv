@@ -33,11 +33,11 @@ import { cast, groupOfType, noteChannel, offerAccess, playerLayout, refreshRows,
 import { svg } from './svg.js';
 import { cancelAutoNext } from './nextepisode.js';
 import { closeSecond, firstPlays } from './secondui.js';
-import { leavePlayback, renderAudio, renderSubtitles, sizePicture } from './tracksui.js';
+import { leavePlayback, renderAudio, renderQuality, renderSubtitles, sizePicture } from './tracksui.js';
 import { castOrPlay, castingLeft } from './castui.js';
 import { nativeLeft, nativeOrPlay, nativePlace } from './nativeplayer.js';
 
-export const playback = new Playback(el.video, onPlaybackState);
+export const playback = new Playback(el.video, onPlaybackState, { sizes: true });
 
 function onPlaybackState(s) {
   if (s.status === 'playing') {
@@ -98,6 +98,8 @@ function onPlaybackState(s) {
   } else if (s.status === 'audio') {
     renderAudio(s.tracks, s.active);
     renderInfoStrip();
+  } else if (s.status === 'quality') {
+    renderQuality(s.list, s.chosen, s.active);
   } else if (s.status === 'metadata') {
     renderInfoStrip();
   } else if (s.status === 'stable') {
@@ -800,6 +802,7 @@ export async function playItem(item, { startAt, allowSilent } = {}) {
   // header has been read.
   renderSubtitles([], null);
   renderAudio([], null);
+  renderQuality([], null, null);
   state.subtitleInfo = null;
   el.nowTitle.textContent = nowTitle(item);
   el.nowTitle.title = el.nowTitle.textContent;

@@ -78,7 +78,7 @@ import { applyLocale, renderIdleOverlay } from './languageui.js';
 import { countDay } from './appnotice.js';
 import { fitIdleHome, watchInterest } from './idlehome.js';
 import { accountProblem, addOverlayAction, playItem, playback, renderNowSub, showOverlayActions, tabs } from './playing.js';
-import { applySubtitleLook, chooseAudio, chooseSubtitle, cycleAudio, goHome, leavePlayback, stepSubtitleSize, toggleSubtitleLook } from './tracksui.js';
+import { applySubtitleLook, chooseAudio, chooseQuality, chooseSubtitle, cycleAudio, goHome, leavePlayback, stepSubtitleSize, toggleSubtitleLook } from './tracksui.js';
 import { nextEpisode, playEpisode, showInPlace } from './nextepisode.js';
 import { adoptSyncedAccount, configured, offerUpdate, openSetup, renderSyncBox, setupDirty, showStoredSettings, sync, wireSetup, renderThemeAuto } from './setupui.js';
 
@@ -2242,6 +2242,7 @@ function wirePlayerBar() {
   });
   el.subs.addEventListener('change', chooseSubtitle);
   el.audio.addEventListener('change', chooseAudio);
+  el.quality.addEventListener('change', chooseQuality);
   el.videowrap.addEventListener('click', clickPicture, true);
   $('btn-reload').addEventListener('click', retryPlayback);
   $('btn-live').addEventListener('click', () => state.catchup && playItem(state.catchup.channel));

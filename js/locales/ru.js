@@ -284,6 +284,7 @@ export default {
  "player.disconnected": "Нет подключения",
  "player.mode.title": "Режим воспроизведения",
  "player.mode.auto": "Автоматически",
+ "player.quality.best": "Лучшее",
  "player.audio.title": "Звуковая дорожка",
  "player.subs.look": "Вид субтитров",
  "player.subs.title": "Субтитры",

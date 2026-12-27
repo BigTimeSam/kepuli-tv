@@ -268,6 +268,7 @@ export default {
  "player.disconnected": "Pa lidhje",
  "player.mode.title": "Mënyra e luajtjes",
  "player.mode.auto": "Automatike",
+ "player.quality.best": "Më e mira",
  "player.audio.title": "Pista e zërit",
  "player.subs.look": "Pamja e titrave",
  "player.subs.title": "Titrat",

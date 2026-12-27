@@ -284,6 +284,7 @@ export default {
  "player.disconnected": "Nėra ryšio",
  "player.mode.title": "Atkūrimo režimas",
  "player.mode.auto": "Automatinis",
+ "player.quality.best": "Geriausia",
  "player.audio.title": "Garso takelis",
  "player.subs.look": "Subtitrų išvaizda",
  "player.subs.title": "Subtitrai",

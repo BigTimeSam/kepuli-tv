@@ -276,6 +276,7 @@ export default {
  "player.disconnected": "Neconectat",
  "player.mode.title": "Mod de redare",
  "player.mode.auto": "Automat",
+ "player.quality.best": "Cea mai bună",
  "player.audio.title": "Pistă audio",
  "player.subs.look": "Aspectul subtitrării",
  "player.subs.title": "Subtitrări",

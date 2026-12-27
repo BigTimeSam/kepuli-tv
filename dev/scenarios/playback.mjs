@@ -1235,6 +1235,61 @@ export async function redirectaway(page, { target, requests }) {
 }
 
 /**
+ * A channel sent in several picture sizes: the largest plays whatever bit
+ * rate the playlist claims for it, the selector under the picture changes
+ * it, and one that comes too slowly gives way to the next. DASH likewise.
+ */
+export async function quality(page, { target, requests }) {
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const video = `document.getElementById('video')`;
+  const rungs = () => requests.map((r) => /\.ts\?rung=(\d+)/.exec(r)?.[1]).filter(Boolean);
+  const picker = `(() => { const q = document.getElementById('quality'); return { hidden: q.hidden, value: q.value, options: [...q.options].map((o) => o.text) }; })()`;
+  const pick = (value) => evaluate(page, `(() => { const q = document.getElementById('quality'); q.value = ${JSON.stringify(value)}; q.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`, { gesture: true });
+  const open = async (path, id) => {
+    const account = { ...M3U_ACCOUNT, url: `http://127.0.0.1:${MOCK_PORT}/${path}`, name: 'Sizes', id };
+    await evaluate(page, `chrome.storage.local.set({ config: ${JSON.stringify(account)}, accounts: ${JSON.stringify([account])}, ui: { tab: 'live' } })`);
+    requests.length = 0;
+    await page.call('Page.navigate', { url: bare(target.url) });
+    await sleep(1000);
+    await waitFor(page, CONNECTED, 'the list');
+    await openLiveList(page, 2);
+    await evaluate(page, `document.querySelector('#list .row').click()`, { gesture: true });
+  };
+  try {
+    process.env.KEPULI_MOCK_LADDER = '1';
+    await open('playlist.m3u', 'pq1');
+    await waitFor(page, `${PLAYING} && ${video}.currentTime > 1`, 'the channel in its largest size', 25000);
+    const first = await evaluate(page, picker);
+    assert(!first.hidden && first.value === '' && first.options.length === 4 && first.options[0].includes('2160p') && first.options.slice(1).join() === '2160p,1080p,720p', `the selector: ${JSON.stringify(first)}`);
+    assert(rungs().length && rungs().every((r) => r === '2160'), `the sizes asked for: ${rungs()}`);
+    await pick('720p');
+    await waitFor(page, `document.getElementById('quality').value === '720p'`, 'the choice kept in the selector', 5000);
+    const from = requests.length, until = Date.now() + 20000;
+    while (!requests.slice(from).some((r) => /\.ts\?rung=720/.test(r)) && Date.now() < until) await sleep(200);
+    const at = await evaluate(page, `${video}.currentTime`);
+    await waitFor(page, `${video}.currentTime > ${at} + 6 && !${video}.paused`, 'the picture going on in the size picked', 25000);
+    assert(rungs().at(-1) === '720', `after the choice: ${rungs()}`);
+    process.env.KEPULI_MOCK_LADDER = 'slow';
+    await open('playlist.m3u', 'pq2');
+    await waitFor(page, `document.getElementById('quality').options[0]?.text.includes('1080p')`, 'a size that comes too slowly given up', 40000);
+    await waitFor(page, `${PLAYING} && document.getElementById('quality').value === ''`, 'the next size playing', 25000);
+    assert(rungs().includes('1080'), `after the slow size: ${rungs()}`);
+    process.env.KEPULI_MOCK_LADDER = '1';
+    await open('playlist-dash.m3u', 'pq3');
+    await waitFor(page, `${PLAYING} && ${video}.currentTime > 1`, 'the DASH channel', 25000);
+    const dashed = await evaluate(page, picker);
+    assert(!dashed.hidden && dashed.options.slice(1).join() === '720p,360p' && !requests.some((r) => /\/dash\/2\//.test(r)), `the DASH channel's selector: ${JSON.stringify(dashed)}`);
+    await pick('360p');
+    const till = Date.now() + 20000;
+    while (requests.filter((r) => /\/dash\/2\/\d+\.m4s/.test(r)).length < 2 && Date.now() < till) await sleep(200);
+    const then = await evaluate(page, `${video}.currentTime`);
+    // Past what was held of the size before.
+    await waitFor(page, `${video}.currentTime > ${then} + 9 && !${video}.paused`, 'the DASH picture going on in the size picked', 30000);
+    return { ok: true, detail: `2160p played though it claimed 99 Mbit/s, 720p when picked, 1080p when 2160p came too slowly; DASH went from 720p to 360p` };
+  } finally { delete process.env.KEPULI_MOCK_LADDER; }
+}
+
+/**
  * A playlist channel whose address is a DASH manifest (.mpd): no engine
  * played one, and the channel failed as a stream of MPEG-TS that never
  * came. The player's own reader (js/dash.js) plays it, both tracks, and

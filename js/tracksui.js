@@ -24,7 +24,7 @@ import { homeGroup } from './name.js';
 import { toast } from './toast.js';
 import * as store from './config.js';
 import { activateTab, browserTags, chosenCountries, mediaFilters, playerLayout, renderSidebar, selectGroup, state, updateAddress, updatePlayerLayout, visibleGroups, vlist } from './state.js';
-import { nativeLook, nativeSize } from './nativeplayer.js';
+import { nativeLook, nativeQuality, nativeSize } from './nativeplayer.js';
 import { cancelAutoNext, renderStatBadge } from './nextepisode.js';
 import { closeSecond } from './secondui.js';
 
@@ -101,6 +101,30 @@ export function renderAudio(tracks, active) {
     }).sort((a, b) => order.compare(a.textContent, b.textContent)));
   }
   if (active != null) select.value = String(active);
+}
+
+/* ----------------------------------------------------- the picture's size */
+
+/**
+ * The selector of the picture's size, on a stream sent in several. The
+ * best comes first and says which it now is: it may have come down a size
+ * for the connection's sake (js/quality.js).
+ * @param {string[]} list the sizes as they are read, the largest first
+ * @param {string|null} chosen the viewer's own, or null for the best
+ * @param {string|null} active the one that plays
+ */
+export function renderQuality(list, chosen, active) {
+  state.qualities = { list, chosen, active };
+  el.quality.hidden = list.length < 2;
+  const option = (value, text) => new Option(text, value);
+  el.quality.replaceChildren(...(list.length < 2 ? [] : [
+    option('', `${t('player.quality.best')} (${chosen ? list[0] : active})`), ...list.map((name) => option(name, name))]));
+  if (list.length > 1) el.quality.value = chosen && list.includes(chosen) ? chosen : '';
+}
+
+export function chooseQuality() {
+  const label = el.quality.value || null;
+  if (!nativeQuality(label)) playback.quality?.choose(label);
 }
 
 /** The viewer's choice from the selector: play the track, keep the language. */
@@ -302,6 +326,7 @@ export function leavePlayback() {
   state.subtitleInfo = null;
   renderSubtitles([], null);
   renderAudio([], null);
+  renderQuality([], null, null);
   $('btn-live').hidden = true;
   el.nowTitle.textContent = '';
   el.nowTitle.removeAttribute('title');

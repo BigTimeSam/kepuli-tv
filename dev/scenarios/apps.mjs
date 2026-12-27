@@ -2303,6 +2303,20 @@ export async function androidplayer(page, { target }) {
     await waitFor(page, `window.__sent.filter((m) => m.type === 'app.now').at(-1)?.playing === true`, 'what plays told to the app');
     const shape = (await sent('app.shape')).at(-1);
     assert(shape && shape.width === 1280 && shape.height === 720, `the picture's shape told to the app: ${JSON.stringify(shape)}`);
+    // The sizes the app's player found: the page picks the largest, the viewer another, and a wait or two takes the best down.
+    await say({ type: 'player.qualities', id: load.id, list: [{ group: 0, track: 0, width: 1280, height: 720, fps: 25, bitrate: 1 }, { group: 0, track: 2, width: 3840, height: 2160, fps: 25, bitrate: 8 }, { group: 0, track: 1, width: 1920, height: 1080, fps: 50, bitrate: 9 }] });
+    await count('player.quality', 1, 'a size asked of the app');
+    const pick = (value) => evaluate(page, `(() => { const q = document.getElementById('quality'); q.value = ${JSON.stringify(value)}; q.dispatchEvent(new Event('change', { bubbles: true })); return [...q.options].map((o) => o.text).join(); })()`);
+    const sizes = await pick('720p');
+    await pick('');
+    // Two seeks, which wait too, and then two waits of the connection.
+    for (const to of [400, 900]) for (const now of ['loading', 'playing']) await say({ type: 'player.state', id: load.id, state: now, position: to, duration: 6000, width: 1280, height: 720 });
+    assert((await sent('player.quality')).length === 3, 'two seeks took the picture down a size');
+    await say({ type: 'player.state', id: load.id, state: 'playing', position: 43, duration: 6000, width: 1280, height: 720 });
+    for (let i = 0; i < 2; i++) for (const now of ['loading', 'playing']) await say({ type: 'player.state', id: load.id, state: now, position: 43, duration: 6000, width: 1280, height: 720 });
+    await count('player.quality', 4, 'a smaller size after two waits');
+    const asked = (await sent('player.quality')).map((m) => m.track).join();
+    assert(asked === '2,0,2,1' && /2160p,1080p50,720p$/.test(sizes), `the sizes asked of the app: ${asked} of ${sizes}`);
     // The stream's details of the app's own picture, and the app's view cut open over them.
     await evaluate(page, `(async () => { const { state } = await import('./js/state.js'); state.settings = { ...state.settings, statsEnabled: true };
       (await import('./js/nextepisode.js')).renderStatBadge(); return true; })()`);

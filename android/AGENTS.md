@@ -340,6 +340,8 @@ classes are stubs on the build machine.
 `node android/emucheck.mjs`, with an emulator running and the phone's
 debug build installed, plays the mock's channel and film in the app's own
 player and reads from the page where the app's picture has got to: `live`,
+`sizes` (a channel sent in several picture sizes: the largest, and the one
+picked),
 `wound` (a channel whose playlist lists five minutes, wound back and
 taken to the present), `ended` (a channel answered with a clip that ends:
 the app's player plays it out and the page says "No broadcast right

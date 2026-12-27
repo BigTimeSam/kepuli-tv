@@ -17,7 +17,7 @@ import { setLocale } from './format.js';
 import * as store from './config.js';
 import { catalogueSearch, refreshRows, renderSidebar, state, updateAddress } from './state.js';
 import { configured, openSetup, renderAccountBox, setupSection, showSetupSection } from './setupui.js';
-import { renderAudio, renderSubtitles } from './tracksui.js';
+import { renderAudio, renderQuality, renderSubtitles } from './tracksui.js';
 import { renderRecordingState } from './recordingsui.js';
 import { renderNowSub, renderNowTitle, showOverlayActions } from './playing.js';
 import { renderIdleHome } from './idlehome.js';
@@ -62,6 +62,7 @@ export async function applyLanguage(lang) {
   const playing = state.activeAudio?.number ?? null;
   state.audioTracks = null;
   renderAudio(audio, playing);
+  renderQuality(state.qualities.list, state.qualities.chosen, state.qualities.active);
   // The Record button's and ☰'s names add the recording's state to what
   // applyStatic wrote back.
   renderRecordingState();
