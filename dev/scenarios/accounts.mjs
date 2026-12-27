@@ -926,7 +926,9 @@ export async function m3u(page, { target, requests }) {
   await sleep(1000);
   await waitFor(page, CONNECTED, 'the playlist');
   assert(requests.includes('/playlist.m3u'), 'the playlist was not fetched');
-  assert(!requests.some((r) => r.startsWith('/player_api.php')), 'a playlist account asked the Xtream API');
+  // Whether there is a server to offer is asked by a sign-in (offerXtream);
+  // the lists are the playlist's own.
+  assert(!requests.some((r) => /^\/player_api\.php.*action=/.test(r)), 'a playlist account asked the Xtream API for its lists');
   await openLiveList(page, 2);
   // A programme line under a row: the guide was read and matched.
   await waitFor(page, `[...document.querySelectorAll('#list .row')].some((r) => /\\d{1,2}[.:]\\d{2}/.test(r.textContent))`, 'a programme from the guide', 20000);
