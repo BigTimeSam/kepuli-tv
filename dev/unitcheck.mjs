@@ -3418,26 +3418,35 @@ check('VLC for iOS is handed the stream address, encoded whole',
   // the one before it, over the cuts too. Cut anywhere, the times went back
   // there, and Firefox on Linux threw away what came up to the next key
   // picture (CI, December 2026).
-  const { Compressor } = await import('../js/compress.js');
-  const { decodeTimes } = await import('../js/mp4.js');
+  const { Compressor, wholeCuts } = await import('../js/compress.js');
+  const { decodeTimes, durations } = await import('../js/mp4.js');
   const TICK = 3600;
   const orders = { plain: [0, 1, 2, 3], 'B pictures': [1, 0, 3, 2], pyramid: [3, 1, 0, 2] };
   for (const [name, order] of Object.entries(orders)) {
     const sent = Array.from({ length: 200 }, (_, i) => ({ pts: (4 * Math.floor(i / 4) + order[i % 4]) * TICK, key: false }));
     let worst = 0;
     for (const size of [1, 2, 3, 5, 7, 24]) {
-      const comp = Object.assign(Object.create(Compressor.prototype), { pictures: [], app: null, copy: false });
+      const comp = Object.assign(Object.create(Compressor.prototype), { pictures: [], app: null, copy: false, tick: TICK });
       const written = [];
+      const long = [];
       for (let at = 0; at < sent.length; at += size) {
         comp.pictures.push(...sent.slice(at, at + size));
         const take = comp.ready(at + size >= sent.length);
-        written.push(...decodeTimes(comp.pictures.map((p) => p.pts)).dts.slice(0, take));
+        const { dts } = decodeTimes(comp.pictures.map((p) => p.pts));
+        const lasts = durations(dts, TICK);
+        written.push(...dts.slice(0, take));
+        long.push(...lasts.slice(0, take).filter((x) => x !== TICK));
         comp.pictures = comp.pictures.slice(take);
         worst = Math.max(worst, comp.pictures.length);
       }
       check(`${name}, ${size} at a time: decoded one after another without a break`, written.length === sent.length && written.every((dts, i) => dts === i * TICK), true);
+      // Lasting over a picture still to come, a fragment lay over the next one's beginning, with the same end.
+      check(`${name}, ${size} at a time: none lasts longer than one picture`, long, []);
     }
-    check(`${name}: few pictures are held`, worst <= 5, true);
+    check(`${name}: few pictures are held (${worst})`, worst <= 8, true);
+    const cuts = wholeCuts(sent.slice(0, 40).map((p) => p.pts / TICK));
+    check(`${name}: cut only where all before is shown before all after`, cuts.every((cut, i) => cut === (i === 0
+      || Math.max(...sent.slice(0, i).map((p) => p.pts)) < Math.min(...sent.slice(i, 40).map((p) => p.pts)))), true);
   }
 }
 

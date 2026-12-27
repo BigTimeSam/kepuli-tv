@@ -108,6 +108,29 @@ const PIECE = 10 * VIDEO_TIMESCALE;
 // at every start, and a file was made of those few before this.
 const STEADY = 25;
 
+/**
+ * Where a run of pictures may be cut, by each one's time in the order they
+ * are decoded: at a picture before which nothing is shown later than it or
+ * what follows it. An encoder may give a picture ahead of those shown
+ * before it (B pictures, Firefox on Linux). Cut among them, the times each
+ * is decoded at went back at the cut, or one fragment held a picture from
+ * the middle of the next: Firefox then threw away what came up to the next
+ * key picture, and the channel stopped in a hole.
+ * @param {number[]} pts
+ * @returns {boolean[]}
+ */
+export function wholeCuts(pts) {
+  const cuts = new Array(pts.length).fill(false);
+  const latest = [];
+  pts.forEach((at, i) => latest.push(i ? Math.max(latest[i - 1], at) : at));
+  let least = Infinity;
+  for (let i = pts.length - 1; i >= 0; i--) {
+    least = Math.min(least, pts[i]);
+    cuts[i] = i === 0 || latest[i - 1] < least;
+  }
+  return cuts;
+}
+
 /** 90 kHz ticks as the microseconds WebCodecs counts in, and back, exactly. */
 const micros = (ticks) => Math.round(ticks * 100 / 9);
 const ticks = (us) => Math.round(us * 9 / 100);
@@ -159,6 +182,8 @@ export function targetBitrate(format, quality, width, height, fps, source = 0) {
 const COPY_HELD = 1000;
 // Pictures from an encoder held for one shown earlier, at most: far more than any encoder reorders.
 const REORDER_HELD = 100;
+// No encoder here holds a picture back behind more than this many (H.264's own limit).
+const REORDER_MOST = 16;
 const STEREO = { ac3: 'A_AC3', eac3: 'A_EAC3' };
 
 /** @type {Promise<string[]>|null} */
@@ -728,19 +753,21 @@ export class Compressor {
     const count = this.pictures.length;
     if (final || this.app) return count;
     if (!this.copy) {
-      // The last one waits for the next, which says how long it lasts. And
-      // an encoder may give a picture before those shown ahead of it (B
-      // pictures, Firefox on Linux): when each is decoded is worked out from
-      // the times of them all, so what is written ends only where nothing
-      // still to be written is shown earlier. Cut anywhere, the times went
-      // back at the cut, and the browser threw the pictures away from there
-      // to the next key picture: the channel stopped in a hole.
-      let least = Infinity;
-      const before = this.pictures.map((p) => p.pts);
-      for (let i = 1; i < count; i++) before[i] = Math.max(before[i], before[i - 1]);
+      // The last one waits for the next, which says how long it lasts, and
+      // what is written ends where nothing still held is shown earlier. The
+      // next one shown may not have come yet, though later ones have: the
+      // last picture then seemed to last over it, the fragment lay over the
+      // beginning of the next, and Firefox threw away the pictures from
+      // there to the next key picture. So the next is one picture away, or
+      // enough have come after it to know that none is missing.
+      const pts = this.pictures.map((p) => p.pts);
+      const cuts = wholeCuts(pts);
+      const shown = [...pts].sort((a, b) => a - b);
+      const step = shown.reduce((least, at, i) => (i && at > shown[i - 1] ? Math.min(least, at - shown[i - 1]) : least), this.tick);
       for (let i = count - 1; i > 0; i--) {
-        least = Math.min(least, this.pictures[i].pts);
-        if (before[i - 1] < least) return i;
+        if (!cuts[i]) continue;
+        if (count - i > REORDER_MOST) return i;
+        if (Math.min(...pts.slice(i)) - Math.max(...pts.slice(0, i)) < 1.75 * step) return i;
       }
       return count < REORDER_HELD ? 0 : count - 1;
     }
@@ -1101,7 +1128,10 @@ export class Compressor {
         // the one before it happened to (seconds, after a hole).
         if (final || this.app) lasts[lasts.length - 1] = this.tick;
         this.shown = Math.max(this.shown, ...this.pictures.slice(0, take).map((p) => p.pts));
-        this.pictures.slice(0, take).forEach((p, i) => all.push({ trackId: 1, at: dts[i] / SECOND, sample: { data: p.data, dts: dts[i], cts: cts[i], duration: lasts[i], keyframe: p.key } }));
+        // A second's fragment begins where the pictures may be cut.
+        const cuts = this.copy ? null : wholeCuts(this.pictures.map((p) => p.pts));
+        let at = 0;
+        this.pictures.slice(0, take).forEach((p, i) => all.push({ trackId: 1, at: at = !cuts || cuts[i] ? dts[i] / SECOND : at, sample: { data: p.data, dts: dts[i], cts: cts[i], duration: lasts[i], keyframe: p.key } }));
         this.pictures = this.pictures.slice(take);
       }
       // The sound of a picture still held is held with it: laid seconds
