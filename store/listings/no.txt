@@ -1,5 +1,5 @@
 === NAME ===
-Kepuli-TV – IPTV-spiller
+Kepuli-TV – IPTV-spiller med EPG og opptak
 === SHORT DESCRIPTION ===
 Se, spol tilbake og ta opp din IPTV i nettleseren. Xtream Codes, M3U eller Stalker, TV-guide, se i etterkant, MKV og Chromecast.
 === DETAILED DESCRIPTION ===
@@ -54,7 +54,7 @@ HVA DU FÅR
   markerer det du har sett.
 • Velg bildets oppløsning, opptil 4K, når en kanal sendes i flere. Den beste
   er standard.
-• Komprimer et opptak mens det gjøres, til omtrent halv størrelse: H.264,
+• Komprimer opptaket mens det gjøres, til omtrent halv størrelse: H.264,
   H.265, VP9, AV1.
 • Ta opp rett til en MP4 med den opprinnelige kvaliteten. Et eldre opptak kan
   også gjøres om til en.

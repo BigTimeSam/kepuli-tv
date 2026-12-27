@@ -1,5 +1,5 @@
 === NAME ===
-Kepuli-TV – Pemutar IPTV
+Kepuli-TV – Pemutar IPTV, EPG & Perekaman
 === SHORT DESCRIPTION ===
 Tonton, putar ulang, dan rekam IPTV Anda di browser. Xtream Codes, M3U, atau Stalker; panduan TV, catch-up, MKV, dan Chromecast.
 === DETAILED DESCRIPTION ===

@@ -1,5 +1,5 @@
 === NAME ===
-Kepuli-TV – IPTV Player
+Kepuli-TV – IPTV Player with EPG & Recording
 === SHORT DESCRIPTION ===
 Watch, rewind and record your own IPTV in the browser. Xtream Codes, M3U or Stalker, with a TV guide, catch-up, MKV and Chromecast.
 === DETAILED DESCRIPTION ===

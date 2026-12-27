@@ -1,5 +1,5 @@
 === NAME ===
-Kepuli-TV – IPTV-spelare
+Kepuli-TV – IPTV-spelare, EPG och inspelning
 === SHORT DESCRIPTION ===
 Titta, spola tillbaka och spela in din IPTV i webbläsaren. Xtream Codes, M3U eller Stalker, tv-guide, i efterhand, MKV, Chromecast.
 === DETAILED DESCRIPTION ===

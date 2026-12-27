@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Kepuli-TV – IPTV-soitin",
+    "message": "Kepuli-TV – IPTV-soitin, EPG ja tallennus",
     "description": "The extension's name in the store and the browser. Written from store/listings/ by dev/listings.mjs."
   },
   "appDesc": {

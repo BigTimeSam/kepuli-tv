@@ -1,5 +1,5 @@
 === NAME ===
-Kepuli-TV – IPTV atskaņotājs
+Kepuli-TV – IPTV atskaņotājs, EPG un ieraksti
 === SHORT DESCRIPTION ===
 Skatieties, attiniet un ierakstiet IPTV pārlūkā. Xtream Codes, M3U vai Stalker, ar programmas ceļvedi, catch-up, MKV un Chromecast.
 === DETAILED DESCRIPTION ===

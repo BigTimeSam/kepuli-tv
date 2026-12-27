@@ -1,5 +1,5 @@
 === NAME ===
-Kepuli-TV – Player IPTV
+Kepuli-TV – Player IPTV, EPG și înregistrare
 === SHORT DESCRIPTION ===
 Urmărește, derulează și înregistrează propriul IPTV în browser. Xtream Codes, M3U sau Stalker, ghid TV, catch-up, MKV, Chromecast.
 === DETAILED DESCRIPTION ===

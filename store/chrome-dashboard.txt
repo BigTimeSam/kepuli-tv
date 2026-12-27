@@ -76,8 +76,9 @@ English one is store/listings/en.txt. Run
 
   node dev/listings.mjs
 
-after editing any of them. The name is the brand, "Kepuli-TV – IPTV Player" in
-every language, never translated. It checks each against the store's limits and the
+after editing any of them. The name is the brand, never translated, and
+what it is in the language's own words: "Kepuli-TV – IPTV Player with EPG &
+Recording". It checks each against the store's limits and the
 keyword policy above (name 45 characters, short description 132, detailed
 16,000, no word of five letters or more — nor IPTV, MKV and the like — five
 times or more), writes _locales/<locale>/messages.json, which is where both
@@ -184,7 +185,7 @@ SETTING THE LANGUAGES ON ADDONS.MOZILLA.ORG
      top right is the language being edited; its menu lists the languages
      the listing has, and below them every language AMO offers, to add one.
   2. For each language: Describe Add-on → Edit, and fill in all three
-     fields — Name "Kepuli-TV – IPTV Player", Summary from "SHORT
+     fields — Name from "NAME", Summary from "SHORT
      DESCRIPTION" in dist/listings/<file> (250 characters at most), and
      Description from "DETAILED DESCRIPTION". Save Changes.
   3. Images → Edit, in the same language: the five screenshot captions, in

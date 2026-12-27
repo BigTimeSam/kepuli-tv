@@ -1,5 +1,5 @@
 === NAME ===
-Kepuli-TV – IPTV-lejátszó
+Kepuli-TV – IPTV-lejátszó, EPG és felvétel
 === SHORT DESCRIPTION ===
 Nézd, tekerd vissza és rögzítsd IPTV-det a böngészőben. Xtream Codes, M3U vagy Stalker, műsorfüzet, visszanézés, MKV, Chromecast.
 === DETAILED DESCRIPTION ===

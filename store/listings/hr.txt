@@ -1,5 +1,5 @@
 === NAME ===
-Kepuli-TV – IPTV reproduktor
+Kepuli-TV – IPTV reproduktor, EPG i snimanje
 === SHORT DESCRIPTION ===
 Gledajte, vraćajte i snimajte vlastiti IPTV u pregledniku. Xtream Codes, M3U ili Stalker, uz TV vodič, catch-up, MKV i Chromecast.
 === DETAILED DESCRIPTION ===

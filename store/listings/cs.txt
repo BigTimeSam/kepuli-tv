@@ -1,5 +1,5 @@
 === NAME ===
-Kepuli-TV – IPTV přehrávač
+Kepuli-TV – IPTV přehrávač s EPG a nahráváním
 === SHORT DESCRIPTION ===
 Sledujte, vracejte a nahrávejte IPTV v prohlížeči. Xtream Codes, M3U nebo Stalker, programový průvodce, catch-up, MKV, Chromecast.
 === DETAILED DESCRIPTION ===

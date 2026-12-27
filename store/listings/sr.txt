@@ -1,5 +1,5 @@
 === NAME ===
-Kepuli-TV – IPTV plejer
+Kepuli-TV – IPTV plejer sa EPG-om i snimanjem
 === SHORT DESCRIPTION ===
 Gledajte, vraćajte i snimajte sopstveni IPTV u pregledaču. Xtream Codes, M3U ili Stalker, uz TV vodič, catch-up, MKV i Chromecast.
 === DETAILED DESCRIPTION ===

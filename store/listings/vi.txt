@@ -1,5 +1,5 @@
 === NAME ===
-Kepuli-TV – Trình phát IPTV
+Kepuli-TV – Trình phát IPTV, EPG và ghi hình
 === SHORT DESCRIPTION ===
 Xem, tua lại và ghi IPTV của bạn trong trình duyệt. Xtream Codes, M3U hoặc Stalker, có lịch phát sóng, catch-up, MKV, Chromecast.
 === DETAILED DESCRIPTION ===

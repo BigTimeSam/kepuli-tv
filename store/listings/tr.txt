@@ -1,5 +1,5 @@
 === NAME ===
-Kepuli-TV – IPTV Oynatıcı
+Kepuli-TV – IPTV Oynatıcı, EPG ve Kayıt
 === SHORT DESCRIPTION ===
 IPTV’nizi tarayıcıda izleyin, geri sarın ve kaydedin. Xtream Codes, M3U veya Stalker; TV rehberi, geri izleme, MKV, Chromecast.
 === DETAILED DESCRIPTION ===

@@ -1,5 +1,5 @@
 === NAME ===
-Kepuli-TV – IPTV grotuvas
+Kepuli-TV – IPTV grotuvas su EPG ir įrašymu
 === SHORT DESCRIPTION ===
 Žiūrėkite, atsukite ir įrašykite savo IPTV naršyklėje. Xtream Codes, M3U ar Stalker, su programų gidu, catch-up, MKV ir Chromecast.
 === DETAILED DESCRIPTION ===

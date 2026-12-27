@@ -116,7 +116,7 @@ HTTP and HTTPS services supplied by the user.
 Name:
 
 ```text
-Kepuli-TV – IPTV Player
+Kepuli-TV – IPTV Player with EPG & Recording
 ```
 
 Summary:

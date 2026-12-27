@@ -1,5 +1,5 @@
 === NAME ===
-Kepuli-TV – IPTV-mängija
+Kepuli-TV – IPTV-mängija, EPG ja salvestus
 === SHORT DESCRIPTION ===
 Vaata, keri tagasi ja salvesta oma IPTV-d brauseris. Xtream Codes, M3U või Stalker, saatekava, järelvaatamise, MKV ja Chromecastiga.
 === DETAILED DESCRIPTION ===

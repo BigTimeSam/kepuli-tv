@@ -1,5 +1,5 @@
 === NAME ===
-Kepuli-TV – IPTV-speler
+Kepuli-TV – IPTV-speler met EPG en opname
 === SHORT DESCRIPTION ===
 Kijk, spoel terug en neem je eigen IPTV op in de browser. Xtream Codes, M3U of Stalker, met tv-gids, terugkijken, MKV en Chromecast.
 === DETAILED DESCRIPTION ===

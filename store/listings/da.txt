@@ -1,5 +1,5 @@
 === NAME ===
-Kepuli-TV – IPTV-afspiller
+Kepuli-TV – IPTV-afspiller, EPG og optagelse
 === SHORT DESCRIPTION ===
 Se, spol tilbage og optag din egen IPTV i browseren. Xtream Codes, M3U og Stalker med tv-guide, genafspilning, MKV og Chromecast.
 === DETAILED DESCRIPTION ===

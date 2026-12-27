@@ -1,5 +1,5 @@
 === NAME ===
-Kepuli-TV – Predvajalnik IPTV
+Kepuli-TV – Predvajalnik IPTV, EPG, snemanje
 === SHORT DESCRIPTION ===
 Glejte, previjajte in snemajte svoj IPTV v brskalniku. Xtream Codes, M3U ali Stalker, programski vodič, catch-up, MKV, Chromecast.
 === DETAILED DESCRIPTION ===

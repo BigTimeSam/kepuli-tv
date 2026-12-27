@@ -1,5 +1,5 @@
 === NAME ===
-Kepuli-TV – Luajtës IPTV
+Kepuli-TV – Luajtës IPTV me EPG dhe incizim
 === SHORT DESCRIPTION ===
 Shikoni, ktheni pas dhe incizoni IPTV-në tuaj. Xtream Codes, M3U ose Stalker, udhëzues programesh, catch-up, MKV, Chromecast.
 === DETAILED DESCRIPTION ===

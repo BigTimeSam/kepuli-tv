@@ -1,5 +1,5 @@
 === NAME ===
-Kepuli-TV – Leitor IPTV
+Kepuli-TV – Leitor IPTV com EPG e gravação
 === SHORT DESCRIPTION ===
 Veja, recue e grave o seu próprio IPTV no navegador. Xtream Codes, M3U ou Stalker, com guia de TV, catch-up, MKV e Chromecast.
 === DETAILED DESCRIPTION ===

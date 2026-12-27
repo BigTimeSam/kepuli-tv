@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Kepuli-TV – Pemutar IPTV",
+    "message": "Kepuli-TV – Pemutar IPTV, EPG & Perekaman",
     "description": "The extension's name in the store and the browser. Written from store/listings/ by dev/listings.mjs."
   },
   "appDesc": {
