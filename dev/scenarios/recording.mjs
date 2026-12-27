@@ -222,7 +222,7 @@ export async function appcodec(page) {
     // The app's word of its encoder, as PlayerActivity says it when the page connects.
     await evaluate(page, `import('./js/appcodec.js').then((m) => { m.lend({ port: ${port}, token: ${JSON.stringify(TOKEN)}, formats: ['h264', 'hevc'] }); return true; })`);
     const offered = await recordingFormat(page, 'h264');
-    assert(offered.formats.join() === 'source,h264,hevc', `the formats offered with the app's encoder: ${offered.formats.join()} (the device's, not the browser's)`);
+    assert(offered.formats.join() === 'source,mp4,h264,hevc', `the formats offered with the app's encoder: ${offered.formats.join()} (the device's, not the browser's)`);
     // The device's encoder makes eight bits of an HDR picture, and the settings say so where it is the one used.
     assert(offered.hdr, 'the settings do not say that the app compresses an HDR picture to SDR');
     await waitFor(page, `!document.getElementById('btn-record').hidden`, 'the Record button');
