@@ -341,7 +341,7 @@ function readConnection() {
     const typed = $input('f-portal').value.trim();
     return { type: 'stalker', url: normalizePortal(typed) || typed, mac: normalizeMac($input('f-mac').value) || $input('f-mac').value.trim(), name, sourceMode: 'stalker' };
   }
-  if (sourceMode() === 'm3u' && pasted && !parsePlaylistUrl(pasted)) {
+  if (sourceMode() === 'm3u' && pasted && !subscriptionOf(pasted)) {
     return { type: 'm3u', url: playlistAddress(pasted) || pasted, epgUrl: $input('f-epgurl').value.trim(), file: '', fileId: '', name, sourceMode: 'm3u' };
   }
   const file = playlistFile();
@@ -349,6 +349,20 @@ function readConnection() {
     return { type: 'm3u', url: '', epgUrl: $input('f-epgurl').value.trim(), ...file, name, sourceMode: 'm3u' };
   }
   return { type: 'xtream', ...readSetup(), name, sourceMode: sourceMode() };
+}
+
+/**
+ * The Xtream subscription an address in the playlist's field is, or null.
+ * The edited account's own address is none, however it reads: its server has
+ * no Xtream interface and it was connected as the playlist (asPlaylist in
+ * js/app.js). Read as a subscription, the untouched form counted as edited,
+ * and saving any setting made the account an Xtream one again.
+ */
+function subscriptionOf(text) {
+  const base = setupBase || state.config;
+  const address = String(text).trim();
+  if (!setupAdding && base?.type === 'm3u' && base.url && [address, playlistAddress(address)].includes(base.url)) return null;
+  return parsePlaylistUrl(address);
 }
 
 /** The playlist file of the form: one just chosen, or the edited account's. */
@@ -580,7 +594,7 @@ function showSourceMode(mode) {
 /** The guide's address belongs to a playlist, not to an Xtream subscription's address. */
 function showGuideField() {
   const pasted = $input('f-paste').value.trim();
-  $('src-epg').hidden = sourceMode() !== 'm3u' || (pasted ? Boolean(parsePlaylistUrl(pasted)) : !playlistFile());
+  $('src-epg').hidden = sourceMode() !== 'm3u' || (pasted ? Boolean(subscriptionOf(pasted)) : !playlistFile());
 }
 
 /** The M3U field says only what is wrong; what is right, it shows. */
@@ -911,7 +925,7 @@ function wireConnectionFields() {
   });
   $('f-paste').addEventListener('input', (event) => {
     const e = /** @type {InputEvent & { target: HTMLInputElement }} */ (event);
-    const parsed = parsePlaylistUrl(e.target.value);
+    const parsed = subscriptionOf(e.target.value);
     // An address with no credentials in it is a playlist of its own, kept
     // as it is; only text that is no address at all is wrong.
     showPlaylistError(Boolean(e.target.value.trim()) && !parsed && !playlistAddress(e.target.value));
@@ -1040,7 +1054,7 @@ async function saveSetup(event) {
   // is a playlist.
   const pasted = $input('f-paste').value.trim();
   if (sourceMode() === 'm3u' && (connectionEdited || pasted) && (pasted || !playlistFile())) {
-    const parsed = parsePlaylistUrl(pasted);
+    const parsed = subscriptionOf(pasted);
     if (parsed) {
       for (const f of FIELDS) if (parsed[f] != null) $input(`f-${f}`).value = parsed[f];
     } else if (!playlistAddress(pasted)) { setupError('setup.m3u.bad', 'f-paste'); return; }

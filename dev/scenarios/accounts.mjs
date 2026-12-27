@@ -202,6 +202,16 @@ export async function playlistonly(page, { target }) {
     assert(kept.offered?.length === 1, `the playlist would be offered as an Xtream server: ${JSON.stringify(kept)}`);
     const said = await evaluate(page, `document.getElementById('toast-text').textContent`);
     assert(/playlist \(M3U\) was connected instead/.test(said), `the toast said "${said}"`);
+    // Its form is the playlist's, untouched, and saving a setting leaves it so.
+    await evaluate(page, `document.getElementById('btn-settings').click()`);
+    await waitFor(page, `document.getElementById('setup').open`, 'settings', 10000);
+    const form = await evaluate(page, `({ mode: document.querySelector('input[name="source"]:checked').value, save: !document.getElementById('f-save').disabled, guide: !document.getElementById('src-epg').hidden })`);
+    assert(form.mode === 'm3u' && !form.save && form.guide, `the account's form: ${JSON.stringify(form)}`);
+    await evaluate(page, `(() => { const f = document.getElementById('f-resume'); f.checked = !f.checked; f.dispatchEvent(new Event('change', { bubbles: true })); document.getElementById('f-save').click(); })()`, { gesture: true });
+    await waitFor(page, `!document.getElementById('setup').open`, 'the setting saved', 10000);
+    await sleep(800);
+    const after = await evaluate(page, `chrome.storage.local.get('config').then(({ config }) => ({ type: config.type, url: config.url }))`);
+    assert(after.type === 'm3u' && after.url === address, `after a setting was saved: ${JSON.stringify(after)}`);
     // An account from before, its server failing now.
     await fresh({ settings: { lang: 'en' }, config: XTREAM_ACCOUNT, accounts: [XTREAM_ACCOUNT] });
     await waitFor(page, `!document.getElementById('overlay').hidden && document.getElementById('overlay-title').textContent === 'Connection failed'`, 'the connection error', 20000);
