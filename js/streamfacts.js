@@ -156,15 +156,17 @@ export async function recordingFacts(blob, ext, made = false) {
 
 /**
  * The pieces of a file's name the settings ask for, in the way such names
- * are written: "H264 AAC", "1080p", "50fps". '' with none asked for.
+ * are written: "H264 AAC", "1080p50", or "50fps" alone. '' with none asked for.
  * @param {Facts} facts
  * @param {{ recNameCodecs?: boolean, recNameSize?: boolean, recNameFps?: boolean }} asked
  */
 export function nameTags(facts, { recNameCodecs = false, recNameSize = false, recNameFps = false }) {
   const plain = (/** @type {string|undefined} */ codec) => codecLabel(codec).replace(/[.-]/g, '');
+  const size = recNameSize && facts.height ? `${facts.height}${facts.interlaced ? 'i' : 'p'}` : '';
+  const fps = recNameFps && facts.fps ? facts.fps : '';
   return [
     ...(recNameCodecs ? [plain(facts.video), plain(facts.audio)] : []),
-    recNameSize && facts.height ? `${facts.height}${facts.interlaced ? 'i' : 'p'}` : '',
-    recNameFps && facts.fps ? `${facts.fps}fps` : '',
+    // Together they read as the picture's sizes do under the picture.
+    size || !fps ? `${size}${fps}` : `${fps}fps`,
   ].filter(Boolean).join(' ');
 }

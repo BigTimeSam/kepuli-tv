@@ -2389,15 +2389,24 @@ check('accounts: what it takes to connect', [isConfigured({ type: 'm3u', url: 'h
   }
   const at = new Date(2026, 10, 3, 20, 5).getTime();
   check('recorder: the file name says what, where and when, and nothing a disk refuses',
-    recordingFileName({ title: 'Uutiset: "Ilta"/Sää', channel: { displayName: 'Yle TV1' }, startedAt: at, ext: 'ts' }), 'Uutiset Ilta Sää – Yle TV1 2026-11-03 20.05.ts');
+    recordingFileName({ title: 'Uutiset: "Ilta"/Sää', channel: { displayName: 'Yle TV1' }, startedAt: at, ext: 'ts' }), 'Yle TV1 – Uutiset Ilta Sää – 2026-11-03 20.05.ts');
+  {
+    const tv = { displayName: 'Yle TV1' }, minute = 60e3;
+    const programme = { start: at, stop: at + 30 * minute };
+    check('a planned recording, begun a minute ahead, is named by its programme\'s time, and one begun in the middle by its own',
+      [at - minute, at + 7 * minute].map((startedAt) => recordingFileName({ title: 'Uutiset', channel: tv, programme, startedAt })),
+      ['Yle TV1 – Uutiset – 2026-11-03 20.05.ts', 'Yle TV1 – Uutiset – 2026-11-03 20.12.ts']);
+    check('without programme data the channel is named once',
+      recordingFileName({ title: 'Yle TV1 HD', channel: tv, programme: null, startedAt: at }), 'Yle TV1 – 2026-11-03 20.05.ts');
+  }
   {
     const { codecLabel, nameTags, recordingFacts } = await import('../js/streamfacts.js');
     const facts = { video: 'hevc', audio: 'eac3', width: 3840, height: 2160, fps: 23.98 };
     const named = (asked, of = facts) => recordingFileName({ title: 'News', startedAt: at, ext: 'mp4' }, of, asked);
     check('a file\'s name tells only what is ticked in the settings',
       [named({}), named({ recNameCodecs: true }), named({ recNameSize: true }), named({ recNameFps: true }), named({ recNameCodecs: true, recNameSize: true, recNameFps: true })],
-      ['', ' H265 EAC3', ' 2160p', ' 23.98fps', ' H265 EAC3 2160p 23.98fps'].map((tags) => `News 2026-11-03 20.05${tags}.mp4`));
-    check('and nothing of what the file does not say', named({ recNameCodecs: true, recNameSize: true, recNameFps: true }, { video: 'h264', height: 576, interlaced: true }), 'News 2026-11-03 20.05 H264 576i.mp4');
+      ['', ' [H265 EAC3]', ' [2160p]', ' [23.98fps]', ' [H265 EAC3 2160p23.98]'].map((tags) => `News – 2026-11-03 20.05${tags}.mp4`));
+    check('and nothing of what the file does not say', named({ recNameCodecs: true, recNameSize: true, recNameFps: true }, { video: 'h264', height: 576, interlaced: true }), 'News – 2026-11-03 20.05 [H264 576i].mp4');
     check('a codec has one name however it is written', ['avc1.640028', 'V_MPEG4/ISO/AVC', 'video/hevc', 'hev1.1.6.L93', 'vp09.00.10.08', 'mp4a.40.2', 'mp4a.6B', 'audio/mp4a-latm', 'audio/mpeg-L2', 'ec-3', 'A_AC3', 'Opus', 'odd', undefined].map(codecLabel),
       ['H.264', 'H.264', 'H.265', 'H.265', 'VP9', 'AAC', 'MP2', 'AAC', 'MP2', 'E-AC-3', 'AC-3', 'Opus', '', '']);
     check('a file cut to pieces says nothing, and does not throw', [await recordingFacts(new Blob([new Uint8Array(4000).fill(0x47)]), 'ts'), await recordingFacts(new Blob([new Uint8Array(40).fill(9)]), 'mp4')], [{}, {}]);

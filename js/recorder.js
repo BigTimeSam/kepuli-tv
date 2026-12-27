@@ -152,18 +152,26 @@ export async function deleteRecordingFiles(id) {
 }
 
 /**
- * "Uutiset – Yle TV1 2026-11-03 20.00.ts", with nothing a file system
- * refuses, and before the ending what the settings ask to be told of the
- * file itself: "… 20.00 H264 AAC 1080p 50fps.ts" (js/streamfacts.js).
+ * "Yle TV1 – Uutiset – 2026-11-03 20.00.ts": the channel, the programme and
+ * its time, with nothing a file system refuses, so that a folder has a
+ * channel's recordings together and a programme's in the order of their
+ * days. After them in brackets what the settings ask to be told of the file
+ * itself: "… 20.00 [H264 AAC 1080p50].ts" (js/streamfacts.js).
  * @param {any} entry @param {import('./streamfacts.js').Facts} [facts] @param {any} [asked] the settings
  */
 export function recordingFileName(entry, facts = {}, asked = {}) {
-  const d = new Date(entry.startedAt || entry.start || Date.now());
+  // A plan starts a minute ahead of its programme, whose own time is the
+  // one looked for; one begun in the middle has the time it was begun.
+  const d = new Date(Math.max(entry.startedAt || entry.start || 0, entry.programme?.start || 0) || Date.now());
   const p = (n) => String(n).padStart(2, '0');
   const when = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}.${p(d.getMinutes())}`;
-  const name = [entry.title, entry.channel?.displayName || entry.channel?.n].filter(Boolean).join(' – ');
-  const safe = name.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120) || 'Kepuli-TV';
-  return `${[safe, when, nameTags(facts, asked)].filter(Boolean).join(' ')}.${entry.ext || 'ts'}`;
+  const channel = entry.channel?.displayName || entry.channel?.n;
+  // Without programme data a recording's title is its channel's name (js/recordingsui.js).
+  const title = channel && (entry.programme === null || entry.title === channel) ? '' : entry.title;
+  const name = [channel, title].filter(Boolean).join(' – ');
+  const safe = name.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120).trim() || 'Kepuli-TV';
+  const tags = nameTags(facts, asked);
+  return `${safe} – ${when}${tags ? ` [${tags}]` : ''}.${entry.ext || 'ts'}`;
 }
 
 /* ------------------------------------------------------------------ HLS */

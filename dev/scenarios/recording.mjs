@@ -617,7 +617,7 @@ export async function recordmp4(page) {
     await recordFor(9000);
     const [plain] = await list();
     const plainName = await savedAs(0);
-    assert(/ \d{4}-\d\d-\d\d \d\d\.\d\d\.ts$/.test(plainName), `the plain name: ${plainName}`);
+    assert(/^Aurora Cinema – .+ – \d{4}-\d\d-\d\d \d\d\.\d\d\.ts$/.test(plainName), `the plain name: ${plainName}`);
 
     // Its stream laid into an MP4 here, in one go and broken off half way: the same pictures and sound.
     const counted = await evaluate(page, `(async () => {
@@ -663,8 +663,8 @@ export async function recordmp4(page) {
     const format = await evaluate(page, `(() => { const f = document.getElementById('f-recformat'); f.value = 'mp4'; f.dispatchEvent(new Event('change', { bubbles: true })); return { example: ${example}, quality: !document.getElementById('recquality-field').hidden, hint: !document.getElementById('recformat-mp4').hidden, other: !document.getElementById('recformat-hint').hidden }; })()`);
     const details = await evaluate(page, `(() => { const box = document.getElementById('stats-details'), was = box.hidden; document.getElementById('f-stats').click(); document.getElementById('f-statsdetails').click(); return { was, now: box.hidden }; })()`);
     await shoot('recname');
-    assert(/ \d\d\.\d\d\.ts$/.test(names[0]) && / H264 AAC\.ts$/.test(names[1]) && / H264 AAC 1080p\.ts$/.test(names[2]) && / H264 AAC 1080p 50fps\.ts$/.test(names[3]), `the example of the name: ${JSON.stringify(names)}`);
-    assert(/ 50fps\.mp4$/.test(format.example) && !format.quality && format.hint && !format.other, `MP4 without re-encoding in Settings: ${JSON.stringify(format)}`);
+    assert(/ \d\d\.\d\d\.ts$/.test(names[0]) && / \[H264 AAC\]\.ts$/.test(names[1]) && / \[H264 AAC 1080p\]\.ts$/.test(names[2]) && / \[H264 AAC 1080p50\]\.ts$/.test(names[3]), `the example of the name: ${JSON.stringify(names)}`);
+    assert(/ 1080p50\]\.mp4$/.test(format.example) && !format.quality && format.hint && !format.other, `MP4 without re-encoding in Settings: ${JSON.stringify(format)}`);
     assert(details.was && !details.now, `the statistics' details follow their switch: ${JSON.stringify(details)}`);
     await save();
     const kept = await evaluate(page, `chrome.storage.local.get('settings').then((d) => d.settings)`);
@@ -680,9 +680,11 @@ export async function recordmp4(page) {
     // Recorded so, and the earlier one made so from the list.
     await recordFor(8000);
     const made = (await list()).find((r) => r.id !== plain.id);
-    assert(made.ext === 'mp4' && made.comp.state === 'done' && made.bytes > made.comp.total * 0.85 && made.bytes < made.comp.total, `recorded into an MP4: ${JSON.stringify(made.comp)}, ${made.ext}, ${made.bytes}`);
+    // Begun between two key pictures, two seconds apart here, a recording has
+    // up to a quarter of these eight seconds before the first that can be drawn.
+    assert(made.ext === 'mp4' && made.comp.state === 'done' && made.bytes > made.comp.total * 0.7 && made.bytes < made.comp.total, `recorded into an MP4: ${JSON.stringify(made.comp)}, ${made.ext}, ${made.bytes}`);
     const madeName = await savedAs(0);
-    assert(/ H264 AAC \d+p \d+fps\.mp4$/.test(madeName), `the name with its details: ${madeName}`);
+    assert(/^Aurora Cinema – .+ – .+ \[H264 AAC \d+p\d+\]\.mp4$/.test(madeName), `the name with its details: ${madeName}`);
     await evaluate(page, `document.getElementById('btn-recordings-menu').click()`);
     await evaluate(page, `[...document.querySelectorAll('#recordings-list button')].find((b) => b.textContent === 'Make MP4').click()`);
     await waitFor(page, `chrome.storage.local.get('recordings').then((d) => d.recordings.every((r) => r.comp?.state === 'done' && r.ext === 'mp4'))`, 'the earlier one made an MP4', 30000);

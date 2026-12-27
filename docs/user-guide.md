@@ -205,12 +205,13 @@ MP4 and not a TS.
 
 ### The name of a saved file
 
-A recording is saved under the programme, the channel and the time. Under
+A recording is saved under the channel, the programme and the time the
+programme began, or the time you began to record in the middle of one. Under
 **Add to the name of the saved file**, in **Settings › Playback**,
 **Codecs**, **Resolution** and **Frame rate** each add a piece. The
 example under them always shows how the name will read, here with all three:
 
-`Programme – Channel 2026-12-27 20.00 H264 AAC 1080p 50fps.mp4`
+`Channel – Programme – 2026-12-27 20.00 [H264 AAC 1080p50].mp4`
 
 They are off to begin with. The details are read from the recording itself as
 it is saved, so earlier recordings get them too; one that the file does not
