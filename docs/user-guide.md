@@ -207,8 +207,8 @@ MP4 and not a TS.
 
 A recording is saved under the programme, the channel and the time. Under
 **Add to the name of the saved file**, in **Settings › Playback**,
-**Codecs**, **Resolution** and **Frame rate** each add a piece, and an
-example under them shows how the name will read:
+**Codecs**, **Resolution** and **Frame rate** each add a piece. The
+example under them always shows how the name will read, here with all three:
 
 `Programme – Channel 2026-12-27 20.00 H264 AAC 1080p 50fps.mp4`
 

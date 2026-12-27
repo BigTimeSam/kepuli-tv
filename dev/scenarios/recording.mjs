@@ -655,15 +655,15 @@ export async function recordmp4(page) {
     assert(counted.whole.pictures >= counted.sent - 2 && counted.whole.sound > 100 && !counted.whole.back && !counted.whole.left, `laid into an MP4: ${JSON.stringify(counted)}`);
     assert(JSON.stringify(counted.broken) === JSON.stringify(counted.whole), `broken off and gone on with: ${JSON.stringify(counted)}`);
 
-    // Settings: the example appears with the first tick and follows the format.
+    // Settings: the example is there before anything is ticked, and follows the ticks and the format.
     await openPlayback();
-    const example = `(() => { const p = document.getElementById('recname-example'); return p.hidden ? '' : document.getElementById('recname-file').textContent; })()`;
+    const example = `(() => { const p = document.getElementById('recname-example'); return p.getClientRects().length ? document.getElementById('recname-file').textContent : ''; })()`;
     const tick = (id) => evaluate(page, `(document.getElementById('${id}').click(), ${example})`);
     const names = [await evaluate(page, example), await tick('f-recname-codecs'), await tick('f-recname-size'), await tick('f-recname-fps')];
     const format = await evaluate(page, `(() => { const f = document.getElementById('f-recformat'); f.value = 'mp4'; f.dispatchEvent(new Event('change', { bubbles: true })); return { example: ${example}, quality: !document.getElementById('recquality-field').hidden, hint: !document.getElementById('recformat-mp4').hidden, other: !document.getElementById('recformat-hint').hidden }; })()`);
     const details = await evaluate(page, `(() => { const box = document.getElementById('stats-details'), was = box.hidden; document.getElementById('f-stats').click(); document.getElementById('f-statsdetails').click(); return { was, now: box.hidden }; })()`);
     await shoot('recname');
-    assert(names[0] === '' && / H264 AAC\.ts$/.test(names[1]) && / H264 AAC 1080p\.ts$/.test(names[2]) && / H264 AAC 1080p 50fps\.ts$/.test(names[3]), `the example of the name: ${JSON.stringify(names)}`);
+    assert(/ \d\d\.\d\d\.ts$/.test(names[0]) && / H264 AAC\.ts$/.test(names[1]) && / H264 AAC 1080p\.ts$/.test(names[2]) && / H264 AAC 1080p 50fps\.ts$/.test(names[3]), `the example of the name: ${JSON.stringify(names)}`);
     assert(/ 50fps\.mp4$/.test(format.example) && !format.quality && format.hint && !format.other, `MP4 without re-encoding in Settings: ${JSON.stringify(format)}`);
     assert(details.was && !details.now, `the statistics' details follow their switch: ${JSON.stringify(details)}`);
     await save();

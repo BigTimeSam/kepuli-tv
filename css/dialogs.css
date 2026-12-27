@@ -237,7 +237,6 @@ html.kb-tall #setup:modal .modal-actions { position: static; margin-bottom: 0; p
 #record-format[hidden] { display: none; }
 .field-label { font-size: var(--fs-m); color: var(--muted); }
 .recname-example { display: flex; flex-wrap: wrap; gap: 0 8px; overflow-wrap: anywhere; }
-.recname-example[hidden] { display: none; }
 .recname-example b { color: var(--text); font-weight: 600; }
 .setup-group .field-hint { margin: 0; }
 /* A setting's explanation waits behind a ? beside it, and opens under it. */

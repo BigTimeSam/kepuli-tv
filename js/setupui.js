@@ -271,8 +271,8 @@ export function pickAccount(target) {
 }
 /**
  * What goes with the recording format chosen in the form: the picture's
- * quality and the words under it, and, with something ticked for the
- * file's name, how the name of such a recording would read.
+ * quality and the words under it, and how the name of such a recording's
+ * file reads with what is ticked for it, or with nothing.
  */
 export function showRecordFormat() {
   const format = $select('f-recformat').value;
@@ -283,7 +283,6 @@ export function showRecordFormat() {
   // The device's encoder, which an Android app lends, makes eight bits of every picture.
   $('recformat-hdr').hidden = !compressed || !lent();
   const asked = { recNameCodecs: $input('f-recname-codecs').checked, recNameSize: $input('f-recname-size').checked, recNameFps: $input('f-recname-fps').checked };
-  $('recname-example').hidden = !Object.values(asked).some(Boolean);
   const made = { title: t('setup.recname.programme'), channel: { n: t('hidden.channel') }, ext: format === 'source' ? 'ts' : 'mp4' };
   $('recname-file').textContent = recordingFileName(made, { video: compressed ? format : 'h264', audio: 'aac', height: 1080, fps: 50 }, asked);
 }
