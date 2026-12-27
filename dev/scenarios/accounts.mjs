@@ -659,7 +659,8 @@ export async function welcome(page, { target }) {
   assert(note.text === '' && !note.pending, `the first run's line over Connect, a field filled in: ${JSON.stringify(note)}`);
   const first = await evaluate(page, `(() => { const shown = (id) => document.getElementById(id).getClientRects().length > 0;
     const panel = document.getElementById('panel-connection');
-    const fields = [...panel.querySelectorAll('label.field, div.field')].filter((n) => n.getClientRects().length).map((n) => n.id || n.querySelector('input,select')?.id || n.querySelector('input')?.name);
+    // (What a closed fold holds has a box all the same, so the fold is asked too.)
+    const fields = [...panel.querySelectorAll('label.field, div.field')].filter((n) => n.getClientRects().length && !n.closest('details:not([open])')).map((n) => n.id || n.querySelector('input,select')?.id || n.querySelector('input')?.name);
     return { mode: document.querySelector('input[name="source"]:checked').value, note: shown('setup-grant-note'), focus: document.activeElement.id, fields,
       radios: [...document.querySelectorAll('input[name="source"]')].map((r) => r.parentElement.textContent.trim()),
       noteText: document.getElementById('setup-grant-note').textContent }; })()`);

@@ -1062,7 +1062,8 @@ async function iosappTurned(page, assert) {
     root.classList.add('kb', 'kb-tall'); root.style.setProperty('--vvh', '480px');
     await pause(100);
     const sheet = $('setup'), bar = sheet.querySelector('.modal-actions'), panel = $('panel-connection');
-    const low = [...panel.querySelectorAll('input:not([type=hidden])')].filter((n) => n.getClientRects().length).pop();
+    // (A field in a closed fold has a box but cannot take the focus.)
+    const low = [...panel.querySelectorAll('input:not([type=hidden])')].filter((n) => n.getClientRects().length && !n.closest('details:not([open])')).pop();
     low.focus(); await pause(300);
     const at = (n) => { const r = n.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom)]; };
     // The message strip stands in what is in sight: where the window
