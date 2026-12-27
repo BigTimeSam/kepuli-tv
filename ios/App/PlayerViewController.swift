@@ -1,3 +1,4 @@
+import SwiftUI
 import UIKit
 import WebKit
 
@@ -32,6 +33,8 @@ final class PlayerViewController: UIViewController {
     private var patience: TimeInterval = 0
     /// What `fail` put on the screen, taken away at the next `start`.
     private var failed: UIView?
+    /// The subscription view over the player, while there is no subscription.
+    private(set) var lock: UIViewController?
     #if DEBUG
     private var narrowed: NSLayoutConstraint?
     private var tried = false
@@ -47,6 +50,32 @@ final class PlayerViewController: UIViewController {
         DebugBridge.shared.start(player: self)
         #endif
         start()
+        Subscription.shared.watch { [weak self] open in self?.setLock(!open) }
+    }
+
+    /// Without a subscription the player lies under the view that offers
+    /// one, and nothing in it plays. The page is loaded all the same, so it
+    /// is there at once when the subscription is.
+    private func setLock(_ on: Bool) {
+        host.webView?.setAllMediaPlaybackSuspended(on)
+        if on { Services.player.pageGone() }
+        guard on != (lock != nil) else { return }
+        if on {
+            view.endEditing(true)
+            let shown = UIHostingController(rootView: SubscriptionView())
+            shown.view.frame = view.bounds
+            shown.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            shown.view.accessibilityViewIsModal = true
+            addChild(shown)
+            view.addSubview(shown.view)
+            shown.didMove(toParent: self)
+            lock = shown
+        } else {
+            lock?.willMove(toParent: nil)
+            lock?.view.removeFromSuperview()
+            lock?.removeFromParent()
+            lock = nil
+        }
     }
 
     /// The extension loaded and its page shown, or the failure said. Run
@@ -92,7 +121,9 @@ final class PlayerViewController: UIViewController {
         // what the debug bridge narrows.
         let frame = UIView()
         frame.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(frame)
+        // Under the subscription view, when that came first.
+        view.insertSubview(frame, at: 0)
+        if lock != nil { webView.setAllMediaPlaybackSuspended(true) }
         // Two sets of edges: the safe area's, and for full screen the view's own.
         let edges = { (top: NSLayoutYAxisAnchor, bottom: NSLayoutYAxisAnchor, leading: NSLayoutXAxisAnchor, trailing: NSLayoutXAxisAnchor) -> [NSLayoutConstraint] in
             let end = frame.trailingAnchor.constraint(equalTo: trailing)

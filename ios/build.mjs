@@ -61,7 +61,7 @@ const LPROJ = { pt: 'pt-BR', sr: 'sr-Latn' };
 const LOCAL_NETWORK = 'ios.localnetwork';
 // The shell's own two strings (PlayerViewController.fail), by their names
 // in Localizable.strings: the page that would say them did not load.
-const APP_STRINGS = { failed: 'ios.failed', retry: 'player.retry' };
+const APP_STRINGS = { failed: 'ios.failed', retry: 'player.retry', offer: 'ios.offer', offerNote: 'ios.offer.note', offerFailed: 'ios.offer.failed' };
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 /** Writes only when the content differs, so an unchanged input does not make Xcode rebuild. */

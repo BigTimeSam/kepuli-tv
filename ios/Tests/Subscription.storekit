@@ -1,0 +1,46 @@
+{
+  "identifier" : "4C1D7E20",
+  "nonRenewingSubscriptions" : [],
+  "products" : [],
+  "settings" : { "_locale" : "en_GB", "_storefront" : "FIN" },
+  "subscriptionGroups" : [
+    {
+      "id" : "21500001",
+      "localizations" : [],
+      "name" : "Kepuli-TV",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "6.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6500000001",
+          "introductoryOffer" : { "displayPrice" : "0.0", "internalID" : "7C1D0001", "numberOfPeriods" : 1, "paymentMode" : "free", "subscriptionPeriod" : "P1W" },
+          "localizations" : [ { "description" : "The whole app for a year", "displayName" : "Year", "locale" : "en_GB" } ],
+          "productID" : "io.github.bigtimesam.kepulitv.year",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Year",
+          "subscriptionGroupID" : "21500001",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "1.49",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6500000002",
+          "introductoryOffer" : { "displayPrice" : "0.0", "internalID" : "7C1D0002", "numberOfPeriods" : 1, "paymentMode" : "free", "subscriptionPeriod" : "P1W" },
+          "localizations" : [ { "description" : "The whole app for a month", "displayName" : "Month", "locale" : "en_GB" } ],
+          "productID" : "io.github.bigtimesam.kepulitv.month",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Month",
+          "subscriptionGroupID" : "21500001",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : { "major" : 3, "minor" : 0 }
+}

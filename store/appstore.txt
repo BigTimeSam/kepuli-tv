@@ -85,7 +85,24 @@ Copyright            2026 and the seller's name as it stands in LICENSE.
 
 --- PRICING AND AVAILABILITY ------------------------------------------------
 
-Price                Free, no in-app purchases.
+Price                The download is free; the app is locked without a
+                     subscription (the owner, 2026-12-28). One group,
+                     "Kepuli-TV", with two auto-renewable subscriptions
+                     (App/Services/Subscription.swift; an identifier can
+                     never be changed or used again):
+                       io.github.bigtimesam.kepulitv.year    6.99 EUR a year
+                       io.github.bigtimesam.kepulitv.month   1.49 EUR a month
+                     Both have an introductory offer: free, 1 week, new
+                     subscribers. A customer gets one such offer in a
+                     group, so the launch price of the year is its own
+                     price, not an offer. It is raised to 9.99 EUR when the
+                     launch is over, with the current price kept for
+                     existing subscribers.
+                     Needs the Paid Apps agreement, bank and tax details,
+                     and an EU trader status (the owner's), and a name and
+                     description of each product in the store's languages.
+                     The texts must say that the app needs a subscription
+                     and never call it free.
 Availability         All countries and regions (the owner's decision; the
                      EU needs the trader status declared first).
 Other platforms      Untick "Make this app available on Apple silicon Mac"

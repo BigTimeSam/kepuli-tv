@@ -548,6 +548,9 @@ const STRINGS = {
     'cast.failed': 'The Chromecast could not play this, so it plays here.',
     'ios.localnetwork': 'Kepuli-TV reaches a provider on your own network and looks for Chromecast devices when you cast.',
     'ios.failed': 'Kepuli-TV could not start. Try again, and restart the device if it happens again.',
+    'ios.offer': 'Live channels, the programme guide, films and series from your own IPTV, on the iPhone, the iPad and a Chromecast.',
+    'ios.offer.note': 'Kepuli-TV is a player and includes no channels. You need an IPTV subscription or a playlist of your own.',
+    'ios.offer.failed': 'The App Store did not answer. Check your connection and try again.',
 
     /* --------------------------------------------------------- settings */
     'setup.title': 'Settings',
@@ -1422,6 +1425,9 @@ const STRINGS = {
     'cast.failed': 'Chromecast ei pystynyt toistamaan tätä, joten toisto jatkuu tässä.',
     'ios.localnetwork': 'Kepuli-TV tavoittaa omassa verkossasi olevan palveluntarjoajan ja etsii Chromecast-laitteita, kun lähetät kuvaa.',
     'ios.failed': 'Kepuli-TV ei käynnistynyt. Yritä uudelleen, ja käynnistä laite uudelleen, jos sama toistuu.',
+    'ios.offer': 'Oman IPTV:si kanavat, ohjelmaopas, elokuvat ja sarjat iPhonessa, iPadissa ja Chromecastissa.',
+    'ios.offer.note': 'Kepuli-TV on soitin, eikä siinä ole mukana kanavia. Tarvitset oman IPTV-tilauksen tai soittolistan.',
+    'ios.offer.failed': 'App Store ei vastannut. Tarkista yhteys ja yritä uudelleen.',
 
     /* --------------------------------------------------------- settings */
     'setup.title': 'Asetukset',

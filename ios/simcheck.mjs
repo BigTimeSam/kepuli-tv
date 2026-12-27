@@ -171,7 +171,14 @@ async function bootScenario(d) {
   await sleep(800);
   const after = await d.state();
   assert(again === PLAYER && !after.failure && after.port, `after another try the page is ${again}, the failure ${after.failure}, the port ${after.port ? 'connected' : 'not connected'}`);
-  return `no extension or context error; location.search ?ios=1; html.ios; host ${page.host.idiom} ${page.host.version} (${page.host.build}); access granted without a question; no background in the manifest; a start that fails says so, and its button starts the player`;
+  // Without a subscription the player is under the view that offers one,
+  // its page loaded all the same. What opens it is StoreKit's to say, and
+  // is tested against StoreKit's own shop (Tests/SubscriptionTests.swift).
+  const locked = await d.launch({ KEPULI_SUBSCRIPTION: 'locked' });
+  assert(locked.locked === true && after.locked === false, `the subscription's lock: ${JSON.stringify({ asked: locked.locked, open: after.locked })}`);
+  await sleep(1500);
+  await d.shot('boot-locked');
+  return `no extension or context error; location.search ?ios=1; html.ios; host ${page.host.idiom} ${page.host.version} (${page.host.build}); access granted without a question; no background in the manifest; a start that fails says so, and its button starts the player; without a subscription the player is locked`;
 }
 
 async function firstrun(d) {

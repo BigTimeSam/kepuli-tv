@@ -152,6 +152,7 @@ final class DebugBridge: NSObject, WKScriptMessageHandler {
     private func state() -> [String: Any] {
         var state = player?.host.state() ?? [:]
         state["failure"] = player?.failure ?? NSNull()
+        state["locked"] = player?.lock != nil
         state["idleTimerDisabled"] = UIApplication.shared.isIdleTimerDisabled
         state["dialog"] = player?.dialogOpen ?? false
         if let webView = player?.host.webView {
