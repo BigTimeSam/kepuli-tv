@@ -2222,6 +2222,9 @@ check('accounts: what it takes to connect', [isConfigured({ type: 'm3u', url: 'h
   check('streamhub: a late reader starts at a packet boundary', [syncOffset(packets), syncOffset(new Uint8Array(400))], [100, -1]);
   const master = parseHlsPlaylist('#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=3000000\nhigh/index.m3u8\n', 'http://a.tv/live/1.m3u8');
   check('recorder: the best variant of a master playlist', master.variants.map((v) => v.uri), ['http://a.tv/live/high/index.m3u8', 'http://a.tv/live/low.m3u8']);
+  const claims = (list) => parseHlsPlaylist(`#EXTM3U\n${list.map(([rate, size]) => `#EXT-X-STREAM-INF:BANDWIDTH=${rate}${size ? `,RESOLUTION=${size}` : ''}\n${size || 'none'}.m3u8`).join('\n')}\n`, 'http://a.tv/').variants.map((v) => v.uri.slice(12, -5));
+  check('recorder: the largest picture before the highest bit rate said', claims([[99000000, '3840x2160'], [99000001, '2560x1440'], [6881600, '1920x1082']]), ['3840x2160', '2560x1440', '1920x1082']);
+  check('recorder: a variant without a size leaves it to the bit rate', claims([[800000, '1280x720'], [96000, ''], [3000000, '640x360']]), ['640x360', '1280x720', 'none']);
   const media = parseHlsPlaylist('#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXT-X-MEDIA-SEQUENCE:120\n#EXT-X-MAP:URI="init.mp4"\n#EXTINF:4.0,\nseg120.m4s\n#EXTINF:4.0,\nhttp://cdn.tv/seg121.m4s\n#EXT-X-ENDLIST\n', 'http://a.tv/live/1.m3u8');
   check('recorder: a media playlist\'s segments, numbered', [media.target, media.map, media.ended, media.segments.map((x) => `${x.seq}:${x.uri}`)],
     [4, 'http://a.tv/live/init.mp4', true, ['120:http://a.tv/live/seg120.m4s', '121:http://cdn.tv/seg121.m4s']]);
@@ -2332,6 +2335,18 @@ check('accounts: what it takes to connect', [isConfigured({ type: 'm3u', url: 'h
     check('dash: segments counted from the clock end at the last whole one', [best.segments.length, best.segments.at(-1), trackOf(clocked, 'audio').segments.at(-1).url],
       [16, { url: 'http://cdn.tv/ch/Live-720-_000000025.mp4', key: 25, start: 96, duration: 4 }, 'http://cdn.tv/ch/Audio-_25.mp4']);
     check('dash: a track is joined as far behind as the manifest suggests, half a minute at the most', [joinKey(best, clocked.delay), joinKey(best, 0)], [18, 22]);
+    // The first segments of the picture and the sound with no moment in
+    // common: the element dropped the seek, and the channel stood at zero.
+    {
+      const { DashPlayer } = await import('../js/dash.js');
+      const ranges = (from, to) => ({ buffered: { length: 1, start: () => from, end: () => to } });
+      const video = { currentTime: 0 };
+      let begun = 0;
+      const player = new DashPlayer(/** @type {any} */ (video), 'http://a.tv/Live.mpd', { onFirstAppend: () => { begun++; } });
+      const placed = (picture, sound) => { player.streams = /** @type {any} */ ([{ sb: picture }, { sb: sound }]); player.place(); return [Math.round(video.currentTime * 100) / 100, begun]; };
+      check('dash: the start waits for a moment both tracks hold', [placed(ranges(100, 104), ranges(104.01, 108)), placed(ranges(100, 108), ranges(104.01, 108)), placed(ranges(100, 112), ranges(104.01, 112))],
+        [[0, 0], [104.02, 1], [104.02, 1]]);
+    }
     check('dash: the track taken before is kept; what the browser does not play is passed over',
       [trackOf(clocked, 'video', { id: 'video:2' }).id, trackOf(clocked, 'video', { plays: (mime) => !mime.includes('640029') }).id, trackOf(clocked, 'audio', { plays: () => false })], ['video:2', 'video:2', null]);
     const timed = parseMpd(`<MPD type="dynamic" minimumUpdatePeriod="PT2.661S"><BaseURL>http://edge.tv/live/</BaseURL><Period id="0" start="PT0.0S">

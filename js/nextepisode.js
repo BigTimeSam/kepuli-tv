@@ -15,6 +15,7 @@ import { episodeLabel, openSeries, renderDetail } from './seriesui.js';
 import { playItem, playback, showOverlayActions } from './playing.js';
 import { renderInfoStrip } from './infostrip.js';
 import { t } from './i18n.js';
+import { nativeStats } from './nativeplayer.js';
 import { toast } from './toast.js';
 import * as store from './config.js';
 import { goToRoute, refreshRows, state, visibleGroups, vlist } from './state.js';
@@ -246,7 +247,7 @@ el.video.addEventListener('timeupdate', () => {
  * the one thing it says that is nowhere else.
  */
 export function renderStatBadge() {
-  const stats = state.settings?.statsEnabled ? playback.stats() : null;
+  const stats = state.settings?.statsEnabled ? nativeStats() || playback.stats() : null;
   if (!stats) { el.statbadge.hidden = true; return; }
   el.statbadge.hidden = false;
   el.statbadge.textContent = [

@@ -170,7 +170,7 @@ export function recordingFileName(entry) {
 export function parseHlsPlaylist(text, base) {
   const lines = String(text || '').split(/\r?\n/).map((l) => l.trim());
   const abs = (uri) => { try { return new URL(uri, base).href; } catch { return uri; } };
-  /** @type {{variants: {bandwidth: number, audio: string, uri: string}[], audio: {group: string, uri: string|null, chosen: boolean}[], segments: {uri: string, seq: number, key: {uri: string, iv: string}|null}[], target: number, map: string|null, ended: boolean}} */
+  /** @type {{variants: {bandwidth: number, pixels: number, audio: string, uri: string}[], audio: {group: string, uri: string|null, chosen: boolean}[], segments: {uri: string, seq: number, key: {uri: string, iv: string}|null}[], target: number, map: string|null, ended: boolean}} */
   const out = { variants: [], audio: [], segments: [], target: 6, map: null, ended: false };
   let sequence = 0;
   let pendingVariant = null;
@@ -180,7 +180,8 @@ export function parseHlsPlaylist(text, base) {
   for (const line of lines) {
     if (!line) continue;
     if (line.startsWith('#EXT-X-STREAM-INF:')) {
-      pendingVariant = { bandwidth: Number(/BANDWIDTH=(\d+)/i.exec(line)?.[1]) || 0, audio: /[:,]AUDIO="([^"]+)"/.exec(line)?.[1] || '' };
+      const size = /[:,]RESOLUTION=(\d+)x(\d+)/i.exec(line);
+      pendingVariant = { bandwidth: Number(/BANDWIDTH=(\d+)/i.exec(line)?.[1]) || 0, pixels: size ? Number(size[1]) * Number(size[2]) : 0, audio: /[:,]AUDIO="([^"]+)"/.exec(line)?.[1] || '' };
     } else if (line.startsWith('#EXT-X-MEDIA:') && /[:,]TYPE=AUDIO(,|$)/.test(line)) {
       // The sound as a rendition of its own; one without an address is
       // in the variant's own segments.
@@ -207,7 +208,11 @@ export function parseHlsPlaylist(text, base) {
       else if (segmentSeen) { out.segments.push({ uri: abs(line), seq: sequence++, key }); segmentSeen = false; }
     }
   }
-  out.variants.sort((a, b) => b.bandwidth - a.bandwidth);
+  // The largest picture first, the bit rate between two of a size: a 4K
+  // channel said one bit a second more of its 1440p than of its 2160p, and
+  // was recorded in 1440p. Where one names no size, the bit rate decides.
+  const sized = out.variants.every((v) => v.pixels > 0);
+  out.variants.sort((a, b) => (sized ? b.pixels - a.pixels : 0) || b.bandwidth - a.bandwidth);
   return out;
 }
 

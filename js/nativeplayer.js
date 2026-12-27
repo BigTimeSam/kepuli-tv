@@ -204,15 +204,16 @@ function coverings(box) {
 }
 
 /**
- * What the page itself draws inside the picture on a television: the
- * channel's banner, the bar of a seek, a wait or a failure. With a touch
- * screen these are the app's controls' to say; under a remote the page
- * says them, under the app's view, which is cut open where they are.
+ * What the page itself draws inside the picture, under the app's view,
+ * which is cut open where it is: the stream's details, and on a
+ * television the channel's banner, the bar of a seek, a wait or a
+ * failure, which with a touch screen are the app's controls' to say.
  * @param {DOMRect} box
  */
 function marks(box) {
-  if (!remote) return [];
-  return [...el.videowrap.querySelectorAll('#zap, #scrub, #overlay')].filter((mark) => !(/** @type {HTMLElement} */ (mark)).hidden && mark.getClientRects().length).map((mark) => {
+  // Over the page's own picture there is nothing to cut but the controls.
+  if (!remote && showing?.page) return [];
+  return [...el.videowrap.querySelectorAll(remote ? '#zap, #scrub, #overlay, #statbadge' : '#statbadge')].filter((mark) => !(/** @type {HTMLElement} */ (mark)).hidden && mark.getClientRects().length).map((mark) => {
     const r = mark.getBoundingClientRect();
     // With the mark's own rounding: cut square, the app's view left the
     // page's black in the corners a rounded banner does not fill.
@@ -227,6 +228,15 @@ function marks(box) {
  * @returns {{ width: number, height: number } | null}
  */
 export const nativeSize = () => { const now = held(); return now && now.width > 0 && now.height > 0 ? { width: now.width, height: now.height } : null; };
+
+/**
+ * The stream's details for the mark in the picture's corner (js/nextepisode.js
+ * renderStatBadge) while the app's player has the picture, whose <video>
+ * holds nothing: the details were seen only of what the page itself played,
+ * a channel being recorded or wound back.
+ * @returns {{ width: number, height: number, engine: string, kbps?: number } | null}
+ */
+export const nativeStats = () => { const size = nativeSize(); return size && { ...size, engine: ios ? 'AVPlayer' : 'ExoPlayer' }; };
 
 /**
  * Pause and play at the page's word (the space bar, a media key, a

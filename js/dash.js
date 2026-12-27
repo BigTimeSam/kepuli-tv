@@ -318,16 +318,23 @@ export class DashPlayer {
   }
 
   /**
-   * The picture set to where the buffers begin, once each has something: a
-   * live manifest's times count from the day the channel was started, and
-   * the element waits at zero.
+   * The picture set to where the buffers begin, once they have a moment in
+   * common: a live manifest's times count from the day the channel was
+   * started, and the element waits at zero. One segment of each is not
+   * always enough: a broadcaster's sound ran a segment ahead of its picture
+   * (LA7 Cinema, measured), and with nothing held in both the element has
+   * nowhere to seek to and drops the seek without a word. The channel then
+   * loaded for ever and stood at zero.
    */
   place() {
     if (this.placed) return;
-    const starts = this.streams.map(({ sb }) => timeRanges(sb)?.start(0));
-    if (starts.some((s) => s === undefined)) return;
+    const held = this.streams.map(({ sb }) => timeRanges(sb));
+    if (held.some((ranges) => !ranges)) return;
+    const from = Math.max(...held.map((ranges) => /** @type {TimeRanges} */ (ranges).start(0))) + 0.01;
+    const to = Math.min(...held.map((ranges) => /** @type {TimeRanges} */ (ranges).end(/** @type {TimeRanges} */ (ranges).length - 1)));
+    if (from >= to) return;
     this.placed = true;
-    this.video.currentTime = Math.max(.../** @type {number[]} */ (starts)) + 0.01;
+    this.video.currentTime = from;
     this.onFirstAppend();
   }
 

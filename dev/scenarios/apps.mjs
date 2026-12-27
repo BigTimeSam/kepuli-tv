@@ -2303,6 +2303,14 @@ export async function androidplayer(page, { target }) {
     await waitFor(page, `window.__sent.filter((m) => m.type === 'app.now').at(-1)?.playing === true`, 'what plays told to the app');
     const shape = (await sent('app.shape')).at(-1);
     assert(shape && shape.width === 1280 && shape.height === 720, `the picture's shape told to the app: ${JSON.stringify(shape)}`);
+    // The stream's details of the app's own picture, and the app's view cut open over them.
+    await evaluate(page, `(async () => { const { state } = await import('./js/state.js'); state.settings = { ...state.settings, statsEnabled: true };
+      (await import('./js/nextepisode.js')).renderStatBadge(); return true; })()`);
+    const details = await evaluate(page, `(() => { const b = document.getElementById('statbadge'); return { hidden: b.hidden, text: b.textContent, width: b.getBoundingClientRect().width }; })()`);
+    assert(!details.hidden && details.text === '1280×720, ExoPlayer', `the stream's details in the app: ${JSON.stringify(details)}`);
+    await waitFor(page, `window.__sent.filter((m) => m.type === 'player.frame').at(-1).holes.some((h) => Math.abs(h.width - ${details.width}) < 1)`, 'the details said as a hole in the app\'s view', 5000);
+    await evaluate(page, `(async () => { const { state } = await import('./js/state.js'); state.settings = { ...state.settings, statsEnabled: false };
+      (await import('./js/nextepisode.js')).renderStatBadge(); return true; })()`);
     // Pause from the notification goes to the app's player, and the app's word of it back to the notification.
     await say({ type: 'app.press', what: 'pause' });
     await count('player.pause', 1, 'the notification\'s pause sent to the app\'s player');

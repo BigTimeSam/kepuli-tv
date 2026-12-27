@@ -469,6 +469,8 @@ main.guide .overlay:has(.idle-home:not([hidden])) { padding: 12px 14px; }
 .videowrap.split.swapped > video { margin-left: 50%; }
 .videowrap.split.swapped > .overlay { left: 50%; }
 .videowrap.split.swapped > .subdisplay { left: 52.5%; right: 2.5%; }
+/* Under the title the apps' own controls have in full screen. */
+:is(.app, .ios) .videowrap:is(:fullscreen, .full) > .statbadge { top: 5rem; }
 .videowrap.split.swapped > .statbadge { left: calc(50% + 12px); }
 .videowrap.split.swapped > .full-btn { left: calc(50% + 2px); }
 .videowrap.swapped > .second { right: auto; left: 0; border-left: 0; border-right: 2px solid #000; }

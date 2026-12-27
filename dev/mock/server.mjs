@@ -662,7 +662,10 @@ function dashFile(id, name) {
   if (i < 0) return null;
   const data = readFileSync(join(DASH, track.files[i]));
   const at = tfdtAt(data);
-  if (data[at] === 1) data.writeBigUInt64BE(BigInt(time), at + 4); else data.writeUInt32BE(time, at + 4);
+  // KEPULI_MOCK_DASH_AHEAD, seconds: the sound's segments hold what is that
+  // much later than the manifest says, as one broadcaster's do.
+  const held = time + (track.id === 1 ? (Number(process.env.KEPULI_MOCK_DASH_AHEAD) || 0) * track.scale : 0);
+  if (data[at] === 1) data.writeBigUInt64BE(BigInt(held), at + 4); else data.writeUInt32BE(held, at + 4);
   return data;
 }
 

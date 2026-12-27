@@ -1264,7 +1264,18 @@ export async function dash(page, { target, requests }) {
   const asked = (pattern) => requests.filter((r) => pattern.test(r)).length;
   assert(seen.w === 1280 && seen.sound !== 0, `the picture and its sound: ${JSON.stringify(seen)}`);
   assert(asked(/^\/dash\/live\.mpd/) >= 3 && asked(/^\/dash\/0\/\d+\.m4s/) >= 3 && asked(/^\/dash\/1\/\d+\.m4s/) >= 3, `asked: manifest ${asked(/live\.mpd/)}, picture ${asked(/\/dash\/0\/\d/)}, sound ${asked(/\/dash\/1\/\d/)}`);
-  return { ok: true, detail: `a DASH channel plays at ${seen.w} px with sound, ${asked(/^\/dash\/0\/\d+\.m4s/)} picture and ${asked(/^\/dash\/1\/\d+\.m4s/)} sound segments over ${asked(/live\.mpd/)} manifests` };
+  // The sound two segments ahead of the picture: the first of each have no
+  // moment in common, and the picture was sent there and stayed at zero.
+  process.env.KEPULI_MOCK_DASH_AHEAD = '8';
+  try {
+    await page.call('Page.navigate', { url: bare(target.url) });
+    await sleep(1000);
+    await waitFor(page, CONNECTED, 'the DASH list again');
+    await openLiveList(page, 2);
+    await evaluate(page, `document.querySelector('#list .row').click()`, { gesture: true });
+    await waitFor(page, `${PLAYING} && ${video}.currentTime > 1`, 'a DASH channel whose sound runs ahead', 25000);
+  } finally { delete process.env.KEPULI_MOCK_DASH_AHEAD; }
+  return { ok: true, detail: `a DASH channel plays, also with its sound two segments ahead, at ${seen.w} px with sound, ${asked(/^\/dash\/0\/\d+\.m4s/)} picture and ${asked(/^\/dash\/1\/\d+\.m4s/)} sound segments over ${asked(/live\.mpd/)} manifests` };
 }
 
 /**
