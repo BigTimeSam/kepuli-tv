@@ -403,7 +403,9 @@ export class EpgGrid {
   gap(row, from, to, text) {
     const left = Math.max(0, this.x(from));
     const node = document.createElement('div');
-    node.className = 'epg-prog empty';
+    // Not `empty`: that is the empty lists' class, whose padding set these
+    // words on the line between two rows and whose width cut the box short.
+    node.className = 'epg-prog vacant';
     node.style.left = `${left}px`;
     node.style.width = `${Math.max(2, Math.min(this.width, this.x(to)) - left - 2)}px`;
     node.style.top = `${row * ROW_H + 3}px`;
@@ -477,7 +479,7 @@ export class EpgGrid {
     if (!ch) return;
 
     let programme = null;
-    if (!node.classList.contains('empty')) {
+    if (!node.classList.contains('vacant')) {
       const start = Number(node.dataset.start);
       const listings = (this.epg && this.epg.listings(ch.id)) || [];
       programme = listings.find((p) => p.start === start) || null;

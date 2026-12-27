@@ -17,10 +17,11 @@
 /* A chip's words and its star. On a 1x screen the words stood half a pixel
    over the chip's middle: the line's fractional top is rounded up there.
    Half a pixel more above than below puts them level; a 2x screen draws
-   the half pixel and needs none. The star's glyph hangs a pixel under the
-   middle of its own line on both (measured at 1x and 2x on a chip of three capitals, a count and its star). */
+   the half pixel and needs none. The star keeps its line: lifted
+   a pixel it was in the chip's middle, but over the middle of the words and
+   the count beside it, which is what the eye compares it with (measured at
+   1x and 2x: within half a pixel of the count without the lift). */
 @media (resolution < 1.5dppx) { .chip-main { padding-top: 3.5px; padding-bottom: 2.5px; } }
-.chip-star { translate: 0 -1px; }
 /* Not in the list's folds: "Show only favourites" is set a size smaller
    there, and half a pixel down put the box's middle under the middle of
    its words (measured at 2x: the capitals' middle 0.5 px above the box's). */
@@ -152,7 +153,7 @@ input[type="search"], input[type="text"], input[type="url"], input:not([type]) {
      Not in the app for the iPhone and the iPad: its system font draws
      the star a third of a pixel above the middle as it is, and raised
      it stood 1.3 px high (measured in the simulator). */
-  .chip-star { min-width: 2.5rem; margin-inline: -4px -13px; padding: 0 0 2px 4px; text-align: start; font-size: 0.9375rem; }
+  .chip-star { min-width: 2.5rem; margin-inline: -4px -13px; padding: 0 0 2px 4px; translate: 0 -1px; text-align: start; font-size: 0.9375rem; }
   .ios .chip-star { padding-bottom: 0; }
   .search-clear { width: 2.5rem; height: 2.5rem; right: 0; }
   /* The cross of every other field (js/clearfield.js), a finger's size too. */
@@ -262,6 +263,20 @@ html.ios :is(input, textarea, .detail-plot, .plot, .epgdesc, .epgv-desc) { -webk
 /* The Cast mark on the bar while a Chromecast plays: lit in the accent,
    as Google's own button is, where the menu's item is gold. */
 #btn-cast-top.on { color: var(--accent-ink); border-color: var(--accent-ink); }
+
+/* What a pointer does to everything that has a frame of its own and can be
+   pressed, in one place: the accent's line and its soft ground. Each had a
+   hover of its own, most of them a grey a shade from the resting one. A new
+   button, chip or tile is added here and gets no colours of its own. The
+   website takes the same variables (dev/site.mjs). A row in a list has no
+   frame and keeps the veil, --row-hover. Here and not in player.css, as it
+   has to outrank the resting colours of every sheet before it. */
+:is(button.ghost, .toast-action, .title-links a, .radio, .chip, .filter-chip, .guide-back,
+  .modal-close, .side-scroll-arrow, .idle-card, .idle-channel, .idle-pick, select:not([multiple])):hover:where(:not(:disabled, .active)) {
+  background-color: var(--accent-soft-hover); border-color: var(--accent);
+}
+/* The words too, but not a selector's: the list's order hides its own. */
+:is(.radio, .chip, .modal-close):hover:where(:not(.active)) { color: var(--text); }
 
 /* Forced colours (Windows High Contrast): the system replaces every
    background and drops every box-shadow, and with them went each mark of

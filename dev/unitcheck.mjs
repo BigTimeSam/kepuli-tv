@@ -1020,6 +1020,19 @@ for (const [text, least] of [['dim', 4.5], ['muted', 4.5], ['text', 7]]) {
   }
 }
 
+// Under a pointer (the shared rule in css/last.css), in both themes: the
+// words on the accent's soft ground, white on the accent's darker one, and
+// the line against the pane it stands on (3:1, a mark and not a word).
+for (const [theme, from] of [['dark', ':root {'], ['light', ':root[data-theme="light"]'], ['the picture in the light theme', ':root[data-theme="light"] .videowrap {']]) {
+  const block = css.slice(css.indexOf(from)).match(/\{([^}]*)\}/)[1];
+  const colour = (name) => (block.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, 'i')) || [])[1] ?? (theme === 'dark' || name === 'accent' ? cssVar(name) : `--${name} is not set`);
+  for (const [text, ground, least] of [['text', 'accent-soft-hover', 7], ['muted', 'accent-soft-hover', 4.5], ['accent-ink', 'accent-soft-hover', 4.5], ['danger', 'danger-soft', 4.5], ['accent', 'panel-solid', 3]]) {
+    const ratio = contrast(colour(text), colour(ground));
+    check(`${theme}, under a pointer: --${text} on --${ground} reaches ${least}:1 (${ratio.toFixed(2)})`, ratio >= least, true);
+  }
+}
+check('white on --accent-hover reaches 4.5:1', contrast('#ffffff', cssVar('accent-hover')) >= 4.5, true);
+
 /* ------------------------------------- remux.js: one operation at a time */
 
 // A SourceBuffer does one thing at a time, and an append issued while a

@@ -52,7 +52,6 @@ button.series-favorite.on { color: var(--gold); }
 .title-links-scroll > .title-links a { flex: none; white-space: nowrap; }
 .title-links a { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: var(--fs-xs); line-height: 1.4; color: var(--text); background: var(--panel-2); text-decoration: none; cursor: pointer; }
 .title-links a > span { color: var(--muted); }
-.title-links a:hover { border-color: var(--accent); color: var(--text); }
 .title-links a:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 /* When the film playing ends, under its facts. */
 /* Credits: each name a quiet link to its search on IMDb. */

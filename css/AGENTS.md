@@ -37,6 +37,12 @@ the page links them.
   `:root[data-theme="light"]`; the picture and the bar under it stay dark in
   both themes. `prefers-contrast: more` raises borders and muted text; check a
   new colour there too.
+- **One hover for everything with a frame**: the accent's line on
+  `--accent-soft-hover`, in one rule in `last.css`; the filled button
+  (`.primary`) darkens to `--accent-hover`. A new button or tile joins that
+  rule and gets no hover colours of its own. Rows without a frame use
+  `--row-hover`. The website reads the same variables, and
+  `dev/unitcheck.mjs` measures their contrast in both themes.
 - **The panes are see-through.** `--panel` and `--list-bg` are partly
   transparent so that the page's glow (`--glow-1`, `--glow-2` on `body`)
   shows through them. Anything that floats over a pane (a dialog, a menu, a

@@ -36,6 +36,9 @@
      the chosen sidebar group and the chosen topic chip, which is to say on
      every control that says where you are. */
   --accent: #6d4ff0;
+  /* The accent under a pointer: darker, as white on it must stay readable
+     (6.8:1); lighter, it fell to 4.5:1. */
+  --accent-hover: #5a3cd8;
   /* The same hue for accent-coloured text, which needs to go the other way:
      a ground darkens to carry white, a word lightens to be read on a dark
      panel. */
@@ -168,6 +171,9 @@
   --gold-line: #4a4230;
   --seen: #7ee2a8;
   --selected: #202538;
+  --accent-soft: #211b39;
+  --accent-soft-hover: #30244f;
+  --danger-soft: #2b2230;
   color-scheme: dark;
   color: var(--text);
 }
@@ -338,6 +344,9 @@ h2, h3 { font-weight: 600; }
 ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 99px; border: 2px solid transparent; background-clip: content-box; }
 ::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); background-clip: content-box; border-width: 1px; }
 ::-webkit-scrollbar-track { background: transparent; }
+/* Where an upright bar and a lying one meet (the guide), the browser drew a
+   white square of its own. */
+::-webkit-scrollbar-corner { background: transparent; }
 /* The bar drawn where the browser's own fades away (js/scrollhint.js):
    an indicator over the box's right edge, never in the way of a press. */
 .scrollhint-layer { position: fixed; inset: 0; pointer-events: none; z-index: 30; }

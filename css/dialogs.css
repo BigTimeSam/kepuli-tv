@@ -10,7 +10,6 @@ dialog::backdrop { background: var(--backdrop); backdrop-filter: blur(2px); }
 .modal-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.4; }
 .modal-close { display: grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0; border: 1px solid var(--border); border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer; }
 .modal-close > svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.modal-close:hover { color: var(--text); background: var(--panel-2); }
 .modal-close:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 .modal-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; flex-shrink: 0; border-top: 1px solid var(--border); padding-top: 14px; }
 .modal-actions > button { min-height: 32px; }
@@ -110,7 +109,6 @@ dialog::backdrop { background: var(--backdrop); backdrop-filter: blur(2px); }
   padding: 7px 12px; border: 1px solid var(--border); border-radius: 9px;
   background: var(--panel-2); color: var(--muted);
 }
-.radio:hover { color: var(--text); border-color: var(--border-strong); }
 .radio:has(input:checked) { border-color: var(--accent); color: var(--text); }
 
 /* The subtitle look, with a preview: the choice is judged by eye, and the
@@ -260,7 +258,7 @@ html.kb-tall #setup:modal .modal-actions { position: static; margin-bottom: 0; p
 .setup-group .field-pair { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
 .setup > .setup-actions { margin-top: 0; }
 .setup > .setup-actions button { margin-left: 0; }
-.setup button.primary:disabled { opacity: .45; cursor: default; filter: none; }
+.setup button.primary:disabled { opacity: .45; cursor: default; }
 .setup > .setup-actions .setup-note { font-size: var(--fs-m); }
 .help-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 /* At the start of its own row, not after a sentence: no gap before it. */
@@ -330,7 +328,6 @@ html.kb .toast { bottom: calc(100dvh - var(--vvt, 0px) - var(--vvh, 100dvh) + 18
   color: var(--text); background: transparent; border: 1px solid var(--border);
   border-radius: 7px; font: inherit; font-weight: 550;
 }
-.toast-action:hover { background: var(--row-hover); border-color: var(--border-strong); }
 .toast-action:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 /* Only the icon of the message's own kind is shown; the other two wait. */
 .toast > svg { display: none; flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }

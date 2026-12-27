@@ -253,11 +253,26 @@ main.guide .overlay:has(.idle-home:not([hidden])) { padding: 12px 14px; }
    covers and still room for the channels under them. */
 .idle-home { --idle-card: clamp(92px, calc((100dvh - 330px) * 0.26), 168px); }
 .idle-home > section { min-width: 0; }
+/* The Android app told of once (js/appnotice.js): the accent's own panel
+   over the page's sections, its buttons at the right while there is room. */
+.app-notice {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; padding: 14px 60px 14px 16px;
+  border: 1px solid var(--accent); border-radius: 12px; background: var(--accent-soft);
+}
+/* The corner's: the card's right edge is kept clear for it. */
+.app-notice > .modal-close { position: absolute; top: 8px; right: 8px; }
+.app-notice > div:not(.app-notice-buttons) { flex: 1 1 20rem; min-width: 0; }
+.idle-home .app-notice h3 { margin: 0 0 3px; font-size: 0.9375rem; letter-spacing: 0; text-transform: none; color: var(--text); }
+.app-notice p { margin: 0; font-size: 0.8125rem; line-height: 1.5; color: var(--text); }
+.app-notice-mark { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); }
+.app-notice-mark svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.app-notice-mark .front { fill: var(--panel); }
+.app-notice-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 /* Continue watching: one row that scrolls sideways (idleCarousel). The
    padding keeps the focus ring inside the scroller, which would clip it. */
 .idle-cards {
   display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity; scroll-padding: 0 3px; scrollbar-width: none;
+  scroll-snap-type: x proximity; scroll-padding: 0 3px;
   padding: 3px; margin: -3px;
 }
 /* Under a finger the row scrolls freely: with the snapping on, WebKit
@@ -265,7 +280,6 @@ main.guide .overlay:has(.idle-home:not([hidden])) { padding: 12px 14px; }
    and a drag back was pulled to the end again), and the row opened at its
    end beside the guide. The snap is for the arrows' steps and a wheel. */
 @media (hover: none) { .idle-cards { scroll-snap-type: none; } }
-.idle-cards::-webkit-scrollbar { display: none; }
 .idle-cards > .idle-card-wrap { flex: none; width: var(--idle-card); scroll-snap-align: start; }
 /* A row that scrolls sideways, with its ‹ and › (js/sidescroll.js): over
    the row's ends, or inside them in a toolbar (compact). */
@@ -279,9 +293,6 @@ main.guide .overlay:has(.idle-home:not([hidden])) { padding: 12px 14px; }
 .side-scroll-arrow[hidden] { display: none; }
 .side-scroll-arrow.prev { left: -14px; }
 .side-scroll-arrow.next { right: -14px; }
-/* Solid under the pointer as well: the hover's veil (see player.css) let
-   the row under the arrow show through it. */
-.side-scroll-arrow:hover { background: var(--panel-2); color: var(--text); border-color: var(--accent); }
 .side-scroll-arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .side-scroll.compact .side-scroll-arrow { width: 24px; height: 24px; box-shadow: 0 1px 6px rgba(0, 0, 0, .35); }
 .side-scroll.compact .side-scroll-arrow.prev { left: 0; }
@@ -313,7 +324,6 @@ main.guide .overlay:has(.idle-home:not([hidden])) { padding: 12px 14px; }
 }
 .idle-card { flex-direction: column; gap: 7px; padding: 7px; }
 .idle-channel { align-items: center; gap: 10px; padding: 8px 10px; }
-.idle-card:hover, .idle-channel:hover { background: var(--row-hover); border-color: var(--border-strong); }
 .idle-card:focus-visible, .idle-channel:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 .idle-cover { width: 100%; aspect-ratio: 2 / 3; border-radius: 6px; }
 .idle-logo { width: 44px; height: 30px; flex: none; border-radius: 4px; }
@@ -357,12 +367,11 @@ main.guide .overlay:has(.idle-home:not([hidden])) { padding: 12px 14px; }
   border: 1px solid var(--border); background: var(--panel); color: var(--text);
   font: inherit; text-align: left; cursor: pointer; border-radius: 9px; overflow: hidden;
 }
-.idle-pick:hover { background: var(--row-hover); border-color: var(--border-strong); }
 .idle-pick:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 .idle-pick-logo { width: 44px; height: 30px; flex: none; border-radius: 4px; margin-top: 2px; }
 .idle-pick-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .idle-pick-when { display: flex; align-items: center; gap: 5px; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
-.idle-pick.on .idle-pick-when { color: var(--accent); }
+.idle-pick.on .idle-pick-when { color: var(--accent-ink); }
 .idle-pick-title {
   font-size: 0.875rem; font-weight: 600; line-height: 1.3;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
@@ -375,7 +384,7 @@ main.guide .overlay:has(.idle-home:not([hidden])) { padding: 12px 14px; }
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M5 8a5 5 0 0 1 10 0v4l1.5 2.5h-13L5 12z'/%3E%3Cpath d='M8 16.5a2 2 0 0 0 4 0'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M5 8a5 5 0 0 1 10 0v4l1.5 2.5h-13L5 12z'/%3E%3Cpath d='M8 16.5a2 2 0 0 0 4 0'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.idle-pick.reminded .idle-pick-when { color: var(--accent); }
+.idle-pick.reminded .idle-pick-when { color: var(--accent-ink); }
 .idle-pick.reminded .idle-pick-bell {
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='black' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M5 8a5 5 0 0 1 10 0v4l1.5 2.5h-13L5 12z'/%3E%3Cpath d='M8 16.5a2 2 0 0 0 4 0' fill='none'/%3E%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='black' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M5 8a5 5 0 0 1 10 0v4l1.5 2.5h-13L5 12z'/%3E%3Cpath d='M8 16.5a2 2 0 0 0 4 0' fill='none'/%3E%3C/svg%3E");
@@ -488,7 +497,7 @@ main.guide .videowrap:not(:fullscreen, .full) > .second { display: none; }
   flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0;
   border: 1px solid transparent; border-radius: 8px; background: rgba(10, 12, 17, .55); color: #fff; cursor: pointer;
 }
-.second-btn:hover { background: rgba(10, 12, 17, .85); border-color: var(--border-strong); }
+.second-btn:hover { background: rgba(10, 12, 17, .85); border-color: var(--accent-ink); }
 .second-btn:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 1px; }
 .second-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 /* The speaker says where the sound is: crossed out here, gold with its

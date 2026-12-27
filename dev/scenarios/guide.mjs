@@ -360,7 +360,7 @@ export async function guideclick(page) {
   const actions = () => evaluate(page, `[...document.querySelectorAll('#epgv-actions button')].map((b) => b.textContent)`);
   // Marks the first drawn programme of a kind and answers its channel's id.
   const mark = (kind) => evaluate(page, `(async () => { const { grid } = ${guide}; const now = Date.now();
-    for (const node of document.querySelectorAll('#epg-canvas .epg-prog:not(.empty)')) {
+    for (const node of document.querySelectorAll('#epg-canvas .epg-prog:not(.vacant)')) {
       const ch = grid.channels[Number(node.dataset.row)]; if (!ch) continue;
       const p = ((grid.epg && grid.epg.listings(ch.id)) || []).find((x) => x.start === Number(node.dataset.start)); if (!p) continue;
       const ok = ${JSON.stringify(kind)} === 'past' ? p.stop <= now && ch.archive > 0 && p.start >= now - ch.archive * 86400e3
@@ -375,7 +375,14 @@ export async function guideclick(page) {
   await openLiveList(page, 3);
   await evaluate(page, `document.getElementById('btn-guide').click()`, { gesture: true });
   await waitFor(page, `document.getElementById('main').classList.contains('guide')`, 'the guide');
-  await waitFor(page, `document.querySelectorAll('#epg-canvas .epg-prog:not(.empty)').length > 3`, 'the grid drawn', 10000);
+  await waitFor(page, `document.querySelectorAll('#epg-canvas .epg-prog:not(.vacant)').length > 3`, 'the grid drawn', 10000);
+  // A row without programmes: its words in the middle of the row, its box
+  // over the whole gap (the empty lists' padding and width got at both).
+  const vacant = await evaluate(page, `(async () => { const { grid } = ${guide}; const now = Date.now();
+    const node = document.getElementById('epg-canvas').appendChild(grid.gap(0, now - 2 * 3600e3, now + 2 * 3600e3, 'No programme data'));
+    const box = node.getBoundingClientRect(); const words = node.firstElementChild.getBoundingClientRect(); const wide = parseFloat(node.style.width); node.remove();
+    return { off: Math.abs(box.y + box.height / 2 - words.y - words.height / 2), short: wide - box.width }; })()`);
+  assert(vacant.off <= 1 && vacant.short <= 1, `a row without programmes: ${JSON.stringify(vacant)}`);
   const before = await playing();
 
   // The grid opens at the present; earlier programmes are drawn once it scrolls back.

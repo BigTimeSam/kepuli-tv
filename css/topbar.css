@@ -107,9 +107,10 @@ button.ghost {
   background: var(--panel-2); border: 1px solid var(--border);
   border-radius: 8px; padding: 6px 11px; cursor: pointer;
 }
-button.ghost:hover { background: var(--row-hover); border-color: var(--border-strong); }
 button.ghost:disabled { opacity: .4; cursor: default; }
 button.ghost.danger { color: var(--danger); }
+button.ghost.danger:hover:where(:not(:disabled)) { background-color: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
 button.ghost.on { color: var(--gold); border-color: var(--gold-line); }
-button.primary { background: var(--accent); border: 1px solid var(--accent); color: #fff; border-radius: 8px; padding: 6px 14px; cursor: pointer; font-weight: 550; }
-button.primary:hover { filter: brightness(1.1); }
+button.primary, a.primary { background: var(--accent); border: 1px solid var(--accent); color: #fff; border-radius: 8px; padding: 6px 14px; cursor: pointer; font-weight: 550; }
+a.primary { text-decoration: none; }
+:is(button, a).primary:hover:where(:not(:disabled)) { background: var(--accent-hover); border-color: var(--accent-ink); }

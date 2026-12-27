@@ -649,7 +649,7 @@ const BROWSER = `(function(){var u=navigator.userAgent,h=document.documentElemen
 // system set to light the light theme's.
 const TOKENS = (() => {
   const css = readFileSync(join(ROOT, 'css', 'player.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-  const names = ['bg', 'panel-solid', 'panel', 'glow-1', 'glow-2', 'panel-2', 'row-hover', 'border', 'border-strong', 'text', 'muted', 'dim', 'accent', 'accent-ink', 'accent-2', 'accent-soft', 'accent-soft-hover', 'warn', 'gold'];
+  const names = ['bg', 'panel-solid', 'panel', 'glow-1', 'glow-2', 'panel-2', 'row-hover', 'border', 'border-strong', 'text', 'muted', 'dim', 'accent', 'accent-ink', 'accent-hover', 'accent-2', 'accent-soft', 'accent-soft-hover', 'warn', 'gold'];
   const read = (selector, all) => {
     const body = css.slice(css.indexOf(selector)).match(/\{([^}]*)\}/)[1];
     return names.map((name) => {
@@ -679,7 +679,6 @@ const NAV_STYLE = `${TOKENS}
     position: sticky; top: 0; z-index: 10;
     background: color-mix(in srgb, var(--panel-solid) 88%, transparent); border-bottom: 1px solid var(--border);
     font-size: 14px; line-height: 1.4;
-    --hover: color-mix(in srgb, var(--text) 8%, transparent);
   }
   .site-bar {
     max-width: 1120px; margin: 0 auto; min-height: 52px; padding: 6px 22px;
@@ -692,7 +691,7 @@ const NAV_STYLE = `${TOKENS}
     font-weight: 650; letter-spacing: -0.01em; white-space: nowrap;
     color: var(--text); text-decoration: none;
   }
-  .brand:hover { background: var(--hover); }
+  .brand:hover { background: var(--row-hover); }
   .brand-mark { width: 18px; height: 18px; flex: none; }
 
   .tabs { display: flex; gap: 2px; background: var(--panel-2); padding: 3px; border-radius: 9px; }
@@ -716,12 +715,12 @@ const NAV_STYLE = `${TOKENS}
   }
   .tabs li { margin: 0; }
   .tabs ul a { display: block; }
-  .tabs ul a:hover { background: var(--hover); }
+  .tabs ul a:hover { background: var(--row-hover); }
   .tabs ul [aria-current] { background: var(--panel-2); color: var(--text); }
 
   .site-end { margin-left: auto; display: flex; align-items: center; gap: 2px; }
   .site-end a, .site-end summary { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 6px; color: var(--muted); text-decoration: none; white-space: nowrap; cursor: pointer; }
-  .site-end a:hover, .site-end summary:hover, .site-end details[open] > summary { color: var(--text); background: var(--hover); }
+  .site-end a:hover, .site-end summary:hover, .site-end details[open] > summary { color: var(--text); background: var(--row-hover); }
   /* The languages: the player's own drop-down (js/picker.js and
      css/pickers.css) from the bar's right end: a field that narrows the
      thirty names by what is typed, over a list that scrolls. The field is
@@ -748,7 +747,7 @@ const NAV_STYLE = `${TOKENS}
   .lang ul { list-style: none; margin: 0; padding: 0; overflow-y: auto; min-height: 0; }
   .lang li { margin: 0; }
   .lang ul a { display: block; padding: 6px 9px; border-radius: 5px; overflow: hidden; text-overflow: ellipsis; }
-  .lang ul a.active { background: var(--hover); color: var(--text); }
+  .lang ul a.active { background: var(--row-hover); color: var(--text); }
   .lang ul a[aria-current], .lang ul a[aria-current]:hover { color: var(--link); font-weight: 600; }
   .lang-none { margin: 0; padding: 8px 9px; color: var(--muted); }
   .site a:focus-visible, .site summary:focus-visible { outline: 2px solid var(--link); outline-offset: 0; }
@@ -764,7 +763,7 @@ const NAV_STYLE = `${TOKENS}
       display: inline-flex; align-items: center; justify-content: center; margin-left: auto; width: 36px; height: 34px; padding: 0;
       border: 1px solid var(--border); border-radius: 8px; background: none; color: var(--muted); cursor: pointer;
     }
-    .nav-js .site-menu:hover { color: var(--text); background: var(--hover); }
+    .nav-js .site-menu:hover { color: var(--text); background: var(--row-hover); }
     .nav-js .site-menu:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
     .site-menu svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
     .site-menu .shut, .site.open .site-menu .lines { display: none; }
@@ -893,15 +892,16 @@ const STYLE = `  * { box-sizing: border-box; }
   /* The buttons as the player draws them: the accent on the one to press,
      the quiet ones on a panel. */
   .stores { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 30px; }
-  .stores a, .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 10px 17px; border-radius: 9px; border: 1px solid transparent; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+  .stores a, .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 10px 17px; border-radius: 9px; border: 1px solid var(--line); background: var(--ground); color: var(--ink); font-weight: 600; text-decoration: none;
+    --ground: var(--accent); --line: var(--accent); --ink: #fff; --ground-on: var(--accent-hover); --line-on: var(--accent-ink); --ink-on: #fff; }
   .stores a ~ a, .button.alt,
-  :is(.prefers-firefox, .prefers-edge, .prefers-android) .stores a:not(:only-child) { background: var(--panel-2); border-color: var(--border-strong); color: var(--text); }
+  :is(.prefers-firefox, .prefers-edge, .prefers-android) .stores a:not(:only-child) { --ground: var(--panel-2); --line: var(--border-strong); --ink: var(--text); --ground-on: var(--accent-soft-hover); --line-on: var(--accent); --ink-on: var(--text); }
   /* A visitor's own browser, or the Android device in their hand, gets its
      button first; the others stay on the page. */
   .prefers-firefox .stores a[data-store="firefox"]:not(:only-child),
   .prefers-edge .stores a[data-store="edge"]:not(:only-child),
-  .prefers-android .stores a[data-store="android"]:not(:only-child) { background: var(--accent); border-color: transparent; color: #fff; order: -1; }
-  html:not(.prefers-android) .stores a[data-store="android"]:not(:only-child) { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+  .prefers-android .stores a[data-store="android"]:not(:only-child) { --ground: var(--accent); --line: var(--accent); --ink: #fff; --ground-on: var(--accent-hover); --line-on: var(--accent-ink); --ink-on: #fff; order: -1; }
+  html:not(.prefers-android) .stores a[data-store="android"]:not(:only-child) { --ground: var(--accent-soft); --line: var(--accent); --ink: var(--accent-ink); --ground-on: var(--accent-soft-hover); --line-on: var(--accent-ink); --ink-on: var(--text); }
   /* The extension and the apps, a group each. */
   .store-groups { display: flex; flex-direction: column; gap: 18px; margin: 0 0 30px; }
   .hero .store-groups { margin-bottom: 0; }
@@ -913,7 +913,14 @@ const STYLE = `  * { box-sizing: border-box; }
   .soon small { padding: 2px 8px; border-radius: 999px; background: var(--panel-2); font-size: 12px; line-height: 1.4; }
   .stores img { flex: none; width: 20px; height: 20px; }
   .stores svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .stores a:hover, .button:hover { filter: brightness(1.1); text-decoration: none; }
+  /* Under a pointer, as in the player (css/last.css): the accent's line
+     and ground. Not where nothing hovers: a tap would leave it behind. */
+  @media (hover: hover) {
+    .stores a:hover, .button:hover { background: var(--ground-on); border-color: var(--line-on); color: var(--ink-on); text-decoration: none; }
+    .guides a:hover, .side-scroll-arrow:hover { background: var(--accent-soft-hover); border-color: var(--accent); }
+    .video:hover { border-color: var(--accent); }
+    .video:hover .play span { background: var(--accent-hover); border-color: var(--accent-ink); }
+  }
 
   /* The Android pictures stand in the frames of their devices. */
   .device { display: block; overflow: hidden; background: #05060a; border: 1px solid var(--border-strong); box-shadow: 0 18px 40px rgba(0, 0, 0, .4); }
@@ -1008,7 +1015,7 @@ const STYLE = `  * { box-sizing: border-box; }
   .guides img { display: block; width: calc(100% + 32px); max-width: none; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin: -14px -16px 12px; background: var(--panel-2); border-bottom: 1px solid var(--border); transition: transform .2s; }
   .guides a:hover img { transform: scale(1.03); }
   @media (prefers-reduced-motion: reduce) { .guides img { transition: none; } }
-  .guides a:hover, .guides a:focus-visible, .guides a[aria-current] { border-color: var(--accent); }
+  .guides a:focus-visible, .guides a[aria-current] { border-color: var(--accent); }
   .guides strong { display: block; }
   .guides strong + span { margin-top: 4px; }
   .guides span { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
@@ -1090,7 +1097,6 @@ const STYLE = `  * { box-sizing: border-box; }
   @media (prefers-reduced-motion: reduce) { .dots button { transition: none; } }
   .side-scroll-arrow.prev { left: -14px; }
   .side-scroll-arrow.next { right: -14px; }
-  .side-scroll-arrow:hover { background: var(--panel-2); border-color: var(--accent); }
   .side-scroll-arrow:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   /* A picture opens over the page, as a cover does in the player, instead
      of leaving for a bare image file: Esc, the cross or a press outside
