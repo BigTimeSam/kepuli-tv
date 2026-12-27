@@ -3,7 +3,7 @@
 // over it, and in the list at the top of dev/playcheck.mjs.
 
 import { writeFileSync } from 'node:fs';
-import { connectionStats, session, sleep, evaluate, waitFor, DEVTOOLS_PORT, COMB_ON_SCREEN, CONNECTED, PLAYING, bare, click, messagesSeen, openLiveList, playEpisode, videoState, watchMessages } from './shared.mjs';
+import { connectionStats, session, sleep, evaluate, waitFor, DEVTOOLS_PORT, COMB_ON_SCREEN, CONNECTED, PLAYING, bare, click, messagesSeen, openLiveList, openSecondPlayer, playEpisode, videoState, watchMessages } from './shared.mjs';
 
 /**
  * #9: the buffer is full long before the minute the download aims for, as
@@ -460,7 +460,8 @@ export async function recordcompress(page) {
     await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).some((r) => r.state === 'recording'))`, 'the recording under way');
     await sleep(ms);
     await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
-    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).every((r) => r.state === 'done'))`, 'the recording saved', 20000);
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).every((r) => r.state === 'done'))`, 'the recording saved', 20000)
+      .catch(async (err) => { throw new Error(`${err.message}: ${await evaluate(page, `chrome.storage.local.get('recordings').then((d) => JSON.stringify({ recordings: d.recordings, button: document.getElementById('btn-record').title, overlay: document.getElementById('overlay').hidden ? '' : document.getElementById('overlay').innerText }))`)}, the server's connections ${JSON.stringify(connectionStats())}`); });
   };
   const rows = () => evaluate(page, `[...document.querySelectorAll('#recordings-list .choice-row')].map((row) => ({ text: row.querySelector('.rec-info').textContent, buttons: [...row.querySelectorAll('button')].map((b) => b.textContent || b.title) }))`);
   process.env.KEPULI_MOCK_LIVE_TS = '1';
@@ -695,6 +696,48 @@ export async function recordmp4(page) {
   } finally {
     process.env.KEPULI_MOCK_LIVE_TS = '';
     await evaluate(page, `chrome.storage.local.get('settings').then((d) => chrome.storage.local.set({ recordings: [], settings: { ...d.settings, recordingFormat: 'source', recNameCodecs: false, recNameSize: false, recNameFps: false, statsEnabled: false, statsDetails: false } }))`).catch(() => {});
+  }
+}
+
+/**
+ * The player open twice, one with a channel on and one idle, on an account
+ * of one connection: what is due is recorded by the one with the channel,
+ * which has the connection. Here it is made slow to answer, so that the
+ * idle one would always be first if it did not wait.
+ */
+export async function recordtabs(page, { target }) {
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const list = () => evaluate(page, `chrome.storage.local.get('recordings').then((d) => d.recordings || [])`);
+  process.env.KEPULI_MOCK_LIVE_TS = '1';
+  process.env.KEPULI_MOCK_LIMIT = '1';
+  try {
+    await evaluate(page, `chrome.storage.local.remove('recordings')`);
+    await recordingFormat(page, 'source');
+    await openSecondPlayer(page, target);
+    await openLiveList(page, 2);
+    await click(page, '#groups', 'Finland');
+    await waitFor(page, `document.querySelectorAll('#list .row').length > 2`, 'the channels');
+    await evaluate(page, `document.querySelectorAll('#list .row')[0].click()`, { gesture: true });
+    await waitFor(page, PLAYING, 'the channel', 40000);
+    await waitFor(page, `!document.getElementById('btn-record').hidden`, 'the Record button');
+    await evaluate(page, `(() => { const own = navigator.locks.request.bind(navigator.locks);
+      navigator.locks.request = async (name, ...rest) => { if (name.startsWith('kepuli-rec:')) await new Promise((r) => setTimeout(r, 700)); return own(name, ...rest); }; return true; })()`);
+    const before = connectionStats().refused.length;
+    await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).some((r) => r.state === 'recording'))`, 'the recording under way');
+    await sleep(5000);
+    await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).every((r) => r.state !== 'recording' && r.state !== 'planned'))`, 'the recording over', 20000);
+    const [made] = await list();
+    const refused = connectionStats().refused.slice(before);
+    assert(made.state === 'done' && made.bytes > 100000 && !refused.length, `with a second player open: ${made.state}, ${made.bytes} bytes, ${made.reason}, refused ${JSON.stringify(refused)}`);
+    return { ok: true, detail: `with an idle second player open, the one with the channel recorded it: ${made.bytes} bytes, no second connection asked for` };
+  } finally {
+    process.env.KEPULI_MOCK_LIVE_TS = '';
+    process.env.KEPULI_MOCK_LIMIT = '';
+    await evaluate(page, `chrome.storage.local.remove('recordings')`).catch(() => {});
+    await page.call('Page.reload').catch(() => {});
+    await waitFor(page, CONNECTED, 'the connection after the reload').catch(() => {});
   }
 }
 

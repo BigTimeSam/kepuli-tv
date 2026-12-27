@@ -228,6 +228,20 @@ export async function toggleProgrammeRecording(channel, programme) {
     : t('rec.scheduled', { title: programme.title, time: clock(programme.start) }), { long: true });
 }
 
+// Another player's time to begin a recording first, when it is the one with
+// the channel on: the recording then shares its connection. With the player
+// open in two tabs, either took what was due, a recording just asked for
+// with the Record button too, and the one without the channel asked for a
+// second connection, which an account of one refuses: nothing was recorded.
+const YIELD_MS = 2000;
+
+/** When this player begins a plan: at its time with the channel on, a moment later without. */
+const dueHere = (r) => {
+  const item = state.playing;
+  const on = item && item.k === 0 && !state.catchup && state.config && channelKey(state.config, item) === r.key;
+  return r.start + (on ? 0 : YIELD_MS);
+};
+
 /**
  * One timer, for the plan due first, the way the reminders have theirs.
  * A plan whose programme ended while no player was open is said to have
@@ -239,13 +253,13 @@ function armRecordings() {
   for (const r of recordings) if (r.stopAsked && recorder.isRecording(r.id)) recorder.stop(r.id);
   const planned = recordings.filter((r) => r.state === 'planned');
   if (!planned.length || !canRecord) return;
-  const due = Math.min(...planned.map((r) => r.start));
+  const due = Math.min(...planned.map(dueHere));
   recordingTimer = setTimeout(startDueRecordings, reminderDelay(due, Date.now()));
 }
 
 async function startDueRecordings() {
   const now = Date.now();
-  for (const r of recordings.filter((x) => x.state === 'planned' && x.start <= now)) {
+  for (const r of recordings.filter((x) => x.state === 'planned' && dueHere(x) <= now)) {
     if (r.stop && r.stop <= now) await patchRecording(r.id, { state: 'failed', reason: 'missed' });
     else await beginRecording(r);
   }

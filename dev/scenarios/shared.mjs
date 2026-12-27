@@ -131,6 +131,13 @@ export async function openLiveList(page, minRows = 1) {
   await waitFor(page, `document.querySelectorAll('#list .row').length >= ${minRows}`, 'the channel rows');
 }
 
+/** The player opened a second time, in a frame beside the page: both on one account, as two tabs are. */
+export async function openSecondPlayer(page, target) {
+  await evaluate(page, `(() => { const f = document.createElement('iframe'); f.id = 'second-player'; f.src = ${JSON.stringify(bare(target.url))};
+    f.style.cssText = 'position:fixed;left:0;top:0;width:1280px;height:800px;border:0;z-index:-1;'; document.body.appendChild(f); return true; })()`);
+  await waitFor(page, `(() => { const d = ${FRAME} && ${FRAME}.contentDocument; return Boolean(d && d.querySelectorAll('#groups .group').length > 1 && d.getElementById('list-progress').hidden); })()`, 'the second player');
+}
+
 /** The first channel of that list, playing. */
 export async function playFirstChannel(page) {
   await openLiveList(page, 2);

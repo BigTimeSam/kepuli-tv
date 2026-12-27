@@ -2,7 +2,7 @@
 // Run by name, `node dev/playcheck.mjs <name>`; what each one is for is said
 // over it, and in the list at the top of dev/playcheck.mjs.
 
-import { startMockServer, connectionStats, liveCuts, liveFiles, MOCK_PORT, TWIN, session, sleep, evaluate, waitFor, DEVTOOLS_PORT, COMB_ON_SCREEN, CONNECTED, FRAME, FRAME_BOUND, HEAP_MB, LIST_COUNT, M3U_ACCOUNT, NOW_TITLE, ORDER_PICK, OVERLAY_TITLE, PLAYING, WAIT_VIEW, bare, checkModal, click, clickFirstChannel, failureAfterClick, inFrame, mouseClick, openLiveList, playEpisode, playFirstChannel, pressKey, scrollFrames, starRow, videoState, watchMessages } from './shared.mjs';
+import { startMockServer, connectionStats, liveCuts, liveFiles, MOCK_PORT, TWIN, session, sleep, evaluate, waitFor, DEVTOOLS_PORT, COMB_ON_SCREEN, CONNECTED, FRAME, FRAME_BOUND, HEAP_MB, LIST_COUNT, M3U_ACCOUNT, NOW_TITLE, ORDER_PICK, OVERLAY_TITLE, PLAYING, WAIT_VIEW, bare, checkModal, click, clickFirstChannel, failureAfterClick, inFrame, mouseClick, openLiveList, openSecondPlayer, playEpisode, playFirstChannel, pressKey, scrollFrames, starRow, videoState, watchMessages } from './shared.mjs';
 
 export async function livebuffering(page) {
   const problems = [];
@@ -978,12 +978,6 @@ export async function catchupfull(page) {
 
 /* ------------------------------------------------------ several open tabs */
 
-async function openSecondPlayer(page, target) {
-  await evaluate(page, `(() => { const f = document.createElement('iframe'); f.id = 'second-player'; f.src = ${JSON.stringify(bare(target.url))};
-    f.style.cssText = 'position:fixed;left:0;top:0;width:1280px;height:800px;border:0;z-index:-1;'; document.body.appendChild(f); return true; })()`);
-  await waitFor(page, `(() => { const d = ${FRAME} && ${FRAME}.contentDocument; return Boolean(d && d.querySelectorAll('#groups .group').length > 1 && d.getElementById('list-progress').hidden); })()`, 'the second player');
-}
-
 const favRows = async (page, frame = false) => {
   await evaluate(page, (frame ? inFrame : (e) => e)(`document.querySelector('#tabs [data-tab="fav"]').click()`));
   await sleep(600);
@@ -1223,6 +1217,10 @@ export async function softplay(page) {
     await waitFor(page, `${look}.then((s) => s.t > ${first.t} + 3)`, 'the picture going on', 90000)
       .catch(async (err) => { throw new Error(`${err.message}: ${JSON.stringify({ first, later: await evaluate(page, look) })}`); });
     const later = await evaluate(page, look);
+    // One stretch from the beginning to the end of what was made: a hole in
+    // it stops the picture there, though this look was over before it.
+    const made = await evaluate(page, `(() => { const b = document.getElementById('video').buffered; return [...Array(b.length)].map((_, i) => [b.start(i), b.end(i)].map((t) => Math.round(t * 100) / 100)); })()`);
+    assert(made.length === 1, `the picture has holes in it: ${JSON.stringify(made)}`);
     const during = connectionStats();
     // A machine too slow to decode and encode as fast as the programme (the
     // CI's runner in Firefox) waits now and then, and says so: that is the
