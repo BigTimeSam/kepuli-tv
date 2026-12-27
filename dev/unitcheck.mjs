@@ -2474,6 +2474,17 @@ check('accounts: what it takes to connect', [isConfigured({ type: 'm3u', url: 'h
       [named({}), named({ recNameCodecs: true }), named({ recNameSize: true }), named({ recNameFps: true }), named({ recNameCodecs: true, recNameSize: true, recNameFps: true })],
       ['', ' [H265 EAC3]', ' [2160p]', ' [23.98fps]', ' [H265 EAC3 2160p23.98]'].map((tags) => `News – 2026-11-03 20.05${tags}.mp4`));
     check('and nothing of what the file does not say', named({ recNameCodecs: true, recNameSize: true, recNameFps: true }, { video: 'h264', height: 576, interlaced: true }), 'News – 2026-11-03 20.05 [H264 576i].mp4');
+    {
+      const { decoderOf } = await import('../js/streamfacts.js');
+      const had = Object.getOwnPropertyDescriptor(globalThis, 'navigator'), asked = /** @type {string[]} */ ([]);
+      Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { mediaCapabilities: { decodingInfo: async (/** @type {any} */ { video }) => { asked.push(video.contentType); return { supported: true, powerEfficient: !video.contentType.includes('av01') }; } } } });
+      const ask = () => [decoderOf('avc1.64001f', 1280, 720, 50), decoderOf('V_MPEGH/ISO/HEVC', 3840, 2160), decoderOf('av01.0.08M.08', 1920, 1080), decoderOf('avc1.64001f', 320, 180), decoderOf('mpeg2', 720, 576), decoderOf(undefined, 1280, 720)];
+      const first = ask();
+      await new Promise((done) => setTimeout(done));
+      check('what decodes the picture is asked of the browser once, and not said where it is not known', [first, ask(), asked.length, asked[1]],
+        [Array(6).fill(undefined), ['hardware', 'hardware', 'software', undefined, undefined, undefined], 3, 'video/mp4; codecs="hvc1.1.6.L150.90"']);
+      if (had) Object.defineProperty(globalThis, 'navigator', had); else delete /** @type {any} */ (globalThis).navigator;
+    }
     check('a codec has one name however it is written', ['avc1.640028', 'V_MPEG4/ISO/AVC', 'video/hevc', 'hev1.1.6.L93', 'vp09.00.10.08', 'mp4a.40.2', 'mp4a.6B', 'audio/mp4a-latm', 'audio/mpeg-L2', 'ec-3', 'A_AC3', 'Opus', 'odd', undefined].map(codecLabel),
       ['H.264', 'H.264', 'H.265', 'H.265', 'VP9', 'AAC', 'MP2', 'AAC', 'MP2', 'E-AC-3', 'AC-3', 'Opus', '', '']);
     check('a file cut to pieces says nothing, and does not throw', [await recordingFacts(new Blob([new Uint8Array(4000).fill(0x47)]), 'ts'), await recordingFacts(new Blob([new Uint8Array(40).fill(9)]), 'mp4')], [{}, {}]);

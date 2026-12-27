@@ -89,6 +89,15 @@ public class RulesTest {
     }
 
     @Test
+    public void aDecodersNameTellsWhatItRunsOn() {
+        assertEquals("hardware", Rules.decoder("OMX.qcom.video.decoder.avc"));
+        assertEquals("hardware", Rules.decoder("c2.exynos.hevc.decoder"));
+        assertEquals("software", Rules.decoder("OMX.google.h264.decoder"));
+        assertEquals("software", Rules.decoder("c2.android.avc.decoder"));
+        assertEquals("software", Rules.decoder("libgav1"));
+    }
+
+    @Test
     public void aTouchInAHoleIsThePages() {
         assertTrue(Rules.within(15, 15, 10, 10, 20, 20));
         assertFalse(Rules.within(20, 15, 10, 10, 20, 20));

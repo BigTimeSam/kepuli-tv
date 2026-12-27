@@ -116,7 +116,7 @@ const SCENARIOS = {
       assert(asked.at(-1) === best, `the largest is ${best}, asked for ${asked}`);
       // What the app says of the stream with its state, for the statistics over the picture.
       const facts = await page(`import('./js/nativeplayer.js').then((m) => m.nativeStats())`);
-      assert(facts?.video === 'video/avc' && facts.audio === 'audio/mp4a-latm' && facts.stream === 'HLS' && facts.fps > 5 && facts.drawn > 50 && facts.buffer > 0, `the stream's details from the app: ${JSON.stringify(facts)}`);
+      assert(facts?.video === 'video/avc' && facts.audio === 'audio/mp4a-latm' && facts.stream === 'HLS' && facts.fps > 5 && facts.drawn > 50 && facts.buffer > 0 && ['hardware', 'software'].includes(facts.decoder), `the stream's details from the app: ${JSON.stringify(facts)}`);
       await page(`(() => { const q = document.getElementById('quality'); q.value = '720p'; q.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
       const end = Date.now() + 25000;
       while (asked.at(-1) !== '720' && Date.now() < end) await sleep(500);

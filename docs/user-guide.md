@@ -1037,9 +1037,11 @@ the player's own subtitle layer. With **Show stream statistics over the
 picture** ticked in **Settings › Playback**, the picture's size, the bit rate
 and the engine stand at the top left; **Show codecs, frame rate, dropped
 frames and buffer too**, under it, gives them a line each with the stream's
-kind (HLS, TS, DASH, MKV). The bit rate is measured from what arrives, not
-taken from the playlist's claim, and what an engine or an app does not know is
-left out. The remaining player controls are below the picture:
+kind (HLS, TS, DASH, MKV) and whether the picture is decoded by the hardware or
+the processor, as far as the browser tells: of a very small picture, and in the
+iPhone and iPad app's own player, it does not. The bit rate is measured from
+what arrives, not taken from the playlist's claim, and what an engine or an app
+does not know is left out. The remaining player controls are below the picture:
 
 | Button | Action |
 | --- | --- |

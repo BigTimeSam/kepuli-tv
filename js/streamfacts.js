@@ -170,3 +170,34 @@ export function nameTags(facts, { recNameCodecs = false, recNameSize = false, re
     size || !fps ? `${size}${fps}` : `${fps}fps`,
   ].filter(Boolean).join(' ');
 }
+
+/** A codec's name to one the browser can be asked of, where a file names it in its own way (V_MPEG4/ISO/AVC). */
+const ASKED = /** @type {Record<string, string>} */ ({ 'H.264': 'avc1.640028', 'H.265': 'hvc1.1.6.L150.90', VP9: 'vp09.00.40.08', AV1: 'av01.0.08M.08' });
+
+/** @type {Map<string, 'hardware'|'software'|undefined>} */
+const decoders = new Map();
+
+/**
+ * Whether the browser decodes such a picture in the hardware or on the
+ * processor, for the statistics. No browser says which decoder is at work;
+ * what it says is whether decoding this would be power efficient, and in
+ * Chrome that was so exactly when its media log named the hardware's
+ * decoder, but for a picture of 180 lines, which Chrome gives to the
+ * processor whatever it claims. Of one that small nothing is said. The
+ * answer comes later, so the first asking of a codec and a size gives
+ * undefined, as does a browser that does not know.
+ * @param {string|undefined} codec @param {number} width @param {number} height @param {number} [fps]
+ * @returns {'hardware'|'software'|undefined}
+ */
+export function decoderOf(codec, width, height, fps) {
+  const asked = codec && /^(avc|hvc|hev|vp09|av01)[^.]*\./.test(codec) ? codec : ASKED[codecLabel(codec)];
+  const { mediaCapabilities } = navigator;
+  if (!asked || !(height >= 360) || !mediaCapabilities?.decodingInfo) return undefined;
+  const key = `${asked} ${width}x${height}`;
+  if (!decoders.has(key)) {
+    decoders.set(key, undefined);
+    mediaCapabilities.decodingInfo({ type: 'media-source', video: { contentType: `video/mp4; codecs="${asked}"`, width, height, bitrate: 8_000_000, framerate: fps || 25 } })
+      .then((said) => { if (said.supported) decoders.set(key, said.powerEfficient ? 'hardware' : 'software'); }, () => {});
+  }
+  return decoders.get(key);
+}

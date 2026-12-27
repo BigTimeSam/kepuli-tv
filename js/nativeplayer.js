@@ -253,7 +253,7 @@ export const nativeStats = () => {
 
 /** What the app said of the stream with its player's state (nativeStats). */
 function factsHeard(/** @type {any} */ now, /** @type {Record<string, any>} */ word) {
-  const { video, audio, dropped, drawn, buffer } = word;
+  const { video, audio, dropped, drawn, buffer, decoder } = word;
   if (!video && !audio) return;
   const at = performance.now(), past = now.counted;
   let fps = now.facts?.fps;
@@ -262,7 +262,7 @@ function factsHeard(/** @type {any} */ now, /** @type {Record<string, any>} */ w
     fps = Math.round((drawn - past.drawn) * 1000 / (at - past.at));
     now.counted = { at, drawn };
   }
-  now.facts = { video, audio, dropped, drawn, buffer, fps };
+  now.facts = { video, audio, dropped, drawn, buffer, decoder, fps };
 }
 
 /** The size picked under the picture: true when the app's player has it. */

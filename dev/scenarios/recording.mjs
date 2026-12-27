@@ -677,6 +677,12 @@ export async function recordmp4(page) {
     await waitFor(page, `/\\d fps/.test(document.getElementById('statbadge').textContent)`, 'the pictures a second counted', 15000);
     const said = await badge();
     assert(/^TS, /.test(said.Format) && /^H\.264, \d+×\d+, \d+ fps$/.test(said.Video) && said.Audio === 'AAC' && /\d \/ \d/.test(said['Dropped frames']) && / s$/.test(said.Buffer), `the statistics' details: ${JSON.stringify(said)}`);
+    // What decodes it is what this browser says of such a picture, and nothing of one too small to tell.
+    const claim = await evaluate(page, `(async () => { const v = document.getElementById('video'); if (v.videoHeight < 360) return null;
+      const said = await navigator.mediaCapabilities.decodingInfo({ type: 'media-source', video: { contentType: 'video/mp4; codecs="avc1.640028"', width: v.videoWidth, height: v.videoHeight, bitrate: 8e6, framerate: 25 } }); return said.powerEfficient ? 'Hardware' : 'Processor'; })()`);
+    if (claim) await waitFor(page, `document.getElementById('statbadge').textContent.includes('Decoding')`, 'what decodes the picture');
+    const decodes = (await badge()).Decoding;
+    assert(decodes === (claim ?? undefined), `what decodes the picture: ${decodes}, the browser said ${claim}`);
     await shoot('statistics');
 
     // Recorded so, and the earlier one made so from the list.

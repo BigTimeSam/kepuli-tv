@@ -23,6 +23,7 @@ import { DashPlayer } from './dash.js';
 import { SoftPlayer, softPlayable } from './softplay.js';
 import { QualityKeeper } from './quality.js';
 import { isGecko, nativeHls } from './browser.js';
+import { decoderOf } from './streamfacts.js';
 import { ReconnectingLiveLoader, PLAYLIST_ANSWER, FILE_ANSWER } from './liveloader.js';
 
 /**
@@ -1837,13 +1838,14 @@ export class Playback {
       out.dropped = drawn.droppedVideoFrames;
       out.drawn = drawn.totalVideoFrames;
     }
+    out.decoder = key === 'soft' ? 'software' : decoderOf(out.video, out.width, out.height, out.fps);
     out.buffer = Math.max(0, bufferedEnd(video) - video.currentTime);
     return out;
   }
 }
 
 /**
- * @typedef {{ width: number, height: number, engine: string|null, stream?: string, kbps?: number, fps?: number, video?: string, audio?: string, dropped?: number, drawn?: number, buffer?: number }} StreamStats
+ * @typedef {{ width: number, height: number, engine: string|null, stream?: string, kbps?: number, fps?: number, video?: string, audio?: string, dropped?: number, drawn?: number, buffer?: number, decoder?: 'hardware'|'software' }} StreamStats
  */
 
 const STREAMS = /** @type {Record<string, string>} */ ({ hls: 'HLS', dash: 'DASH', mpegts: 'TS', soft: 'TS', remux: 'MKV', mp4: 'MP4' });

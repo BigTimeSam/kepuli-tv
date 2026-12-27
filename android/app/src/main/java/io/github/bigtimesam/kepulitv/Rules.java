@@ -116,6 +116,15 @@ final class Rules {
         return !ready ? "loading" : playing ? "playing" : "paused";
     }
 
+    /**
+     * What a decoder of Android's decodes with, by its name: Android's own
+     * run on the processor, a maker's on the hardware. The name is asked
+     * because MediaCodecInfo tells this only from Android 10 on.
+     */
+    static String decoder(String name) {
+        return name.matches("(?i)(omx\\.google\\.|c2\\.android\\.|c2\\.google\\.|omx\\.ffmpeg\\.|c2\\.ffmpeg\\.).*") || !name.matches("(?i)(omx|c2)\\..*") ? "software" : "hardware";
+    }
+
     /** Whether a point lies in a box given by its edges. */
     static boolean within(float x, float y, float left, float top, float right, float bottom) {
         return x >= left && x < right && y >= top && y < bottom;

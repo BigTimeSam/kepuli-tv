@@ -32,6 +32,7 @@ import androidx.media3.datasource.DefaultHttpDataSource;
 import androidx.media3.exoplayer.DecoderCounters;
 import androidx.media3.exoplayer.DefaultLoadControl;
 import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.exoplayer.analytics.AnalyticsListener;
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
 import androidx.media3.ui.PlayerView;
 
@@ -180,6 +181,8 @@ final class NativePlayer {
         private boolean speaker;
         private boolean full;
         private String said = "";
+        /** The picture's decoder, as Android names it; null before there is one. */
+        private String decoder;
         private int ticks;
         /** The languages last said to the page, so that a choice is said once. */
         private String audio;
@@ -309,6 +312,13 @@ final class NativePlayer {
             look(word.optJSONObject("look"));
             controls.setWaiting(true);
 
+            decoder = null;
+            player.addAnalyticsListener(new AnalyticsListener() {
+                @Override
+                public void onVideoDecoderInitialized(EventTime when, String name, long initialized, long took) {
+                    decoder = name;
+                }
+            });
             player.addListener(new Player.Listener() {
                 @Override
                 public void onPlaybackStateChanged(int state) {
@@ -714,6 +724,7 @@ final class NativePlayer {
             Format video = player.getVideoFormat(), audio = player.getAudioFormat();
             if (video != null && video.sampleMimeType != null) word.put("video", video.sampleMimeType);
             if (audio != null && audio.sampleMimeType != null) word.put("audio", audio.sampleMimeType);
+            if (decoder != null) word.put("decoder", Rules.decoder(decoder));
             DecoderCounters counters = player.getVideoDecoderCounters();
             if (counters != null) {
                 counters.ensureUpdated();

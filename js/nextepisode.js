@@ -260,6 +260,7 @@ export function renderStatBadge() {
   const lines = [
     ['info.format', [stats.stream, stats.engine === stats.stream ? '' : stats.engine]],
     ['info.video', [codecLabel(stats.video), size, stats.fps ? `${nf.format(stats.fps)} fps` : '']],
+    ['stats.decoding', [stats.decoder ? t(`stats.decoding.${stats.decoder}`) : '']],
     ['info.audio', [codecLabel(stats.audio)]],
     ['info.bitrate', [rate]],
     ['stats.dropped', [stats.dropped === undefined ? '' : stats.drawn ? `${nf.format(stats.dropped)} / ${nf.format(stats.drawn)}` : nf.format(stats.dropped)]],
