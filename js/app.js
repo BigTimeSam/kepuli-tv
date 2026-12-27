@@ -183,6 +183,7 @@ async function connect({ silent = false, pasted } = {}) {
     // than leaving the first stream to fail and explain it.
     const problem = accountProblem(state.account);
     if (problem) toast(problem, { long: true, kind: 'warn' });
+    else if (source instanceof M3uSource && source.filmsFailed) toast(t('m3u.movies.failed'), { long: true, kind: 'warn' });
     if (!state.playing && !el.overlay.hidden) renderIdleOverlay();
     if (playlist) warmGuide(source);
     if (source instanceof M3uSource && !problem) offerXtream(source.catalogue?.xtream).catch(() => {});

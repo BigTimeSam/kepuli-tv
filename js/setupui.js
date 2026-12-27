@@ -242,6 +242,7 @@ export function editAccount(target, { render = true } = {}) {
   $input('f-file').value = '';
   showPickedFile();
   $input('f-epgurl').value = setupBase.epgUrl || '';
+  $input('f-moviesurl').value = setupBase.moviesUrl || '';
   $input('f-portal').value = setupBase.type === 'stalker' ? setupBase.url || '' : '';
   $input('f-mac').value = setupBase.type === 'stalker' ? setupBase.mac || '' : '';
   // The permission prompt to come is said beforehand (updateGrantNote).
@@ -342,11 +343,11 @@ function readConnection() {
     return { type: 'stalker', url: normalizePortal(typed) || typed, mac: normalizeMac($input('f-mac').value) || $input('f-mac').value.trim(), name, sourceMode: 'stalker' };
   }
   if (sourceMode() === 'm3u' && pasted && !subscriptionOf(pasted)) {
-    return { type: 'm3u', url: playlistAddress(pasted) || pasted, epgUrl: $input('f-epgurl').value.trim(), file: '', fileId: '', name, sourceMode: 'm3u' };
+    return { type: 'm3u', url: playlistAddress(pasted) || pasted, epgUrl: $input('f-epgurl').value.trim(), moviesUrl: $input('f-moviesurl').value.trim(), file: '', fileId: '', name, sourceMode: 'm3u' };
   }
   const file = playlistFile();
   if (sourceMode() === 'm3u' && !pasted && file) {
-    return { type: 'm3u', url: '', epgUrl: $input('f-epgurl').value.trim(), ...file, name, sourceMode: 'm3u' };
+    return { type: 'm3u', url: '', epgUrl: $input('f-epgurl').value.trim(), moviesUrl: $input('f-moviesurl').value.trim(), ...file, name, sourceMode: 'm3u' };
   }
   return { type: 'xtream', ...readSetup(), name, sourceMode: sourceMode() };
 }
@@ -380,7 +381,7 @@ function showPickedFile() {
 }
 
 /** The keys that say where the connection goes, for the form's kind. */
-const connectionKeys = (c) => ['type', ...(c.type === 'm3u' ? ['url', 'epgUrl', 'fileId'] : c.type === 'stalker' ? ['url', 'mac'] : FIELDS)];
+const connectionKeys = (c) => ['type', ...(c.type === 'm3u' ? ['url', 'epgUrl', 'moviesUrl', 'fileId'] : c.type === 'stalker' ? ['url', 'mac'] : FIELDS)];
 
 /**
  * The form an account opens in: its own kind's, with its details in it. An
@@ -449,7 +450,7 @@ async function updateGrantNote() {
   const making = setupAdding || !configured();
   if (!making && !connectionTargetChanged()) { $('setup-grant-note').hidden = true; return; }
   const patch = readConnection();
-  const addresses = (patch.type === 'm3u' ? [patch.url, patch.epgUrl] : [accountAddress(patch)]).filter(Boolean);
+  const addresses = (patch.type === 'm3u' ? [patch.url, patch.epgUrl, patch.moviesUrl] : [accountAddress(patch)]).filter(Boolean);
   // A file asks for nothing, unless a guide's address goes with it.
   if (!addresses.length) { $('setup-grant-note').hidden = !making || Boolean(patch.fileId); return; }
   const allowed = (await Promise.all(addresses.map(hasAccess))).every(Boolean);
@@ -591,10 +592,11 @@ function showSourceMode(mode) {
   showGuideField();
 }
 
-/** The guide's address belongs to a playlist, not to an Xtream subscription's address. */
+/** The guide's and the films' addresses belong to a playlist, not to an Xtream subscription's address. */
 function showGuideField() {
   const pasted = $input('f-paste').value.trim();
   $('src-epg').hidden = sourceMode() !== 'm3u' || (pasted ? Boolean(subscriptionOf(pasted)) : !playlistFile());
+  $('src-movies').hidden = $('src-epg').hidden;
 }
 
 /** The M3U field says only what is wrong; what is right, it shows. */
@@ -1062,6 +1064,7 @@ async function saveSetup(event) {
     if (!parsed && guide && !playlistAddress(guide)) { setupError('setup.epgurl.bad', 'f-epgurl'); return; }
   }
   const patch = readConnection();
+  if (patch.type === 'm3u' && patch.moviesUrl && !playlistAddress(patch.moviesUrl)) { setupError('setup.moviesurl.bad', 'f-moviesurl'); return; }
   const changed = setupAdding || connectionTargetChanged();
   if (connectionEdited && !store.isConfigured(patch)) {
     if (patch.type === 'm3u') setupError('setup.m3u.bad', 'f-paste');
@@ -1089,7 +1092,7 @@ async function saveSetup(event) {
     // A playlist and its guide are often on different hosts: one dialog
     // asks for both.
     const granted = !changed || (patch.type === 'm3u'
-      ? await requestAccessFor([patch.url, patch.epgUrl].filter(Boolean))
+      ? await requestAccessFor([patch.url, patch.epgUrl, patch.moviesUrl].filter(Boolean))
       : await requestAccess(accountAddress(patch)));
     if (!granted) {
       // Named as the button reads, which is Connect for a new account

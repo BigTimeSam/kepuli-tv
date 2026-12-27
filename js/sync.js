@@ -72,8 +72,8 @@ const hasCredentialsInAddress = (url) => /[?&](password|pass|pwd|token|key)=/i.t
 
 /**
  * The accounts as they go up: without passwords unless asked for. Without,
- * an Xtream account goes with its password blank, a guide address that
- * carries credentials goes blank, and a playlist whose own address carries
+ * an Xtream account goes with its password blank, a guide's or a film
+ * list's address that carries credentials goes blank, and a playlist whose own address carries
  * them does not go at all — nor do its lists (localRecords).
  */
 export function outgoingAccounts(accounts, passwords) {
@@ -86,6 +86,7 @@ export function outgoingAccounts(accounts, passwords) {
     .map((a) => {
       const out = a.type === 'm3u' ? { ...a } : { ...a, password: '' };
       if (hasCredentialsInAddress(out.epgUrl)) out.epgUrl = '';
+      if (hasCredentialsInAddress(out.moviesUrl)) out.moviesUrl = '';
       return out;
     });
 }

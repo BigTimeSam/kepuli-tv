@@ -993,6 +993,7 @@ function playlistM3u(origin) {
     lines.push(`#EXTINF:-1 tvg-id="${attr(c.epg_channel_id)}" tvg-name="${attr(c.name)}" tvg-logo="${origin}${c.stream_icon}" tvg-chno="${c.num}" group-title="${attr(liveCats.get(c.category_id) || '')}"${archive},${c.name}`);
     lines.push(`${origin}/live/${USER}/${PASS}/${c.stream_id}.m3u8`);
   }
+  if (process.env.KEPULI_MOCK_FILMS_APART) return lines.join('\r\n').replaceAll(`/live/${USER}/${PASS}/`, '/live-') + '\r\n';
   const movieCats = cats(vod.categories);
   for (const m of vod.movies) {
     lines.push(`#EXTINF:-1 tvg-id="" tvg-name="${attr(m.name)}" tvg-logo="${origin}${m.stream_icon}" group-title="${attr(movieCats.get(m.category_id) || '')}",${m.name}`);
@@ -1025,6 +1026,22 @@ function playlistPlain(origin) {
   }
   for (const m of vod.movies) lines.push(`#EXTINF:-1,${m.name}`, `${origin}/movie/${USER}/${PASS}/${m.stream_id}.${m.container_extension}`);
   return lines.join('\r\n') + '\r\n';
+}
+
+// KEPULI_MOCK_FILMS_APART: a provider that gives its channels as a playlist
+// and its films as one JSON list at another address, /films.json, with the
+// account in the query (login, password) and an error of its own for a wrong
+// one; no Xtream interface. "down" fails the films alone. KEPULI_MOCK_BULK
+// adds that many films, as in the Xtream lists.
+function filmList(origin) {
+  const genres = new Map(vod.categories.map((c, i) => [c.category_id, { id: i + 1, title: c.category_name.replace(/^Movies: /, '') }]));
+  return moviesWithBulk().map((m) => ({
+    id: m.stream_id, name: m.title, o_name: m.title === 'Silent Fjord' ? 'Hiljainen vuono' : m.title, description: m.plot || '',
+    cover: `${origin}${m.stream_icon}`, year: Number(m.year) || 2020, director: m.director || '', actors: m.cast || '',
+    country: ['Finland', 'Sweden, Norway', 'Denmark'][m.stream_id % 3],
+    genres: [genres.get(m.category_id), ...(m.stream_id % 5 ? [] : [{ id: 99, title: 'Award winners' }])],
+    url: `${origin}/movie-${m.stream_id}.${m.container_extension}`,
+  }));
 }
 
 function guideXml() {
@@ -1141,12 +1158,14 @@ function stalker(req, res, url) {
 }
 
 function handle(req, res) {
+  // The addresses of KEPULI_MOCK_FILMS_APART say nothing of the account.
+  if (process.env.KEPULI_MOCK_FILMS_APART) req.url = req.url.replace(/^\/(live|movie)-/, `/$1/${USER}/${PASS}/`);
   const url = new URL(req.url, `http://${req.headers.host}`);
   const path = url.pathname;
   if (req.method === 'OPTIONS') { res.writeHead(204, CORS); return res.end(); }
   // KEPULI_MOCK_NO_XTREAM: a provider that has a playlist at get.php and no
   // Xtream interface beside it.
-  if (path === '/player_api.php' && process.env.KEPULI_MOCK_NO_XTREAM) return send(res, 404, '<html>Not found</html>', 'text/html');
+  if (path === '/player_api.php' && (process.env.KEPULI_MOCK_NO_XTREAM || process.env.KEPULI_MOCK_FILMS_APART)) return send(res, 404, '<html>Not found</html>', 'text/html');
   if (path === '/player_api.php') return api(req, res, url);
   if (path === '/c/' || path === '/c/index.html') return send(res, 200, '<!doctype html><title>Stalker</title>', 'text/html');
   if (path === '/server/load.php' || path === '/portal.php') return stalker(req, res, url);
@@ -1167,6 +1186,14 @@ function handle(req, res) {
     if (url.searchParams.get('type') === 'm3u') return send(res, 200, playlistPlain(originOf(req)), 'audio/x-mpegurl; charset=utf-8');
     if (url.searchParams.get('type') === 'm3u_plus' && process.env.KEPULI_MOCK_NO_PLUS) return send(res, 404, '', 'text/html');
     return send(res, 200, playlistM3u(originOf(req)), 'audio/x-mpegurl; charset=utf-8');
+  }
+  // The films at an address of their own: the JSON list, and the same films
+  // as a playlist whose addresses say nothing of what they are.
+  if (path === '/films.json' || path === '/films.m3u') {
+    if (process.env.KEPULI_MOCK_FILMS_APART === 'down') return send(res, 503, '', 'text/html');
+    if (url.searchParams.get('login') !== USER || url.searchParams.get('password') !== PASS) return send(res, 405, { error: 'Invalid login params' });
+    if (path === '/films.json') return send(res, 200, filmList(originOf(req)));
+    return send(res, 200, `#EXTM3U\n${filmList(originOf(req)).map((f) => `#EXTINF:-1 tvg-logo="${f.cover}" group-title="${f.genres[0].title}",${f.name}\n${f.url.replace(/\.\w+$/, '')}`).join('\n')}\n`, 'audio/x-mpegurl; charset=utf-8');
   }
   if (path === '/playlist.m3u') return send(res, 200, playlistM3u(originOf(req)), 'audio/x-mpegurl; charset=utf-8');
   // A playlist whose channels are addresses that say nothing of what they

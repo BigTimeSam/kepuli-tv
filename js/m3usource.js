@@ -32,11 +32,12 @@
 
 import { spaced } from './name.js';
 import { t } from './i18n.js';
-import { cacheEntry, cacheGet, cachePutMany } from './db.js';
+import { cacheClear, cacheEntry, cacheGet, cachePutMany } from './db.js';
 import { safeUrl, ApiError } from './api.js';
 import { streamText } from './fetchtext.js';
 import { M3uParser, classify, dividerTitle, episodeOf, extensionOf, isDivider, nameCode, shortHash, catchupAddress, xtreamPanel, fullerList } from './m3u.js';
 import { XmltvGuide } from './guide.js';
+import { filmsFromJson } from './filmlist.js';
 import { releaseYear } from './mediafilters.js';
 import { providerRating } from './rating.js';
 
@@ -50,9 +51,15 @@ const MIN_TAG_TOPIC = 5;
 /**
  * The catalogue a playlist's entries make: categories and items per type,
  * and each series' episodes. Pure, so that it can be checked without a
- * browser; `noGroup` names the category of rows that have none.
+ * browser; `noGroup` names the category of rows that have none, and `only`
+ * the kind of every row where the list is known to hold one kind alone.
+ * @param {any[]} entries
+ * @param {any} [header]
+ * @param {string} [noGroup]
+ * @param {'movie'|null} [only]
  */
-export function buildCatalogue(entries, header = {}, noGroup = 'Other') {
+export function buildCatalogue(entries, header = {}, noGroup = 'Other', only = null) {
+  const kindOf = only ? () => only : classify;
   const cats = { live: new Map(), movie: new Map(), series: new Map() };
   const items = { live: [], movie: [], series: [] };
   const episodes = new Map();       // series id → episodes
@@ -92,7 +99,7 @@ export function buildCatalogue(entries, header = {}, noGroup = 'Other') {
   for (const entry of entries) {
     const tags = entry.group ? tagsOf(entry.group) : [];
     if (tags.length < 2) continue;
-    const type = classify(entry);
+    const type = kindOf(entry);
     for (const tag of tags) for (const other of tags) if (tag !== other) pairs.set(`${type}|${tag}|${other}`, (pairs.get(`${type}|${tag}|${other}`) || 0) + 1);
   }
   const categories = (type, group) => {
@@ -127,7 +134,7 @@ export function buildCatalogue(entries, header = {}, noGroup = 'Other') {
       if (isDivider(entry.name)) continue;
       const code = nameCode(entry.name);
       if (!code) continue;
-      const type = classify(entry);
+      const type = kindOf(entry);
       const key = `${type}|${code}`;
       if (!codes.has(key)) codes.set(key, new Set());
       /** @type {Set<string>} */ (codes.get(key)).add(type === 'series' ? (episodeOf(entry.name)?.series || entry.name) : entry.name);
@@ -142,7 +149,7 @@ export function buildCatalogue(entries, header = {}, noGroup = 'Other') {
   for (const entry of entries) {
     if (isDivider(entry.name)) { section = dividerTitle(entry.name); sectionType = null; continue; }
     const a = entry.attrs || {};
-    const type = classify(entry);
+    const type = kindOf(entry);
     sectionType ??= type;
     const group = entry.group || (sections ? (type === sectionType && section) || (type !== 'live' && codeGroup(type, entry.name)) || '' : '');
     const logo = safeUrl(a['tvg-logo'] || a.logo || '');
@@ -308,9 +315,39 @@ export async function importPlaylistFile(file, config, scope) {
   return { live: value.items.live.length, movie: value.items.movie.length, series: value.items.series.length };
 }
 
+/**
+ * The films of an address of their own (js/filmlist.js), as the cache keeps
+ * them: an M3U playlist of films, or a JSON list, told apart by the first
+ * character, as servers send either under any name and type.
+ * @param {string} url
+ * @param {(onText: (text: string) => void) => Promise<unknown>} read
+ */
+async function readFilms(url, read) {
+  /** @type {string[]} */
+  const pieces = [];
+  await read((piece) => { pieces.push(piece); });
+  const text = pieces.join('').replace(/^\uFEFF/, '').trimStart();
+  if (text[0] === '{' || text[0] === '[') {
+    let data = null;
+    try { data = JSON.parse(text); } catch { /* cut short, or no JSON after all */ }
+    const films = filmsFromJson(data, url, t('m3u.nogroup'));
+    if (films) return { url, ...films };
+  } else {
+    const entries = [];
+    const parser = new M3uParser(url, (entry) => entries.push(entry));
+    parser.push(text);
+    const { header } = parser.end();
+    if (entries.length) {
+      const built = buildCatalogue(entries, header, t('m3u.nogroup'), 'movie');
+      return { url, categories: built.categories.movie, items: built.items.movie, about: {} };
+    }
+  }
+  throw new ApiError('format', t('m3u.movies.failed'));
+}
+
 export class M3uSource {
   /**
-   * @param {{ url: string, epgUrl?: string, file?: string, fileId?: string }} config
+   * @param {{ url: string, epgUrl?: string, moviesUrl?: string, file?: string, fileId?: string }} config
    * @param {string} scope the cache prefix: the account's key and "|"
    */
   constructor(config, scope = '') {
@@ -329,24 +366,65 @@ export class M3uSource {
    */
   load({ signal, force = false } = {}) {
     if (this.catalogue && !force) return Promise.resolve(this.catalogue);
-    if (!this.loading) this.loading = this.fetchCatalogue({ signal, force }).finally(() => { this.loading = null; });
+    if (!this.loading) {
+      // Asked for beside the playlist, which may be another server's.
+      const films = this.fetchFilms({ signal, force });
+      films.catch(() => {});               // the playlist may fail first
+      this.loading = this.fetchCatalogue({ signal, force, films }).finally(() => { this.loading = null; });
+    }
     return this.loading;
   }
 
-  async fetchCatalogue({ signal, force }) {
+  /**
+   * The films of the account's own address for them, or null when it has
+   * none. One that fails must not take the channels with it: the copy in
+   * the cache stands in, whatever its age, and without one the account
+   * says that the films are missing (filmsFailed).
+   */
+  async fetchFilms({ signal, force }) {
+    const url = this.config.moviesUrl || '';
+    this.filmsFailed = false;
+    const key = `${this.scope}m3u:films`;
+    const kept = await cacheEntry(key);
+    const ours = kept && kept.value.url === url;
+    // Another address than the last time, or the first one, whether from the
+    // form or from another computer: the account is the same, and the lists
+    // of films the library has cached under it (js/library.js) are not.
+    if ((kept?.value.url || '') !== url) {
+      for (const list of ['cats:movie', 'full:movie', 'm3u:films']) await cacheClear(this.scope + list);
+    }
+    if (!url) return null;
+    if (ours && !force && Date.now() - kept.at < PLAYLIST_TTL) return kept.value;
+    try {
+      const films = await readFilms(url, (onText) => streamText(url, { signal, onText }));
+      await cachePutMany([[key, films]]);
+      return films;
+    } catch (err) {
+      if (signal?.aborted) throw err;
+      console.warn('[iptv] the film list:', err.message);
+      if (ours) return kept.value;
+      this.filmsFailed = true;
+      return null;
+    }
+  }
+
+  /** Whether a type's lists lack something that may be there the next time: not to be cached. */
+  partial(type) { return type === 'movie' && Boolean(this.filmsFailed); }
+
+  async fetchCatalogue({ signal, force, films }) {
     const key = `${this.scope}m3u:catalogue`;
     const source = sourceOf(this.config);
     if (this.config.fileId) {
       // A file is not downloaded again: force reads the cache once more.
       const cached = await cacheEntry(key);
       if (!cached || cached.value.url !== source) throw new ApiError('format', t('m3u.file.again', { name: this.config.file }));
-      this.useCatalogue(cached.value, cached.at);
+      this.useCatalogue(cached.value, cached.at, await films);
       return this.catalogue;
     }
     if (!force) {
       const cached = await cacheEntry(key, PLAYLIST_TTL);
       if (cached && cached.value.url === source) {
-        this.useCatalogue(cached.value, cached.at);
+        this.useCatalogue(cached.value, cached.at, await films);
         return this.catalogue;
       }
     }
@@ -364,12 +442,17 @@ export class M3uSource {
     if (fuller) made = await read(fuller).catch((err) => { if (signal?.aborted) throw err; return null; });
     const { value, episodes } = made || await read(this.config.url);
     this.episodes = episodes;
-    this.useCatalogue(value, Date.now());
+    this.useCatalogue(value, Date.now(), await films);
     return this.catalogue;
   }
 
-  useCatalogue(value, at) {
+  useCatalogue(value, at, films = null) {
     this.catalogue = { ...value, at };
+    this.about = films?.about || {};
+    if (films) {
+      this.catalogue.categories = { ...value.categories, movie: [...value.categories.movie, ...films.categories] };
+      this.catalogue.items = { ...value.items, movie: [...value.items.movie, ...films.items] };
+    }
     this.byId = null;
     const urls = this.config.epgUrl ? [this.config.epgUrl] : value.guides || [];
     if (!this.guide || this.guide.urls.join() !== urls.join()) {
@@ -460,8 +543,9 @@ export class M3uSource {
     const movie = c.items.movie.find((m) => m.id === vodId);
     return {
       plot: '', cast: '', director: '', genre: '', releaseDate: '',
+      ...this.about?.[vodId],
       cover: movie?.logo || null,
-      rating: providerRating({}),
+      rating: movie?.rating || providerRating({}),
       ratingScale: 10,
       durationSec: movie?.durationSec || 0,
       ext: movie?.ext || null,

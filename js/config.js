@@ -28,7 +28,9 @@ const CONNECTION_DEFAULTS = {
   // MAC address the provider registered in mac; js/stalker.js).
   type: 'xtream',           // xtream | m3u | stalker
   scheme: 'http', host: '', port: '8080', username: '', password: '',
-  url: '', epgUrl: '', mac: '',
+  // A playlist's films may come from an address of their own (moviesUrl,
+  // js/filmlist.js).
+  url: '', epgUrl: '', moviesUrl: '', mac: '',
   // An M3U playlist read from a file instead of an address: the file's name
   // and an id of the account's own, as there is no address to know it by.
   // The playlist itself is in this browser's cache alone (js/m3usource.js).

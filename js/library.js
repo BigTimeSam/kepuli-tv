@@ -35,6 +35,7 @@ import { labelCodes, searchKey, searchTerms } from './name.js';
  * @property {(seriesId: string, options?: RequestOptions) => Promise<any>} seriesInfo
  * @property {(vodId: string, options?: RequestOptions) => Promise<any>} vodInfo
  * @property {(options?: RequestOptions) => Promise<unknown>} [reload]
+ * @property {(type: CatalogueType) => boolean} [partial] whether the type's lists are incomplete for now, and not to be cached
  */
 
 /**
@@ -200,7 +201,7 @@ export class Library {
       }
       const cats = await this.api.categories(type, { signal });
       this.categories[type] = cats;
-      await cachePut(key, cats);
+      if (!this.api.partial?.(type)) await cachePut(key, cats);
       return Date.now();
     }));
     this.categoriesAt = Math.min(...times);
@@ -425,7 +426,7 @@ export class Library {
       }
       const items = await this.api.streams(type, null, { onProgress, signal });
       this.setFull(type, items, Date.now());
-      await cachePut(key, items);
+      if (!this.api.partial?.(type)) await cachePut(key, items);
       return this.full[type];
     });
   }

@@ -939,6 +939,12 @@ before the storm closes the road.</div></div>
         <span id="epgurl-hint" class="field-hint" data-i18n="setup.epgurl.hint">Leave it empty when the playlist names its own guide.</span>
       </label>
 
+      <!-- For a provider that gives its films apart from its channels. -->
+      <label class="field" id="src-movies" hidden><span data-i18n="setup.moviesurl">Movie list address</span>
+        <input id="f-moviesurl" type="text" placeholder="http://example.tv/movies.json" autocomplete="off" spellcheck="false" aria-describedby="moviesurl-hint" inputmode="url" autocapitalize="none" autocorrect="off">
+        <span id="moviesurl-hint" class="field-hint" data-i18n="setup.moviesurl.hint">Only when your provider gives its movies at an address of their own, as an M3U playlist or a JSON list.</span>
+      </label>
+
       <p id="connection-security" class="connection-security" data-i18n="setup.security">Use HTTPS when your provider supports it. With HTTP, your username, password and viewing requests travel without encryption and can be read or changed by others on the network.</p>
     </section>
 

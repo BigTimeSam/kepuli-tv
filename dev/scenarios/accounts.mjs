@@ -225,6 +225,98 @@ export async function playlistonly(page, { target }) {
 }
 
 /**
+ * A playlist account's films from an address of their own (moviesUrl): added
+ * in the form, they are in Movies under their genres, found by the search,
+ * described on their page and played. The same films as a playlist do as
+ * well. A wrong password and a server that is down lose the films alone: the
+ * channels are there, the player says what is missing, and the films come
+ * back by themselves at the next start.
+ */
+export async function filmlist(page, { target }) {
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const base = `http://127.0.0.1:${MOCK_PORT}`;
+  const list = (name, password = 'demo') => `${base}/${name}?login=demo&password=${password}`;
+  const account = { ...M3U_ACCOUNT, moviesUrl: list('films.json') };
+  const origin = target.url.match(/^(?:chrome|moz)-extension:\/\/[^/]+/)[0];
+  const open = async () => { await page.call('Page.navigate', { url: bare(target.url) }); await sleep(1000); };
+  const fresh = async (stored) => {
+    await page.call('Page.navigate', { url: `${origin}/css/player.css` });
+    await sleep(500);
+    await evaluate(page, `chrome.storage.local.clear().then(() => chrome.storage.local.set(${JSON.stringify(stored)}))`);
+    await evaluate(page, `indexedDB.databases().then((dbs) => Promise.all(dbs.map((d) => new Promise((resolve) => {
+      const req = indexedDB.deleteDatabase(d.name); req.onsuccess = req.onerror = req.onblocked = () => resolve(d.name); }))))`);
+    await open();
+  };
+  const movies = async () => {
+    await evaluate(page, `document.querySelector('#tabs [data-tab="movie"]').click()`);
+    await sleep(1200);
+    return evaluate(page, `[...document.querySelectorAll('#groups .group')].map((g) => g.textContent.trim())`);
+  };
+  const toast = () => evaluate(page, `document.getElementById('toast-text').textContent`);
+  process.env.KEPULI_MOCK_FILMS_APART = '1';
+  try {
+    await fresh({ settings: { lang: 'en' } });
+    await waitFor(page, `document.getElementById('setup').open`, 'the first-run dialog', 10000);
+    await sleep(700);
+    const type = (id, value) => evaluate(page, `(() => { const f = document.getElementById('${id}'); f.value = ${JSON.stringify(value)}; f.dispatchEvent(new InputEvent('input', { bubbles: true })); })()`);
+    await evaluate(page, `window.asked = []; chrome.permissions.request = async (what) => { window.asked.push(...what.origins); return true; }`);
+    await type('f-paste', account.url);
+    assert(await evaluate(page, `!document.getElementById('src-movies').hidden`), 'no field for the film list beside a playlist');
+    await type('f-moviesurl', 'films');
+    await evaluate(page, `document.getElementById('f-save').click()`, { gesture: true });
+    await sleep(300);
+    assert(await evaluate(page, `document.getElementById('setup').open && /movie list address/i.test(document.getElementById('setup-error').textContent)`), 'an address that is none was accepted');
+    await type('f-moviesurl', account.moviesUrl);
+    await evaluate(page, `document.getElementById('f-save').click()`, { gesture: true });
+    await waitFor(page, CONNECTED, 'the account', 30000);
+    const genres = await movies();
+    assert(genres.some((g) => g.includes('Drama')) && genres.some((g) => g.includes('Award winners')), `the genres: ${genres.join(' | ')}`);
+    // Found by its name, described on its page, and played.
+    await type('search', 'silent fjord');
+    await waitFor(page, `[...document.querySelectorAll('#list [data-key], #list .card, #list .row')].some((e) => /Silent Fjord/.test(e.textContent))`, 'the film found', 10000);
+    await evaluate(page, `[...document.querySelectorAll('#list .card, #list .row')].find((e) => /Silent Fjord/.test(e.textContent)).click()`, { gesture: true });
+    await waitFor(page, `/Hiljainen vuono/.test(document.body.innerText)`, 'the original title on its page', 10000);
+    const text = await evaluate(page, `document.body.innerText`);
+    assert(/Director/i.test(text) && /Country/i.test(text), 'the film’s page lacks its director or country');
+    await waitFor(page, `(() => { const v = document.getElementById('video'); return v.readyState >= 2 && v.currentTime > 0.3; })()`, 'the film playing', 20000);
+    // The address taken away in the form's place, as from another computer,
+    // and given back: the lists follow it.
+    await evaluate(page, `chrome.storage.local.get('config').then(({ config }) => chrome.storage.local.set({ config: { ...config, moviesUrl: '' } }))`);
+    await open();
+    await waitFor(page, `document.querySelectorAll('#groups .group').length && document.getElementById('list-progress').hidden`, 'the account without its films', 30000);
+    const without = await movies();
+    assert(!without.some((g) => g.includes('Drama')), `the films stayed without their address: ${without.join(' | ')}`);
+    await evaluate(page, `chrome.storage.local.get('config').then(({ config }) => chrome.storage.local.set({ config: { ...config, moviesUrl: ${JSON.stringify(account.moviesUrl)} } }))`);
+    await open();
+    await waitFor(page, CONNECTED, 'the account with its films again', 30000);
+    assert((await movies()).some((g) => g.includes('Drama')), 'the films did not come with their address');
+    // The same films as a playlist whose addresses do not say what they are.
+    const stored = (more) => { const config = { ...account, ...more }; return { settings: { lang: 'en' }, config, accounts: [config] }; };
+    await fresh(stored({ moviesUrl: list('films.m3u') }));
+    await waitFor(page, CONNECTED, 'the account with a playlist of films', 30000);
+    const asPlaylist = await movies();
+    assert(asPlaylist.some((g) => g.includes('Drama')), `the films of a playlist: ${asPlaylist.join(' | ')}`);
+    // The films refused, then their server down: the channels stay.
+    await fresh(stored({ moviesUrl: list('films.json', 'wrong') }));
+    await waitFor(page, CONNECTED, 'the channels without the films', 30000);
+    await waitFor(page, `/movie list could not be loaded/.test(document.getElementById('toast-text').textContent)`, 'what is missing said', 5000);
+    process.env.KEPULI_MOCK_FILMS_APART = 'down';
+    await fresh(stored({}));
+    await waitFor(page, CONNECTED, 'the channels with the films’ server down', 30000);
+    await waitFor(page, `/movie list could not be loaded/.test(document.getElementById('toast-text').textContent)`, 'what is missing said', 5000);
+    const said = await toast();
+    process.env.KEPULI_MOCK_FILMS_APART = '1';
+    await open();
+    await waitFor(page, CONNECTED, 'the account again', 30000);
+    const back = await movies();
+    assert(back.some((g) => g.includes('Drama')), `the films did not come back at the next start: ${back.join(' | ')}`);
+    return { ok: true, detail: `${genres.length} rows from the JSON list, ${asPlaylist.length} from a playlist, a film found, described and played; "${said}", and back at the next start` };
+  } finally {
+    process.env.KEPULI_MOCK_FILMS_APART = '';
+  }
+}
+
+/**
  * Settings' account box says the simultaneous connections as the server
  * counts them now. It said what the server had answered at the connection,
  * before anything played: "0 / 1" under a channel playing on a

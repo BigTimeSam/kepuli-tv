@@ -1701,6 +1701,27 @@ check('the history may hold a series', parseRoute('#/recent?series=5'), { tab: '
 // Imported here rather than at the top: they reach config.js, which must
 // find the faked extension API above when it is first imported.
 const { buildCatalogue } = await import('../js/m3usource.js');
+{
+  // Films from an address of their own, as JSON (js/filmlist.js).
+  const { filmsFromJson } = await import('../js/filmlist.js');
+  const film = (more) => ({ id: 1, name: 'Paper Moons', url: 'http://p.example/v/1.mkv', ...more });
+  const read = (data) => filmsFromJson(data, 'http://p.example/films.json', 'Other');
+  const full = read([film({ o_name: 'Paperikuut', description: 'A plot.', cover: 'http://p.example/1.jpg', year: 2019, country: 'Finland,Sweden', director: 'A B', actors: 'C D, E F', genres: [{ id: 3, title: 'Drama' }, { id: 4, title: 'Family' }] })]);
+  const { id, cats, ...item } = full.items[0];
+  check('film list: a film as the lists have it', item, { k: 1, n: 'Paper Moons', logo: 'http://p.example/1.jpg', ext: 'mkv', durationSec: 0, year: 2019, genre: 'Drama, Family', rating: 0, ratingScale: 10, direct: 'http://p.example/v/1.mkv', num: 0 });
+  check('film list: its genres are its categories', [full.categories.map((c) => c.name), cats], [['Drama', 'Family'], full.categories.map((c) => c.id)]);
+  check('film list: what its own page shows is apart', full.about[id], { plot: 'A plot.', cast: 'C D, E F', director: 'A B', genre: 'Drama, Family', country: 'Finland, Sweden', originalTitle: 'Paperikuut' });
+  const bare = read({ status: 'ok', genres: [{ id: 1, title: 'Drama' }], movies: [{ title: 'Static', url: '/v/2' }] });
+  check('film list: a name and an address are enough, one step down', [bare.items[0].n, bare.items[0].direct, bare.categories[0].name], ['Static', 'http://p.example/v/2', 'Other']);
+  check('film list: a film with no address, or one no player opens, is left out', read([film({}), film({ url: '' }), film({ url: 'javascript:alert(1)' }), null, 'x']).items.length, 1);
+  check('film list: the id stays when the address changes', read([film({ url: 'http://p.example/v/1.mkv?token=2' })]).items[0].id, id);
+  check('film list: one id twice makes two films', new Set(read([film({}), film({ name: 'Static' })]).items.map((i) => i.id)).size, 2);
+  check('film list: an error, an empty list and no JSON are no films', [{ error: 'Invalid login params' }, [], null, 'x', 5].map(read), [null, null, null, null, null]);
+}
+{
+  const { entries } = parseM3u('#EXTM3U\n#EXTINF:-1 group-title="Drama",Static\nhttp://p.example/play/77\n');
+  check('a films list’s row is a film whatever its address', [buildCatalogue(entries).items.movie.length, buildCatalogue(entries, {}, 'Other', 'movie').items.movie.length], [0, 1]);
+}
 const { accountKey, accountLabel, isConfigured } = await import('../js/config.js');
 const { outgoingAccounts, incomingAccounts, joinRecents, joinResume, joinFavorites, strippedItems, keepAddresses, syncName } = await import('../js/sync.js');
 
@@ -2089,6 +2110,8 @@ check('accounts: what it takes to connect', [isConfigured({ type: 'm3u', url: 'h
   check('sync: with passwords everything goes', outgoingAccounts(accounts, true).length, 3);
   check('sync: a guide address with credentials goes blank without passwords',
     outgoingAccounts([{ id: 'g', type: 'm3u', url: 'http://p/list.m3u', epgUrl: 'http://p/xmltv.php?username=u&password=p' }], false)[0].epgUrl, '');
+  check('sync: nor a film list’s address with credentials',
+    outgoingAccounts([{ id: 'g', type: 'm3u', url: 'http://p/list.m3u', epgUrl: '', moviesUrl: 'http://p/films.json?login=u&password=p' }], false)[0].moviesUrl, '');
   check('sync: a list goes up under a hash of its account, never the address', syncName('favorites', 'm3u:http://p/get.php?username=u&password=p').includes('password'), false);
   check('sync: without passwords the stream addresses stay behind',
     [strippedItems('favorites', [{ k: 0, id: '1', n: 'A', direct: 'http://p/u/p/1', cu: { mode: 'xc' } }]), strippedItems('reminders', [{ title: 'T', channel: { k: 0, id: '1', direct: 'http://p/u/p/1' } }])],
