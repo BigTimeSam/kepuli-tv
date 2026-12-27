@@ -445,6 +445,8 @@ https://kepuli.tv/terms/
 
 HOMEPAGE URL AND SUPPORT URL (Store listing → Additional fields)
 ----------------------------------------------------------------
+Official URL:  kepuli.tv (chosen from the list, which holds the sites the
+               owner has verified in Google Search Console)
 Homepage URL:  https://kepuli.tv/
 Support URL:   https://github.com/BigTimeSam/kepuli-tv/issues
 
