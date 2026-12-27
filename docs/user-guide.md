@@ -614,6 +614,9 @@ interrupted channel-list load restores the previous list.
 - **Personal channel lists**: hide and reorder live channels and categories
 - **An empty player** offers what was left halfway, as covers, and the
   channels watched lately, as logos — each a click from playing
+- **A card about the Android app** on the empty player's page, in the browsers,
+  from the third day of use: **Show me how** opens the guide to its test, and
+  **No thanks** or the ✕ takes the card away for good
 - **On your channels now and soon** on the empty player's page: what is on now and in the
   next hours on your favourite channels (with no favourite channel there are no picks), a programme
   watched before first, each with the reason it was picked; one on now starts

@@ -2060,3 +2060,40 @@ export async function handoff(page) {
     `on the iPhone the overlay said "${iphone.asked}", then "${iphone.told}", its button "${iphone.button}"`);
   return { ok: true, detail: `a computer downloads ${desktop.clicks[0].download}; Android hands VLC the film at ${position} s with no file, and the overlay names VLC; the iPhone hands VLC the address and, with no VLC, opens its App Store page` };
 }
+
+/**
+ * The card about the Android app on the empty player's page
+ * (js/appnotice.js): not before the third day, then until it is answered.
+ * Opening the guide is no answer; No thanks and the cross are, for good.
+ */
+export async function appnotice(page) {
+  const assert = (ok, detail) => { if (!ok) throw new Error(detail); };
+  const stored = () => evaluate(page, `chrome.storage.local.get('ui').then((all) => all.ui.appNotice)`);
+  const opened = async (/** @type {any} */ state) => {
+    if (state) await evaluate(page, `chrome.storage.local.get('ui').then(({ ui }) => chrome.storage.local.set({ ui: { ...ui, tab: 'live', appNotice: ${JSON.stringify(state)} } }))`);
+    await evaluate(page, `location.reload()`);
+    await sleep(1000);
+    await waitFor(page, CONNECTED, 'the player opened again');
+    await waitFor(page, `!document.getElementById('idle-home').hidden || document.getElementById('overlay').classList.contains('idle')`, 'the start page');
+    await sleep(700);
+    return evaluate(page, `Boolean(document.querySelector('.app-notice'))`);
+  };
+  assert(!await opened({ days: 1, last: 'a day before' }), 'the card was there on the second day');
+  assert((await stored()).days === 2, `the day was not counted: ${JSON.stringify(await stored())}`);
+  for (const [name, button] of [['No thanks', '.app-notice .ghost'], ['the cross', '.app-notice .modal-close']]) {
+    assert(await opened({ days: 2, last: 'a day before' }), 'no card on the third day');
+    const guide = await evaluate(page, `(() => {
+      const link = document.querySelector('.app-notice a');
+      link.addEventListener('click', (event) => event.preventDefault());
+      link.click();
+      return { href: link.href, first: document.getElementById('idle-home').firstElementChild.className };
+    })()`);
+    assert(guide.href.startsWith('https://kepuli.tv/iptv-app-android/') && guide.first === 'app-notice', `the card: ${JSON.stringify(guide)}`);
+    assert(await opened(null), 'the card went when only the guide had been opened');
+    await evaluate(page, `document.querySelector('${button}').click()`);
+    await waitFor(page, `!document.querySelector('.app-notice')`, `the card gone after ${name}`);
+    await waitFor(page, `chrome.storage.local.get('ui').then((all) => all.ui.appNotice.answered === true)`, 'the answer kept');
+    assert(!await opened(null), `the card came back after ${name}`);
+  }
+  return { ok: true, detail: 'from the third day, through the guide and a reload, gone for good after No thanks and after the cross' };
+}

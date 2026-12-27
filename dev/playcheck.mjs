@@ -112,6 +112,8 @@
 //                                     repaints its row and nothing else
 //   node dev/playcheck.mjs iossubs  the iPhone's own full screen player gets the
 //                                     subtitles drawn by the browser
+//   node dev/playcheck.mjs appnotice  the card about the Android app: from the
+//                                     third day until it is answered
 //   node dev/playcheck.mjs idlelight  the empty player's page in the light theme
 //                                     is solid, its words readable
 //   node dev/playcheck.mjs arrowmiddle  the ‹ › of a sideways row stand at the
@@ -486,13 +488,13 @@ import { quota, record, recordcompress, recordsoft, recordold, appcodec, recordb
 import { setupClarity, welcome, accounts, expired, settings, update, removeaccount, m3u, sync, accountform, stalker, accountnow, xtreamoffer, playlistfile, plainpanel, paste, resettabs, clearfields, perfplaylist } from './scenarios/accounts.mjs';
 import { programmes, reminders, guidekeep, guidefavs, guidenames, guideclick, programmekeys, searchlimit, phoneguide, upcoming, gotochannel, nowlogo, headline } from './scenarios/guide.mjs';
 import { catalogUi, channelorder, lengthfilter, home, restore, cancel, timeout, search, keys, listerror, refresh, restorenav, picks, categories, chosengroup, homecountry, episodenames, filmdetails, favorder, countryfilter, tilekeys, routes, filterfolds, filmfacts, remoteimages, starquiet } from './scenarios/browse.mjs';
-import { pickers, touchcaret, touchsizes, topmenu, scrollbars, a11y, noleak, perf, pseudo, startup, soak, phone, nowbarfit, arrowmiddle, idlelight, phonestar, pickertouch, pickerkeyboard, phonescroll, menutap, focusrings, polish, handoff, onerow } from './scenarios/ui.mjs';
+import { pickers, touchcaret, touchsizes, topmenu, scrollbars, a11y, noleak, perf, pseudo, startup, soak, phone, nowbarfit, arrowmiddle, idlelight, phonestar, pickertouch, pickerkeyboard, phonescroll, menutap, focusrings, polish, handoff, onerow, appnotice } from './scenarios/ui.mjs';
 import { iosapp, remote, remotescrub, appback, appturn, appcast, appplayer, androidplayer } from './scenarios/apps.mjs';
 
 const SCENARIOS = { buffering, livebuffering, filmbuffering, emptyfile, tsasmp4, refusedfile, badgateway, livebadgateway, channelrefused, noanswer, longfilm, catalogUi, setupClarity, welcome, fullscreenControl, blockedplay, clickpause, pickers, touchcaret, touchsizes, screenbutton, topmenu, scrollbars, channelorder, lengthfilter, nowlogo, channels, home, resumemkv, restore, programmes, catchup, seek, death, cancel, timeout, search, paste, keys, switching, resume, connections, livezap, livequiet, reconnect, accounts, listerror, expired, a11y, subtitles, audio, wasmaudio, settings,
   lastchannel, nextepisode, continuewatching, reminders, update, seeklag, cuesretry, quota, catchupfreeze, catchupfull, twotabs, switchstop, resettabs,
   refresh, restorenav, guidekeep, removeaccount, m3u, relinker, redirectaway, dash, sync, holes, picks, flakyserver, accountform, stalker, record, recordcompress, recordsoft, softplay, recordold, appcodec, guidefavs, guidenames, categories, chosengroup, clearfields, homecountry, noleak, perf, pseudo, startup, soak, phone, headline, accountnow, onerow, nowbarfit, subsize, arrowmiddle, idlelight, iossubs, starquiet, phonestar, pickertouch, pickerkeyboard, phonescroll, menutap, wakelock, livecut, livefile, episodenames, gotochannel, filmdetails, favorder, countryfilter, tilekeys, routes, programmekeys, searchlimit, filterfolds, focusrings, xtreamoffer, guideclick, filmaddress, filmfacts, playlistfile, perflive, perfplaylist, remoteimages, phoneguide, handoff, closedplan, secondpicture, liverewind, upcoming,
-  polish, iosapp,
+  polish, appnotice, iosapp,
   remote, remotescrub, appback, appturn, appcast, appplayer, androidplayer,
   // Last, as every new one is: the parts of a CI run are the list's every nth, and one put first moved them all.
   plainpanel, recordbehind };

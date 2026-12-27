@@ -75,6 +75,7 @@ import { cancelProgress, hideProgress, progressCtrl, progressSignal, showProgres
 import { openHelp } from './help.js';
 import { copyUrl, toast } from './toast.js';
 import { applyLocale, renderIdleOverlay } from './languageui.js';
+import { countDay } from './appnotice.js';
 import { fitIdleHome, watchInterest } from './idlehome.js';
 import { accountProblem, addOverlayAction, playItem, playback, renderNowSub, showOverlayActions, tabs } from './playing.js';
 import { applySubtitleLook, chooseAudio, chooseSubtitle, cycleAudio, goHome, leavePlayback, stepSubtitleSize, toggleSubtitleLook } from './tracksui.js';
@@ -2575,6 +2576,7 @@ async function init() {
   keepScreenOnWhilePlaying(el.video);
   wireSubcatsResize();
   wireSubcatsKeys();
+  countDay().catch(() => {});
   watchInterest();
   await loadLists();
   // Not waited for: the list of recordings has nothing to do with connecting.

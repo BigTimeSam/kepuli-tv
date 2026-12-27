@@ -276,6 +276,10 @@ const STRINGS = {
     /* ---------------------------------------------------------- player */
     'player.idle': 'Nothing playing',
     'player.idle.text': 'Pick a channel from the list.',
+    'app.notice.title': 'Kepuli-TV is coming to Android too',
+    'app.notice.text': 'There is an app of its own for a phone, a tablet and a television. Google puts it in the store for everyone only after at least 12 testers have been along for two weeks. Would you like to be one? Joining is free and takes a couple of minutes.',
+    'app.notice.go': 'Show me how',
+    'app.notice.no': 'No thanks',
     'player.idle.home': 'Carry on where you left off, or pick something from the list.',
     'player.idle.continue': 'Continue watching',
     'player.idle.forget': 'Remove “{title}” from Continue watching',
@@ -1118,6 +1122,10 @@ const STRINGS = {
     /* ---------------------------------------------------------- player */
     'player.idle': 'Ei toistoa',
     'player.idle.text': 'Valitse kanava listalta.',
+    'app.notice.title': 'Kepuli-TV tulee myös Androidille',
+    'app.notice.text': 'Puhelimelle, tabletille ja televisiolle on oma sovellus. Google julkaisee sen kaupassa kaikille vasta, kun vähintään 12 testaajaa on ollut mukana kaksi viikkoa. Lähdetkö testaajaksi? Se on ilmaista ja vie pari minuuttia.',
+    'app.notice.go': 'Näytä ohjeet',
+    'app.notice.no': 'Ei kiitos',
     'player.idle.home': 'Jatka siitä, mihin jäit, tai valitse jotain listalta.',
     'player.idle.continue': 'Jatka katselua',
     'player.idle.forget': 'Poista ”{title}” Jatka katselua -listalta',

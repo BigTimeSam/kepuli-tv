@@ -6,6 +6,7 @@
 // Moved out of app.js. It takes the player's state, and the parts app.js
 // builds, from js/state.js.
 
+import { appNotice } from './appnotice.js';
 import { currentPicks, pickCard, tickIdlePage } from './picksui.js';
 import { el } from './dom.js';
 import { sideScroll } from './sidescroll.js';
@@ -66,6 +67,8 @@ export function renderIdleHome() {
   const home = el.idleHome;
   home.replaceChildren();
   if (state.playing || !state.lib) { home.hidden = true; return false; }
+  const notice = appNotice(renderIdleOverlay);
+  if (notice) home.appendChild(notice);
   // A series is one card, its latest episode left halfway: four episodes of
   // the same show side by side say nothing the first does not.
   const seen = new Set();
