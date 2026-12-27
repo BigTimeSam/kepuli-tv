@@ -105,9 +105,9 @@ Trente, à choisir dans les réglages.
 
 ## Quelque chose ne fonctionne pas. Où demander ?
 
-Le [guide
-d’utilisation](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong)
-(en anglais) passe en revue les causes habituelles. Pour un bogue, ouvrez un
+La page [Dépannage](/troubleshooting/) passe en revue les messages et les causes
+habituelles. Écrivez à [contact@kepuli.tv](mailto:contact@kepuli.tv) si elle ne
+suffit pas. Pour un bogue, ouvrez un
 [ticket sur GitHub](https://github.com/BigTimeSam/kepuli-tv/issues) en
 indiquant votre navigateur ou votre appareil et les étapes, sans vos
 identifiants.

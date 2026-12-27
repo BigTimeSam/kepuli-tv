@@ -103,7 +103,7 @@ Tretti, og du bytter i innstillingene.
 
 ## Noe virker ikke. Hvor spør jeg?
 
-[Brukerveiledningen](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (på engelsk) tar for seg de vanlige årsakene. Gjelder det
-en feil, oppretter du en [sak på GitHub](https://github.com/BigTimeSam/kepuli-tv/issues)
+[Feilsøking](/troubleshooting/) går gjennom meldingene og de vanlige
+årsakene. Skriv til [contact@kepuli.tv](mailto:contact@kepuli.tv) hvis det ikke hjelper. Gjelder det en feil, oppretter du en [sak på GitHub](https://github.com/BigTimeSam/kepuli-tv/issues)
 med nettleseren eller enheten din og trinnene, uten innloggingsopplysningene
 dine.

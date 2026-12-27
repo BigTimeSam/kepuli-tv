@@ -26,7 +26,7 @@ import { openRowMenu } from './rowmenu.js';
 import { channelPreferences, visibilityFilter, sortChannels } from './channelprefs.js';
 
 import { cachePurge } from './db.js';
-import { baseUrl, parsePlaylistUrl } from './xtream.js';
+import { baseUrl, parsePlaylistUrl, playlistOf } from './xtream.js';
 import { formatRoute, parseRoute } from './route.js';
 
 import { requestAccess, hasAccess, hasAccessEverywhere, requestAccessEverywhere, redirects } from './permissions.js';
@@ -35,6 +35,8 @@ import { createCast, supported as castSupported } from './cast.js';
 import { renderCasting, sessionFound } from './castui.js';
 import { nativePip, nativePlaying } from './nativeplayer.js';
 import { ios, native, remote } from './platform.js';
+import { openLink } from './external.js';
+import { api } from './browser.js';
 import './iosapp.js';
 import { wireAndroidApp } from './androidapp.js';
 import { caretWelcome } from './caret.js';
@@ -113,7 +115,14 @@ const takeStoredSub = () => { const id = storedSub; storedSub = null; return id;
 // account, its library — or its failure — over the newer one's.
 let connectRun = 0;
 
-async function connect({ silent = false } = {}) {
+// An account just entered as an Xtream subscription, until it has connected
+// once: its key, and the address it was pasted as. Kept in memory alone, as
+// the address has the password in it.
+/** @type {{ key: string, pasted: string } | null} */
+let untried = null;
+
+/** @param {{ silent?: boolean, pasted?: string }} [options] pasted: said by Settings for an account just entered, the address it came as or '' */
+async function connect({ silent = false, pasted } = {}) {
   const run = ++connectRun;
   const stale = () => run !== connectRun;
   programmeSearch.clear();
@@ -125,6 +134,7 @@ async function connect({ silent = false } = {}) {
   let account = null;
   try {
     if (!store.isConfigured(config)) { setConnecting(false); openSetup(); return false; }
+    if (pasted !== undefined) untried = config.type === 'xtream' ? { key: store.accountKey(config), pasted } : null;
     setConnecting(true);
     const playlist = config.type === 'm3u';
     // A playlist is the whole catalogue in one file, read once and kept
@@ -139,6 +149,7 @@ async function connect({ silent = false } = {}) {
     if (source instanceof M3uSource && !silent) source.onProgress = (received, total) => { if (!stale()) updateProgress(received, total); };
     account = await source.account({ signal: progressSignal() });
     if (stale()) return false;
+    untried = null;
     state.account = account;
     const lib = new Library(source, store.accountKey(config));
     state.lib = lib;
@@ -185,6 +196,8 @@ async function connect({ silent = false } = {}) {
     return true;
   } catch (err) {
     if (stale()) return false;
+    if (!account && await asPlaylist(err, config, stale)) return connect({ silent });
+    if (stale()) return false;
     const problem = isAbort(err) ? null : await accountBehind(err, config, account);
     if (stale()) return false;
     setConnecting(false);
@@ -195,6 +208,41 @@ async function connect({ silent = false } = {}) {
     if (isAbort(err)) showCancelled(); else showConnectionError(err, problem);
     return false;
   }
+}
+
+/**
+ * An account entered as an Xtream subscription whose server has no Xtream
+ * interface, tried as the playlist its address is. A get.php address was
+ * always read as an Xtream subscription, and a provider that has only the
+ * playlist could not be connected at all, whichever kind was chosen.
+ *
+ * Only for an account that has never connected: one that has keeps its
+ * favourites and history under its Xtream key, and a server that is down
+ * for a moment must not turn it into another account. A server that was
+ * not reached would not give the playlist either.
+ * @returns {Promise<boolean>} whether the account is a playlist now
+ */
+async function asPlaylist(err, config, stale) {
+  if (!untried || untried.key !== store.accountKey(config)) return false;
+  if (!(err instanceof ApiError) || err.kind === 'network') return false;
+  const url = playlistOf(config, untried.pasted);
+  const playlist = { ...store.blankConfig(), type: 'm3u', sourceMode: 'm3u', name: config.name || '', id: config.id, url };
+  const source = new M3uSource(playlist, `${store.accountKey(playlist)}|`);
+  source.onProgress = (received, total) => { if (!stale()) updateProgress(received, total); };
+  // Read whole, into the cache the account connects from next.
+  try { await source.account({ signal: progressSignal() }); } catch { return false; }
+  if (stale()) return false;
+  untried = null;
+  const key = store.accountKey(playlist);
+  // The server was just asked, and is no Xtream server: not offered as one.
+  const { xtreamOffered } = await store.loadUiState();
+  await store.saveUiState({ xtreamOffered: [...new Set([...(Array.isArray(xtreamOffered) ? xtreamOffered : []), key])] });
+  const next = await store.saveSetup(playlist, {});
+  if (stale()) return false;
+  state.accounts = await store.loadAccounts();
+  await adoptAccount(next.config);
+  toast(t('m3u.instead'), { long: true });
+  return true;
 }
 
 /** The catalogue of an account: its playlist, its Xtream server or its portal. */
@@ -372,6 +420,7 @@ function showConnectionError(err, problem = null) {
   const actions = [
     { label: t('player.retry'), onClick: () => connect() },
     { label: t('btn.settings'), onClick: openSetup },
+    ...connectHelp(apiError ? err.message : ''),
   ];
   showOverlayActions(actions);
   const address = accountAddress(state.config);
@@ -417,6 +466,28 @@ async function offerAccess(url, actions, onGranted, { stream = false, explain = 
       else toast(t('error.grant.denied'), { kind: 'error' });
     },
   }, { first: true });
+}
+
+/**
+ * The way on when the message was not enough: the site's page of what goes
+ * wrong and why, and a letter to the developer. A third of those who said
+ * why they removed the extension could not connect, and nobody had asked.
+ * The letter begins with the version, the browser's own name for itself and
+ * the message shown, which names no server and no account, and the viewer
+ * sees it all before sending. A television has neither a browser nor mail,
+ * the iPhone's app links to no page that offers the other stores, and the
+ * Android app leaves the letter to the page, which has the address.
+ */
+function connectHelp(said) {
+  if (remote || ios) return [];
+  const lang = store.interfaceLanguage(state.settings);
+  const page = `https://kepuli.tv/${lang === 'en' ? '' : `${lang}/`}troubleshooting/?utm_source=${native ? 'app' : 'extension'}&utm_medium=error`;
+  const help = [{ label: t('error.connect.help'), onClick: () => openLink(page) }];
+  if (!native) {
+    const body = `\n\n\n--\nKepuli-TV ${api.runtime.getManifest().version}\n${navigator.userAgent}\n${said}`;
+    help.push({ label: t('error.connect.contact'), onClick: () => openLink(`mailto:contact@kepuli.tv?subject=${encodeURIComponent('Kepuli-TV')}&body=${encodeURIComponent(body)}`) });
+  }
+  return help;
 }
 
 /** The host an address names, or the whole address when it is none. */

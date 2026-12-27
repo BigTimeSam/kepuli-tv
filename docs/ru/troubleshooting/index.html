@@ -1,0 +1,366 @@
+<!doctype html>
+<!-- Generated from docs/pages/ru/troubleshooting.md by dev/site.mjs. Edit that file, not this one. -->
+<html lang="ru" data-root="../../" data-path="troubleshooting/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Устранение неполадок подключения и воспроизведения | Kepuli-TV</title>
+<meta name="description" content="Не подключается, канал не играет или картинка дёргается? Что значат сообщения Kepuli-TV, вероятные причины и что попробовать в первую очередь.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kepuli-TV">
+<meta property="og:title" content="Устранение неполадок подключения и воспроизведения | Kepuli-TV">
+<meta property="og:description" content="Не подключается, канал не играет или картинка дёргается? Что значат сообщения Kepuli-TV, вероятные причины и что попробовать в первую очередь.">
+<meta property="og:url" content="https://kepuli.tv/ru/troubleshooting/">
+<meta property="og:image" content="https://kepuli.tv/img/01-channels.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kepuli.tv/ru/troubleshooting/">
+<link rel="alternate" hreflang="en" href="https://kepuli.tv/troubleshooting/">
+<link rel="alternate" hreflang="fi" href="https://kepuli.tv/fi/troubleshooting/">
+<link rel="alternate" hreflang="sv" href="https://kepuli.tv/sv/troubleshooting/">
+<link rel="alternate" hreflang="nb" href="https://kepuli.tv/nb/troubleshooting/">
+<link rel="alternate" hreflang="da" href="https://kepuli.tv/da/troubleshooting/">
+<link rel="alternate" hreflang="de" href="https://kepuli.tv/de/troubleshooting/">
+<link rel="alternate" hreflang="nl" href="https://kepuli.tv/nl/troubleshooting/">
+<link rel="alternate" hreflang="fr" href="https://kepuli.tv/fr/troubleshooting/">
+<link rel="alternate" hreflang="es" href="https://kepuli.tv/es/troubleshooting/">
+<link rel="alternate" hreflang="pt-BR" href="https://kepuli.tv/pt/troubleshooting/">
+<link rel="alternate" hreflang="it" href="https://kepuli.tv/it/troubleshooting/">
+<link rel="alternate" hreflang="pl" href="https://kepuli.tv/pl/troubleshooting/">
+<link rel="alternate" hreflang="tr" href="https://kepuli.tv/tr/troubleshooting/">
+<link rel="alternate" hreflang="cs" href="https://kepuli.tv/cs/troubleshooting/">
+<link rel="alternate" hreflang="hu" href="https://kepuli.tv/hu/troubleshooting/">
+<link rel="alternate" hreflang="ro" href="https://kepuli.tv/ro/troubleshooting/">
+<link rel="alternate" hreflang="hr" href="https://kepuli.tv/hr/troubleshooting/">
+<link rel="alternate" hreflang="sq" href="https://kepuli.tv/sq/troubleshooting/">
+<link rel="alternate" hreflang="el" href="https://kepuli.tv/el/troubleshooting/">
+<link rel="alternate" hreflang="ru" href="https://kepuli.tv/ru/troubleshooting/">
+<link rel="alternate" hreflang="uk" href="https://kepuli.tv/uk/troubleshooting/">
+<link rel="alternate" hreflang="bg" href="https://kepuli.tv/bg/troubleshooting/">
+<link rel="alternate" hreflang="sk" href="https://kepuli.tv/sk/troubleshooting/">
+<link rel="alternate" hreflang="sl" href="https://kepuli.tv/sl/troubleshooting/">
+<link rel="alternate" hreflang="sr" href="https://kepuli.tv/sr/troubleshooting/">
+<link rel="alternate" hreflang="lt" href="https://kepuli.tv/lt/troubleshooting/">
+<link rel="alternate" hreflang="lv" href="https://kepuli.tv/lv/troubleshooting/">
+<link rel="alternate" hreflang="et" href="https://kepuli.tv/et/troubleshooting/">
+<link rel="alternate" hreflang="id" href="https://kepuli.tv/id/troubleshooting/">
+<link rel="alternate" hreflang="vi" href="https://kepuli.tv/vi/troubleshooting/">
+<link rel="alternate" hreflang="x-default" href="https://kepuli.tv/troubleshooting/">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
+<link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
+<link rel="stylesheet" href="../../site.css">
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script defer src="../../site.js"></script>
+</head>
+<body data-close="Закрыть" data-previous="Предыдущее изображение" data-next="Следующее изображение" data-screenshot="Снимок экрана">
+<!-- site:nav -->
+<header class="site">
+<div class="site-bar">
+  <a class="brand" href="../../ru/"><img class="brand-mark" src="../../img/icon48.png" width="18" height="18" alt="">Kepuli-TV</a>
+  <button type="button" class="site-menu" aria-label="Меню" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+  <nav class="tabs" aria-label="Kepuli-TV">
+    <a href="../../ru/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Главная</a>
+    <a href="../../ru/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Приложение для Android</a>
+    <details class="current">
+      <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Руководства</summary>
+      <ul>
+        <li><a href="../../ru/iptv-app-android/">IPTV-плеер для Android</a></li>
+        <li><a href="../../ru/iptv-player-chrome/">IPTV-плеер для Chrome</a></li>
+        <li><a href="../../ru/iptv-player-firefox/">IPTV-плеер для Firefox</a></li>
+        <li><a href="../../ru/iptv-player-android/">IPTV-плеер для Android, в Firefox</a></li>
+        <li><a href="../../ru/iptv-player-iphone/">IPTV-плеер для iPhone, в Orion</a></li>
+        <li><a href="../../ru/m3u-playlist-player/">Плеер плейлистов M3U в браузере</a></li>
+        <li><a href="../../ru/xtream-codes-player/">Плеер Xtream Codes в браузере</a></li>
+        <li><a href="../../ru/stalker-portal-player/">Плеер порталов Stalker в браузере</a></li>
+        <li><a href="../../ru/iptv-epg-guide/">IPTV-плеер с телегидом</a></li>
+        <li><a href="../../ru/mkv-player-browser/">MKV в браузере, со звуком и субтитрами</a></li>
+        <li><a href="../../ru/troubleshooting/" aria-current="page">Устранение неполадок</a></li>
+      </ul>
+    </details>
+    <a href="../../ru/faq/"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M7.9 7.8a2.2 2.2 0 1 1 3 2.1c-.6.3-.9.8-.9 1.4v.4"/><circle cx="10" cy="14.4" r=".9" fill="currentColor" stroke="none"/></svg>Вопросы</a>
+  </nav>
+  <div class="site-end">
+    <details class="lang">
+      <summary aria-label="Язык" title="Язык"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M2.8 10h14.4M10 2.8c2.4 2.3 2.4 12.1 0 14.4M10 2.8c-2.4 2.3-2.4 12.1 0 14.4"/></svg>Русский</summary>
+      <div class="lang-pop">
+      <span class="lang-field" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 18 18"/></svg><input type="search" placeholder="Фильтр…" aria-label="Фильтр…" autocomplete="off" spellcheck="false"></span>
+      <ul>
+        <li><a href="../../id/troubleshooting/" lang="id" hreflang="id">Bahasa Indonesia</a></li>
+        <li><a href="../../cs/troubleshooting/" lang="cs" hreflang="cs">Čeština</a></li>
+        <li><a href="../../da/troubleshooting/" lang="da" hreflang="da">Dansk</a></li>
+        <li><a href="../../de/troubleshooting/" lang="de" hreflang="de">Deutsch</a></li>
+        <li><a href="../../et/troubleshooting/" lang="et" hreflang="et">Eesti</a></li>
+        <li><a href="../../troubleshooting/" lang="en" hreflang="en">English</a></li>
+        <li><a href="../../es/troubleshooting/" lang="es" hreflang="es">Español</a></li>
+        <li><a href="../../fr/troubleshooting/" lang="fr" hreflang="fr">Français</a></li>
+        <li><a href="../../hr/troubleshooting/" lang="hr" hreflang="hr">Hrvatski</a></li>
+        <li><a href="../../it/troubleshooting/" lang="it" hreflang="it">Italiano</a></li>
+        <li><a href="../../lv/troubleshooting/" lang="lv" hreflang="lv">Latviešu</a></li>
+        <li><a href="../../lt/troubleshooting/" lang="lt" hreflang="lt">Lietuvių</a></li>
+        <li><a href="../../hu/troubleshooting/" lang="hu" hreflang="hu">Magyar</a></li>
+        <li><a href="../../nl/troubleshooting/" lang="nl" hreflang="nl">Nederlands</a></li>
+        <li><a href="../../nb/troubleshooting/" lang="nb" hreflang="nb">Norsk bokmål</a></li>
+        <li><a href="../../pl/troubleshooting/" lang="pl" hreflang="pl">Polski</a></li>
+        <li><a href="../../pt/troubleshooting/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+        <li><a href="../../ro/troubleshooting/" lang="ro" hreflang="ro">Română</a></li>
+        <li><a href="../../sq/troubleshooting/" lang="sq" hreflang="sq">Shqip</a></li>
+        <li><a href="../../sk/troubleshooting/" lang="sk" hreflang="sk">Slovenčina</a></li>
+        <li><a href="../../sl/troubleshooting/" lang="sl" hreflang="sl">Slovenščina</a></li>
+        <li><a href="../../sr/troubleshooting/" lang="sr" hreflang="sr">Srpski</a></li>
+        <li><a href="../../fi/troubleshooting/" lang="fi" hreflang="fi">Suomi</a></li>
+        <li><a href="../../sv/troubleshooting/" lang="sv" hreflang="sv">Svenska</a></li>
+        <li><a href="../../vi/troubleshooting/" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+        <li><a href="../../tr/troubleshooting/" lang="tr" hreflang="tr">Türkçe</a></li>
+        <li><a href="../../el/troubleshooting/" lang="el" hreflang="el">Ελληνικά</a></li>
+        <li><a href="../../bg/troubleshooting/" lang="bg" hreflang="bg">Български</a></li>
+        <li><a href="../../ru/troubleshooting/" lang="ru" hreflang="ru" aria-current="true">Русский</a></li>
+        <li><a href="../../uk/troubleshooting/" lang="uk" hreflang="uk">Українська</a></li>
+      </ul>
+      <p class="lang-none" hidden>Ничего не найдено</p>
+      </div>
+    </details>
+    <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div>
+</header>
+<script>(function(){var bar=document.querySelector('.site'),menu=bar.querySelector('.site-menu');document.documentElement.classList.add('nav-js');bar.querySelectorAll('.lang a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('kepuli-lang',a.lang);}catch(e){}});});bar.querySelectorAll('.lang').forEach(function(d){var input=d.querySelector('input'),none=d.querySelector('.lang-none'),links=[].slice.call(d.querySelectorAll('li a')),at=-1,names=[];function fold(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}try{names=['en',document.documentElement.lang].map(function(l){return new Intl.DisplayNames([l],{type:'language'});});}catch(e){}var keys=links.map(function(a){return fold([a.textContent,a.lang].concat(names.map(function(n){try{return n.of(a.lang)||'';}catch(e){return '';}})).join(' '));});function shown(){return links.filter(function(a){return !a.parentNode.hidden;});}function mark(a){links.forEach(function(l){l.classList.toggle('active',l===a);});at=links.indexOf(a);if(a)a.scrollIntoView({block:'nearest'});}function filter(){var terms=fold(input.value).split(/\s+/).filter(Boolean);links.forEach(function(a,i){a.parentNode.hidden=!terms.every(function(t){return keys[i].indexOf(t)>=0;});});var left=shown();none.hidden=left.length>0;mark(terms.length?left[0]:d.querySelector('li [aria-current]'));}input.parentNode.hidden=false;input.addEventListener('input',filter);links.forEach(function(a){a.addEventListener('mousemove',function(){if(at!==links.indexOf(a))mark(a);});});d.addEventListener('toggle',function(){if(!d.open)return;input.value='';filter();if(!matchMedia('(pointer: coarse)').matches)input.focus();});d.addEventListener('keydown',function(e){var left=shown(),i=left.indexOf(links[at]);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();mark(left[Math.max(0,Math.min(left.length-1,i+(e.key==='ArrowDown'?1:-1)))]);}else if(e.key==='Enter'&&e.target===input){e.preventDefault();if(links[at]&&!links[at].parentNode.hidden)links[at].click();}else if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus();}});});menu.onclick=function(){menu.setAttribute('aria-expanded',String(bar.classList.toggle('open')));};document.addEventListener('click',function(e){bar.querySelectorAll('details[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});if(!bar.contains(e.target)&&bar.classList.contains('open'))menu.onclick();});})();</script>
+<!-- /site:nav -->
+<div class="wrap">
+
+<main>
+<section class="hero">
+<div class="hero-words">
+<h1>Устранение неполадок</h1>
+<p class="lead">Что значат сообщения в Kepuli-TV, чем они обычно вызваны и что попробовать,
+начиная с самого вероятного. Чаще всего дело в адресе, разрешении браузера или
+сервере провайдера.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Расширение для браузера</p>
+<p class="stores">
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=troubleshooting" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=troubleshooting" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=troubleshooting" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
+</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Приложение</p>
+<p class="stores">
+  <a data-store="android" href="../../ru/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone и iPad<small>Скоро</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Удобнее в браузере? На Android Kepuli-TV устанавливается и в Firefox: <a href="../../ru/iptv-player-android/">как его настроить</a>.</p>
+<p class="phone-note ios">На iPhone Kepuli-TV устанавливается в браузер Orion: <a href="../../ru/iptv-player-iphone/">как его настроить</a>.</p>
+</div>
+<div class="hero-art"><img src="../../img/guides/troubleshooting.webp" width="720" height="480" alt=""></div>
+</section>
+
+<div class="questions">
+<details class="qa" open>
+<summary><h2 id="не-подключается-что-проверить-сначала">Не подключается: что проверить сначала?</h2></summary>
+
+<ol>
+  <li><strong>Вставляй, а не набирай.</strong> Скопируй весь адрес из сообщения провайдера, от
+<code>http</code> до конца. По нему Kepuli-TV определяет тип подключения.</li>
+  <li><strong>Разреши доступ.</strong> Браузер спрашивает, можно ли Kepuli-TV обращаться к
+серверу твоего провайдера. Без <strong>Разрешить</strong> ничего не загрузится.</li>
+  <li><strong>Выключи VPN</strong> или включи его и попробуй снова. Одни провайдеры отклоняют
+подключения через VPN, другие работают только из определённых стран.</li>
+  <li><strong>Попробуй те же данные в другом плеере или на другом устройстве.</strong> Если они
+не работают и там, дело в аккаунте или сервере, и помочь может провайдер.</li>
+</ol>
+
+</details>
+
+<details class="qa" open>
+<summary><h2 id="сервер-не-ответил">«Сервер не ответил»</h2></summary>
+
+<p>До сервера вообще не удалось достучаться. Обычные причины:</p>
+
+<ul>
+  <li>опечатка в адресе или порте либо <code>https</code> там, где провайдер использует <code>http</code>,
+или наоборот</li>
+  <li>браузеру не разрешено обращаться к серверу: тогда об этом сказано в
+сообщении, а первой идёт кнопка <strong>Разреши доступ</strong></li>
+  <li>сервер блокирует VPN, брандмауэр, DNS-фильтр или твой интернет-провайдер</li>
+  <li>сервер провайдера недоступен: попробуй снова через несколько минут</li>
+</ul>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="сервер-не-принял-это-имя-пользователя-и-пароль">«Сервер не принял это имя пользователя и пароль»</h2></summary>
+
+<p>Скопируй имя пользователя и пароль из сообщения провайдера ещё раз: регистр букв
+важен, а пробел в конце легко захватить вместе с ними. Если они верны, спроси у
+провайдера, активен ли аккаунт. Если подписка закончилась, плеер сообщает дату.</p>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="сервер-отказал-в-доступе">«Сервер отказал в доступе»</h2></summary>
+
+<p>Сервер ответил, но ничего не пропустил. Обычно это блокировка по стране, VPN или
+слишком много попыток за короткое время. Попробуй без VPN или через другую
+страну, подожди несколько минут и спроси у провайдера, какой адрес использовать
+там, где ты находишься.</p>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="этот-адрес-отвечает-не-как-сервер-xtream-codes">«Этот адрес отвечает не как сервер Xtream Codes»</h2></summary>
+
+<p>Адрес куда-то ведёт, но не на сервер Xtream Codes. Проверь сервер и порт. Если
+провайдер дал тебе адрес плейлиста, выбери <strong>Адрес плейлиста (M3U)</strong> и вставь туда адрес
+целиком. Начиная с версии 1.20.1 новый аккаунт, на сервере которого есть только
+плейлист, сам подключается через него. См.
+<a href="../../ru/xtream-codes-player/">Xtream Codes</a> и
+<a href="../../ru/m3u-playlist-player/">плейлисты M3U</a>.</p>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="по-адресу-не-оказалось-плейлиста-m3u">«По адресу не оказалось плейлиста M3U»</h2></summary>
+
+<p>Вместо плейлиста сервер прислал веб-страницу или сообщение об ошибке: часто это
+страница входа, уведомление об истёкшем аккаунте или ответ на обрезанный адрес.
+Открой адрес во вкладке браузера. Плейлист сохраняется как файл или
+показывается как текст, начинающийся с <code>#EXTM3U</code>; если открылась страница, тебе
+нужен другой адрес от провайдера.</p>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="портал-stalker-не-подключается">Портал Stalker не подключается</h2></summary>
+
+<p>Проверь, что адрес портала тот, что дал провайдер (часто он заканчивается на
+<code>/c/</code>), и что MAC-адрес тот, что зарегистрирован в твоей подписке. Один
+MAC-адрес обычно работает только на одном устройстве одновременно. См.
+<a href="../../ru/stalker-portal-player/">порталы Stalker</a>.</p>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="какой-у-меня-тип-подключения">Какой у меня тип подключения?</h2></summary>
+
+<ul>
+  <li>Один длинный адрес с <code>username=</code> и <code>password=</code>: вставь его как есть.</li>
+  <li>Отдельно сервер, имя пользователя и пароль: <strong>Сервер и данные для входа (Xtream Codes)</strong>.</li>
+  <li>Адрес, оканчивающийся на <code>.m3u</code> или <code>.m3u8</code>, или файл: <strong>Адрес плейлиста (M3U)</strong>.</li>
+  <li>Адрес портала и MAC-адрес: <strong>Портал Stalker (MAC-адрес)</strong>.</li>
+</ul>
+
+<p>Если ничего из этого у тебя нет, сначала нужна подписка или плейлист: Kepuli-TV
+— только плеер, каналов в нём нет. Сервис, у которого есть лишь собственное
+приложение или сайт, добавить нельзя.</p>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="списки-загружаются-но-канал-не-играет">Списки загружаются, но канал не играет</h2></summary>
+
+<ul>
+  <li><strong>Попробуй другой канал.</strong> Если не работает только один, скорее всего, он не
+работает у провайдера.</li>
+  <li><strong>«Требуется разрешение»</strong> означает, что поток идёт с другого сервера: выбери <strong>Разреши доступ</strong> или
+<strong>Разрешить все адреса</strong>, когда канал отправляет на сервер, который браузер не называет.</li>
+  <li><strong>Смени режим воспроизведения</strong> под картинкой с <strong>Автоматически</strong> на <strong>TS</strong> или
+<strong>HLS</strong>.</li>
+  <li><strong>Закрой другие устройства.</strong> Многие подписки разрешают только одно
+подключение одновременно.</li>
+  <li><strong>«Сейчас трансляции нет»</strong> означает, что провайдер прислал вместо канала уведомление или
+ролик, например потому, что в твоей стране канал не показывают.</li>
+</ul>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="картинка-дёргается-или-останавливается">Картинка дёргается или останавливается</h2></summary>
+
+<p>Выбери картинку поменьше рядом с режимом воспроизведения, если у канала
+несколько размеров. Попробуй кабель или место поближе к роутеру, а канал — в
+более спокойное время: сервер провайдера часто сильнее всего загружен вечером. В
+настройках браузера проверь, включено ли аппаратное ускорение графики. Пункт
+<strong>Показывать статистику потока поверх картинки</strong> в настройках показывает разрешение и битрейт.</p>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="у-фильма-нет-звука-или-он-не-играет">У фильма нет звука или он не играет</h2></summary>
+
+<p>Браузеры воспроизводят не все форматы. Kepuli-TV сам распаковывает файлы MKV и
+декодирует звук AC-3, E-AC-3 и DTS, но некоторые файлы ему не под силу: меню ☰
+под картинкой передаёт их в VLC. См. <a href="../../ru/mkv-player-browser/">MKV в браузере</a>.</p>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="списки-устарели-или-чего-то-не-хватает">Списки устарели или чего-то не хватает</h2></summary>
+
+<p>В разделе <strong>Настройки › Аккаунт и данные</strong> открой <strong>Управление сохранёнными данными</strong> и выбери <strong>Обновить списки</strong>. Скрытая тобой
+категория останется скрытой, пока ты снова её не покажешь.</p>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="ничего-из-этого-не-помогло">Ничего из этого не помогло</h2></summary>
+
+<p>Напиши на <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a> или создай
+<a href="https://github.com/BigTimeSam/kepuli-tv/issues" target="_blank" rel="noopener">issue на GitHub</a>. Укажи браузер или устройство, версию
+Kepuli-TV, тип подключения и сообщение, которое ты видишь. Не пиши имя
+пользователя, пароль и адреса, в которых они есть.</p>
+
+</details>
+</div>
+
+<section class="cta" aria-labelledby="get">
+<h2 id="get">Установи Kepuli-TV</h2>
+<p>Бесплатно и с открытым исходным кодом. Каналов в комплекте нет: приходи со своей подпиской и используй её только для того, что тебе разрешено смотреть.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Расширение для браузера</p>
+<p class="stores">
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=troubleshooting-end" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=troubleshooting-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=troubleshooting-end" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
+</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Приложение</p>
+<p class="stores">
+  <a data-store="android" href="../../ru/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone и iPad<small>Скоро</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Удобнее в браузере? На Android Kepuli-TV устанавливается и в Firefox: <a href="../../ru/iptv-player-android/">как его настроить</a>.</p>
+<p class="phone-note ios">На iPhone Kepuli-TV устанавливается в браузер Orion: <a href="../../ru/iptv-player-iphone/">как его настроить</a>.</p>
+</section>
+
+<nav class="guides" aria-labelledby="guides">
+<h2 id="guides">Руководства</h2>
+<ul>
+  <li><a href="../../ru/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-плеер для Android</strong></a></li>
+  <li><a href="../../ru/iptv-player-chrome/"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-плеер для Chrome</strong></a></li>
+  <li><a href="../../ru/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-плеер для Firefox</strong></a></li>
+  <li><a href="../../ru/iptv-player-android/"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-плеер для Android, в Firefox</strong></a></li>
+  <li><a href="../../ru/iptv-player-iphone/"><img src="../../img/guides/iptv-player-iphone.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-плеер для iPhone, в Orion</strong></a></li>
+  <li><a href="../../ru/m3u-playlist-player/"><img src="../../img/guides/m3u-playlist-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Плеер плейлистов M3U в браузере</strong></a></li>
+  <li><a href="../../ru/xtream-codes-player/"><img src="../../img/guides/xtream-codes-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Плеер Xtream Codes в браузере</strong></a></li>
+  <li><a href="../../ru/stalker-portal-player/"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Плеер порталов Stalker в браузере</strong></a></li>
+  <li><a href="../../ru/iptv-epg-guide/"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-плеер с телегидом</strong></a></li>
+  <li><a href="../../ru/mkv-player-browser/"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV в браузере, со звуком и субтитрами</strong></a></li>
+</ul>
+</nav>
+</main>
+
+<footer>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Лицензия MIT. <a href="../../ru/privacy/">Политика конфиденциальности</a>, <a href="../../ru/terms/">Условия использования</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Исходный код на GitHub</a>. Версия 1.20.0.</p>
+  <p>Kepuli-TV — только плеер и независимый проект, не связанный ни с IPTV-провайдерами, ни с какими-либо другими компаниями. Названия и логотипы браузеров — товарные знаки их владельцев.</p>
+</footer>
+
+</div>
+</body>
+</html>

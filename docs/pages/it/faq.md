@@ -104,8 +104,6 @@ Trenta, e si cambiano nelle impostazioni.
 
 ## Qualcosa non funziona. Dove chiedo?
 
-La
-[guida per l'utente](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong)
-(in inglese) spiega le cause più comuni. Per un bug, apri una
-[segnalazione su GitHub](https://github.com/BigTimeSam/kepuli-tv/issues)
+La pagina [Risoluzione dei problemi](/troubleshooting/) passa in rassegna i
+messaggi e le cause più comuni. Se non basta, scrivi a [contact@kepuli.tv](mailto:contact@kepuli.tv). Per un bug, apri una [segnalazione su GitHub](https://github.com/BigTimeSam/kepuli-tv/issues)
 indicando il tuo browser o dispositivo e i passaggi, senza le tue credenziali.

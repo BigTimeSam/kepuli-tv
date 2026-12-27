@@ -1143,7 +1143,7 @@ async function saveSetup(event) {
     const left = connectionEdited && store.accountKey(other ? setupBase : previous);
     if (left && store.isConfigured(other ? setupBase : previous) && !state.accounts.some((a) => store.accountKey(a) === left)) await forgetNotifications(left);
     if (changed && !other) {
-      await connect();
+      await connect({ pasted });
       if (moved && !setupAdding) offerLists(previous, state.config);
     } else {
       toast(other ? t('accounts.saved', { name: store.accountLabel({ ...setupBase, ...patch }) }) : t('setup.saved'));

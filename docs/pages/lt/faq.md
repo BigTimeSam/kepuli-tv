@@ -101,8 +101,8 @@ Trisdešimčia, kalba keičiama nustatymuose.
 
 ## Kažkas neveikia. Kur klausti?
 
-Dažniausios priežastys aprašytos [naudotojo
-vadove](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong)
-(anglų kalba). Radęs klaidą, sukurk [GitHub
+Puslapyje [Trikčių šalinimas](/troubleshooting/) aptariami pranešimai ir
+dažniausios priežastys. Jei tai nepadeda, rašyk adresu
+[contact@kepuli.tv](mailto:contact@kepuli.tv). Radęs klaidą, sukurk [GitHub
 pranešimą](https://github.com/BigTimeSam/kepuli-tv/issues), nurodyk naršyklę
 ar įrenginį ir veiksmus, o prisijungimo duomenų nerašyk.

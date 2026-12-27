@@ -192,6 +192,9 @@ export class XtreamApi {
     try {
       res = await fetch(this.url(action, params), { signal: deadline(signal), cache: 'no-store', credentials: 'omit' });
       rejected(res.status);
+      // The sign-in's own page is not there: the address is another kind of
+      // server, and waiting a few minutes, as for a fault, would not help.
+      if (!action && (res.status === 404 || res.status === 410)) throw new ApiError('format', t('api.notxtream'));
       if (!res.ok) throw new ApiError('http', t('api.status', { status: res.status }));
       text = await res.text();
     } catch (err) {

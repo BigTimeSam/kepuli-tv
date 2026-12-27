@@ -105,7 +105,7 @@ Harmincon, a beállításokban váltható.
 
 ## Valami nem működik. Hol kérdezhetek?
 
-A [felhasználói útmutató](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (angolul) leírja a szokásos okokat.
-Hiba esetén nyiss egy [GitHub-hibajegyet](https://github.com/BigTimeSam/kepuli-tv/issues),
+A [Hibaelhárítás](/troubleshooting/) sorra veszi az üzeneteket és a szokásos
+okokat. Ha nem segít, írj a [contact@kepuli.tv](mailto:contact@kepuli.tv) címre. Hiba esetén nyiss egy [GitHub-hibajegyet](https://github.com/BigTimeSam/kepuli-tv/issues),
 írd meg a böngésződet vagy az eszközödet és a lépéseket, a belépési adataidat
 pedig hagyd ki.

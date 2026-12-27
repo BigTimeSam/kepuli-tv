@@ -103,8 +103,8 @@ Treinta, y se cambian en los ajustes.
 
 ## Algo no funciona. ¿Dónde pregunto?
 
-La [guía de
-usuario](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong)
-(en inglés) explica las causas habituales. Si es un error, abre una
+[Solución de problemas](/troubleshooting/) repasa los mensajes y las causas
+habituales. Escribe a [contact@kepuli.tv](mailto:contact@kepuli.tv) si no te
+sirve. Si es un error, abre una
 [incidencia en GitHub](https://github.com/BigTimeSam/kepuli-tv/issues) con tu
 navegador o dispositivo y los pasos, y no incluyas tus credenciales.

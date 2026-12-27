@@ -168,6 +168,53 @@ export async function expired(page, { target }) {
 }
 
 /**
+ * A provider with a playlist at get.php and no Xtream interface: such an
+ * address was always read as an Xtream subscription and could not be
+ * connected at all. The new account becomes the playlist, by the address as
+ * it was pasted, and is not then offered as an Xtream server. An account
+ * that has connected before stays what it is while its server fails, and
+ * the error offers the site's page and a letter.
+ */
+export async function playlistonly(page, { target }) {
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const address = `http://127.0.0.1:${MOCK_PORT}/get.php?username=demo&password=demo&type=m3u_plus&output=hls`;
+  const origin = target.url.match(/^(?:chrome|moz)-extension:\/\/[^/]+/)[0];
+  const fresh = async (stored) => {
+    await page.call('Page.navigate', { url: `${origin}/css/player.css` });
+    await sleep(500);
+    await evaluate(page, `chrome.storage.local.clear().then(() => chrome.storage.local.set(${JSON.stringify(stored)}))`);
+    await evaluate(page, `indexedDB.databases().then((dbs) => Promise.all(dbs.map((d) => new Promise((resolve) => {
+      const req = indexedDB.deleteDatabase(d.name); req.onsuccess = req.onerror = req.onblocked = () => resolve(d.name); }))))`);
+    await page.call('Page.navigate', { url: bare(target.url) });
+    await sleep(1000);
+  };
+  process.env.KEPULI_MOCK_NO_XTREAM = '1';
+  try {
+    await fresh({ settings: { lang: 'en' } });
+    await waitFor(page, `document.getElementById('setup').open`, 'the first-run dialog', 10000);
+    await sleep(700);
+    await evaluate(page, `chrome.permissions.request = async () => true;
+      (() => { const f = document.getElementById('f-paste'); f.value = ${JSON.stringify(address)}; f.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertFromPaste' })); })()`);
+    await evaluate(page, `document.getElementById('f-save').click()`, { gesture: true });
+    await waitFor(page, CONNECTED, 'the playlist in place of the Xtream server', 30000);
+    const kept = await evaluate(page, `chrome.storage.local.get(['config', 'accounts', 'ui']).then(({ config, accounts, ui }) => ({ type: config.type, url: config.url, password: config.password, accounts: accounts.length, same: accounts[0].id === config.id && accounts[0].type, offered: ui.xtreamOffered }))`);
+    assert(kept.type === 'm3u' && kept.url === address && !kept.password && kept.accounts === 1 && kept.same === 'm3u', `the account kept: ${JSON.stringify(kept)}`);
+    assert(kept.offered?.length === 1, `the playlist would be offered as an Xtream server: ${JSON.stringify(kept)}`);
+    const said = await evaluate(page, `document.getElementById('toast-text').textContent`);
+    assert(/playlist \(M3U\) was connected instead/.test(said), `the toast said "${said}"`);
+    // An account from before, its server failing now.
+    await fresh({ settings: { lang: 'en' }, config: XTREAM_ACCOUNT, accounts: [XTREAM_ACCOUNT] });
+    await waitFor(page, `!document.getElementById('overlay').hidden && document.getElementById('overlay-title').textContent === 'Connection failed'`, 'the connection error', 20000);
+    const failed = await evaluate(page, `chrome.storage.local.get('config').then(({ config }) => ({ type: config.type, text: document.getElementById('overlay-text').textContent, buttons: [...document.querySelectorAll('#overlay-actions button')].map((b) => b.textContent) }))`);
+    assert(/does not answer as an Xtream Codes server/.test(failed.text), `a server without the sign-in page: "${failed.text}"`);
+    assert(failed.type === 'xtream' && failed.buttons.slice(-2).join() === 'Troubleshooting,Email us', `an account from before: ${JSON.stringify(failed)}`);
+    return { ok: true, detail: `"${said}"; an account from before stays an Xtream one, with ${failed.buttons.join(', ')}` };
+  } finally {
+    process.env.KEPULI_MOCK_NO_XTREAM = '';
+  }
+}
+
+/**
  * Settings' account box says the simultaneous connections as the server
  * counts them now. It said what the server had answered at the connection,
  * before anything played: "0 / 1" under a channel playing on a

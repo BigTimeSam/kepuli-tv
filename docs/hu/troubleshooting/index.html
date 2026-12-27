@@ -1,0 +1,379 @@
+<!doctype html>
+<!-- Generated from docs/pages/hu/troubleshooting.md by dev/site.mjs. Edit that file, not this one. -->
+<html lang="hu" data-root="../../" data-path="troubleshooting/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hibaelhárítás: kapcsolódási és lejátszási gondok | Kepuli-TV</title>
+<meta name="description" content="Nem sikerül csatlakozni, nem indul egy csatorna, vagy akadozik a kép? Mit jelentenek a Kepuli-TV üzenetei, mi okozhatja őket, és mivel érdemes kezdeni.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kepuli-TV">
+<meta property="og:title" content="Hibaelhárítás: kapcsolódási és lejátszási gondok | Kepuli-TV">
+<meta property="og:description" content="Nem sikerül csatlakozni, nem indul egy csatorna, vagy akadozik a kép? Mit jelentenek a Kepuli-TV üzenetei, mi okozhatja őket, és mivel érdemes kezdeni.">
+<meta property="og:url" content="https://kepuli.tv/hu/troubleshooting/">
+<meta property="og:image" content="https://kepuli.tv/img/01-channels.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kepuli.tv/hu/troubleshooting/">
+<link rel="alternate" hreflang="en" href="https://kepuli.tv/troubleshooting/">
+<link rel="alternate" hreflang="fi" href="https://kepuli.tv/fi/troubleshooting/">
+<link rel="alternate" hreflang="sv" href="https://kepuli.tv/sv/troubleshooting/">
+<link rel="alternate" hreflang="nb" href="https://kepuli.tv/nb/troubleshooting/">
+<link rel="alternate" hreflang="da" href="https://kepuli.tv/da/troubleshooting/">
+<link rel="alternate" hreflang="de" href="https://kepuli.tv/de/troubleshooting/">
+<link rel="alternate" hreflang="nl" href="https://kepuli.tv/nl/troubleshooting/">
+<link rel="alternate" hreflang="fr" href="https://kepuli.tv/fr/troubleshooting/">
+<link rel="alternate" hreflang="es" href="https://kepuli.tv/es/troubleshooting/">
+<link rel="alternate" hreflang="pt-BR" href="https://kepuli.tv/pt/troubleshooting/">
+<link rel="alternate" hreflang="it" href="https://kepuli.tv/it/troubleshooting/">
+<link rel="alternate" hreflang="pl" href="https://kepuli.tv/pl/troubleshooting/">
+<link rel="alternate" hreflang="tr" href="https://kepuli.tv/tr/troubleshooting/">
+<link rel="alternate" hreflang="cs" href="https://kepuli.tv/cs/troubleshooting/">
+<link rel="alternate" hreflang="hu" href="https://kepuli.tv/hu/troubleshooting/">
+<link rel="alternate" hreflang="ro" href="https://kepuli.tv/ro/troubleshooting/">
+<link rel="alternate" hreflang="hr" href="https://kepuli.tv/hr/troubleshooting/">
+<link rel="alternate" hreflang="sq" href="https://kepuli.tv/sq/troubleshooting/">
+<link rel="alternate" hreflang="el" href="https://kepuli.tv/el/troubleshooting/">
+<link rel="alternate" hreflang="ru" href="https://kepuli.tv/ru/troubleshooting/">
+<link rel="alternate" hreflang="uk" href="https://kepuli.tv/uk/troubleshooting/">
+<link rel="alternate" hreflang="bg" href="https://kepuli.tv/bg/troubleshooting/">
+<link rel="alternate" hreflang="sk" href="https://kepuli.tv/sk/troubleshooting/">
+<link rel="alternate" hreflang="sl" href="https://kepuli.tv/sl/troubleshooting/">
+<link rel="alternate" hreflang="sr" href="https://kepuli.tv/sr/troubleshooting/">
+<link rel="alternate" hreflang="lt" href="https://kepuli.tv/lt/troubleshooting/">
+<link rel="alternate" hreflang="lv" href="https://kepuli.tv/lv/troubleshooting/">
+<link rel="alternate" hreflang="et" href="https://kepuli.tv/et/troubleshooting/">
+<link rel="alternate" hreflang="id" href="https://kepuli.tv/id/troubleshooting/">
+<link rel="alternate" hreflang="vi" href="https://kepuli.tv/vi/troubleshooting/">
+<link rel="alternate" hreflang="x-default" href="https://kepuli.tv/troubleshooting/">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
+<link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
+<link rel="stylesheet" href="../../site.css">
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script defer src="../../site.js"></script>
+</head>
+<body data-close="Bezárás" data-previous="Előző kép" data-next="Következő kép" data-screenshot="Képernyőkép">
+<!-- site:nav -->
+<header class="site">
+<div class="site-bar">
+  <a class="brand" href="../../hu/"><img class="brand-mark" src="../../img/icon48.png" width="18" height="18" alt="">Kepuli-TV</a>
+  <button type="button" class="site-menu" aria-label="Menü" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+  <nav class="tabs" aria-label="Kepuli-TV">
+    <a href="../../hu/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Kezdőlap</a>
+    <a href="../../hu/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Androidos alkalmazás</a>
+    <details class="current">
+      <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Útmutatók</summary>
+      <ul>
+        <li><a href="../../hu/iptv-app-android/">IPTV-lejátszó Androidra</a></li>
+        <li><a href="../../hu/iptv-player-chrome/">IPTV-lejátszó Chrome-hoz</a></li>
+        <li><a href="../../hu/iptv-player-firefox/">IPTV-lejátszó Firefoxhoz</a></li>
+        <li><a href="../../hu/iptv-player-android/">IPTV-lejátszó Androidra, a Firefoxban</a></li>
+        <li><a href="../../hu/iptv-player-iphone/">IPTV-lejátszó iPhone-ra, az Orionban</a></li>
+        <li><a href="../../hu/m3u-playlist-player/">M3U lejátszási lista a böngészőben</a></li>
+        <li><a href="../../hu/xtream-codes-player/">Xtream Codes lejátszó a böngészőben</a></li>
+        <li><a href="../../hu/stalker-portal-player/">Stalker portál a böngészőben</a></li>
+        <li><a href="../../hu/iptv-epg-guide/">IPTV-lejátszó műsorfüzettel</a></li>
+        <li><a href="../../hu/mkv-player-browser/">MKV a böngészőben, hanggal és felirattal</a></li>
+        <li><a href="../../hu/troubleshooting/" aria-current="page">Hibaelhárítás</a></li>
+      </ul>
+    </details>
+    <a href="../../hu/faq/"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M7.9 7.8a2.2 2.2 0 1 1 3 2.1c-.6.3-.9.8-.9 1.4v.4"/><circle cx="10" cy="14.4" r=".9" fill="currentColor" stroke="none"/></svg>Kérdések</a>
+  </nav>
+  <div class="site-end">
+    <details class="lang">
+      <summary aria-label="Nyelv" title="Nyelv"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M2.8 10h14.4M10 2.8c2.4 2.3 2.4 12.1 0 14.4M10 2.8c-2.4 2.3-2.4 12.1 0 14.4"/></svg>Magyar</summary>
+      <div class="lang-pop">
+      <span class="lang-field" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 18 18"/></svg><input type="search" placeholder="Szűrés…" aria-label="Szűrés…" autocomplete="off" spellcheck="false"></span>
+      <ul>
+        <li><a href="../../id/troubleshooting/" lang="id" hreflang="id">Bahasa Indonesia</a></li>
+        <li><a href="../../cs/troubleshooting/" lang="cs" hreflang="cs">Čeština</a></li>
+        <li><a href="../../da/troubleshooting/" lang="da" hreflang="da">Dansk</a></li>
+        <li><a href="../../de/troubleshooting/" lang="de" hreflang="de">Deutsch</a></li>
+        <li><a href="../../et/troubleshooting/" lang="et" hreflang="et">Eesti</a></li>
+        <li><a href="../../troubleshooting/" lang="en" hreflang="en">English</a></li>
+        <li><a href="../../es/troubleshooting/" lang="es" hreflang="es">Español</a></li>
+        <li><a href="../../fr/troubleshooting/" lang="fr" hreflang="fr">Français</a></li>
+        <li><a href="../../hr/troubleshooting/" lang="hr" hreflang="hr">Hrvatski</a></li>
+        <li><a href="../../it/troubleshooting/" lang="it" hreflang="it">Italiano</a></li>
+        <li><a href="../../lv/troubleshooting/" lang="lv" hreflang="lv">Latviešu</a></li>
+        <li><a href="../../lt/troubleshooting/" lang="lt" hreflang="lt">Lietuvių</a></li>
+        <li><a href="../../hu/troubleshooting/" lang="hu" hreflang="hu" aria-current="true">Magyar</a></li>
+        <li><a href="../../nl/troubleshooting/" lang="nl" hreflang="nl">Nederlands</a></li>
+        <li><a href="../../nb/troubleshooting/" lang="nb" hreflang="nb">Norsk bokmål</a></li>
+        <li><a href="../../pl/troubleshooting/" lang="pl" hreflang="pl">Polski</a></li>
+        <li><a href="../../pt/troubleshooting/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+        <li><a href="../../ro/troubleshooting/" lang="ro" hreflang="ro">Română</a></li>
+        <li><a href="../../sq/troubleshooting/" lang="sq" hreflang="sq">Shqip</a></li>
+        <li><a href="../../sk/troubleshooting/" lang="sk" hreflang="sk">Slovenčina</a></li>
+        <li><a href="../../sl/troubleshooting/" lang="sl" hreflang="sl">Slovenščina</a></li>
+        <li><a href="../../sr/troubleshooting/" lang="sr" hreflang="sr">Srpski</a></li>
+        <li><a href="../../fi/troubleshooting/" lang="fi" hreflang="fi">Suomi</a></li>
+        <li><a href="../../sv/troubleshooting/" lang="sv" hreflang="sv">Svenska</a></li>
+        <li><a href="../../vi/troubleshooting/" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+        <li><a href="../../tr/troubleshooting/" lang="tr" hreflang="tr">Türkçe</a></li>
+        <li><a href="../../el/troubleshooting/" lang="el" hreflang="el">Ελληνικά</a></li>
+        <li><a href="../../bg/troubleshooting/" lang="bg" hreflang="bg">Български</a></li>
+        <li><a href="../../ru/troubleshooting/" lang="ru" hreflang="ru">Русский</a></li>
+        <li><a href="../../uk/troubleshooting/" lang="uk" hreflang="uk">Українська</a></li>
+      </ul>
+      <p class="lang-none" hidden>Nincs találat</p>
+      </div>
+    </details>
+    <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div>
+</header>
+<script>(function(){var bar=document.querySelector('.site'),menu=bar.querySelector('.site-menu');document.documentElement.classList.add('nav-js');bar.querySelectorAll('.lang a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('kepuli-lang',a.lang);}catch(e){}});});bar.querySelectorAll('.lang').forEach(function(d){var input=d.querySelector('input'),none=d.querySelector('.lang-none'),links=[].slice.call(d.querySelectorAll('li a')),at=-1,names=[];function fold(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}try{names=['en',document.documentElement.lang].map(function(l){return new Intl.DisplayNames([l],{type:'language'});});}catch(e){}var keys=links.map(function(a){return fold([a.textContent,a.lang].concat(names.map(function(n){try{return n.of(a.lang)||'';}catch(e){return '';}})).join(' '));});function shown(){return links.filter(function(a){return !a.parentNode.hidden;});}function mark(a){links.forEach(function(l){l.classList.toggle('active',l===a);});at=links.indexOf(a);if(a)a.scrollIntoView({block:'nearest'});}function filter(){var terms=fold(input.value).split(/\s+/).filter(Boolean);links.forEach(function(a,i){a.parentNode.hidden=!terms.every(function(t){return keys[i].indexOf(t)>=0;});});var left=shown();none.hidden=left.length>0;mark(terms.length?left[0]:d.querySelector('li [aria-current]'));}input.parentNode.hidden=false;input.addEventListener('input',filter);links.forEach(function(a){a.addEventListener('mousemove',function(){if(at!==links.indexOf(a))mark(a);});});d.addEventListener('toggle',function(){if(!d.open)return;input.value='';filter();if(!matchMedia('(pointer: coarse)').matches)input.focus();});d.addEventListener('keydown',function(e){var left=shown(),i=left.indexOf(links[at]);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();mark(left[Math.max(0,Math.min(left.length-1,i+(e.key==='ArrowDown'?1:-1)))]);}else if(e.key==='Enter'&&e.target===input){e.preventDefault();if(links[at]&&!links[at].parentNode.hidden)links[at].click();}else if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus();}});});menu.onclick=function(){menu.setAttribute('aria-expanded',String(bar.classList.toggle('open')));};document.addEventListener('click',function(e){bar.querySelectorAll('details[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});if(!bar.contains(e.target)&&bar.classList.contains('open'))menu.onclick();});})();</script>
+<!-- /site:nav -->
+<div class="wrap">
+
+<main>
+<section class="hero">
+<div class="hero-words">
+<h1>Hibaelhárítás</h1>
+<p class="lead">Mit jelentenek a Kepuli-TV üzenetei, mi szokta okozni őket, és mit érdemes
+kipróbálni, a legvalószínűbbel kezdve. A legtöbb gond a címből, a böngésző
+engedélyéből vagy a szolgáltató szerveréből ered.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Böngészőbővítmény</p>
+<p class="stores">
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=troubleshooting" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=troubleshooting" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=troubleshooting" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
+</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Alkalmazás</p>
+<p class="stores">
+  <a data-store="android" href="../../hu/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone és iPad<small>Hamarosan</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Inkább böngészőt használnál? Androidon a Kepuli-TV a Firefoxba is telepíthető: <a href="../../hu/iptv-player-android/">így állíthatod be</a>.</p>
+<p class="phone-note ios">iPhone-on a Kepuli-TV az Orion böngészőbe telepíthető: <a href="../../hu/iptv-player-iphone/">így állíthatod be</a>.</p>
+</div>
+<div class="hero-art"><img src="../../img/guides/troubleshooting.webp" width="720" height="480" alt=""></div>
+</section>
+
+<div class="questions">
+<details class="qa" open>
+<summary><h2 id="nem-sikerül-csatlakozni-mit-ellenőrizzek-először">Nem sikerül csatlakozni: mit ellenőrizzek először?</h2></summary>
+
+<ol>
+  <li><strong>Illeszd be, ne gépeld.</strong> Másold ki a teljes címet a szolgáltató
+üzenetéből, a <code>http</code>-tól a végéig. A Kepuli-TV ebből ismeri fel, milyen
+típusú kapcsolatról van szó.</li>
+  <li><strong>Engedélyezd a hozzáférést.</strong> A böngésző megkérdezi, elérheti-e a
+Kepuli-TV a szolgáltatód szerverét. <strong>Engedélyezés</strong> nélkül semmi sem tölthető be.</li>
+  <li><strong>Kapcsold ki a VPN-t</strong>, vagy kapcsold be, és próbáld újra. Egyes
+szolgáltatók elutasítják a VPN-es kapcsolatokat, mások csak bizonyos
+országokból működnek.</li>
+  <li><strong>Próbáld ki ugyanezeket az adatokat egy másik lejátszóban vagy eszközön.</strong>
+Ha ott sem működnek, a hiba a fiókban vagy a szerveren van, és a
+szolgáltató tud segíteni.</li>
+</ol>
+
+</details>
+
+<details class="qa" open>
+<summary><h2 id="a-szerver-nem-válaszolt">„A szerver nem válaszolt”</h2></summary>
+
+<p>A szervert egyáltalán nem sikerült elérni. A szokásos okok:</p>
+
+<ul>
+  <li>elgépelt cím vagy port, vagy <code>https</code> ott, ahol a szolgáltató <code>http</code>-t
+használ, vagy fordítva</li>
+  <li>a böngésző nem kapott engedélyt a szerver elérésére: ezt az üzenet ilyenkor
+meg is írja, és a <strong>Hozzáférés engedélyezése</strong> az első gomb</li>
+  <li>VPN, tűzfal, DNS-szűrő vagy az internetszolgáltatód blokkolja a szervert</li>
+  <li>a szolgáltató szervere leállt: próbáld újra néhány perc múlva</li>
+</ul>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="a-szerver-nem-fogadta-el-ezt-a-felhasználónevet-és-jelszót">„A szerver nem fogadta el ezt a felhasználónevet és jelszót”</h2></summary>
+
+<p>Másold ki újra a felhasználónevet és a jelszót a szolgáltató üzenetéből: a kis-
+és nagybetűk számítanak, és a végén lévő szóköz könnyen átmásolódik. Ha
+helyesek, kérdezd meg a szolgáltatót, aktív-e a fiók. A lejárt előfizetést a
+lejátszó a dátumával együtt jelzi.</p>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="a-szerver-megtagadta-a-hozzáférést">„A szerver megtagadta a hozzáférést”</h2></summary>
+
+<p>A szerver válaszolt, de semmit nem engedett át. Általában országos tiltás, VPN
+vagy rövid időn belüli túl sok próbálkozás az oka. Próbáld VPN nélkül vagy egy
+másik országon keresztül, várj néhány percet, és kérdezd meg a szolgáltatót,
+melyik címet használd ott, ahol vagy.</p>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="ez-a-cím-nem-úgy-válaszol-mint-egy-xtream-codes-szerver">„Ez a cím nem úgy válaszol, mint egy Xtream Codes szerver”</h2></summary>
+
+<p>A cím elvisz valahová, de nem egy Xtream Codes szerverre. Ellenőrizd a szervert
+és a portot. Ha a szolgáltatótól lejátszási lista címét kaptad, válaszd a
+<strong>Lejátszási lista címe (M3U)</strong> lehetőséget, és illeszd be oda az egészet. Az
+1.20.1-es verziótól az a fiók, amelynek szerverén csak lejátszási lista van,
+magától azon keresztül csatlakozik. Lásd: <a href="../../hu/xtream-codes-player/">Xtream Codes</a>
+és <a href="../../hu/m3u-playlist-player/">M3U lejátszási listák</a>.</p>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="a-cím-nem-adott-vissza-m3u-lejátszási-listát">„A cím nem adott vissza M3U lejátszási listát”</h2></summary>
+
+<p>A szerver a lejátszási lista helyett weboldalt vagy hibaüzenetet küldött:
+gyakran bejelentkezési oldalt, lejárt fiókról szóló értesítést, vagy a cím
+csonka. Nyisd meg a címet egy böngészőlapon. A lejátszási lista fájlként
+mentődik, vagy <code>#EXTM3U</code> kezdetű szövegként jelenik meg; ha oldalt látsz, másik
+címet kell kérned a szolgáltatótól.</p>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="a-stalker-portál-nem-csatlakozik">A Stalker-portál nem csatlakozik</h2></summary>
+
+<p>Ellenőrizd, hogy a portál címe az-e, amelyet a szolgáltató adott (gyakran
+<code>/c/</code>-re végződik), és hogy a MAC-cím az-e, amelyet az előfizetésedhez
+regisztráltak. Egy MAC-cím általában egyszerre egy eszközön működik. Lásd:
+<a href="../../hu/stalker-portal-player/">Stalker portálok</a>.</p>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="milyen-típusú-kapcsolatom-van">Milyen típusú kapcsolatom van?</h2></summary>
+
+<ul>
+  <li>Egyetlen hosszú cím, benne <code>username=</code> és <code>password=</code>: illeszd be úgy, ahogy
+van.</li>
+  <li>Külön szerver, felhasználónév és jelszó: <strong>Szerver és belépési adatok
+(Xtream Codes)</strong>.</li>
+  <li><code>.m3u</code> vagy <code>.m3u8</code> végű cím, vagy fájl: <strong>Lejátszási lista címe (M3U)</strong>.</li>
+  <li>Portálcím és MAC-cím: <strong>Stalker-portál (MAC-cím)</strong>.</li>
+</ul>
+
+<p>Ha egyik sincs meg, előbb előfizetésre vagy lejátszási listára van szükséged: a
+Kepuli-TV csak lejátszó, csatornák nem járnak hozzá. Olyan szolgáltató, amely
+csak saját alkalmazást vagy weboldalt kínál, nem adható hozzá.</p>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="a-listák-betöltődnek-de-egy-csatorna-nem-indul">A listák betöltődnek, de egy csatorna nem indul</h2></summary>
+
+<ul>
+  <li><strong>Próbálj ki egy másik csatornát.</strong> Ha csak egy nem megy, valószínűleg a
+szolgáltatónál áll.</li>
+  <li><strong>„Engedély szükséges”</strong> azt jelenti, hogy az adás másik szerverről jön:
+válaszd a <strong>Hozzáférés engedélyezése</strong> lehetőséget, vagy a <strong>Minden cím
+engedélyezése</strong> gombot, ha a csatorna olyan szerverre küld tovább, amelyet a
+böngésző nem nevez meg.</li>
+  <li><strong>Válts lejátszási módot</strong> a kép alatt: <strong>Automatikus</strong> helyett <strong>TS</strong> vagy
+<strong>HLS</strong>.</li>
+  <li><strong>Zárd be a többi eszközön.</strong> Sok előfizetés egyszerre csak egy kapcsolatot
+enged.</li>
+  <li><strong>„Jelenleg nincs adás”</strong> azt jelenti, hogy a szolgáltató a csatorna helyett
+egy közleményt vagy rövid videót küldött, például mert a te országodban nem
+látható.</li>
+</ul>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="a-kép-akadozik-vagy-megáll">A kép akadozik vagy megáll</h2></summary>
+
+<p>Válassz kisebb képet a lejátszási mód mellett, ha a csatornának több mérete
+van. Próbáld kábellel vagy a routerhez közelebb, a csatornát pedig csendesebb
+időben: a szolgáltató szervere gyakran este a legterheltebb. Nézd meg a
+böngésző beállításaiban, hogy be van-e kapcsolva a grafikus gyorsítás. A
+beállításokban az <strong>Adásstatisztika mutatása a képen</strong> megmutatja a felbontást
+és a bitrátát.</p>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="a-filmnek-nincs-hangja-vagy-nem-indul">A filmnek nincs hangja, vagy nem indul</h2></summary>
+
+<p>A böngészők nem játszanak le minden formátumot. A Kepuli-TV maga csomagolja ki
+az MKV-fájlokat, és dekódolja az AC-3, E-AC-3 és DTS hangot, de néhány fájl
+meghaladja a képességeit: a kép alatti ☰ menü ezeket átadja a VLC-nek. Lásd:
+<a href="../../hu/mkv-player-browser/">MKV a böngészőben</a>.</p>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="a-listák-elavultak-vagy-hiányzik-valami">A listák elavultak, vagy hiányzik valami</h2></summary>
+
+<p>A <strong>Beállítások › Fiók és adatok</strong> részben nyisd meg a <strong>Mentett adatok
+kezelése</strong> pontot, és válaszd a <strong>Listák frissítése</strong> lehetőséget. Az elrejtett
+kategória rejtve marad, amíg újra meg nem jeleníted.</p>
+
+</details>
+
+<details class="qa">
+<summary><h2 id="semmi-nem-segített">Semmi nem segített</h2></summary>
+
+<p>Írj a <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a> címre, vagy nyiss egy
+<a href="https://github.com/BigTimeSam/kepuli-tv/issues" target="_blank" rel="noopener">GitHub-hibajegyet</a>. Írd meg a
+böngészőt vagy eszközt, a Kepuli-TV verzióját, a kapcsolat típusát és a látott
+üzenetet. A felhasználónevedet, a jelszavadat és az ezeket tartalmazó címeket
+hagyd ki.</p>
+
+</details>
+</div>
+
+<section class="cta" aria-labelledby="get">
+<h2 id="get">Szerezd meg a Kepuli-TV-t</h2>
+<p>Ingyenes és nyílt forráskódú. Csatornák nem járnak hozzá: hozd a saját előfizetésedet, és csak olyan tartalomhoz használd, amelyet jogod van nézni.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Böngészőbővítmény</p>
+<p class="stores">
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=troubleshooting-end" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=troubleshooting-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=troubleshooting-end" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
+</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Alkalmazás</p>
+<p class="stores">
+  <a data-store="android" href="../../hu/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone és iPad<small>Hamarosan</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Inkább böngészőt használnál? Androidon a Kepuli-TV a Firefoxba is telepíthető: <a href="../../hu/iptv-player-android/">így állíthatod be</a>.</p>
+<p class="phone-note ios">iPhone-on a Kepuli-TV az Orion böngészőbe telepíthető: <a href="../../hu/iptv-player-iphone/">így állíthatod be</a>.</p>
+</section>
+
+<nav class="guides" aria-labelledby="guides">
+<h2 id="guides">Útmutatók</h2>
+<ul>
+  <li><a href="../../hu/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-lejátszó Androidra</strong></a></li>
+  <li><a href="../../hu/iptv-player-chrome/"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-lejátszó Chrome-hoz</strong></a></li>
+  <li><a href="../../hu/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-lejátszó Firefoxhoz</strong></a></li>
+  <li><a href="../../hu/iptv-player-android/"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-lejátszó Androidra, a Firefoxban</strong></a></li>
+  <li><a href="../../hu/iptv-player-iphone/"><img src="../../img/guides/iptv-player-iphone.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-lejátszó iPhone-ra, az Orionban</strong></a></li>
+  <li><a href="../../hu/m3u-playlist-player/"><img src="../../img/guides/m3u-playlist-player.webp" width="720" height="480" loading="lazy" alt=""><strong>M3U lejátszási lista a böngészőben</strong></a></li>
+  <li><a href="../../hu/xtream-codes-player/"><img src="../../img/guides/xtream-codes-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Xtream Codes lejátszó a böngészőben</strong></a></li>
+  <li><a href="../../hu/stalker-portal-player/"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Stalker portál a böngészőben</strong></a></li>
+  <li><a href="../../hu/iptv-epg-guide/"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-lejátszó műsorfüzettel</strong></a></li>
+  <li><a href="../../hu/mkv-player-browser/"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV a böngészőben, hanggal és felirattal</strong></a></li>
+</ul>
+</nav>
+</main>
+
+<footer>
+  <p>Kepuli-TV, © 2026 BigTimeSam, MIT-licenc. <a href="../../hu/privacy/">Adatvédelmi irányelvek</a>, <a href="../../hu/terms/">Felhasználási feltételek</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Forráskód a GitHubon</a>. 1.20.0 verzió.</p>
+  <p>A Kepuli-TV csupán lejátszó: független projekt, amely nem áll kapcsolatban sem IPTV-szolgáltatóval, sem más céggel. A böngészők neve és logója a tulajdonosaik védjegye.</p>
+</footer>
+
+</div>
+</body>
+</html>

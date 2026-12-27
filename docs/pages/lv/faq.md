@@ -103,8 +103,8 @@ Trīsdesmit, valodu maina iestatījumos.
 
 ## Kaut kas nedarbojas. Kur jautāt?
 
-[Lietotāja
-rokasgrāmatā](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong)
-(angliski) aprakstīti biežākie cēloņi. Par kļūdu izveido [GitHub
+Lapā [Problēmu novēršana](/troubleshooting/) ir izskaidroti paziņojumi un
+biežākie cēloņi. Ja tas nepalīdz, raksti uz
+[contact@kepuli.tv](mailto:contact@kepuli.tv). Par kļūdu izveido [GitHub
 pieteikumu](https://github.com/BigTimeSam/kepuli-tv/issues), norādot savu
 pārlūku vai ierīci un soļus, bet savus pieteikšanās datus neraksti.

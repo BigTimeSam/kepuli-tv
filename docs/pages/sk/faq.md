@@ -101,6 +101,6 @@ Tridsiatimi, prepínajú sa v nastaveniach.
 
 ## Niečo nefunguje. Kde sa mám spýtať?
 
-[Používateľská príručka](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (po anglicky) rozoberá
-bežné príčiny. Pri chybe založ [hlásenie na GitHube](https://github.com/BigTimeSam/kepuli-tv/issues),
+[Riešenie problémov](/troubleshooting/) prechádza hlásenia a bežné
+príčiny. Ak nepomôže, napíš na [contact@kepuli.tv](mailto:contact@kepuli.tv). Pri chybe založ [hlásenie na GitHube](https://github.com/BigTimeSam/kepuli-tv/issues),
 uveď prehliadač alebo zariadenie a kroky a vynechaj prihlasovacie údaje.

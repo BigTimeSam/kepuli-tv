@@ -23,6 +23,21 @@ export function parsePlaylistUrl(text) {
 }
 
 /**
+ * The playlist's address of an account entered as an Xtream subscription:
+ * the address that was pasted, as it was written, when it is a get.php of
+ * the same account, and otherwise the one every panel has. A provider may
+ * answer get.php with its playlist and have no player_api at all.
+ * @param {{ scheme?: string, host: string, port?: string, username: string, password: string }} cfg
+ * @param {string} [pasted]
+ */
+export function playlistOf(cfg, pasted = '') {
+  const parsed = parsePlaylistUrl(pasted);
+  if (parsed && /\/get\.php$/i.test(new URL(pasted.trim()).pathname)
+    && parsed.host === cfg.host && parsed.username === cfg.username && parsed.password === cfg.password) return pasted.trim();
+  return `${baseUrl(cfg)}/get.php?username=${encodeURIComponent(cfg.username)}&password=${encodeURIComponent(cfg.password)}&type=m3u_plus&output=ts`;
+}
+
+/**
  * Which way of connecting a pasted address belongs to, for the field that
  * comes first in Settings: an Xtream subscription (credentials in the
  * query), a Stalker portal (the MAG box's /c/ page or a portal script),

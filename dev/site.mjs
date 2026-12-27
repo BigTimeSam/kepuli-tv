@@ -458,8 +458,9 @@ const listed = (guides) => guides.filter((g) => g.listed !== 'no');
  *  with what each is about, under a guide by their names alone, as the
  *  reader is on the way out. */
 function guideList(all, current) {
-  // The questions have their tab in the bar; the rest make whole rows.
-  const guides = listed(all).filter((g) => g.name !== 'faq');
+  // The questions have their tab in the bar, and the troubleshooting is
+  // reached from them, the menu and the player; the rest make whole rows.
+  const guides = listed(all).filter((g) => g.name !== 'faq' && g.name !== 'troubleshooting');
   return `<nav class="guides" aria-labelledby="guides">
 <h2 id="guides">${esc(S.guides)}</h2>
 <ul>

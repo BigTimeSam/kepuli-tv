@@ -104,6 +104,6 @@ W trzydziestu, do zmiany w ustawieniach.
 
 ## Coś nie działa. Gdzie zapytać?
 
-[Instrukcja obsługi](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (po angielsku) opisuje typowe przyczyny. Jeśli
-to błąd, otwórz [zgłoszenie na GitHubie](https://github.com/BigTimeSam/kepuli-tv/issues),
+[Rozwiązywanie problemów](/troubleshooting/) omawia komunikaty i typowe
+przyczyny. Jeśli to nie pomoże, napisz na [contact@kepuli.tv](mailto:contact@kepuli.tv). Jeśli to błąd, otwórz [zgłoszenie na GitHubie](https://github.com/BigTimeSam/kepuli-tv/issues),
 podaj przeglądarkę lub urządzenie i kroki, a dane logowania pomiń.

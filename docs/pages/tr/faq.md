@@ -101,7 +101,7 @@ Otuz dil; ayarlardan değiştirilir.
 
 ## Bir şey çalışmıyor. Nereye sorarım?
 
-[Kullanım kılavuzu](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (İngilizce) sık rastlanan nedenleri anlatır. Bir
-hata için tarayıcını ya da cihazını ve adımları yazarak bir
+[Sorun giderme](/troubleshooting/) sayfası mesajları ve sık rastlanan nedenleri
+anlatır. İşe yaramazsa [contact@kepuli.tv](mailto:contact@kepuli.tv) adresine yaz. Bir hata için tarayıcını ya da cihazını ve adımları yazarak bir
 [GitHub kaydı](https://github.com/BigTimeSam/kepuli-tv/issues) aç; giriş
 bilgilerini yazma.

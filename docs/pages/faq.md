@@ -106,6 +106,6 @@ Thirty, switched in the settings.
 
 ## Something does not work. Where do I ask?
 
-The [user guide](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) covers the usual causes. For
-a bug, open a [GitHub issue](https://github.com/BigTimeSam/kepuli-tv/issues)
+[Troubleshooting](/troubleshooting/) goes through the messages and the usual
+causes. Write to [contact@kepuli.tv](mailto:contact@kepuli.tv) if it does not help. For a bug, open a [GitHub issue](https://github.com/BigTimeSam/kepuli-tv/issues)
 with your browser or device and the steps, and leave out your credentials.

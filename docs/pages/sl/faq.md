@@ -103,6 +103,6 @@ Trideset, zamenjaš jih v nastavitvah.
 
 ## Nekaj ne deluje. Kje lahko vprašam?
 
-[Uporabniški priročnik](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (v angleščini) opiše običajne vzroke. Za
-napako odpri [prijavo na GitHubu](https://github.com/BigTimeSam/kepuli-tv/issues),
+[Odpravljanje težav](/troubleshooting/) razloži sporočila in običajne
+vzroke. Če ne pomaga, piši na [contact@kepuli.tv](mailto:contact@kepuli.tv). Za napako odpri [prijavo na GitHubu](https://github.com/BigTimeSam/kepuli-tv/issues),
 navedi svoj brskalnik ali napravo in korake, prijavne podatke pa izpusti.

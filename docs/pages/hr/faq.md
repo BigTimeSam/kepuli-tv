@@ -102,6 +102,6 @@ Trideset, a mijenjaju se u postavkama.
 
 ## Nešto ne radi. Gdje pitati?
 
-[Korisnički priručnik](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (na engleskom) opisuje uobičajene uzroke. Za
-grešku otvori [prijavu na GitHubu](https://github.com/BigTimeSam/kepuli-tv/issues)
+[Rješavanje problema](/troubleshooting/) prolazi kroz poruke i uobičajene
+uzroke. Ako ne pomogne, piši na [contact@kepuli.tv](mailto:contact@kepuli.tv). Za grešku otvori [prijavu na GitHubu](https://github.com/BigTimeSam/kepuli-tv/issues)
 i navedi preglednik ili uređaj i korake, a podatke za prijavu izostavi.

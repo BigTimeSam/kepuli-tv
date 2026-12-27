@@ -104,8 +104,6 @@ Tiga puluh, diganti di pengaturan.
 
 ## Ada yang tidak berfungsi. Ke mana harus bertanya?
 
-[Panduan
-pengguna](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong)
-(dalam bahasa Inggris) membahas penyebab yang umum. Untuk bug, buka [isu di
-GitHub](https://github.com/BigTimeSam/kepuli-tv/issues) dengan menyebut
-browser atau perangkatmu dan langkah-langkahnya, tanpa data loginmu.
+[Pemecahan masalah](/troubleshooting/) membahas pesan-pesan dan penyebab yang
+umum. Jika tidak membantu, tulis ke [contact@kepuli.tv](mailto:contact@kepuli.tv). Untuk bug, buka [isu di GitHub](https://github.com/BigTimeSam/kepuli-tv/issues)
+dengan menyebut browser atau perangkatmu dan langkah-langkahnya, tanpa data loginmu.

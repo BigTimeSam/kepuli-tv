@@ -102,6 +102,8 @@ Kolmekümmet, keelt saab vahetada seadetes.
 
 ## Miski ei tööta. Kust abi küsida?
 
-[Kasutusjuhend](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (inglise keeles) käsitleb tavalisi põhjuseid. Vea
-korral ava [GitHubis teade](https://github.com/BigTimeSam/kepuli-tv/issues),
-kirjuta oma brauser või seade ja sammud ning jäta kasutajaandmed välja.
+[Veaotsing](/troubleshooting/) käib läbi teated ja tavalised põhjused. Kui
+sellest abi pole, kirjuta aadressil
+[contact@kepuli.tv](mailto:contact@kepuli.tv). Vea korral ava
+[GitHubis teade](https://github.com/BigTimeSam/kepuli-tv/issues), kirjuta oma
+brauser või seade ja sammud ning jäta kasutajaandmed välja.

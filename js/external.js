@@ -62,6 +62,14 @@ export function onIPhone() {
   return ios || (typeof globalThis.MediaSource === 'undefined' && 'ManagedMediaSource' in globalThis);
 }
 
+/**
+ * A page of the site, or a letter to the developer, opened beside the
+ * player. In the apps the native side hands a link of a new tab on to the
+ * browser, as it does the help's links.
+ * @param {string} href
+ */
+export const openLink = (href) => click(href, '', '_blank');
+
 /** Whether the external player is VLC, handed the stream directly: on a phone. */
 export const toVlc = () => onAndroid() || onIPhone();
 

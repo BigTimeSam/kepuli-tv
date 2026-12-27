@@ -213,7 +213,9 @@ body[data-substyle="contrast"] { --cue-back: #000; }
 .overlay-head { margin-bottom: 6px; }
 .overlay-title { font-size: 1.0625rem; font-weight: 650; letter-spacing: -0.005em; }
 .overlay-text { color: var(--muted); }
-.overlay-actions { margin-top: 14px; display: flex; gap: 8px; justify-content: center; }
+/* A failed connection offers five of these: they take another line rather
+   than being squeezed until their words stand one above another. */
+.overlay-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .overlay-actions button:has(> svg) { display: inline-flex; align-items: center; gap: 7px; }
 .overlay-actions button > svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .now-title:empty { display: none; }

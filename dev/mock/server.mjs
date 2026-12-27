@@ -1144,6 +1144,9 @@ function handle(req, res) {
   const url = new URL(req.url, `http://${req.headers.host}`);
   const path = url.pathname;
   if (req.method === 'OPTIONS') { res.writeHead(204, CORS); return res.end(); }
+  // KEPULI_MOCK_NO_XTREAM: a provider that has a playlist at get.php and no
+  // Xtream interface beside it.
+  if (path === '/player_api.php' && process.env.KEPULI_MOCK_NO_XTREAM) return send(res, 404, '<html>Not found</html>', 'text/html');
   if (path === '/player_api.php') return api(req, res, url);
   if (path === '/c/' || path === '/c/index.html') return send(res, 200, '<!doctype html><title>Stalker</title>', 'text/html');
   if (path === '/server/load.php' || path === '/portal.php') return stalker(req, res, url);

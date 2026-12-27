@@ -102,8 +102,6 @@ Trinta, que você troca nas configurações.
 
 ## Algo não funciona. Onde peço ajuda?
 
-O [guia do
-usuário](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong)
-(em inglês) trata das causas mais comuns. Se for um bug, abra uma [issue no
-GitHub](https://github.com/BigTimeSam/kepuli-tv/issues) informando o seu
-navegador ou dispositivo e os passos, sem incluir as suas credenciais.
+A página de [solução de problemas](/troubleshooting/) passa pelas mensagens e
+pelas causas mais comuns. Se não ajudar, escreva para [contact@kepuli.tv](mailto:contact@kepuli.tv). Se for um bug, abra uma [issue no GitHub](https://github.com/BigTimeSam/kepuli-tv/issues)
+informando o seu navegador ou dispositivo e os passos, sem incluir as suas credenciais.

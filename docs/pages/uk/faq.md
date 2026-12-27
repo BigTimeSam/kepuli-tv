@@ -101,6 +101,6 @@ Google Chrome 116 або новіший, Mozilla Firefox 130 або новіши
 
 ## Щось не працює. Куди звернутися?
 
-[Посібник користувача](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (англійською) описує звичні причини. Якщо це
-помилка, створи [issue на GitHub](https://github.com/BigTimeSam/kepuli-tv/issues),
+Сторінка [«Усунення проблем»](/troubleshooting/) пояснює повідомлення та звичні
+причини. Якщо це не допомогло, напиши на [contact@kepuli.tv](mailto:contact@kepuli.tv). Якщо це помилка, створи [issue на GitHub](https://github.com/BigTimeSam/kepuli-tv/issues),
 вкажи свій браузер або пристрій і кроки, а дані для входу не пиши.

@@ -101,8 +101,6 @@ Treizeci, pe care le schimbi din setări.
 
 ## Ceva nu merge. Unde întreb?
 
-[Ghidul utilizatorului](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong)
-(în engleză) trece prin cauzele obișnuite. Pentru o eroare, deschide o
-[sesizare pe GitHub](https://github.com/BigTimeSam/kepuli-tv/issues) cu
-browserul sau dispozitivul folosit și pașii, fără datele tale de
-autentificare.
+Pagina de [depanare](/troubleshooting/) trece prin mesaje și prin cauzele
+obișnuite. Dacă nu ajută, scrie la [contact@kepuli.tv](mailto:contact@kepuli.tv). Pentru o eroare, deschide o [sesizare pe GitHub](https://github.com/BigTimeSam/kepuli-tv/issues)
+cu browserul sau dispozitivul folosit și pașii, fără datele tale de autentificare.

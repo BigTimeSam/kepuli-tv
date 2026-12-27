@@ -102,8 +102,7 @@ Dreißig, umschaltbar in den Einstellungen.
 
 ## Etwas funktioniert nicht. Wo frage ich nach?
 
-Das
-[Benutzerhandbuch](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong)
-(auf Englisch) nennt die üblichen Ursachen. Bei einem Fehler eröffne ein
-[GitHub-Issue](https://github.com/BigTimeSam/kepuli-tv/issues), nenne deinen
-Browser oder dein Gerät und die Schritte und lass deine Zugangsdaten weg.
+Die [Fehlerbehebung](/troubleshooting/) geht die Meldungen und die üblichen
+Ursachen durch. Hilft das nicht, schreib an [contact@kepuli.tv](mailto:contact@kepuli.tv). Bei einem Fehler eröffne ein
+[GitHub-Issue](https://github.com/BigTimeSam/kepuli-tv/issues), nenne deinen Browser oder dein Gerät und die Schritte und
+lass deine Zugangsdaten weg.

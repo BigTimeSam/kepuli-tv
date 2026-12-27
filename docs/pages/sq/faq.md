@@ -102,7 +102,6 @@ Tridhjetë, që ndërrohen te cilësimet.
 
 ## Diçka nuk punon. Ku të pyes?
 
-[Udhëzuesi i përdorimit](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong)
-(në anglisht) shpjegon shkaqet e zakonshme. Për një gabim, hap një
-[çështje në GitHub](https://github.com/BigTimeSam/kepuli-tv/issues) me
-shfletuesin ose pajisjen tënde dhe hapat, pa kredencialet e tua.
+[Zgjidhja e problemeve](/troubleshooting/) shpjegon mesazhet dhe shkaqet
+e zakonshme. Nëse nuk ndihmon, shkruaj te [contact@kepuli.tv](mailto:contact@kepuli.tv). Për një gabim, hap një [çështje në GitHub](https://github.com/BigTimeSam/kepuli-tv/issues)
+me shfletuesin ose pajisjen tënde dhe hapat, pa kredencialet e tua.

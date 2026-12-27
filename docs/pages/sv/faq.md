@@ -104,6 +104,6 @@ Trettio, och du byter i inställningarna.
 
 ## Något fungerar inte. Var frågar jag?
 
-[Användarhandboken](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (på engelska) tar upp de vanliga orsakerna. Gäller
-det en bugg öppnar du ett [ärende på GitHub](https://github.com/BigTimeSam/kepuli-tv/issues)
+[Felsökning](/troubleshooting/) går igenom meddelandena och de vanliga
+orsakerna. Skriv till [contact@kepuli.tv](mailto:contact@kepuli.tv) om det inte hjälper. Gäller det en bugg öppnar du ett [ärende på GitHub](https://github.com/BigTimeSam/kepuli-tv/issues)
 med din webbläsare eller enhet och stegen, utan dina inloggningsuppgifter.

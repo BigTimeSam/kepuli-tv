@@ -102,6 +102,6 @@ Třiceti, přepínají se v nastavení.
 
 ## Něco nefunguje. Kde se můžu zeptat?
 
-Obvyklé příčiny popisuje [uživatelská příručka](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (anglicky). Když
-najdeš chybu, založ [hlášení na GitHubu](https://github.com/BigTimeSam/kepuli-tv/issues),
+Stránka [Řešení potíží](/troubleshooting/) prochází hlášky a obvyklé příčiny.
+Pokud nepomůže, napiš na [contact@kepuli.tv](mailto:contact@kepuli.tv). Když najdeš chybu, založ [hlášení na GitHubu](https://github.com/BigTimeSam/kepuli-tv/issues),
 uveď svůj prohlížeč nebo zařízení a postup a přihlašovací údaje vynech.

@@ -102,6 +102,6 @@ Tredive, og du skifter i indstillingerne.
 
 ## Noget virker ikke. Hvor spørger jeg?
 
-[Brugervejledningen](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (på engelsk) gennemgår de
-sædvanlige årsager. Ved en fejl opretter du en [GitHub-sag](https://github.com/BigTimeSam/kepuli-tv/issues)
+[Fejlfinding](/troubleshooting/) gennemgår meddelelserne og de sædvanlige
+årsager. Skriv til [contact@kepuli.tv](mailto:contact@kepuli.tv), hvis det ikke hjælper. Ved en fejl opretter du en [GitHub-sag](https://github.com/BigTimeSam/kepuli-tv/issues)
 med din browser eller enhed og trinene, og udelader dine loginoplysninger.

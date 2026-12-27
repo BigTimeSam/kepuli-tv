@@ -102,6 +102,6 @@ Kolmeakymmentä. Kielen voi vaihtaa asetuksista.
 
 ## Jokin ei toimi. Mistä kysyn?
 
-[Käyttöopas](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (englanniksi) käy läpi tavallisimmat syyt. Jos
-kyse on virheestä, avaa [GitHub-issue](https://github.com/BigTimeSam/kepuli-tv/issues),
+[Vianetsintä](/troubleshooting/) käy läpi viestit ja tavallisimmat syyt. Jos se ei
+auta, kirjoita osoitteeseen [contact@kepuli.tv](mailto:contact@kepuli.tv). Jos kyse on virheestä, avaa [GitHub-issue](https://github.com/BigTimeSam/kepuli-tv/issues),
 kerro selaimesi tai laitteesi ja vaiheet ja jätä tunnuksesi pois.

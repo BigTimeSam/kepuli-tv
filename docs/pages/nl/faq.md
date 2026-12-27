@@ -103,6 +103,6 @@ Dertig, te wisselen in de instellingen.
 
 ## Er werkt iets niet. Waar kan ik terecht?
 
-De [handleiding](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (in het Engels) behandelt de gebruikelijke oorzaken. Open
-voor een fout een [GitHub-issue](https://github.com/BigTimeSam/kepuli-tv/issues)
+[Problemen oplossen](/troubleshooting/) behandelt de meldingen en de
+gebruikelijke oorzaken. Schrijf naar [contact@kepuli.tv](mailto:contact@kepuli.tv) als dat niet helpt. Open voor een fout een [GitHub-issue](https://github.com/BigTimeSam/kepuli-tv/issues)
 met je browser of apparaat en de stappen, en laat je inloggegevens weg.

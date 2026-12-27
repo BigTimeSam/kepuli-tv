@@ -66,7 +66,7 @@ api.runtime.onInstalled.addListener(async () => {
   }
 });
 
-// When the extension is removed, the browser opens a one-question form
+// When the extension is removed, the browser opens a short form
 // asking why (runtime.setUninstallURL; no permission needed). The address
 // carries the version, the browser and the interface language and nothing
 // else — no account, no address, nothing the viewer watched — prefilled

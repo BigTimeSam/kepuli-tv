@@ -102,6 +102,6 @@ Firefox за Android 142 или по-нов и Orion на iPhone. Виж
 
 ## Нещо не работи. Къде да питам?
 
-[Ръководството за потребителя](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (на английски) описва обичайните причини. За
-грешка отвори [тема в GitHub](https://github.com/BigTimeSam/kepuli-tv/issues)
+[Отстраняване на проблеми](/troubleshooting/) разглежда съобщенията и обичайните
+причини. Ако това не помогне, пиши на [contact@kepuli.tv](mailto:contact@kepuli.tv). За грешка отвори [тема в GitHub](https://github.com/BigTimeSam/kepuli-tv/issues)
 с браузъра или устройството си и стъпките, без данните си за вход.

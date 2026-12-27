@@ -600,6 +600,13 @@ interrupted channel-list load restores the previous list.
   refuses the connection and the account says why (the subscription has run
   out, or the provider has shut it), the message is that reason with its
   date, for a playlist fetched from a provider's `get.php` address as well.
+  **Troubleshooting** beside the other buttons opens the site's page of the
+  messages and their causes, and **Email us** a letter to contact@kepuli.tv
+  with the version, the browser and the message in it, for you to finish.
+- A provider's `get.php` address is taken as an Xtream Codes account. When a
+  new account's server turns out to have no Xtream Codes interface, its
+  playlist is connected instead, and a message says so. An account that has
+  connected before is never changed by itself.
 - When a stream does not start, the message names the controls as they read
   on screen: **Playback mode: Automatic** under the picture can be set to **TS** or **HLS**, and
   the ☰ menu opens the stream in an external player. When the account turns
@@ -806,8 +813,9 @@ interrupted channel-list load restores the previous list.
   [Recording](#recording)
 - **Several accounts**, switched in Settings › Connection, each with its own lists
 - **Sync between computers** through the browser's own sync, off until asked for
-- **A one-question form when the extension is removed** (`runtime.setUninstallURL` in
-  `background.js`): why the viewer left, one click and Submit, on Google Forms. The
+- **A short form when the extension is removed** (`runtime.setUninstallURL` in
+  `background.js`): why the viewer left and, if they like, how they tried to connect and what
+  the player said, on Google Forms. The
   address carries only the version, the browser and the interface language, pre-filled
 - **Picture quality** is chosen beside the playback mode on a channel or a
   film that is sent in several picture sizes (HLS and MPEG-DASH). It starts

@@ -105,8 +105,8 @@ iPhone. Δες [Chrome](/iptv-player-chrome/), [Firefox](/iptv-player-firefox/),
 
 ## Κάτι δεν δουλεύει. Πού ρωτάω;
 
-Ο
-[οδηγός χρήσης](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong)
-(στα αγγλικά) καλύπτει τις συνηθισμένες αιτίες. Για σφάλμα, άνοιξε ένα
+Η [Αντιμετώπιση προβλημάτων](/troubleshooting/) εξηγεί τα μηνύματα και τις
+συνηθισμένες αιτίες. Γράψε στο [contact@kepuli.tv](mailto:contact@kepuli.tv) αν
+δεν βοηθήσει. Για σφάλμα, άνοιξε ένα
 [GitHub issue](https://github.com/BigTimeSam/kepuli-tv/issues) με τον browser
 ή τη συσκευή σου και τα βήματα, χωρίς τα στοιχεία σύνδεσής σου.

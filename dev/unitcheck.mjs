@@ -11,7 +11,7 @@
 // through as it is, nothing else does.
 globalThis.MediaSource = { isTypeSupported: (type) => /mp4a\.40/.test(type) };
 
-import { parseServer, parsePlaylistUrl, pastedKind, directSource, serverStamp, timeshiftUrl, streamUrl } from '../js/xtream.js';
+import { parseServer, parsePlaylistUrl, pastedKind, directSource, serverStamp, timeshiftUrl, streamUrl, playlistOf } from '../js/xtream.js';
 import { safeUrl, decodeField, XtreamApi, ApiError } from '../js/api.js';
 import { syncOffset, afterTail, isFile, ReconnectingLiveLoader, FILE_ANSWER } from '../js/liveloader.js';
 import { spaced, nameCleaner, labelCodes, countryCodes, searchKey, searchTerms, matchesTerms, homeCountryCodes, homeGroup, viewerTags, episodeTitle, genericEpisode } from '../js/name.js';
@@ -182,6 +182,10 @@ server('http://', null);
 check('subscription URL decodes credential components and preserves the port',
   parsePlaylistUrl('http://example.test:8080/get.php?username=demo%2Buser&password=p%26%3D%2B&type=m3u_plus&output=ts'),
   { scheme: 'http', host: 'example.test', port: '8080', username: 'demo+user', password: 'p&=+' });
+const entered = parsePlaylistUrl('http://example.test:8080/get.php?username=u&password=p%26q&type=m3u&output=hls');
+check('an Xtream account\'s playlist is the address that was pasted', playlistOf(entered, ' http://example.test:8080/get.php?username=u&password=p%26q&type=m3u&output=hls '), 'http://example.test:8080/get.php?username=u&password=p%26q&type=m3u&output=hls');
+check('and the usual one when nothing was, or another account was', [playlistOf(entered), playlistOf(entered, 'http://example.test:8080/get.php?username=other&password=p'), playlistOf(entered, 'http://example.test:8080/player_api.php?username=u&password=p%26q')],
+  Array(3).fill('http://example.test:8080/get.php?username=u&password=p%26q&type=m3u_plus&output=ts'));
 check('subscription URL uses the HTTPS default port', parsePlaylistUrl('https://example.test/get.php?username=u&password=p')?.port, '443');
 check('subscription URL requires both credentials', parsePlaylistUrl('https://example.test/get.php?username=u'), null);
 // Providers send the guide's address too, and some viewers paste that one:

@@ -102,6 +102,6 @@ Android расширений не устанавливает.
 
 ## Что-то не работает. Куда обращаться?
 
-В [руководстве пользователя](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (на английском) разобраны обычные причины. Об
-ошибке создай [issue на GitHub](https://github.com/BigTimeSam/kepuli-tv/issues):
+В разделе [«Устранение неполадок»](/troubleshooting/) разобраны сообщения и
+обычные причины. Если это не помогло, напиши на [contact@kepuli.tv](mailto:contact@kepuli.tv). Об ошибке создай [issue на GitHub](https://github.com/BigTimeSam/kepuli-tv/issues):
 укажи браузер или устройство и шаги, а данные для входа не пиши.

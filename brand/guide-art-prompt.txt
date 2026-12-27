@@ -85,5 +85,8 @@ mkv-player-browser
 stalker-portal-player
   A flat set-top box with a small antenna and one indicator light on the left, with a luggage-style tag hanging from it showing a tiny microchip symbol. A cable connects the set-top box to the television character on the right.
 
+troubleshooting
+  The television character, large, its cyan screen showing one simple flat line with a single zigzag in the middle, like a broken signal. A large amber spanner leans against its right side, and a violet magnifying glass with an off-white lens stands at its left.
+
 xtream-codes-player
   A small server box with three indicator dots on the left and a large amber key above it. A cable runs from the server box to the television character on the right.

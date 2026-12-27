@@ -102,8 +102,7 @@ Ba mươi ngôn ngữ, đổi trong phần cài đặt.
 
 ## Có thứ không hoạt động. Tôi hỏi ở đâu?
 
-[Hướng dẫn sử
-dụng](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong)
-(bằng tiếng Anh) nêu các nguyên nhân thường gặp. Nếu gặp lỗi, hãy mở một
+Trang [Khắc phục sự cố](/troubleshooting/) giải thích các thông báo và
+nguyên nhân thường gặp. Nếu vẫn không được, hãy viết cho [contact@kepuli.tv](mailto:contact@kepuli.tv). Nếu gặp lỗi, hãy mở một
 [issue trên GitHub](https://github.com/BigTimeSam/kepuli-tv/issues), nêu trình
 duyệt hoặc thiết bị và các bước, và đừng đưa thông tin đăng nhập vào.
