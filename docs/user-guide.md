@@ -143,6 +143,15 @@ channel is slower than the programme in Firefox, so the compressing goes on
 after it. Leave the setting at **As broadcast** and nothing is compressed;
 it is not shown where there is no encoder at all.
 
+A format missing from the list is one the browser says it cannot encode, and
+there is nothing to install for it in Kepuli-TV. H.265 is the usual one:
+Firefox and Edge did not offer it when they were tried (on a Mac, versions
+162 and 159), while Chrome did on the same computer. On Windows, Chrome
+leaves H.265 to the graphics card, so the card and its driver have to encode
+it and **Use graphics acceleration when available** has to be on in Chrome's
+settings. `chrome://gpu` lists what the card encodes under **Video
+Acceleration Information**.
+
 In the Android apps the formats are **H.264** and **H.265 (HEVC)**, encoded
 by the device's own hardware: a tablet measured did a 1080-line channel of
 fifty pictures a second at three times its speed. There the picture goes to
