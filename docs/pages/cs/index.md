@@ -15,7 +15,7 @@ zařízení.
 | Android: Firefox pro Android 142 nebo novější | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), viz [Na telefonu nebo tabletu](#na-telefonu-nebo-tabletu) |
 | iPhone (iOS): Orion | Vlastní seznam rozšíření v Orionu, viz [Na telefonu nebo tabletu](#na-telefonu-nebo-tabletu) |
 
-**[Podívej se na čtyřminutovou prohlídku na YouTube](https://youtu.be/Wr4FcXlTbOM)**
+**[Podívej se na videoprohlídku na YouTube](https://youtu.be/0n4GqGdHhzU)**
 
 Na [webu Kepuli-TV](https://kepuli.tv/) najdeš návody
 krok za krokem pro každý prohlížeč, telefon a druh předplatného, ve třiceti

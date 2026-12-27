@@ -15,7 +15,7 @@ dispozitivul tău.
 | Android: Firefox pentru Android 142 sau mai nou | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), vezi [Pe telefon sau pe tabletă](#pe-telefon-sau-pe-tabletă) |
 | iPhone (iOS): Orion | Lista de extensii a lui Orion, vezi [Pe telefon sau pe tabletă](#pe-telefon-sau-pe-tabletă) |
 
-**[Urmărește turul de patru minute pe YouTube](https://youtu.be/Wr4FcXlTbOM)**
+**[Urmărește turul video pe YouTube](https://youtu.be/0n4GqGdHhzU)**
 
 [Site-ul Kepuli-TV](https://kepuli.tv/) are ghiduri pas
 cu pas pentru fiecare browser, telefon și tip de abonament, în treizeci de

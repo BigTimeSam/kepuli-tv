@@ -15,7 +15,7 @@ napravi.
 | Android: Firefox za Android 142 ali novejši | [Dodatki za Firefox](https://addons.mozilla.org/firefox/addon/kepuli-tv/), glej [Na telefonu ali tablici](#na-telefonu-ali-tablici) |
 | iPhone (iOS): Orion | Orionov lastni seznam razširitev, glej [Na telefonu ali tablici](#na-telefonu-ali-tablici) |
 
-**[Oglej si štiriminutno predstavitev na YouTubu](https://youtu.be/Wr4FcXlTbOM)**
+**[Oglej si videopredstavitev na YouTubu](https://youtu.be/0n4GqGdHhzU)**
 
 Na [spletnem mestu Kepuli-TV](https://kepuli.tv/) so
 vodniki po korakih za vsak brskalnik, telefon in vrsto naročnine, v

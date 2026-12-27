@@ -14,7 +14,7 @@ Codes, M3U плейлист или Stalker портал и гледай теле
 | Android: Firefox за Android 142 или по-нов | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), виж [На телефон или таблет](#на-телефон-или-таблет) |
 | iPhone (iOS): Orion | Собственият списък с разширения на Orion, виж [На телефон или таблет](#на-телефон-или-таблет) |
 
-**[Гледай четириминутната обиколка в YouTube](https://youtu.be/Wr4FcXlTbOM)**
+**[Гледай видеообиколката в YouTube](https://youtu.be/0n4GqGdHhzU)**
 
 На [сайта на Kepuli-TV](https://kepuli.tv/) има
 ръководства стъпка по стъпка за всеки браузър, телефон и вид абонамент, на

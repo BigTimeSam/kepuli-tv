@@ -87,6 +87,5 @@ dessen Erweiterungsstore, auf einem Android-Handy in Firefox.
 
 SO SIEHT ES AUS
 
-Ein kurzer Videorundgang durch alle Funktionen mit Demo-Inhalten (auf
-Englisch):
-https://youtu.be/Wr4FcXlTbOM
+Ein kurzer Videorundgang mit Demo-Inhalten (auf Englisch):
+https://youtu.be/0n4GqGdHhzU

@@ -15,7 +15,7 @@ mbeten në pajisjen tënde.
 | Android: Firefox për Android 142 ose më i ri | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), shih [Në telefon ose tablet](#në-telefon-ose-tablet) |
 | iPhone (iOS): Orion | Lista e shtesave e vetë Orion-it, shih [Në telefon ose tablet](#në-telefon-ose-tablet) |
 
-**[Shiko prezantimin katërminutësh në YouTube](https://youtu.be/Wr4FcXlTbOM)**
+**[Shiko videon e prezantimit në YouTube](https://youtu.be/0n4GqGdHhzU)**
 
 [Faqja e Kepuli-TV](https://kepuli.tv/) ka udhëzime hap
 pas hapi për çdo shfletues, telefon dhe lloj abonimi, në tridhjetë gjuhë.

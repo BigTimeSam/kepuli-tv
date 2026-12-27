@@ -112,7 +112,7 @@ Large promotional tile:  brand/promo-marquee-1400x560.png
 Screenshots (six at most, 1280x800): brand/screenshots/01-channels.png …
                          05-movie.png, in that order
   "Duplicate" copies the pictures to every language.
-YouTube video URL:       https://youtu.be/Wr4FcXlTbOM
+YouTube video URL:       https://youtu.be/0n4GqGdHhzU
 
 Search terms (seven at most, 21 words in all, 30 characters each; not
 shown to readers). In English:

@@ -86,6 +86,5 @@ extensiones; en un móvil Android, en Firefox.
 
 MÍRALO EN ACCIÓN
 
-Un breve recorrido en vídeo por todas las funciones, con contenido de
-demostración (en inglés):
-https://youtu.be/Wr4FcXlTbOM
+Un breve recorrido en vídeo, con contenido de demostración (en inglés):
+https://youtu.be/0n4GqGdHhzU

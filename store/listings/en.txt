@@ -80,5 +80,5 @@ it in Orion from its extension store; on an Android phone, in Firefox.
 
 SEE IT IN ACTION
 
-A short video tour of every feature, shown with demo content:
-https://youtu.be/Wr4FcXlTbOM
+A short video tour, shown with demo content:
+https://youtu.be/0n4GqGdHhzU

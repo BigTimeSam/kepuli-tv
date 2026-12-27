@@ -15,7 +15,7 @@ de compte à créer chez nous, et vos données restent sur votre appareil.
 | Android : Firefox pour Android 142 ou plus récent | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), voir [Sur un téléphone ou une tablette](#sur-un-téléphone-ou-une-tablette) |
 | iPhone (iOS) : Orion | La liste d’extensions d’Orion, voir [Sur un téléphone ou une tablette](#sur-un-téléphone-ou-une-tablette) |
 
-**[Regarder la visite de quatre minutes sur YouTube](https://youtu.be/Wr4FcXlTbOM)**
+**[Regarder la visite en vidéo sur YouTube](https://youtu.be/0n4GqGdHhzU)**
 
 Le [site de Kepuli-TV](https://kepuli.tv/) propose des
 guides pas à pas pour chaque navigateur, chaque téléphone et chaque type

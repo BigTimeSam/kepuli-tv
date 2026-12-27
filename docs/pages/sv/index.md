@@ -15,7 +15,7 @@ på din enhet.
 | Android: Firefox för Android 142 eller senare | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), se [På en telefon eller surfplatta](#på-en-telefon-eller-surfplatta) |
 | iPhone (iOS): Orion | Orions egen lista över tillägg, se [På en telefon eller surfplatta](#på-en-telefon-eller-surfplatta) |
 
-**[Se rundturen på fyra minuter på YouTube](https://youtu.be/Wr4FcXlTbOM)**
+**[Se videorundturen på YouTube](https://youtu.be/0n4GqGdHhzU)**
 
 På [Kepuli-TV:s webbplats](https://kepuli.tv/) finns
 guider steg för steg för varje webbläsare, telefon och typ av abonnemang, på

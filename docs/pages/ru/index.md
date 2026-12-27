@@ -15,7 +15,7 @@
 | Android: Firefox для Android 142 или новее | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), см. [На телефоне или планшете](#на-телефоне-или-планшете) |
 | iPhone (iOS): Orion | Собственный список расширений Orion, см. [На телефоне или планшете](#на-телефоне-или-планшете) |
 
-**[Посмотри четырёхминутный обзор на YouTube](https://youtu.be/Wr4FcXlTbOM)**
+**[Посмотри видеообзор на YouTube](https://youtu.be/0n4GqGdHhzU)**
 
 На [сайте Kepuli-TV](https://kepuli.tv/) есть пошаговые
 руководства для каждого браузера, телефона и вида подписки, на тридцати

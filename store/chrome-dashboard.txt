@@ -290,13 +290,12 @@ Screenshots:           brand/screenshots/01-channels.png … 05-movie.png
   Retake them for any release that changes what the player looks like. The
   1.0.9 set showed a layout that release had already left behind.
 
-Promo video:           https://youtu.be/Wr4FcXlTbOM
-  The demo on YouTube: a tour of the features in four and a half minutes,
-  in English, narrated (OpenAI speech, voice onyx) over music made by
-  dev/demo-music.py, with the mock server's invented content and a
-  viewer's history, favourites and accounts made before the recording
-  (node dev/demo-video.mjs). It replaced https://youtu.be/JUljsUuZqDI on
-  2026-11-03.
+Promo video:           https://youtu.be/0n4GqGdHhzU
+  The film on YouTube: a tour of a minute and forty seconds, in English,
+  narrated (OpenAI speech, voice cedar), with the player's own pictures and
+  invented content, and English subtitles. It replaced the tour of four and
+  a half minutes, https://youtu.be/Wr4FcXlTbOM (node dev/demo-video.mjs), on
+  2026-12-27.
   • Chrome Web Store: Store listing → Graphic assets → the YouTube video
     URL field ("Global promo video"). One video serves every language; the
     field has a version per language too, which can stay empty. The store

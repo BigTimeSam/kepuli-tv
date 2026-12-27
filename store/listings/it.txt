@@ -88,6 +88,5 @@ estensioni; su un telefono Android, in Firefox.
 
 GUARDALO IN AZIONE
 
-Un breve video che mostra tutte le funzioni, con contenuti dimostrativi (in
-inglese):
-https://youtu.be/Wr4FcXlTbOM
+Un breve video di presentazione, con contenuti dimostrativi (in inglese):
+https://youtu.be/0n4GqGdHhzU

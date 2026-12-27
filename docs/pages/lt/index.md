@@ -15,7 +15,7 @@ duomenys lieka tavo įrenginyje.
 | Android: Firefox for Android 142 arba naujesnė | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), žr. [Telefone ar planšetėje](#telefone-ar-planšetėje) |
 | iPhone (iOS): Orion | Pačios Orion plėtinių sąrašas, žr. [Telefone ar planšetėje](#telefone-ar-planšetėje) |
 
-**[Žiūrėk keturių minučių apžvalgą YouTube](https://youtu.be/Wr4FcXlTbOM)**
+**[Žiūrėk vaizdo apžvalgą YouTube](https://youtu.be/0n4GqGdHhzU)**
 
 [Kepuli-TV svetainėje](https://kepuli.tv/) rasi
 nuoseklius vadovus kiekvienai naršyklei, telefonui ir prenumeratos rūšiai,

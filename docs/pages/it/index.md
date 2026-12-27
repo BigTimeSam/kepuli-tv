@@ -15,7 +15,7 @@ sul tuo dispositivo.
 | Android: Firefox per Android 142 o successivo | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), vedi [Su telefono o tablet](#su-telefono-o-tablet) |
 | iPhone (iOS): Orion | L'elenco di estensioni di Orion, vedi [Su telefono o tablet](#su-telefono-o-tablet) |
 
-**[Guarda la presentazione di quattro minuti su YouTube](https://youtu.be/Wr4FcXlTbOM)**
+**[Guarda il video di presentazione su YouTube](https://youtu.be/0n4GqGdHhzU)**
 
 Il [sito di Kepuli-TV](https://kepuli.tv/) ha guide
 passo passo per ogni browser, telefono e tipo di abbonamento, in trenta

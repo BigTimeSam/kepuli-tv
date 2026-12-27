@@ -15,7 +15,7 @@ paliek tavā ierīcē.
 | Android: Firefox for Android 142 vai jaunāks | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), skati [Telefonā vai planšetdatorā](#telefonā-vai-planšetdatorā) |
 | iPhone (iOS): Orion | Orion paša paplašinājumu saraksts, skati [Telefonā vai planšetdatorā](#telefonā-vai-planšetdatorā) |
 
-**[Noskaties četru minūšu ieskatu vietnē YouTube](https://youtu.be/Wr4FcXlTbOM)**
+**[Noskaties video ieskatu vietnē YouTube](https://youtu.be/0n4GqGdHhzU)**
 
 [Kepuli-TV vietnē](https://kepuli.tv/) ir soli pa
 solim rakstītas pamācības katram pārlūkam, telefonam un abonementa veidam,

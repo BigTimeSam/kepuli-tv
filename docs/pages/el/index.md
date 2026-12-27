@@ -15,7 +15,7 @@ Edge, και μια εφαρμογή για κινητά, tablet και τηλε
 | Android: Firefox για Android 142 ή νεότερο | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), δες [Σε κινητό ή tablet](#σε-κινητό-ή-tablet) |
 | iPhone (iOS): Orion | Η λίστα επεκτάσεων του ίδιου του Orion, δες [Σε κινητό ή tablet](#σε-κινητό-ή-tablet) |
 
-**[Δες την τετράλεπτη ξενάγηση στο YouTube](https://youtu.be/Wr4FcXlTbOM)**
+**[Δες τη σύντομη ξενάγηση στο YouTube](https://youtu.be/0n4GqGdHhzU)**
 
 Ο [ιστότοπος του Kepuli-TV](https://kepuli.tv/) έχει
 οδηγίες βήμα προς βήμα για κάθε browser, κινητό και είδος συνδρομής, σε

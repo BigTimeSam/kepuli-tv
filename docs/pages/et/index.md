@@ -15,7 +15,7 @@ sinu andmed jäävad sinu seadmesse.
 | Android: Firefox Androidile 142 või uuem | [Firefoxi lisad](https://addons.mozilla.org/firefox/addon/kepuli-tv/), vaata [Telefonis või tahvelarvutis](#telefonis-või-tahvelarvutis) |
 | iPhone (iOS): Orion | Orioni enda laienduste loend, vaata [Telefonis või tahvelarvutis](#telefonis-või-tahvelarvutis) |
 
-**[Vaata neljaminutilist tutvustust YouTube'is](https://youtu.be/Wr4FcXlTbOM)**
+**[Vaata videotutvustust YouTube'is](https://youtu.be/0n4GqGdHhzU)**
 
 [Kepuli-TV veebilehel](https://kepuli.tv/) on
 samm-sammulised juhendid iga brauseri, telefoni ja tellimuse liigi kohta,

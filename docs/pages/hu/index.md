@@ -15,7 +15,7 @@ adataid az eszközödön maradnak.
 | Android: Firefox for Android 142 vagy újabb | [Firefox kiegészítők](https://addons.mozilla.org/firefox/addon/kepuli-tv/), lásd: [Telefonon vagy táblagépen](#telefonon-vagy-táblagépen) |
 | iPhone (iOS): Orion | Az Orion saját bővítménylistája, lásd: [Telefonon vagy táblagépen](#telefonon-vagy-táblagépen) |
 
-**[Nézd meg a négyperces bemutatót a YouTube-on](https://youtu.be/Wr4FcXlTbOM)**
+**[Nézd meg a bemutató videót a YouTube-on](https://youtu.be/0n4GqGdHhzU)**
 
 A [Kepuli-TV webhelyén](https://kepuli.tv/) lépésről
 lépésre vezető útmutatók vannak minden böngészőhöz, telefonhoz és

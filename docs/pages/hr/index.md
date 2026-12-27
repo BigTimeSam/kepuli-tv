@@ -14,7 +14,7 @@ filmove i serije. Nema računa kod nas, a tvoji podaci ostaju na tvom uređaju.
 | Android: Firefox za Android 142 ili noviji | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), vidi [Na telefonu ili tabletu](#na-telefonu-ili-tabletu) |
 | iPhone (iOS): Orion | Orionov vlastiti popis proširenja, vidi [Na telefonu ili tabletu](#na-telefonu-ili-tabletu) |
 
-**[Pogledaj četverominutnu turu na YouTubeu](https://youtu.be/Wr4FcXlTbOM)**
+**[Pogledaj video turu na YouTubeu](https://youtu.be/0n4GqGdHhzU)**
 
 Na [web-stranici Kepuli-TV-a](https://kepuli.tv/) nalaze
 se upute korak po korak za svaki preglednik, telefon i vrstu pretplate, na

@@ -15,7 +15,7 @@ laitteellasi.
 | Android: Firefox for Android 142 tai uudempi | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), katso [Puhelimella tai tabletilla](#puhelimella-tai-tabletilla) |
 | iPhone (iOS): Orion | Orionin oma laajennusluettelo, katso [Puhelimella tai tabletilla](#puhelimella-tai-tabletilla) |
 
-**[Katso neljän minuutin esittely YouTubessa](https://youtu.be/Wr4FcXlTbOM)**
+**[Katso esittelyvideo YouTubessa](https://youtu.be/0n4GqGdHhzU)**
 
 [Kepuli-TV:n sivustolla](https://kepuli.tv/) on
 vaiheittaiset ohjeet jokaiselle selaimelle, puhelimelle ja tilaustyypille

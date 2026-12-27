@@ -288,7 +288,7 @@ function render(blocks, { contents = true } = {}) {
 // screenshots are copied from brand/screenshots/ into docs/img/ (Pages
 // serves docs/ alone); their captions are the AMO set's.
 const SITE = 'https://kepuli.tv/';
-const VIDEO = 'https://youtu.be/Wr4FcXlTbOM';
+const VIDEO = 'https://youtu.be/0n4GqGdHhzU';
 const STORES = {
   chrome: 'https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi',
   firefox: 'https://addons.mozilla.org/firefox/addon/kepuli-tv/',
@@ -361,7 +361,7 @@ const EN = {
   noteIos: 'On an iPhone, Kepuli-TV installs in the Orion browser:',
   howTo: 'how to set it up',
   videoAlt: 'Kepuli-TV playing a live channel beside the channel list',
-  tour: 'Watch the four-minute tour',
+  tour: 'Watch the video tour',
   videoNote: 'Opens on YouTube. Everything shown is fictional demo content.',
   captions: [
     'Browse channels by country and topic while watching live TV. Two channels side by side.',

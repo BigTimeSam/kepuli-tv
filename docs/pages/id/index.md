@@ -15,7 +15,7 @@ perangkatmu.
 | Android: Firefox untuk Android 142 atau lebih baru | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), lihat [Di ponsel atau tablet](#di-ponsel-atau-tablet) |
 | iPhone (iOS): Orion | Daftar ekstensi milik Orion sendiri, lihat [Di ponsel atau tablet](#di-ponsel-atau-tablet) |
 
-**[Tonton tur empat menit di YouTube](https://youtu.be/Wr4FcXlTbOM)**
+**[Tonton video tur di YouTube](https://youtu.be/0n4GqGdHhzU)**
 
 [Situs web Kepuli-TV](https://kepuli.tv/) memuat panduan
 langkah demi langkah untuk tiap browser, ponsel, dan jenis langganan, dalam

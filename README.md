@@ -14,7 +14,7 @@ no account with us, and your details stay on your device.
 | Android: Firefox for Android 142 or newer | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), see [On a phone or a tablet](#on-a-phone-or-a-tablet) |
 | iPhone (iOS): Orion | Orion's own extension list, see [On a phone or a tablet](#on-a-phone-or-a-tablet) |
 
-**[Watch the four-minute tour on YouTube](https://youtu.be/Wr4FcXlTbOM)**
+**[Watch the video tour on YouTube](https://youtu.be/0n4GqGdHhzU)**
 
 The [Kepuli-TV website](https://kepuli.tv/) has
 step-by-step guides for each browser, phone and kind of subscription, in

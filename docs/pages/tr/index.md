@@ -15,7 +15,7 @@ bilgilerin de cihazında kalır.
 | Android: Android için Firefox 142 veya üzeri | [Firefox Eklentileri](https://addons.mozilla.org/firefox/addon/kepuli-tv/), bkz. [Telefonda veya tablette](#telefonda-veya-tablette) |
 | iPhone (iOS): Orion | Orion’un kendi eklenti listesi, bkz. [Telefonda veya tablette](#telefonda-veya-tablette) |
 
-**[Dört dakikalık tanıtımı YouTube’da izle](https://youtu.be/Wr4FcXlTbOM)**
+**[Tanıtım videosunu YouTube’da izle](https://youtu.be/0n4GqGdHhzU)**
 
 [Kepuli-TV web sitesinde](https://kepuli.tv/) her
 tarayıcı, telefon ve abonelik türü için adım adım kılavuzlar var, otuz

@@ -15,7 +15,7 @@ bạn nằm lại trên thiết bị của bạn.
 | Android: Firefox cho Android 142 trở lên | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), xem [Trên điện thoại hoặc máy tính bảng](#trên-điện-thoại-hoặc-máy-tính-bảng) |
 | iPhone (iOS): Orion | Danh sách tiện ích của chính Orion, xem [Trên điện thoại hoặc máy tính bảng](#trên-điện-thoại-hoặc-máy-tính-bảng) |
 
-**[Xem video giới thiệu dài bốn phút trên YouTube](https://youtu.be/Wr4FcXlTbOM)**
+**[Xem video giới thiệu trên YouTube](https://youtu.be/0n4GqGdHhzU)**
 
 [Trang web của Kepuli-TV](https://kepuli.tv/) có hướng
 dẫn từng bước cho mỗi trình duyệt, điện thoại và loại gói, bằng ba mươi ngôn

@@ -89,6 +89,5 @@ d'extensions ; sur un téléphone Android, dans Firefox.
 
 EN VIDÉO
 
-Une courte visite vidéo de toutes les fonctions, avec du contenu de
-démonstration (en anglais) :
-https://youtu.be/Wr4FcXlTbOM
+Une courte visite vidéo, avec du contenu de démonstration (en anglais) :
+https://youtu.be/0n4GqGdHhzU

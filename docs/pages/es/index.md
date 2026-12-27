@@ -15,7 +15,7 @@ tus datos se quedan en tu dispositivo.
 | Android: Firefox para Android 142 o posterior | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), consulta [En un móvil o una tableta](#en-un-móvil-o-una-tableta) |
 | iPhone (iOS): Orion | La lista de extensiones del propio Orion, consulta [En un móvil o una tableta](#en-un-móvil-o-una-tableta) |
 
-**[Mira el recorrido de cuatro minutos en YouTube](https://youtu.be/Wr4FcXlTbOM)**
+**[Mira el recorrido en vídeo en YouTube](https://youtu.be/0n4GqGdHhzU)**
 
 El [sitio web de Kepuli-TV](https://kepuli.tv/) tiene
 guías paso a paso para cada navegador, cada móvil y cada tipo de suscripción,

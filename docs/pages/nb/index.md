@@ -14,7 +14,7 @@ serier. Det er ingen konto hos oss, og opplysningene dine blir på enheten din.
 | Android: Firefox for Android 142 eller nyere | [Firefox-tillegg](https://addons.mozilla.org/firefox/addon/kepuli-tv/), se [På telefon eller nettbrett](#på-telefon-eller-nettbrett) |
 | iPhone (iOS): Orion | Orions egen utvidelsesliste, se [På telefon eller nettbrett](#på-telefon-eller-nettbrett) |
 
-**[Se omvisningen på fire minutter på YouTube](https://youtu.be/Wr4FcXlTbOM)**
+**[Se videoomvisningen på YouTube](https://youtu.be/0n4GqGdHhzU)**
 
 [Nettstedet til Kepuli-TV](https://kepuli.tv/) har
 trinnvise veiledninger for hver nettleser, telefon og type abonnement, på

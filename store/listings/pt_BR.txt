@@ -84,6 +84,5 @@ Android, no Firefox.
 
 VEJA EM AÇÃO
 
-Um tour rápido em vídeo por todos os recursos, com conteúdo de demonstração
-(em inglês):
-https://youtu.be/Wr4FcXlTbOM
+Um tour rápido em vídeo, com conteúdo de demonstração (em inglês):
+https://youtu.be/0n4GqGdHhzU
