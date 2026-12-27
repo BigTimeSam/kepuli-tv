@@ -522,10 +522,10 @@ ${device('player', '', false)}
 /** The Android app's section of the front page: what it is, on what, and the
  *  way in. Its id is the one of the README's section on the same. */
 function androidSection(id) {
-  return `<section class="android" aria-labelledby="${id}">
+  return `<section class="android" aria-labelledby="${attr(id)}">
 <div class="android-top">
 <div>
-<h2 id="${id}">${esc(S.androidTitle)}</h2>
+<h2 id="${attr(id)}">${esc(S.androidTitle)}</h2>
 <p>${esc(S.androidText)}</p>
 </div>
 ${devices()}
@@ -1437,9 +1437,17 @@ function readPolicy(file, translation) {
 // the names of the texts, each a link to it on the English page.
 const RUN = /(?:<details>[\s\S]*?<\/details>\s*)+/g;
 const NOTICES = '<!-- notices -->';
+/** A text without its comments, all but the place of the notices when that
+ *  is kept; looked through again until none is left, as taking one out can
+ *  join what stood around it into another. */
+const withoutComments = (html, keepNotices = false) => {
+  const comment = keepNotices ? /<!--(?! notices -->)[\s\S]*?-->\s*/g : /<!--[\s\S]*?-->\s*/g;
+  for (let before = ''; before !== html;) { before = html; html = html.replace(comment, ''); }
+  return html;
+};
 /** What must be the same in a translation: the elements in their order, the
  *  addresses and the code. */
-const skeleton = (html) => [...html.replace(/<!--(?! notices)[\s\S]*?-->/g, '').matchAll(/<!-- notices -->|<\/?[a-z0-9]+|href="[^"]*"|<code>[^<]*/g)].map((m) => m[0]).join(' ');
+const skeleton = (html) => [...withoutComments(html, true).matchAll(/<!-- notices -->|<\/?[a-z0-9]+|href="[^"]*"|<code>[^<]*/g)].map((m) => m[0]).join(' ');
 
 for (const path of POLICIES) {
   const name = path.slice(0, -1);
@@ -1465,7 +1473,7 @@ for (const path of POLICIES) {
       let run = 0;
       doc.html = doc.html.replaceAll(NOTICES, () => `<ul class="notices">\n${(runs[run++] ?? []).map(([, id, title]) => `  <li><a href="${base}${path}#${id}" lang="en">${title}</a></li>`).join('\n')}\n</ul>`);
     }
-    const html = doc.html.replace(/<!--[\s\S]*?-->\s*/g, '').replace(/<a href="(https?:[^"]+)"[^>]*>/g, (_, to) => `<a href="${to}"${out(to)}>`);
+    const html = withoutComments(doc.html).replace(/<a href="(https?:[^"]+)"[^>]*>/g, (_, to) => `<a href="${to}"${out(to)}>`);
     const [head, ...sections] = html.split(/\n(?=<h2)/);
     const [, heading, meta, lead] = /^<h1>([\s\S]*?)<\/h1>\s*<p class="meta">([\s\S]*?)<\/p>([\s\S]*)$/.exec(head) ?? [];
     if (!heading) throw new Error(`${source}: the page must open with <h1> and <p class="meta">`);

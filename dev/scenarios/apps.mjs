@@ -141,8 +141,8 @@ async function iosappCourse(page, plain) {
   await page.call('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
   assert(!folded.open && folded.touch, `the help where nothing hovers: ${JSON.stringify(folded)}`);
   const GUIDE = 'https://kepuli.tv/iptv-app-iphone-ipad/';
-  assert(shown.setupHelp === GUIDE && shown.links[0] === GUIDE && shown.links.includes('https://kepuli.tv/privacy/')
-    && shown.links.includes('https://kepuli.tv/licences/'), `the help's links in the app: ${shown.setupHelp}, ${shown.links.join(', ')}`);
+  assert(shown.setupHelp === GUIDE && shown.links[0] === GUIDE && new Set(shown.links).has('https://kepuli.tv/privacy/')
+    && new Set(shown.links).has('https://kepuli.tv/licences/'), `the help's links in the app: ${shown.setupHelp}, ${shown.links.join(', ')}`);
   assert(!shown.castItem && shown.castTop, `before a device is known the bar has the Cast mark, to ask for one, and the menu no second one: ${JSON.stringify(shown)}`);
 
   /* A press outside a row's menu closes the menu and nothing more. On a
