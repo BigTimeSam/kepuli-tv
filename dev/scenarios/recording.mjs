@@ -281,13 +281,14 @@ async function recordingFormat(page, format) {
     await waitFor(page, `document.getElementById('rec-consent').open`, 'the recording reminder');
     await evaluate(page, `document.getElementById('rec-consent-ok').click()`);
   }
-  const offered = await evaluate(page, `({ shown: !document.getElementById('record-format').hidden, formats: [...document.getElementById('f-recformat').options].map((o) => o.value), hdr: !document.getElementById('recformat-hdr').hidden, quality: !document.getElementById('recquality-field').hidden })`);
+  const offered = await evaluate(page, `({ shown: !document.getElementById('record-format').hidden, formats: [...document.getElementById('f-recformat').options].map((o) => o.value), quality: !document.getElementById('recquality-field').hidden })`);
   await evaluate(page, `(() => { const f = document.getElementById('f-recformat'); f.value = ${JSON.stringify(format)}; f.dispatchEvent(new Event('change', { bubbles: true })); })()`);
-  const quality = await evaluate(page, `!document.getElementById('recquality-field').hidden`);
+  // What is said of the format chosen: the quality's field, and the app's word on HDR, which is true of a compressed recording alone.
+  const after = await evaluate(page, `({ qualityAfter: !document.getElementById('recquality-field').hidden, hdr: !document.getElementById('recformat-hdr').hidden })`);
   await evaluate(page, `document.getElementById('f-save').click()`);
   await waitFor(page, `!document.getElementById('setup').open`, 'settings saved');
   await waitFor(page, `chrome.storage.local.get('settings').then((d) => d.settings.recordingFormat === ${JSON.stringify(format)})`, 'the format in the settings');
-  return { ...offered, qualityAfter: quality };
+  return { ...offered, ...after };
 }
 
 /**
