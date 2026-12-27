@@ -27,6 +27,7 @@ import { $, el } from './dom.js';
 import { Playback } from './playback.js';
 import { ApiError } from './api.js';
 import { itemAddress } from './playing.js';
+import { headersFor } from './streamheaders.js';
 import { openRowMenu } from './rowmenu.js';
 import { toggleFullscreen } from './playercontrols.js';
 import { sizePicture } from './tracksui.js';
@@ -154,7 +155,7 @@ export async function playSecond(item, config = state.config) {
     hlsUrl: !item.direct && !stalker ? streamUrl(config, item, 'm3u8') : null,
     live: true,
     mode: 'auto',
-    headers: item.headers,
+    headers: headersFor(item, config),
   };
   showing = { item, config, spec, epg: programmesOf(config) };
   $('second-name').textContent = item.displayName || item.n || '';

@@ -4,6 +4,7 @@ import './nohover.js';
 import { XtreamApi, ApiError } from './api.js';
 import { M3uSource } from './m3usource.js';
 import { StalkerSource, clearPortalRules } from './stalker.js';
+import { sendForAccount } from './streamheaders.js';
 import { installFetchTap } from './streamhub.js';
 
 import { Library, sortItems, cacheTtl as libraryCacheTtl } from './library.js';
@@ -141,7 +142,15 @@ async function connect({ silent = false, pasted } = {}) {
     // (js/m3usource.js); an Xtream server is asked one list at a time, and
     // a Stalker portal the same, as a MAG box (js/stalker.js).
     const source = sourceFor(config);
-    if (config.type !== 'stalker') clearPortalRules().catch(() => {});
+    if (config.type !== 'stalker') {
+      const cleared = clearPortalRules().catch(() => {});
+      // The first request already carries the account's own User-Agent.
+      if (config.userAgent) {
+        await cleared;
+        await sendForAccount(config.userAgent, config.type === 'm3u' ? [config.url, config.epgUrl, config.moviesUrl] : [accountAddress(config)]);
+        if (stale()) return false;
+      }
+    }
     state.source = source;
     dropConnectedView();
 
@@ -231,7 +240,7 @@ async function asPlaylist(err, config, stale) {
   if (!untried || untried.key !== store.accountKey(config)) return false;
   if (!(err instanceof ApiError) || err.kind === 'network') return false;
   const url = playlistOf(config, untried.pasted);
-  const playlist = { ...store.blankConfig(), type: 'm3u', sourceMode: 'm3u', name: config.name || '', id: config.id, url };
+  const playlist = { ...store.blankConfig(), type: 'm3u', sourceMode: 'm3u', name: config.name || '', id: config.id, userAgent: config.userAgent || '', url };
   const source = new M3uSource(playlist, `${store.accountKey(playlist)}|`);
   source.onProgress = (received, total) => { if (!stale()) updateProgress(received, total); };
   // Read whole, into the cache the account connects from next.

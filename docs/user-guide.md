@@ -813,6 +813,12 @@ interrupted channel-list load restores the previous list.
   A channel that its playlist says must be asked with a certain User-Agent or
   Referer is played and recorded so; it cannot be sent to a Chromecast, which
   would ask without them
+- **A User-Agent of the account's own**, for a provider that turns browsers
+  away: under **Advanced settings** in Settings › Connection, for an Xtream
+  account or a playlist. It is sent with everything asked of the provider's
+  address, and with the streams unless the playlist names another for them.
+  Leave it empty when the account works without one: with it, streams cannot be
+  sent to a Chromecast, and an app's own player is not used for them
 - **Stalker portals** by portal address and MAC address, as a MAG box sees
   them — see [Stalker portals](#stalker-portals)
 - **Recording** a live channel now or a programme from the guide, to the

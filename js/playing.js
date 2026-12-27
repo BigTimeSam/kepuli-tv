@@ -16,7 +16,7 @@ import { poster } from './poster.js';
 import { ApiError } from './api.js';
 import { Playback } from './playback.js';
 import { StalkerSource } from './stalker.js';
-import { sendPlain, sendWith } from './streamheaders.js';
+import { headersFor, sendPlain, sendWith } from './streamheaders.js';
 import { TYPE_OF_KIND, listName, stripItem, withCurrentAddress } from './coversui.js';
 import { amount, clock, dateFmt, episodeCode, mbits, percent, seconds as secondsText, speed as speedText } from './format.js';
 import { toast } from './toast.js';
@@ -712,7 +712,8 @@ export async function itemAddress(item, config = state.config, source = state.so
     return portal.resolveUrl(item);
   }
   const url = streamUrl(config, item, 'ts');
-  if (item.headers) await sendWith(item.headers, url, hold);
+  const headers = headersFor(item, config);
+  if (headers) await sendWith(headers, url, hold);
   return url;
 }
 
@@ -760,7 +761,7 @@ export async function playItem(item, { startAt, allowSilent } = {}) {
   }
   if (run !== playRun) return;
   if (!url) { toast(t('player.nourl'), { kind: 'error' }); return; }
-  if (!item.headers) await sendPlain(url);
+  if (!headersFor(item, state.config)) await sendPlain(url);
   if (run !== playRun) return;
   const key = `${item.k}:${item.id}`;
   const saved = state.resume.get(key);
@@ -785,7 +786,7 @@ export async function playItem(item, { startAt, allowSilent } = {}) {
     allowSilent: Boolean(allowSilent),
     subtitleLang: state.settings.subtitleLang,
     audioLang: state.settings.audioLang,
-    headers: item.headers,
+    headers: headersFor(item, config),
     startAt: startAt ?? (state.settings.resumeEnabled && !live && saved ? saved.position : 0),
   };
 

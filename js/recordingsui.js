@@ -23,6 +23,7 @@ import { updateSetupActions } from './setupui.js';
 import { cancelAutoNext } from './nextepisode.js';
 import { renderAudio, renderQuality, renderSubtitles, sizePicture } from './tracksui.js';
 import { channelKey, itemAddress, newPlayRun, playItem, renderNowLogo, renderNowSub, startPlayback } from './playing.js';
+import { headersFor, sendWith } from './streamheaders.js';
 import { ios } from './platform.js';
 import { nativeYield, pageShares } from './nativeplayer.js';
 import { toast } from './toast.js';
@@ -516,7 +517,7 @@ export function playCatchup(item, programme, { from = 0 } = {}) {
   sizePicture();
   updatePlayerLayout();
   playerLayout.showPlayer();
-  state.playingSpec = { url, live: false, catchup: true, ext: 'ts', mode: 'ts', skipped: skip / 1000, headers: item.headers };
+  state.playingSpec = { url, live: false, catchup: true, ext: 'ts', mode: 'ts', skipped: skip / 1000, headers: headersFor(item, state.config) };
   state.catchup = { ...programme, channel: item };
   renderSubtitles([], null);
   renderAudio([], null);
@@ -537,7 +538,9 @@ export function playCatchup(item, programme, { from = 0 } = {}) {
   // so it plays here", which the note wrote over at once, and the viewer
   // was not told why the television had stopped.
   if (programme.stop > Date.now()) toast(t('guide.startover.note'), { long: true, kind: 'warn' });
-  startPlayback(state.playing, state.playingSpec);
+  const spec = state.playingSpec;
+  const start = () => { if (state.playingSpec === spec) startPlayback(state.playing, spec); };
+  if (spec.headers) sendWith(spec.headers, url).then(start); else start();
 }
 
 /**

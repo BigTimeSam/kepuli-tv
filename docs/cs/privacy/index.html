@@ -131,7 +131,7 @@
 <section class="hero">
 <div class="hero-words">
 <h1>Zásady ochrany soukromí</h1>
-<p class="meta">Platí pro rozšíření prohlížeče Kepuli-TV pro Chrome, Firefox a Edge a pro aplikace Kepuli-TV pro telefony, tablety a televize s Androidem a pro iPhone a iPad. Účinné od 28. prosince 2026, verze 1.11</p>
+<p class="meta">Platí pro rozšíření prohlížeče Kepuli-TV pro Chrome, Firefox a Edge a pro aplikace Kepuli-TV pro telefony, tablety a televize s Androidem a pro iPhone a iPad. Účinné od 28. prosince 2026, verze 1.12</p>
 <p class="meta">Toto je překlad. Pokud se liší od anglického znění, platí anglické znění: <a href="../../privacy/" lang="en">English</a></p>
 </div>
 </section>
@@ -328,7 +328,7 @@
 <h2><span class="num">5.</span>Oprávnění a proč se o ně žádá</h2>
 <ul>
   <li><strong><code>storage</code></strong> – pro uložení nastavení, přihlašovacích údajů, oblíbených, historie a míst, odkud se má pokračovat, na zařízení, a pokud zapneš synchronizaci, i v synchronizačním úložišti prohlížeče.</li>
-  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – pro účet portálu Stalker: pravidlo platné po dobu relace prohlížeče přidává soubor cookie s adresou MAC a User-Agent boxu MAG k požadavkům <strong>výhradně na adresu tohoto portálu</strong>, což stránka sama udělat nemůže. Působí jen na adresy, ke kterým jsi udělil přístup, žádný jiný požadavek nemění a po zavření prohlížeče zmizí. Když playlist M3U uvádí, že se jeho streamy mají žádat s určitým User-Agentem nebo Refererem, pravidlo stejného druhu je přidává k vlastním požadavkům rozšíření, dokud se takový stream přehrává nebo nahrává.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – pro účet portálu Stalker: pravidlo platné po dobu relace prohlížeče přidává soubor cookie s adresou MAC a User-Agent boxu MAG k požadavkům <strong>výhradně na adresu tohoto portálu</strong>, což stránka sama udělat nemůže. Působí jen na adresy, ke kterým jsi udělil přístup, žádný jiný požadavek nemění a po zavření prohlížeče zmizí. Když playlist M3U uvádí, že se jeho streamy mají žádat s určitým User-Agentem nebo Refererem, pravidlo stejného druhu je přidává k vlastním požadavkům rozšíření, dokud se takový stream přehrává nebo nahrává. Když v nastavení zadáš pro účet User-Agent, pravidlo stejného druhu ho přidá k vlastním požadavkům rozšíření na adresy a streamy tohoto účtu.</li>
   <li><strong><code>alarms</code></strong> – pro hlídání času připomenutí nebo naplánovaného nahrávání, když je přehrávač zavřený, aby se nahrávání spustilo a připomenutí ohlásilo. Zařízení nic neopouští.</li>
   <li><strong><code>notifications</code></strong> (volitelné) – při instalaci se o něj <em>nežádá</em>. Prohlížeč se zeptá, když nastavíš první připomenutí nebo když v nastavení zapneš oznámení; připomenutí se pak zobrazí jako oznámení, když je přehrávač zavřený nebo není vidět. Uvádí pořad a jeho kanál a zobrazuje se jen na tvém zařízení.</li>
   <li><strong><code>unlimitedStorage</code></strong> – pro mezipaměť katalogu a nahrávky. Běžný IPTV katalog má desítky megabajtů a překračuje výchozí limit prohlížeče.</li>

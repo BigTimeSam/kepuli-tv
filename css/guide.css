@@ -48,9 +48,9 @@
 .help-touch { display: grid; gap: 8px; margin: 0; padding-left: 1.25em; color: var(--muted); line-height: 1.5; }
 /* The rest of the keys, folded under the heading every fold in the app
    wears, its edge lined up with the list above. */
-.help-more { margin: 0 -12px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.help-more[open] { padding: 0 12px 12px; }
-.help-more[open] > .section-toggle { margin: 0 -12px; width: calc(100% + 24px); }
+.help-more, .setup-more { margin: 0 -12px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.help-more[open], .setup-more[open] { padding: 0 12px 12px; }
+:is(.help-more, .setup-more)[open] > .section-toggle { margin: 0 -12px; width: calc(100% + 24px); }
 .help-more .help-keys { margin: 6px 0 14px; }
 
 /* The countries the viewer watches and what they have hidden

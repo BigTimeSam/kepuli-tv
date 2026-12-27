@@ -1158,10 +1158,21 @@ function stalker(req, res, url) {
 }
 
 const GUARD = { agent: 'Mozilla/5.0 (Demo; Box) Player/1.0', referer: 'http://portal.example/tv?a=1&b=2' };
+/** With KEPULI_MOCK_AGENT, how everything was asked: a server that turns browsers away. */
+export const agents = { refused: [], passed: 0 };
 /** How /playlist-guarded.m3u's addresses were asked, for dev/playcheck.mjs. */
 export const guarded = { refused: 0, passed: 0, stray: 0, loose: 0 };
 
 function handle(req, res) {
+  // KEPULI_MOCK_AGENT: only what calls itself that is answered; with
+  // KEPULI_MOCK_GUARD_LOOSE as well, the rest is let in and counted.
+  if (process.env.KEPULI_MOCK_AGENT && req.method !== 'OPTIONS') {
+    if (req.headers['user-agent'] === process.env.KEPULI_MOCK_AGENT) agents.passed++;
+    else {
+      agents.refused.push(req.url.replace(/\?.*/, ''));
+      if (!process.env.KEPULI_MOCK_GUARD_LOOSE) return send(res, 403, 'forbidden', 'text/plain');
+    }
+  }
   // The headers of a guarded channel on a request of another.
   if (/^\/live\//.test(req.url) && req.headers['user-agent'] === GUARD.agent) guarded.stray++;
   if (req.url.startsWith('/guarded/') && req.method !== 'OPTIONS') {

@@ -2,7 +2,7 @@
 // Run by name, `node dev/playcheck.mjs <name>`; what each one is for is said
 // over it, and in the list at the top of dev/playcheck.mjs.
 
-import { startMockServer, connectionStats, liveCuts, liveFiles, MOCK_PORT, guarded, TWIN, session, sleep, evaluate, waitFor, DEVTOOLS_PORT, COMB_ON_SCREEN, CONNECTED, FRAME, FRAME_BOUND, HEAP_MB, LIST_COUNT, M3U_ACCOUNT, NOW_TITLE, ORDER_PICK, OVERLAY_TITLE, PLAYING, WAIT_VIEW, bare, checkModal, click, clickFirstChannel, failureAfterClick, inFrame, mouseClick, openLiveList, openSecondPlayer, playEpisode, playFirstChannel, pressKey, scrollFrames, starRow, videoState, watchMessages } from './shared.mjs';
+import { startMockServer, connectionStats, liveCuts, liveFiles, MOCK_PORT, guarded, agents, XTREAM_ACCOUNT, TWIN, session, sleep, evaluate, waitFor, DEVTOOLS_PORT, COMB_ON_SCREEN, CONNECTED, FRAME, FRAME_BOUND, HEAP_MB, LIST_COUNT, M3U_ACCOUNT, NOW_TITLE, ORDER_PICK, OVERLAY_TITLE, PLAYING, WAIT_VIEW, bare, checkModal, click, clickFirstChannel, failureAfterClick, inFrame, mouseClick, openLiveList, openSecondPlayer, playEpisode, playFirstChannel, pressKey, scrollFrames, starRow, videoState, watchMessages } from './shared.mjs';
 
 export async function livebuffering(page) {
   const problems = [];
@@ -1130,6 +1130,79 @@ export async function streamheaders(page, { target }) {
   assert(guarded.refused === 0, `the film was asked without its headers: ${JSON.stringify(guarded)}`);
   return { ok: true, detail: `${access ? `${guarded.passed} requests with the right headers, none without` : `the rules set (no host access in this profile, ${guarded.loose} requests let in without)`}, over two hosts; a recording and a film too; "${said}"` };
   } finally { process.env.KEPULI_MOCK_GUARD_LOOSE = ''; }
+}
+
+/**
+ * An account with a User-Agent of its own, on a server that turns every
+ * other away: entered in the form, and on the lists, the guide and the
+ * streams of an Xtream account and a playlist alike. As in streamheaders, a
+ * profile without access to the hosts has its rules read back instead.
+ */
+export async function useragent(page, { target }) {
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const agent = 'Set-top/2.0 (Demo; Box)';
+  const access = await evaluate(page, `chrome.permissions.contains({ origins: ['http://127.0.0.1/*'] })`);
+  process.env.KEPULI_MOCK_AGENT = agent;
+  process.env.KEPULI_MOCK_GUARD_LOOSE = access ? '' : '1';
+  Object.assign(agents, { refused: [], passed: 0 });
+  const rules = () => evaluate(page, `chrome.declarativeNetRequest.getSessionRules().then((all) => all.map((r) => ({ priority: r.priority, tab: Boolean(r.condition.tabIds), hosts: (r.condition.requestDomains || []).join(), agent: r.action.requestHeaders.map((h) => h.header + ': ' + h.value).join(' | ') })))`);
+  const type = (id, value) => evaluate(page, `(() => { const f = document.getElementById('${id}'); f.value = ${JSON.stringify(value)}; f.dispatchEvent(new InputEvent('input', { bubbles: true })); })()`);
+  const save = () => evaluate(page, `document.getElementById('f-save').click()`, { gesture: true });
+  const origin = target.url.match(/^(?:chrome|moz)-extension:\/\/[^/]+/)[0];
+  const open = async (stored) => {
+    // From a page of the extension's that does not follow the storage.
+    await page.call('Page.navigate', { url: `${origin}/css/player.css` });
+    await sleep(500);
+    await evaluate(page, `chrome.storage.local.clear().then(() => chrome.storage.local.set(${JSON.stringify(stored)}))`);
+    await page.call('Page.navigate', { url: bare(target.url) });
+    await sleep(1000);
+  };
+  const settings = { lang: 'en', epgEnabled: true, resumeEnabled: false };
+  const mine = `User-Agent: ${agent}`;
+  try {
+    await open({ settings });
+    await waitFor(page, `document.getElementById('setup').open`, 'the first-run dialog', 10000);
+    await sleep(700);
+    await evaluate(page, `chrome.permissions.request = async () => true`);
+    assert(await evaluate(page, `!document.getElementById('src-advanced').hidden && !document.getElementById('src-advanced').open`), 'the advanced settings are not folded under the form');
+    await evaluate(page, `document.querySelector('input[name="source"][value="stalker"]').click()`);
+    assert(await evaluate(page, `document.getElementById('src-advanced').hidden`), 'a portal was offered a User-Agent');
+    await evaluate(page, `document.querySelector('input[name="source"][value="m3u"]').click()`);
+    await type('f-paste', M3U_ACCOUNT.url);
+    await type('f-useragent', 'Bäx');
+    await save();
+    await sleep(300);
+    assert(await evaluate(page, `document.getElementById('setup').open && /accents/.test(document.getElementById('setup-error').textContent) && document.activeElement.id === 'f-useragent'`), 'a User-Agent that cannot be sent was accepted');
+    await type('f-useragent', agent);
+    await save();
+    await waitFor(page, CONNECTED, 'the playlist', 30000);
+    assert(await evaluate(page, `chrome.storage.local.get(['config', 'accounts']).then((d) => d.config.userAgent === ${JSON.stringify(agent)} && d.accounts[0].userAgent === d.config.userAgent)`), 'the account did not keep its User-Agent');
+    let set = await rules();
+    assert(set.length === 1 && set[0].priority === 1 && set[0].hosts === '127.0.0.1' && set[0].agent === mine, `the account's rule: ${JSON.stringify(set)}`);
+    // An Xtream account the same, its streams included.
+    const xtream = { ...XTREAM_ACCOUNT, userAgent: agent };
+    await open({ settings, config: xtream, accounts: [xtream], ui: { tab: 'live' } });
+    await waitFor(page, CONNECTED, 'the server', 30000);
+    await openLiveList(page, 1);
+    await evaluate(page, `document.querySelector('#list .row').click()`, { gesture: true });
+    await waitFor(page, PLAYING, 'a channel playing', 25000);
+    set = await rules();
+    assert(set.length === 3 && set.every((r) => r.agent === mine) && set.some((r) => r.tab), `the rules with a channel playing: ${JSON.stringify(set)}`);
+    // The first run asks the server nothing without it.
+    assert(!access || (agents.passed > 5 && !agents.refused.length), `asked without it: ${agents.refused.slice(0, 5).join(', ')} (${agents.passed} with)`);
+    // Taken away again: the rules go with it.
+    process.env.KEPULI_MOCK_AGENT = '';
+    await evaluate(page, `document.getElementById('btn-settings').click()`);
+    await waitFor(page, `document.getElementById('setup').open`, 'the settings');
+    assert(await evaluate(page, `document.getElementById('src-advanced').open && document.getElementById('f-useragent').value === ${JSON.stringify(agent)}`), 'the form does not show the User-Agent in use');
+    await evaluate(page, `chrome.permissions.request = async () => true`);
+    await type('f-useragent', '');
+    await save();
+    await waitFor(page, `!document.getElementById('setup').open`, 'the settings saved', 10000);
+    await waitFor(page, CONNECTED, 'the server again', 30000);
+    await waitFor(page, `chrome.declarativeNetRequest.getSessionRules().then((all) => !all.length)`, 'the rules gone', 8000);
+    return { ok: true, detail: access ? `${agents.passed} requests with the account's User-Agent, none without` : 'the rules set and taken away (no host access in this profile)' };
+  } finally { process.env.KEPULI_MOCK_AGENT = ''; process.env.KEPULI_MOCK_GUARD_LOOSE = ''; }
 }
 
 /**

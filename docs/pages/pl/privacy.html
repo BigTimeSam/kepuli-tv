@@ -5,7 +5,7 @@ note: To jest tłumaczenie. Jeśli różni się od tekstu angielskiego, obowiąz
 ---
 
 <h1>Polityka prywatności</h1>
-<p class="meta">Dotyczy rozszerzenia przeglądarki Kepuli-TV do Chrome, Firefoksa i Edge oraz aplikacji Kepuli-TV na telefony, tablety i telewizory z Androidem, a także na iPhone'a i iPada. Obowiązuje od 28 grudnia 2026 r., wersja 1.11</p>
+<p class="meta">Dotyczy rozszerzenia przeglądarki Kepuli-TV do Chrome, Firefoksa i Edge oraz aplikacji Kepuli-TV na telefony, tablety i telewizory z Androidem, a także na iPhone'a i iPada. Obowiązuje od 28 grudnia 2026 r., wersja 1.12</p>
 
 <section class="summary">
   <h2>W skrócie</h2>
@@ -194,7 +194,7 @@ note: To jest tłumaczenie. Jeśli różni się od tekstu angielskiego, obowiąz
 <h2><span class="num">5.</span>Uprawnienia i powody, dla których są potrzebne</h2>
 <ul>
   <li><strong><code>storage</code></strong> – aby przechowywać na urządzeniu ustawienia, dane logowania, ulubione, historię i miejsca wznowienia, a jeśli włączysz synchronizację, także w pamięci synchronizacji przeglądarki.</li>
-  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – dla konta portalu Stalker: reguła obowiązująca na czas sesji przeglądarki dodaje plik cookie z adresem MAC i nagłówek User-Agent dekodera MAG do żądań kierowanych <strong>wyłącznie pod adres tego portalu</strong>, czego strona nie może zrobić sama. Działa tylko dla adresów, do których udzielono dostępu, nie zmienia żadnego innego żądania i znika po zamknięciu przeglądarki. Gdy playlista M3U podaje, że jej strumienie trzeba pobierać z określonym nagłówkiem User-Agent lub Referer, reguła tego samego rodzaju dodaje je do własnych żądań rozszerzenia, dopóki taki strumień jest odtwarzany lub nagrywany.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – dla konta portalu Stalker: reguła obowiązująca na czas sesji przeglądarki dodaje plik cookie z adresem MAC i nagłówek User-Agent dekodera MAG do żądań kierowanych <strong>wyłącznie pod adres tego portalu</strong>, czego strona nie może zrobić sama. Działa tylko dla adresów, do których udzielono dostępu, nie zmienia żadnego innego żądania i znika po zamknięciu przeglądarki. Gdy playlista M3U podaje, że jej strumienie trzeba pobierać z określonym nagłówkiem User-Agent lub Referer, reguła tego samego rodzaju dodaje je do własnych żądań rozszerzenia, dopóki taki strumień jest odtwarzany lub nagrywany. Gdy w ustawieniach podasz User-Agent dla konta, reguła tego samego rodzaju dodaje go do własnych żądań rozszerzenia kierowanych do adresów i strumieni tego konta.</li>
   <li><strong><code>alarms</code></strong> – aby pilnować czasu przypomnienia lub zaplanowanego nagrania, gdy odtwarzacz jest zamknięty, tak aby nagranie się rozpoczęło, a przypomnienie zostało pokazane. Nic nie opuszcza urządzenia.</li>
   <li><strong><code>notifications</code></strong> (opcjonalne) – rozszerzenie <em>nie</em> prosi o nie przy instalacji. Przeglądarka pyta o nie, gdy ustawiasz pierwsze przypomnienie lub włączasz powiadomienia w ustawieniach; przypomnienie jest wtedy pokazywane jako powiadomienie, gdy odtwarzacz jest zamknięty lub niewidoczny. Podaje program i jego kanał i jest wyświetlane tylko na Twoim urządzeniu.</li>
   <li><strong><code>unlimitedStorage</code></strong> – na pamięć podręczną katalogu i nagrania. Typowy katalog IPTV ma dziesiątki megabajtów i przekracza domyślny limit przeglądarki.</li>

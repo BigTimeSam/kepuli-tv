@@ -203,7 +203,7 @@ export async function offerXtream(panel, stale = () => false) {
   const ui = await store.loadUiState();
   const offered = Array.isArray(ui.xtreamOffered) ? ui.xtreamOffered : [];
   if (offered.includes(playlist)) return;
-  const server = { ...store.blankConfig(), type: 'xtream', sourceMode: 'xtream', ...panel };
+  const server = { ...store.blankConfig(), type: 'xtream', sourceMode: 'xtream', userAgent: config.userAgent || '', ...panel };
   let answers = true;
   try {
     await new XtreamApi(server).account({ signal: AbortSignal.timeout(10000) });

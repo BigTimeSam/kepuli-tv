@@ -31,6 +31,9 @@ const CONNECTION_DEFAULTS = {
   // A playlist's films may come from an address of their own (moviesUrl,
   // js/filmlist.js).
   url: '', epgUrl: '', moviesUrl: '', mac: '',
+  // What the browser calls itself to this provider, when the browser's own
+  // name is turned away (js/streamheaders.js); empty is the browser's own.
+  userAgent: '',
   // An M3U playlist read from a file instead of an address: the file's name
   // and an id of the account's own, as there is no address to know it by.
   // The playlist itself is in this browser's cache alone (js/m3usource.js).

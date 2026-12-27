@@ -131,7 +131,7 @@
 <section class="hero">
 <div class="hero-words">
 <h1>Pravila o privatnosti</h1>
-<p class="meta">Odnosi se na proširenje Kepuli-TV za preglednike Chrome, Firefox i Edge te na aplikacije Kepuli-TV za Android telefone, tablete i televizore i za iPhone i iPad. Na snazi od 28. prosinca 2026., verzija 1.11</p>
+<p class="meta">Odnosi se na proširenje Kepuli-TV za preglednike Chrome, Firefox i Edge te na aplikacije Kepuli-TV za Android telefone, tablete i televizore i za iPhone i iPad. Na snazi od 28. prosinca 2026., verzija 1.12</p>
 <p class="meta">Ovo je prijevod. Ako se razlikuje od engleskog teksta, vrijedi engleski tekst: <a href="../../privacy/" lang="en">English</a></p>
 </div>
 </section>
@@ -338,7 +338,7 @@
 <h2><span class="num">5.</span>Dopuštenja i zašto se traže</h2>
 <ul>
   <li><strong><code>storage</code></strong>: za čuvanje postavki, podataka za prijavu, favorita, povijesti i mjesta nastavka na uređaju te, ako uključiš sinkronizaciju, u pohrani za sinkronizaciju preglednika.</li>
-  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong>: za račun Stalker portala: pravilo koje traje koliko i sesija preglednika dodaje kolačić s MAC adresom i User-Agent uređaja MAG zahtjevima upućenima <strong>samo na adresu tog portala</strong>, što stranica sama ne može učiniti. Djeluje samo na adrese kojima si dopustio pristup, ne mijenja nijedan drugi zahtjev i nestaje kad se preglednik zatvori. Kad M3U popis za reprodukciju navodi da se njegovi streamovi moraju tražiti s određenim User-Agentom ili Refererom, pravilo iste vrste dodaje ih vlastitim zahtjevima proširenja dok se takav stream reproducira ili snima.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong>: za račun Stalker portala: pravilo koje traje koliko i sesija preglednika dodaje kolačić s MAC adresom i User-Agent uređaja MAG zahtjevima upućenima <strong>samo na adresu tog portala</strong>, što stranica sama ne može učiniti. Djeluje samo na adrese kojima si dopustio pristup, ne mijenja nijedan drugi zahtjev i nestaje kad se preglednik zatvori. Kad M3U popis za reprodukciju navodi da se njegovi streamovi moraju tražiti s određenim User-Agentom ili Refererom, pravilo iste vrste dodaje ih vlastitim zahtjevima proširenja dok se takav stream reproducira ili snima. Kad u postavkama za račun uneseš User-Agent, pravilo iste vrste dodaje ga vlastitim zahtjevima proširenja prema adresama i streamovima tog računa.</li>
   <li><strong><code>alarms</code></strong>: za praćenje vremena podsjetnika ili zakazanog snimanja dok je reproduktor zatvoren, kako bi snimanje počelo i podsjetnik se prikazao. Ništa ne napušta uređaj.</li>
   <li><strong><code>notifications</code></strong> (neobavezno): <em>ne</em> traži se pri instalaciji. Preglednik pita kad postaviš prvi podsjetnik ili kad u postavkama uključiš obavijesti; podsjetnik se tada prikazuje kao obavijest dok je reproduktor zatvoren ili nije vidljiv. Navodi emisiju i njezin kanal i prikazuje se samo na tvom uređaju.</li>
   <li><strong><code>unlimitedStorage</code></strong>: za predmemoriju kataloga i snimke. Tipičan IPTV katalog zauzima desetke megabajta i premašuje zadanu kvotu preglednika.</li>

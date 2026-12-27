@@ -31,6 +31,7 @@ import { normalizeMac, normalizePortal } from './stalker.js';
 import { parsePlaylistUrl, parseServer, pastedKind } from './xtream.js';
 import { playback, tabs } from './playing.js';
 import { playlistAddress } from './m3u.js';
+import { userAgentFits } from './streamheaders.js';
 import { importPlaylistFile } from './m3usource.js';
 import { refreshGuidePreview } from './guideui.js';
 import { THEMES, applyTheme, resolveTheme } from './theme.js';
@@ -243,6 +244,9 @@ export function editAccount(target, { render = true } = {}) {
   showPickedFile();
   $input('f-epgurl').value = setupBase.epgUrl || '';
   $input('f-moviesurl').value = setupBase.moviesUrl || '';
+  $input('f-useragent').value = setupBase.userAgent || '';
+  // Folded, as few need it; open where it says something.
+  /** @type {HTMLDetailsElement} */ ($('src-advanced')).open = Boolean(setupBase.userAgent);
   $input('f-portal').value = setupBase.type === 'stalker' ? setupBase.url || '' : '';
   $input('f-mac').value = setupBase.type === 'stalker' ? setupBase.mac || '' : '';
   // The permission prompt to come is said beforehand (updateGrantNote).
@@ -338,18 +342,19 @@ function setupSettingsPatch() {
 function readConnection() {
   const name = $input('f-name').value.trim();
   const pasted = $input('f-paste').value.trim();
+  const userAgent = $input('f-useragent').value.trim();
   if (sourceMode() === 'stalker') {
     const typed = $input('f-portal').value.trim();
-    return { type: 'stalker', url: normalizePortal(typed) || typed, mac: normalizeMac($input('f-mac').value) || $input('f-mac').value.trim(), name, sourceMode: 'stalker' };
+    return { type: 'stalker', url: normalizePortal(typed) || typed, mac: normalizeMac($input('f-mac').value) || $input('f-mac').value.trim(), userAgent: '', name, sourceMode: 'stalker' };
   }
   if (sourceMode() === 'm3u' && pasted && !subscriptionOf(pasted)) {
-    return { type: 'm3u', url: playlistAddress(pasted) || pasted, epgUrl: $input('f-epgurl').value.trim(), moviesUrl: $input('f-moviesurl').value.trim(), file: '', fileId: '', name, sourceMode: 'm3u' };
+    return { type: 'm3u', url: playlistAddress(pasted) || pasted, epgUrl: $input('f-epgurl').value.trim(), moviesUrl: $input('f-moviesurl').value.trim(), userAgent, file: '', fileId: '', name, sourceMode: 'm3u' };
   }
   const file = playlistFile();
   if (sourceMode() === 'm3u' && !pasted && file) {
-    return { type: 'm3u', url: '', epgUrl: $input('f-epgurl').value.trim(), moviesUrl: $input('f-moviesurl').value.trim(), ...file, name, sourceMode: 'm3u' };
+    return { type: 'm3u', url: '', epgUrl: $input('f-epgurl').value.trim(), moviesUrl: $input('f-moviesurl').value.trim(), userAgent, ...file, name, sourceMode: 'm3u' };
   }
-  return { type: 'xtream', ...readSetup(), name, sourceMode: sourceMode() };
+  return { type: 'xtream', ...readSetup(), userAgent, name, sourceMode: sourceMode() };
 }
 
 /**
@@ -381,7 +386,7 @@ function showPickedFile() {
 }
 
 /** The keys that say where the connection goes, for the form's kind. */
-const connectionKeys = (c) => ['type', ...(c.type === 'm3u' ? ['url', 'epgUrl', 'moviesUrl', 'fileId'] : c.type === 'stalker' ? ['url', 'mac'] : FIELDS)];
+const connectionKeys = (c) => ['type', ...(c.type === 'm3u' ? ['url', 'epgUrl', 'moviesUrl', 'fileId', 'userAgent'] : c.type === 'stalker' ? ['url', 'mac'] : [...FIELDS, 'userAgent'])];
 
 /**
  * The form an account opens in: its own kind's, with its details in it. An
@@ -587,6 +592,8 @@ function showSourceMode(mode) {
   $('src-xtream').hidden = chosen !== 'xtream';
   $('src-m3u').hidden = chosen !== 'm3u';
   $('src-stalker').hidden = chosen !== 'stalker';
+  // A portal is asked as a MAG box, whatever the browser calls itself.
+  $('src-advanced').hidden = chosen === 'stalker';
   // The note on HTTP is about a user name and a password.
   $('connection-security').hidden = chosen === 'stalker';
   showGuideField();
@@ -1065,6 +1072,11 @@ async function saveSetup(event) {
   }
   const patch = readConnection();
   if (patch.type === 'm3u' && patch.moviesUrl && !playlistAddress(patch.moviesUrl)) { setupError('setup.moviesurl.bad', 'f-moviesurl'); return; }
+  if (connectionEdited && patch.userAgent && !userAgentFits(patch.userAgent)) {
+    /** @type {HTMLDetailsElement} */ ($('src-advanced')).open = true;
+    setupError('setup.useragent.bad', 'f-useragent');
+    return;
+  }
   const changed = setupAdding || connectionTargetChanged();
   if (connectionEdited && !store.isConfigured(patch)) {
     if (patch.type === 'm3u') setupError('setup.m3u.bad', 'f-paste');

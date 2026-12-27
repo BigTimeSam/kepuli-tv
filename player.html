@@ -945,6 +945,18 @@ before the storm closes the road.</div></div>
         <span id="moviesurl-hint" class="field-hint" data-i18n="setup.moviesurl.hint">Only when your provider gives its movies at an address of their own, as an M3U playlist or a JSON list.</span>
       </label>
 
+      <!-- For a provider whose server turns browsers away. -->
+      <details class="setup-more" id="src-advanced">
+        <summary class="section-toggle">
+          <span class="section-label" data-i18n="setup.advanced">Advanced settings</span>
+          <svg class="section-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+        </summary>
+        <label class="field"><span data-i18n="setup.useragent">User-Agent</span>
+          <input id="f-useragent" type="text" autocomplete="off" spellcheck="false" aria-describedby="useragent-hint" autocapitalize="none" autocorrect="off">
+          <span id="useragent-hint" class="field-hint" data-i18n="setup.useragent.hint">Only when your provider asks for a certain User-Agent. It is sent with everything asked of your provider; otherwise leave it empty. With one set, streams cannot be sent to a Chromecast.</span>
+        </label>
+      </details>
+
       <p id="connection-security" class="connection-security" data-i18n="setup.security">Use HTTPS when your provider supports it. With HTTP, your username, password and viewing requests travel without encryption and can be read or changed by others on the network.</p>
     </section>
 

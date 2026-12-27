@@ -802,7 +802,11 @@ IPTV Simple Client and TiviMate agree on:
   browser do it: a session rule for the stream's host and one for the tab,
   as an HLS channel's segments are often on another host. The rules go when a
   stream that names none is played. Such a stream is not handed to an app's
-  own player or a Chromecast, which would ask without them
+  own player or a Chromecast, which would ask without them. An account's own
+  User-Agent (`userAgent` in its configuration, Settings › Connection ›
+  Advanced settings) is a third rule, of the lowest priority, on the hosts of
+  the account's addresses from its connection on; its streams are asked with
+  it the same way, and a playlist's own headers win over it (`headersFor`)
 - what a row is, when the list says it: `tvg-type`, `media`, `media-dir`,
   `media-size` or `#EXT-X-PLAYLIST-TYPE:VOD`
 - rows of kinds no browser plays (RTMP, RTSP, RTP, UDP, MMS, SRT) counted and

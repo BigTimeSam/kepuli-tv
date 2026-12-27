@@ -5,7 +5,7 @@ note: Dette er en oversættelse. Hvis den afviger fra den engelske tekst, gælde
 ---
 
 <h1>Privatlivspolitik</h1>
-<p class="meta">Gælder for browserudvidelsen Kepuli-TV til Chrome, Firefox og Edge og for Kepuli-TV-apps til Android-telefoner, tablets og tv og til iPhone og iPad. Gælder fra den 28. december 2026, version 1.11</p>
+<p class="meta">Gælder for browserudvidelsen Kepuli-TV til Chrome, Firefox og Edge og for Kepuli-TV-apps til Android-telefoner, tablets og tv og til iPhone og iPad. Gælder fra den 28. december 2026, version 1.12</p>
 
 <section class="summary">
   <h2>Kort fortalt</h2>
@@ -194,7 +194,7 @@ note: Dette er en oversættelse. Hvis den afviger fra den engelske tekst, gælde
 <h2><span class="num">5.</span>Tilladelser, og hvorfor der anmodes om dem</h2>
 <ul>
   <li><strong><code>storage</code></strong> – for at opbevare indstillinger, loginoplysninger, favoritter, historik og genoptagelsespunkter på enheden og, hvis du slår synkronisering til, i browserens synkroniseringslager.</li>
-  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – for en Stalker-portalkonto: en regel, der gælder, så længe browsersessionen varer, sætter cookien med MAC-adressen og en MAG-boks' User-Agent på anmodningerne til <strong>alene den portals adresse</strong>, hvilket en side ikke selv kan gøre. Den virker kun på adresser, du har givet adgang til, ændrer ingen anden anmodning og er væk, når browseren lukkes. Når en M3U-afspilningsliste angiver, at dens streams skal hentes med en bestemt User-Agent eller Referer, sætter en regel af samme slags dem på udvidelsens egne anmodninger, mens sådan en stream afspilles eller optages.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – for en Stalker-portalkonto: en regel, der gælder, så længe browsersessionen varer, sætter cookien med MAC-adressen og en MAG-boks' User-Agent på anmodningerne til <strong>alene den portals adresse</strong>, hvilket en side ikke selv kan gøre. Den virker kun på adresser, du har givet adgang til, ændrer ingen anden anmodning og er væk, når browseren lukkes. Når en M3U-afspilningsliste angiver, at dens streams skal hentes med en bestemt User-Agent eller Referer, sætter en regel af samme slags dem på udvidelsens egne anmodninger, mens sådan en stream afspilles eller optages. Når du angiver en User-Agent for en konto i indstillingerne, lægger en regel af samme slags den på udvidelsens egne forespørgsler til kontoens adresser og streams.</li>
   <li><strong><code>alarms</code></strong> – for at holde styr på tidspunktet for en påmindelse eller en planlagt optagelse, mens afspilleren er lukket, så optagelsen starter, og påmindelsen gives. Intet forlader enheden.</li>
   <li><strong><code>notifications</code></strong> (valgfri) – der anmodes <em>ikke</em> om den ved installationen. Browseren spørger, når du indstiller din første påmindelse, eller når du slår notifikationerne til i indstillingerne; en påmindelse vises så som en notifikation, mens afspilleren er lukket eller ude af syne. Den nævner programmet og dets kanal og vises kun på din enhed.</li>
   <li><strong><code>unlimitedStorage</code></strong> – til katalogets cache og optagelser. Et typisk IPTV-katalog fylder flere tiere megabyte og overskrider browserens standardkvote.</li>

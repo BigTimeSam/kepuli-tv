@@ -5,7 +5,7 @@ note: Tämä on käännös. Jos se poikkeaa englanninkielisestä tekstistä, sov
 ---
 
 <h1>Tietosuojakäytäntö</h1>
-<p class="meta">Koskee Kepuli-TV-selainlaajennusta Chromessa, Firefoxissa ja Edgessä sekä Kepuli-TV-sovelluksia Android-puhelimissa, -tableteissa ja -televisioissa, iPhonessa ja iPadissa. Voimassa 28. joulukuuta 2026 alkaen, versio 1.11</p>
+<p class="meta">Koskee Kepuli-TV-selainlaajennusta Chromessa, Firefoxissa ja Edgessä sekä Kepuli-TV-sovelluksia Android-puhelimissa, -tableteissa ja -televisioissa, iPhonessa ja iPadissa. Voimassa 28. joulukuuta 2026 alkaen, versio 1.12</p>
 
 <section class="summary">
   <h2>Lyhyesti</h2>
@@ -194,7 +194,7 @@ note: Tämä on käännös. Jos se poikkeaa englanninkielisestä tekstistä, sov
 <h2><span class="num">5.</span>Käyttöoikeudet ja miksi niitä pyydetään</h2>
 <ul>
   <li><strong><code>storage</code></strong> – asetusten, tunnusten, suosikkien, historian ja jatkokohtien säilyttämiseen laitteella ja, jos otat synkronoinnin käyttöön, selaimen synkronointitilassa.</li>
-  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – Stalker-portaalin tiliä varten: selainistunnon ajan voimassa oleva sääntö lisää MAC-osoitteen evästeen ja MAG-boksin User-Agent-tiedon pyyntöihin, jotka menevät <strong>yksinomaan kyseisen portaalin osoitteeseen</strong>. Sivu ei voi tehdä tätä itse. Sääntö vaikuttaa vain osoitteisiin, joihin olet antanut pääsyn, jättää kaikki muut pyynnöt ennalleen ja poistuu, kun selain suljetaan. Jos M3U-soittolista kertoo, että sen lähetyksiä on pyydettävä tietyllä User-Agent- tai Referer-tiedolla, samanlainen sääntö lisää ne laajennuksen omiin pyyntöihin, kun tällaista lähetystä katsotaan tai tallennetaan.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – Stalker-portaalin tiliä varten: selainistunnon ajan voimassa oleva sääntö lisää MAC-osoitteen evästeen ja MAG-boksin User-Agent-tiedon pyyntöihin, jotka menevät <strong>yksinomaan kyseisen portaalin osoitteeseen</strong>. Sivu ei voi tehdä tätä itse. Sääntö vaikuttaa vain osoitteisiin, joihin olet antanut pääsyn, jättää kaikki muut pyynnöt ennalleen ja poistuu, kun selain suljetaan. Jos M3U-soittolista kertoo, että sen lähetyksiä on pyydettävä tietyllä User-Agent- tai Referer-tiedolla, samanlainen sääntö lisää ne laajennuksen omiin pyyntöihin, kun tällaista lähetystä katsotaan tai tallennetaan. Kun annat asetuksissa tilille User-Agentin, samanlainen sääntö lisää sen laajennuksen omiin pyyntöihin kyseisen tilin osoitteisiin ja lähetyksiin.</li>
   <li><strong><code>alarms</code></strong> – muistutuksen tai ajastetun tallennuksen ajankohdan seuraamiseen soittimen ollessa suljettuna, jotta tallennus alkaa ja muistutus annetaan. Mitään ei lähde laitteelta.</li>
   <li><strong><code>notifications</code></strong> (valinnainen) – <em>ei</em> pyydetä asennettaessa. Selain kysyy lupaa, kun asetat ensimmäisen muistutuksesi tai otat ilmoitukset käyttöön asetuksissa; sen jälkeen muistutus näytetään ilmoituksena, kun soitin on suljettu tai poissa näkyvistä. Ilmoituksessa on ohjelman ja sen kanavan nimi, ja se näytetään vain laitteellasi.</li>
   <li><strong><code>unlimitedStorage</code></strong> – luettelon välimuistia ja tallenteita varten. Tavallinen IPTV-luettelo on kymmeniä megatavuja ja ylittää selaimen oletuskiintiön.</li>

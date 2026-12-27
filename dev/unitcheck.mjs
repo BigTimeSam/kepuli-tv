@@ -1751,6 +1751,16 @@ const { buildCatalogue } = await import('../js/m3usource.js');
   check('a films list’s row is a film whatever its address', [buildCatalogue(entries).items.movie.length, buildCatalogue(entries, {}, 'Other', 'movie').items.movie.length], [0, 1]);
 }
 const { accountKey, accountLabel, isConfigured } = await import('../js/config.js');
+{
+  const { headersFor, userAgentFits } = await import('../js/streamheaders.js');
+  const own = { headers: { referer: 'http://a.example/', userAgent: 'List/1' } };
+  check('user agent: a stream without headers takes the account\'s', headersFor({}, { userAgent: 'Mine/1' })?.userAgent, 'Mine/1');
+  check('user agent: the playlist\'s own wins', headersFor(own, { userAgent: 'Mine/1' })?.userAgent, 'List/1');
+  check('user agent: a stream\'s Referer stays beside the account\'s', headersFor({ headers: { referer: 'http://a.example/' } }, { userAgent: 'Mine/1' }), { userAgent: 'Mine/1', referer: 'http://a.example/' });
+  check('user agent: none, and the stream has none', headersFor({}, { userAgent: '' }) ?? null, null);
+  check('user agent: a portal has its own', headersFor({}, { type: 'stalker', userAgent: 'Mine/1' }) ?? null, null);
+  check('user agent: what a header can carry', ['Box/2.0 (Demo; x)', 'Bäx', 'a\nb'].map(userAgentFits), [true, false, false]);
+}
 const { outgoingAccounts, incomingAccounts, joinRecents, joinResume, joinFavorites, strippedItems, keepAddresses, syncName } = await import('../js/sync.js');
 
 {
