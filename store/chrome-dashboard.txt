@@ -290,8 +290,9 @@ Screenshots:           brand/screenshots/01-channels.png … 05-movie.png
   Retake them for any release that changes what the player looks like. The
   1.0.9 set showed a layout that release had already left behind.
 
-Promo video:           https://youtu.be/0n4GqGdHhzU
-  The film on YouTube: a tour of a minute and forty seconds, in English,
+Promo video:           https://www.youtube.com/watch?v=0n4GqGdHhzU
+  (The field takes the long address alone: a youtu.be one is answered with
+  "Error saving item".) The film on YouTube: a tour of a minute and forty seconds, in English,
   narrated (OpenAI speech, voice cedar), with the player's own pictures and
   invented content, and English subtitles. It replaced the tour of four and
   a half minutes, https://youtu.be/Wr4FcXlTbOM (node dev/demo-video.mjs), on
