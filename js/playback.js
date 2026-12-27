@@ -107,13 +107,15 @@ const MPEGTS_CONFIG = {
 // chasing used to jump to 3 seconds from the end whenever more than 15 had
 // gathered — after every burst — and left the next drop-out nothing to
 // play. Now the picture runs a tenth faster while more than 30 seconds are
-// waiting, until 20 are, which nobody sees; and a jump is kept for a
-// minute or more behind, which only a long pause leaves (the jump is to
-// 20 seconds from the end, a buffer still). The connection itself is
+// waiting, until 20 are, which nobody sees; and a jump is kept for
+// well over a minute behind, which only a long pause leaves (the jump is to
+// 20 seconds from the end, a buffer still). Well over: a viewer who winds
+// back is taken to LIVE_REWIND_S, and with five seconds between the two one
+// burst from the server threw them 35 seconds forward again. The connection itself is
 // asked for again whenever the server closes it (js/liveloader.js).
-const MPEGTS_LIVE_CONFIG = {
+export const MPEGTS_LIVE_CONFIG = {
   liveBufferLatencyChasing: true,
-  liveBufferLatencyMaxLatency: 60,
+  liveBufferLatencyMaxLatency: 80,
   liveBufferLatencyMinRemain: 20,
   liveSync: true,
   liveSyncMaxLatency: 30,
@@ -193,8 +195,11 @@ const STALL_LIMIT_MS = 14000;
 // on by itself once it has enough, while a restart threw away what had
 // arrived and began again from the playlist, which in Orion had a channel
 // play a minute, wait and start over every time. It is restarted only when
-// the picture has not moved for this long all the same.
-const NATIVE_WAIT_LIMIT_MS = 60000;
+// the picture has not moved for this long all the same. The player's own
+// decoder likewise on a computer too slow for the programme: a restart
+// threw away the picture made so far and began it again from nothing, and
+// after four of them the channel was given up on, where waiting shows it.
+const SLOW_WAIT_LIMIT_MS = 60000;
 // A film, an episode or an archive programme has no reconnecting of its
 // own here, and a picture that stops is reported instead, with Retry —
 // after longer than a live stream's limit, because a file's engines have
@@ -227,9 +232,9 @@ const STALL_MEMORY_MS = 120000;
 const SLOW_STALLS = 2;
 
 // How far behind the newest picture a live channel's seek bar may take the
-// viewer: just short of liveBufferLatencyMaxLatency (MPEGTS_LIVE_CONFIG),
+// viewer: well short of liveBufferLatencyMaxLatency (MPEGTS_LIVE_CONFIG),
 // past which mpegts.js jumps forward by itself. See keepToBuffer().
-const LIVE_REWIND_S = 55;
+export const LIVE_REWIND_S = 55;
 
 // How long playback has to run before the attempt counter is reset.
 // Without this, a stream that dies every 48 seconds would retry forever and
@@ -1397,7 +1402,7 @@ export class Playback {
     const end = held.end(held.length - 1);
     const back = at < start;
     // A step inside the edge: the very first frame kept may not be a
-    // keyframe. And no further back than LIVE_REWIND_S: beyond a minute
+    // keyframe. And no further back than LIVE_REWIND_S: well beyond it
     // behind, the latency chasing would jump straight forward again.
     const to = back ? Math.min(Math.max(start + 0.5, end - LIVE_REWIND_S), end) : Math.max(start, end - 3);
     video.currentTime = to;
@@ -1543,8 +1548,12 @@ export class Playback {
         return;
       }
       const buffered = bufferedEnd(video);
-      if (this.engineKey === 'native' && buffered > this.lastBuffered + 0.5
-        && Date.now() - this.lastPictureAt < NATIVE_WAIT_LIMIT_MS) {
+      // Slow, not stopped: the browser's own player's download still comes,
+      // or the player's own decoder still has stream to work on (one part
+      // of it took CI's runner longer than the limit).
+      const slow = this.engineKey === 'native' ? buffered > this.lastBuffered + 0.5
+        : this.engineKey === 'soft' && this.engine?.working;
+      if (slow && Date.now() - this.lastPictureAt < SLOW_WAIT_LIMIT_MS) {
         this.lastBuffered = buffered;
         this.lastProgressAt = Date.now();
         return;

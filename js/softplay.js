@@ -61,6 +61,11 @@ export class SoftPlayer {
     this.wake = null;
   }
 
+  /** Whether there is stream at hand still being made into picture: a picture that stands still then waits for this computer, not for the provider. */
+  get working() {
+    return Boolean(this.comp) && !this.destroyed && !this.ended && !this.wake;
+  }
+
   /** Runs until destroy(); what stops it is told to onError. */
   async start() {
     try {

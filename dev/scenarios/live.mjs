@@ -1217,15 +1217,17 @@ export async function softplay(page) {
       .catch(async (err) => { throw new Error(`${err.message}: ${JSON.stringify(await evaluate(page, look))}`); });
     const first = await evaluate(page, look);
     const comb = await evaluate(page, COMB_ON_SCREEN);
-    await sleep(3500);
+    // Waited for, not timed: how fast it goes on is the machine's (the
+    // runner in Firefox made 0.2 s of picture in 3.5 s, 2026-12-27), and a
+    // slow one is softslow's. A picture that does not go on runs out of time.
+    await waitFor(page, `${look}.then((s) => s.t > ${first.t} + 3)`, 'the picture going on', 90000)
+      .catch(async (err) => { throw new Error(`${err.message}: ${JSON.stringify({ first, later: await evaluate(page, look) })}`); });
     const later = await evaluate(page, look);
     const during = connectionStats();
     // A machine too slow to decode and encode as fast as the programme (the
     // CI's runner in Firefox) waits now and then, and says so: that is the
     // player's right word there. The picture must still go on, with sound.
-    // How far in 3.5 s is the machine's: the runner in Firefox made 1.2 s
-    // of picture in them once (2026-12-21). That it goes on is the test's.
-    assert(later.t - first.t > 0.7 && later.sound > 0 && (!later.overlay || /^Buffering/.test(later.overlay)), `the picture does not go on, or is silent: ${JSON.stringify({ first, later })}`);
+    assert(later.sound > 0 && (!later.overlay || /^Buffering/.test(later.overlay)), `the picture is silent, or something is said over it: ${JSON.stringify({ first, later })}`);
     assert(later.w > 900 && later.w < 1100 && later.h === 576, `the picture is ${later.w} x ${later.h}: 720 pixels a line that are shown 1,024 wide`);
     assert(comb < 1, `the picture on screen is combed (${comb.toFixed(2)}): its two fields were woven and encoded so`);
     assert(during.open === 1 && during.refused.length === before.refused.length, `connections while it played: ${during.open} open, refused ${during.refused.slice(before.refused.length).join(' | ')}`);
@@ -1242,6 +1244,47 @@ export async function softplay(page) {
     process.env.KEPULI_MOCK_LIVE_TS = '';
     process.env.KEPULI_MOCK_LIVE_OLD = '';
     process.env.KEPULI_MOCK_LIMIT = '';
+    await page.call('Page.reload').catch(() => {});
+    await waitFor(page, CONNECTED, 'the connection after the reload').catch(() => {});
+  }
+}
+
+/**
+ * The player's own decoder on a computer slower than the programme: the
+ * picture comes at a quarter of its speed (what is made of the stream is
+ * held back here, so that it is as slow everywhere). It plays a little
+ * and waits, which is right; it is not a picture that froze. Restarting
+ * threw away the work done and began again, four times over, and then the
+ * channel was given up on, as CI's Firefox showed at random (December 2026).
+ */
+export async function softslow(page) {
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const look = `import('./js/playing.js').then(({ playback }) => { const v = document.getElementById('video'); const o = document.getElementById('overlay'); return { engine: playback.engineKey, t: v.currentTime, made: v.buffered.length ? v.buffered.end(v.buffered.length - 1) : 0, restarts: playback.reconnects, overlay: o.hidden ? null : document.getElementById('overlay-title').textContent + ': ' + document.getElementById('overlay-text').textContent }; })`;
+  process.env.KEPULI_MOCK_LIVE_TS = '1';
+  process.env.KEPULI_MOCK_LIVE_OLD = '1';
+  try {
+    await openLiveList(page, 2);
+    await click(page, '#groups', 'Finland');
+    await waitFor(page, `document.querySelectorAll('#list .row').length > 3`, 'the channels');
+    await evaluate(page, `import('./js/softplay.js').then(({ SoftPlayer }) => { const own = SoftPlayer.prototype.append; window.__ownAppend = own;
+      const end = (p) => p.sb && p.sb.buffered.length ? p.sb.buffered.end(p.sb.buffered.length - 1) : 0;
+      SoftPlayer.prototype.append = async function (chunks) { const from = end(this); await own.call(this, chunks); await new Promise((r) => setTimeout(r, Math.max(0, end(this) - from) * 4000)); }; return true; })`);
+    await evaluate(page, `document.querySelectorAll('#list .row')[0].click()`, { gesture: true });
+    await waitFor(page, `${look}.then((s) => s.engine === 'soft')`, 'the picture from the player\'s own decoder', 90000);
+    const first = await evaluate(page, look);
+    const seen = [];
+    let last = first;
+    for (let i = 0; i < 20 && last.engine === 'soft'; i++) {
+      await sleep(3000);
+      last = await evaluate(page, look);
+      seen.push([+last.t.toFixed(1), +last.made.toFixed(1), last.restarts]);
+    }
+    assert(!last.restarts && !seen.some((x) => x[2]) && (!last.overlay || /^Buffering/.test(last.overlay)), `a slow picture was taken for a frozen one: ${JSON.stringify({ first, last, seen })}`);
+    assert(last.made - first.made > 5 && last.t - first.t > 5, `the slow picture does not go on: ${JSON.stringify({ first, last, seen })}`);
+    return { ok: true, detail: `made at a quarter of its speed, the picture played ${(last.t - first.t).toFixed(1)} s in a minute with waits between, and nothing was restarted` };
+  } finally {
+    process.env.KEPULI_MOCK_LIVE_TS = '';
+    process.env.KEPULI_MOCK_LIVE_OLD = '';
     await page.call('Page.reload').catch(() => {});
     await waitFor(page, CONNECTED, 'the connection after the reload').catch(() => {});
   }

@@ -1969,7 +1969,8 @@ check('xmltv: a playlist name and a guide name meet', ['FI: Yle TV1 HD', 'Yle TV
     engineReason(Object.assign(new Error('Said for you'), { said: true })),
     engineReason(null),
   ], [t('playback.reason.demux'), t('playback.reason.network'), 'Said for you', t('playback.reason.demux')]);
-  const { buildChain } = await import('../js/playback.js');
+  const { buildChain, LIVE_REWIND_S, MPEGTS_LIVE_CONFIG } = await import('../js/playback.js');
+  check('playback: a viewer who wound a live channel back is not thrown forward by one burst of the stream', MPEGTS_LIVE_CONFIG.liveBufferLatencyMaxLatency - LIVE_REWIND_S >= 20, true);
   check('playback: the engines for a file by its address or by the type the provider gave', [
     buildChain({ url: 'http://p/movie/u/p/1.ts' }), buildChain({ url: 'http://p/play?id=1', ext: 'ts' }), buildChain({ url: 'http://p/play?id=2', ext: 'flv' }),
     buildChain({ url: 'http://p/a.m3u8' }), buildChain({ url: 'http://p/play?id=3', ext: 'avi' }),

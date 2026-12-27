@@ -172,6 +172,9 @@
 //                                     AC-3) shown with its sound by the
 //                                     player's own decoder, without a comb,
 //                                     at once when chosen again
+//   node dev/playcheck.mjs softslow   the same made at a quarter of its speed, as
+//                                     on a slow computer: it waits and goes on,
+//                                     and is not taken for a frozen picture
 //   node dev/playcheck.mjs recordold  the same recorded and compressed: every
 //                                     picture, a stereo track beside the AC-3,
 //                                     no comb
@@ -490,7 +493,7 @@
 // passes, 1 otherwise.
 import { startMockServer, connectionStats, MOCK_PORT, PASS, ensureChrome, openPlayer, session, sleep, DEVTOOLS_PORT, runner, THROTTLE, bare, freshPlayer } from './scenarios/shared.mjs';
 import { buffering, filmbuffering, emptyfile, tsasmp4, refusedfile, badgateway, noanswer, longfilm, blockedplay, clickpause, resumemkv, seek, death, resume, connections, reconnect, subtitles, audio, wasmaudio, nextepisode, continuewatching, seeklag, cuesretry, dash, quality, flakyserver, wakelock, filmaddress, redirectaway, fullscreenControl, screenbutton, subsize, iossubs } from './scenarios/playback.mjs';
-import { livebuffering, livebadgateway, channelrefused, channels, catchup, switching, livezap, livequiet, lastchannel, catchupfreeze, catchupfull, twotabs, switchstop, relinker, holes, livecut, livefile, liverewind, softplay, secondpicture, perflive } from './scenarios/live.mjs';
+import { livebuffering, livebadgateway, channelrefused, channels, catchup, switching, livezap, livequiet, lastchannel, catchupfreeze, catchupfull, twotabs, switchstop, relinker, holes, livecut, livefile, liverewind, softplay, softslow, secondpicture, perflive } from './scenarios/live.mjs';
 import { quota, record, recordcompress, recordmp4, recordsoft, recordold, appcodec, recordbehind, closedplan } from './scenarios/recording.mjs';
 import { setupClarity, welcome, accounts, expired, settings, update, removeaccount, m3u, sync, accountform, stalker, accountnow, xtreamoffer, playlistfile, plainpanel, paste, resettabs, clearfields, perfplaylist } from './scenarios/accounts.mjs';
 import { programmes, reminders, guidekeep, guidefavs, guidenames, guideclick, programmekeys, searchlimit, phoneguide, upcoming, gotochannel, nowlogo, headline } from './scenarios/guide.mjs';
@@ -504,7 +507,7 @@ const SCENARIOS = { buffering, livebuffering, filmbuffering, emptyfile, tsasmp4,
   polish, appnotice, iosapp,
   remote, remotescrub, appback, appturn, appcast, appplayer, androidplayer,
   // Last, as every new one is: the parts of a CI run are the list's every nth, and one put first moved them all.
-  plainpanel, recordbehind };
+  plainpanel, recordbehind, softslow };
 
 // The mock's whole-list answers stall for these, longer than the request limit.
 const SLOW_LIST_MS = { cancel: 60000, timeout: 60000 };
