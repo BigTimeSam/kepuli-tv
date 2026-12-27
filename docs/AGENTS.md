@@ -1,6 +1,6 @@
 # docs/: the Pages site and the long documentation
 
-`docs/` is served by GitHub Pages at https://bigtimesam.github.io/kepuli-tv/
+`docs/` is served by GitHub Pages at https://kepuli.tv/
 and also holds the Markdown documentation read on GitHub. A push to main
 that changes it is put up by `.github/workflows/pages.yml`, the files as
 they are (a file or directory whose name begins with a dot is left out).
@@ -14,7 +14,7 @@ they are (a file or directory whose name begins with a dot is left out).
 | `pages/<lang>/` | the site in each of the player's other languages: `index.md` (the README up to Development, translated), a file per guide (front matter `title`, `description`, `alt` alone; the rest is the English guide's) and `site.json` (the words of the page around them: the keys of `EN` in `dev/site.mjs`) | hand / agent |
 | `pages/translations.json` | which English text each translation was made from (`node dev/site.mjs --mark <lang…>` writes it, `--stale` reads it) | `dev/site.mjs` only |
 | `<lang>/…`, `site.css`, `site.js` | the same pages in each language, and the one stylesheet and script all pages share | `dev/site.mjs` only |
-| `<name>/index.html` for each of them, `sitemap.xml` | the guides rendered, and every page's address for the search engines | `dev/site.mjs` only |
+| `<name>/index.html` for each of them, `sitemap.xml`, `robots.txt` | the guides rendered, and every page's address for the search engines | `dev/site.mjs` only |
 | `google185b2341cb1c0ab0.html` | Google Search Console's proof that the site is the owner's; it must stay at this address for as long as the site is registered there | the owner |
 | `BingSiteAuth.xml` | Bing Webmaster Tools' proof that the site is the owner's; it stays at this address likewise | the owner |
 | `privacy/index.html` | the privacy policy, linked from both stores | hand; the bar at the top and its style, between the `site:nav` markers, by `dev/site.mjs` |
@@ -73,8 +73,16 @@ they are (a file or directory whose name begins with a dot is left out).
   way back. It is the player's top bar (`css/topbar.css`): the same
   television, tab strip, accent and marks; when that changes, this follows. A box is set apart by its background and border alone: no
   coloured stripe down its side, which the player does not have either.
-- **No robots file**: under `github.io/kepuli-tv/` nothing reads one. The
-  sitemap is submitted in Google Search Console and Bing Webmaster Tools,
+- **The address is the owner's domain**, `kepuli.tv`, set in the
+  repository's Pages settings (a site put up by a workflow reads no `CNAME`
+  file); its DNS is at Cloudflare, unproxied, as GitHub renews the
+  certificate itself. GitHub redirects `bigtimesam.github.io/kepuli-tv/`
+  there, which the installed versions and the stores' links rely on: do not
+  remove the domain from the settings or rename the repository. The
+  add-on's identifier `kepuli-tv@bigtimesam.github.io` is not an address
+  and never changes.
+- **`robots.txt`** closes nothing and names the sitemap. The sitemap is also
+  submitted in Google Search Console and Bing Webmaster Tools,
   which the owner does (the verification file they give goes in `docs/`).
 - **Links from installed versions must keep working.** The player links to
   `README.md#getting-started` and `#user-guide` (1.6.3 and older) and to

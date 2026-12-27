@@ -15,7 +15,7 @@ jokios programos ir kurti paskyros pas mus, o tavo duomenys lieka naršyklėje.
 
 **[Žiūrėk keturių minučių apžvalgą YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
-[Kepuli-TV svetainėje](https://bigtimesam.github.io/kepuli-tv/) rasi
+[Kepuli-TV svetainėje](https://kepuli.tv/) rasi
 nuoseklius vadovus kiekvienai naršyklei, telefonui ir prenumeratos rūšiai,
 trisdešimčia kalbų.
 
@@ -161,5 +161,5 @@ reklamuoti ar rekomenduoti.
 Tavo prisijungimo duomenys laikomi pačios naršyklės saugykloje tavo
 kompiuteryje, o kitus kompiuterius pasiekia tik tada, jei įjungi
 sinchronizavimą ir įtrauki slaptažodžius. Žr.
-[privatumo politiką](https://bigtimesam.github.io/kepuli-tv/privacy/) ir
-[naudojimo sąlygas](https://bigtimesam.github.io/kepuli-tv/terms/).
+[privatumo politiką](https://kepuli.tv/privacy/) ir
+[naudojimo sąlygas](https://kepuli.tv/terms/).

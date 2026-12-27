@@ -15,7 +15,7 @@ nas, a tvoji podaci ostaju u tvom pregledaču.
 
 **[Pogledaj obilazak od četiri minuta na YouTube-u](https://youtu.be/Wr4FcXlTbOM)**
 
-Na [veb-sajtu Kepuli-TV](https://bigtimesam.github.io/kepuli-tv/) su uputstva
+Na [veb-sajtu Kepuli-TV](https://kepuli.tv/) su uputstva
 korak po korak za svaki pregledač, telefon i vrstu pretplate, na trideset
 jezika.
 
@@ -159,5 +159,5 @@ oglašavanje ili preporučivanje nekog od njih.
 Tvoji podaci za prijavu čuvaju se u sopstvenom skladištu pregledača na tvom
 računaru, a na druge računare stižu samo ako uključiš sinhronizaciju i u nju
 uključiš lozinke. Pogledaj
-[politiku privatnosti](https://bigtimesam.github.io/kepuli-tv/privacy/) i
-[uslove korišćenja](https://bigtimesam.github.io/kepuli-tv/terms/).
+[politiku privatnosti](https://kepuli.tv/privacy/) i
+[uslove korišćenja](https://kepuli.tv/terms/).

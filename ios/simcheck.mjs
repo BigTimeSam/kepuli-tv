@@ -37,7 +37,7 @@ import { boot, booted, evaluate, install, launch, log, native, rotate, shot, shu
 const MOCK_PORT = Number(process.env.KEPULI_IOS_MOCK_PORT || 8841);
 const SHOTS = process.env.KEPULI_SHOTS_DIR || join(tmpdir(), 'kepuli-ios-simcheck');
 const PLAYER = 'webkit-extension://kepuli-tv/player.html?ios=1';
-const SITE = 'https://bigtimesam.github.io/kepuli-tv/';
+const SITE = 'https://kepuli.tv/';
 // Nothing leaves the app and nothing is asked of the system in a scenario:
 // links and saved files are recorded, the notifier is the app's stand-in.
 // The picture is the page's own in every scenario but `player`: what they

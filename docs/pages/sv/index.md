@@ -16,7 +16,7 @@ webbläsare.
 
 **[Se rundturen på fyra minuter på YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
-På [Kepuli-TV:s webbplats](https://bigtimesam.github.io/kepuli-tv/) finns
+På [Kepuli-TV:s webbplats](https://kepuli.tv/) finns
 guider steg för steg för varje webbläsare, telefon och typ av abonnemang, på
 trettio språk.
 
@@ -164,5 +164,5 @@ logotyp får inte användas för att marknadsföra eller rekommendera en sådan.
 
 Dina inloggningsuppgifter sparas i webbläsarens egen lagring på din dator
 och når andra datorer bara om du slår på synkronisering och tar med
-lösenord. Se [integritetspolicyn](https://bigtimesam.github.io/kepuli-tv/privacy/)
-och [användarvillkoren](https://bigtimesam.github.io/kepuli-tv/terms/).
+lösenord. Se [integritetspolicyn](https://kepuli.tv/privacy/)
+och [användarvillkoren](https://kepuli.tv/terms/).

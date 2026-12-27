@@ -65,7 +65,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 
 /** A link that leaves the site opens in a tab of its own, so the page being
  *  read stays where it was; noopener keeps that tab from reaching this one. */
-const out = (h) => (/^https?:/i.test(h) && !h.startsWith('https://bigtimesam.github.io/kepuli-tv/') ? ' target="_blank" rel="noopener"' : '');
+const out = (h) => (/^https?:/i.test(h) && !h.startsWith('https://kepuli.tv/') ? ' target="_blank" rel="noopener"' : '');
 
 // The way from the page being rendered to the site's root (empty for the
 // English front page, "../" for an English guide, "../../" for a guide in
@@ -285,7 +285,7 @@ function render(blocks, { contents = true } = {}) {
 // so the page loads nothing from Google until a visitor asks for it. The
 // screenshots are copied from brand/screenshots/ into docs/img/ (Pages
 // serves docs/ alone); their captions are the AMO set's.
-const SITE = 'https://bigtimesam.github.io/kepuli-tv/';
+const SITE = 'https://kepuli.tv/';
 const VIDEO = 'https://youtu.be/Wr4FcXlTbOM';
 const STORES = {
   chrome: 'https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi',
@@ -601,7 +601,7 @@ const NAV_STYLE = `  .site {
   :root { --link: #a48cff; --out: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 3h6v6M17 3l-8 8M8 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4'/%3E%3C/svg%3E"); }
   @media (prefers-color-scheme: light) { :root { --link: #5537d6; } }
   .site a:hover, .stores a:hover, .guides a:hover, .video:hover, .shots a:hover, .shot a:hover { text-decoration: none; }
-  a[href^="http"]:not([href^="https://bigtimesam.github.io/kepuli-tv/"]):not([data-store]):not(.video)::after {
+  a[href^="http"]:not([href^="https://kepuli.tv/"]):not([data-store]):not(.video)::after {
     content: ""; display: inline-block; width: 12px; height: 12px; margin-left: 5px; vertical-align: -1px;
     background: currentColor;
     -webkit-mask: var(--out) center / contain no-repeat; mask: var(--out) center / contain no-repeat;
@@ -1162,9 +1162,10 @@ for (const path of POLICIES) {
 outputs.set('site.css', `/* Written by dev/site.mjs. Edit it there, not here. */\n${NAV_STYLE}\n\n${STYLE}`);
 outputs.set('site.js', `// Written by dev/site.mjs. Edit it there, not here.\n${SLIDER}\n${LIGHTBOX}\n`);
 
-// Pages serves the site under a path of github.io, where a robots.txt is not
-// read (only the host's root has one); the sitemap is given to the search
-// engines' own consoles instead.
+// The site is at the root of its own domain, so its robots.txt is read: it
+// closes nothing and names the sitemap to every search engine, also those
+// whose console the owner has not registered the site in.
+outputs.set('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 const paths = ['', ...listed(english).map((g) => `${g.name}/`)];
 outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

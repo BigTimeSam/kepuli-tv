@@ -15,7 +15,7 @@ filme și seriale într-o filă de browser. Nu instalezi nicio aplicație și nu
 
 **[Urmărește turul de patru minute pe YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
-[Site-ul Kepuli-TV](https://bigtimesam.github.io/kepuli-tv/) are ghiduri pas
+[Site-ul Kepuli-TV](https://kepuli.tv/) are ghiduri pas
 cu pas pentru fiecare browser, telefon și tip de abonament, în treizeci de
 limbi.
 
@@ -163,5 +163,5 @@ promova sau a recomanda vreunul.
 Datele tale de autentificare sunt păstrate în stocarea proprie a browserului,
 pe calculatorul tău, și ajung pe alte calculatoare doar dacă pornești
 sincronizarea și incluzi parolele. Vezi
-[politica de confidențialitate](https://bigtimesam.github.io/kepuli-tv/privacy/) și
-[condițiile de utilizare](https://bigtimesam.github.io/kepuli-tv/terms/).
+[politica de confidențialitate](https://kepuli.tv/privacy/) și
+[condițiile de utilizare](https://kepuli.tv/terms/).

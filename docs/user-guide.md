@@ -74,7 +74,7 @@ A provider that sells its service for MAG set-top boxes gives a **portal
 address** (often ending in `/c/`) and registers a **MAC address** for the box;
 there is no user name or password. Use only the MAC address registered to your
 own subscription — another person's, or one from a shared list, may not be
-used (see the [terms of use](https://bigtimesam.github.io/kepuli-tv/terms/)). **Stalker portal (MAC address)** in
+used (see the [terms of use](https://kepuli.tv/terms/)). **Stalker portal (MAC address)** in
 **Settings → Connection** takes the two. The player then talks to the portal as
 a MAG box does (`js/stalker.js`): the MAC address goes in a cookie and the
 User-Agent names a MAG250, both set by a session rule of `declarativeNetRequest`
@@ -94,7 +94,7 @@ have the right to watch, for your own use, and never share recordings — and th
 box stays ticked only when that is acknowledged with **I understand, turn it
 on**; Cancel leaves it off. Turned off again, the Record buttons go away, while
 recordings already made stay listed under **Recordings** until deleted. See
-the [terms of use](https://bigtimesam.github.io/kepuli-tv/terms/) for what may be
+the [terms of use](https://kepuli.tv/terms/) for what may be
 recorded.
 
 **Record** beside the player's controls records the live channel on screen to
@@ -194,7 +194,7 @@ with the others' rather than replacing them.
 The app is the same player in a window of its own, and this guide holds for
 it except where it speaks of a browser. Its own short guide, which the
 app's **Help** opens, is
-[Kepuli-TV on the iPhone and the iPad](https://bigtimesam.github.io/kepuli-tv/iptv-app-iphone-ipad/).
+[Kepuli-TV on the iPhone and the iPad](https://kepuli.tv/iptv-app-iphone-ipad/).
 What differs:
 
 - **The app follows the way the device is held**, upright or on its side,

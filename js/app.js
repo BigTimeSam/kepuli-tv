@@ -2505,7 +2505,7 @@ wireClearFields();
 if (ios) {
   // In the app the help leads to the app's own guide: the README and the
   // user guide the two links name otherwise are about browsers.
-  for (const link of /** @type {NodeListOf<HTMLAnchorElement>} */ (document.querySelectorAll('a.setup-help:not(.ios-only)'))) link.href = 'https://bigtimesam.github.io/kepuli-tv/iptv-app-iphone-ipad/';
+  for (const link of /** @type {NodeListOf<HTMLAnchorElement>} */ (document.querySelectorAll('a.setup-help:not(.ios-only)'))) link.href = 'https://kepuli.tv/iptv-app-iphone-ipad/';
   // The page is the app's whole screen already. Hidden as an attribute,
   // not by the stylesheet alone: the top bar's menu is made of the buttons
   // that are not hidden (js/topmenu.js).

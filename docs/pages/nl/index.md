@@ -16,7 +16,7 @@ je browser.
 
 **[Bekijk de rondleiding van vier minuten op YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
-Op de [website van Kepuli-TV](https://bigtimesam.github.io/kepuli-tv/) staan
+Op de [website van Kepuli-TV](https://kepuli.tv/) staan
 stapsgewijze handleidingen voor elke browser, telefoon en soort abonnement,
 in dertig talen.
 
@@ -165,5 +165,5 @@ gebruikt om er een aan te prijzen of aan te bevelen.
 Je inloggegevens worden bewaard in de eigen opslag van de browser op je
 computer, en komen alleen op andere computers als je synchronisatie aanzet
 en wachtwoorden meeneemt. Zie het
-[privacybeleid](https://bigtimesam.github.io/kepuli-tv/privacy/) en de
-[gebruiksvoorwaarden](https://bigtimesam.github.io/kepuli-tv/terms/).
+[privacybeleid](https://kepuli.tv/privacy/) en de
+[gebruiksvoorwaarden](https://kepuli.tv/terms/).

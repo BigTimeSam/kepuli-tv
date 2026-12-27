@@ -57,7 +57,7 @@ Visibility: Public. Markets: all, with future ones.
 
 --- PROPERTIES --------------------------------------------------------------
 Category:        Entertainment
-Website:         https://bigtimesam.github.io/kepuli-tv/
+Website:         https://kepuli.tv/
 Support contact: https://github.com/BigTimeSam/kepuli-tv/issues
 Mature content:  not ticked
 
@@ -80,7 +80,7 @@ Permission justifications, one box per permission of the manifest:
 Remote code:                 No.
 Data usage:                  as the Chrome checkboxes: authentication
                              information alone, and every certification.
-Privacy policy URL:          https://bigtimesam.github.io/kepuli-tv/privacy/
+Privacy policy URL:          https://kepuli.tv/privacy/
 
 
 --- STORE LISTINGS (per language) -------------------------------------------

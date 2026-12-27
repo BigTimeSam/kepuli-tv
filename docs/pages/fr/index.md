@@ -16,7 +16,7 @@ restent dans votre navigateur.
 
 **[Regarder la visite de quatre minutes sur YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
-Le [site de Kepuli-TV](https://bigtimesam.github.io/kepuli-tv/) propose des
+Le [site de Kepuli-TV](https://kepuli.tv/) propose des
 guides pas à pas pour chaque navigateur, chaque téléphone et chaque type
 d’abonnement, en trente langues.
 
@@ -173,5 +173,5 @@ promouvoir ou en recommander un.
 Vos identifiants sont conservés dans le stockage du navigateur, sur votre
 ordinateur, et n’atteignent d’autres ordinateurs que si vous activez la
 synchronisation et y incluez les mots de passe. Voir la
-[politique de confidentialité](https://bigtimesam.github.io/kepuli-tv/privacy/) et les
-[conditions d’utilisation](https://bigtimesam.github.io/kepuli-tv/terms/).
+[politique de confidentialité](https://kepuli.tv/privacy/) et les
+[conditions d’utilisation](https://kepuli.tv/terms/).

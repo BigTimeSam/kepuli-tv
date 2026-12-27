@@ -98,8 +98,8 @@ Other platforms      Untick "Make this app available on Apple silicon Mac"
 --- URLS --------------------------------------------------------------------
 
 Marketing URL        (left empty: the field is optional)
-Support URL          https://bigtimesam.github.io/kepuli-tv/iptv-app-iphone-ipad/
-Privacy policy URL   https://bigtimesam.github.io/kepuli-tv/privacy/
+Support URL          https://kepuli.tv/iptv-app-iphone-ipad/
+Privacy policy URL   https://kepuli.tv/privacy/
 
   No Marketing URL until the site's front page presents the app: today it
   is about the player in other products and says nothing of this one,

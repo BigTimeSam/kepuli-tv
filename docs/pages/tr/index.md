@@ -15,7 +15,7 @@ bizde açılacak bir hesap yok, bilgilerin de tarayıcında kalır.
 
 **[Dört dakikalık tanıtımı YouTube’da izle](https://youtu.be/Wr4FcXlTbOM)**
 
-[Kepuli-TV web sitesinde](https://bigtimesam.github.io/kepuli-tv/) her
+[Kepuli-TV web sitesinde](https://kepuli.tv/) her
 tarayıcı, telefon ve abonelik türü için adım adım kılavuzlar var, otuz
 dilde.
 
@@ -160,5 +160,5 @@ için kullanılamaz.
 
 Giriş bilgilerin bilgisayarında, tarayıcının kendi depolama alanında tutulur
 ve başka bilgisayarlara ancak eşitlemeyi açıp parolaları dahil edersen
-ulaşır. [Gizlilik politikasına](https://bigtimesam.github.io/kepuli-tv/privacy/)
-ve [kullanım koşullarına](https://bigtimesam.github.io/kepuli-tv/terms/) bak.
+ulaşır. [Gizlilik politikasına](https://kepuli.tv/privacy/)
+ve [kullanım koşullarına](https://kepuli.tv/terms/) bak.

@@ -16,7 +16,7 @@ quedan en tu navegador.
 
 **[Mira el recorrido de cuatro minutos en YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
-El [sitio web de Kepuli-TV](https://bigtimesam.github.io/kepuli-tv/) tiene
+El [sitio web de Kepuli-TV](https://kepuli.tv/) tiene
 guías paso a paso para cada navegador, cada móvil y cada tipo de suscripción,
 en treinta idiomas.
 
@@ -164,5 +164,5 @@ anunciar o recomendar ninguno.
 Tus credenciales se guardan en el almacenamiento del propio navegador, en tu
 ordenador, y solo llegan a otros ordenadores si activas la sincronización e
 incluyes las contraseñas. Consulta la
-[política de privacidad](https://bigtimesam.github.io/kepuli-tv/privacy/) y las
-[condiciones de uso](https://bigtimesam.github.io/kepuli-tv/terms/).
+[política de privacidad](https://kepuli.tv/privacy/) y las
+[condiciones de uso](https://kepuli.tv/terms/).

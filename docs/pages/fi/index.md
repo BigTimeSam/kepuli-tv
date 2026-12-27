@@ -15,7 +15,7 @@ ei asenneta eikä meille luoda tiliä, ja tietosi pysyvät selaimessasi.
 
 **[Katso neljän minuutin esittely YouTubessa](https://youtu.be/Wr4FcXlTbOM)**
 
-[Kepuli-TV:n sivustolla](https://bigtimesam.github.io/kepuli-tv/) on
+[Kepuli-TV:n sivustolla](https://kepuli.tv/) on
 vaiheittaiset ohjeet jokaiselle selaimelle, puhelimelle ja tilaustyypille
 kolmellakymmenellä kielellä.
 
@@ -162,5 +162,5 @@ palveluntarjoajan mainostamiseen tai suosittelemiseen.
 Tunnuksesi säilytetään selaimen omassa tallennustilassa tietokoneellasi, ja
 ne päätyvät muille koneille vain, jos otat synkronoinnin käyttöön ja valitset
 mukaan myös salasanat. Katso
-[tietosuojakäytäntö](https://bigtimesam.github.io/kepuli-tv/privacy/) ja
-[käyttöehdot](https://bigtimesam.github.io/kepuli-tv/terms/).
+[tietosuojakäytäntö](https://kepuli.tv/privacy/) ja
+[käyttöehdot](https://kepuli.tv/terms/).

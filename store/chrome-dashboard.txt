@@ -437,15 +437,15 @@ Certifications: tick all three.
 
 PRIVACY POLICY URL
 ------------------
-https://bigtimesam.github.io/kepuli-tv/privacy/
+https://kepuli.tv/privacy/
 
 Terms of use (not a mandatory field; it can be linked from the description):
-https://bigtimesam.github.io/kepuli-tv/terms/
+https://kepuli.tv/terms/
 
 
 HOMEPAGE URL AND SUPPORT URL (Store listing → Additional fields)
 ----------------------------------------------------------------
-Homepage URL:  https://bigtimesam.github.io/kepuli-tv/
+Homepage URL:  https://kepuli.tv/
 Support URL:   https://github.com/BigTimeSam/kepuli-tv/issues
 
 The homepage is README.md rendered as a page by node dev/site.mjs; the

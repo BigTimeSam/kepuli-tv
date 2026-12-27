@@ -15,7 +15,7 @@ u nás si nezakládáš žádný účet a tvoje údaje zůstávají v tvém proh
 
 **[Podívej se na čtyřminutovou prohlídku na YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
-Na [webu Kepuli-TV](https://bigtimesam.github.io/kepuli-tv/) najdeš návody
+Na [webu Kepuli-TV](https://kepuli.tv/) najdeš návody
 krok za krokem pro každý prohlížeč, telefon a druh předplatného, ve třiceti
 jazycích.
 
@@ -159,5 +159,5 @@ propagaci nebo doporučování žádného z nich.
 Tvoje přihlašovací údaje jsou uložené ve vlastním úložišti prohlížeče na
 tvém počítači a do jiných počítačů se dostanou jen tehdy, když zapneš
 synchronizaci a zahrneš hesla. Viz
-[zásady ochrany soukromí](https://bigtimesam.github.io/kepuli-tv/privacy/) a
-[podmínky použití](https://bigtimesam.github.io/kepuli-tv/terms/).
+[zásady ochrany soukromí](https://kepuli.tv/privacy/) a
+[podmínky použití](https://kepuli.tv/terms/).

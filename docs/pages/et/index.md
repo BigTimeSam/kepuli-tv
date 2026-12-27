@@ -15,7 +15,7 @@ ega meie juures kontot luua ning sinu andmed jäävad sinu brauserisse.
 
 **[Vaata neljaminutilist tutvustust YouTube'is](https://youtu.be/Wr4FcXlTbOM)**
 
-[Kepuli-TV veebilehel](https://bigtimesam.github.io/kepuli-tv/) on
+[Kepuli-TV veebilehel](https://kepuli.tv/) on
 samm-sammulised juhendid iga brauseri, telefoni ja tellimuse liigi kohta,
 kolmekümnes keeles.
 
@@ -159,5 +159,5 @@ reklaamimiseks ega soovitamiseks.
 Sinu kasutajaandmeid hoitakse sinu arvutis brauseri enda salvestusruumis ja
 teistesse arvutitesse jõuavad need ainult siis, kui lülitad sisse
 sünkroonimise ja kaasad paroolid. Vaata
-[privaatsuspoliitikat](https://bigtimesam.github.io/kepuli-tv/privacy/) ja
-[kasutustingimusi](https://bigtimesam.github.io/kepuli-tv/terms/).
+[privaatsuspoliitikat](https://kepuli.tv/privacy/) ja
+[kasutustingimusi](https://kepuli.tv/terms/).

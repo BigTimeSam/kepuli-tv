@@ -16,7 +16,7 @@ prehliadači.
 
 **[Pozri si štvorminútovú prehliadku na YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
-Na [webe Kepuli-TV](https://bigtimesam.github.io/kepuli-tv/) nájdeš návody
+Na [webe Kepuli-TV](https://kepuli.tv/) nájdeš návody
 krok za krokom pre každý prehliadač, telefón a druh predplatného, v
 tridsiatich jazykoch.
 
@@ -160,5 +160,5 @@ propagáciu alebo odporúčanie žiadneho z nich.
 
 Tvoje prihlasovacie údaje sú uložené vo vlastnom úložisku prehliadača na
 tvojom počítači a na iné počítače sa dostanú, len ak zapneš synchronizáciu
-a zahrnieš heslá. Pozri [zásady ochrany súkromia](https://bigtimesam.github.io/kepuli-tv/privacy/)
-a [podmienky používania](https://bigtimesam.github.io/kepuli-tv/terms/).
+a zahrnieš heslá. Pozri [zásady ochrany súkromia](https://kepuli.tv/privacy/)
+a [podmienky používania](https://kepuli.tv/terms/).

@@ -15,7 +15,7 @@ ingen konto hos os, og dine oplysninger bliver i din browser.
 
 **[Se rundturen på fire minutter på YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
-[Kepuli-TV's websted](https://bigtimesam.github.io/kepuli-tv/) har
+[Kepuli-TV's websted](https://kepuli.tv/) har
 trinvise vejledninger til hver browser, telefon og slags abonnement, på
 tredive sprog.
 
@@ -160,5 +160,5 @@ at markedsføre eller anbefale en.
 
 Dine loginoplysninger opbevares i browserens eget lager på din computer og
 når kun andre computere, hvis du slår synkronisering til og medtager
-adgangskoder. Se [privatlivspolitikken](https://bigtimesam.github.io/kepuli-tv/privacy/)
-og [vilkårene for brug](https://bigtimesam.github.io/kepuli-tv/terms/).
+adgangskoder. Se [privatlivspolitikken](https://kepuli.tv/privacy/)
+og [vilkårene for brug](https://kepuli.tv/terms/).

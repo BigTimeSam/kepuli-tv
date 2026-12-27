@@ -13,7 +13,7 @@ Please report it privately, not in a public issue:
    **Security** tab, **Report a vulnerability**. Only the maintainer sees
    it, and the fix can be prepared there.
 2. Or by email to the address under **Contact** in the
-   [privacy policy](https://bigtimesam.github.io/kepuli-tv/privacy/).
+   [privacy policy](https://kepuli.tv/privacy/).
 
 Say what you found, in which version and where (Chrome, Firefox, Edge,
 Safari, the Android app, the iPhone and iPad app), and how to see it:

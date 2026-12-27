@@ -16,7 +16,7 @@ deinem Browser.
 
 **[Den vierminütigen Rundgang auf YouTube ansehen](https://youtu.be/Wr4FcXlTbOM)**
 
-Auf der [Website von Kepuli-TV](https://bigtimesam.github.io/kepuli-tv/)
+Auf der [Website von Kepuli-TV](https://kepuli.tv/)
 gibt es Schritt-für-Schritt-Anleitungen für jeden Browser, jedes Handy und
 jede Art von Abo, in dreißig Sprachen.
 
@@ -170,5 +170,5 @@ werden, um einen zu bewerben oder zu empfehlen.
 Deine Zugangsdaten liegen im eigenen Speicher des Browsers auf deinem
 Computer und gelangen nur dann auf andere Computer, wenn du die
 Synchronisierung einschaltest und Passwörter einschließt. Siehe die
-[Datenschutzerklärung](https://bigtimesam.github.io/kepuli-tv/privacy/) und
-die [Nutzungsbedingungen](https://bigtimesam.github.io/kepuli-tv/terms/).
+[Datenschutzerklärung](https://kepuli.tv/privacy/) und
+die [Nutzungsbedingungen](https://kepuli.tv/terms/).

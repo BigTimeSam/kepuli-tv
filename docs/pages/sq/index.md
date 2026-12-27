@@ -16,7 +16,7 @@ në shfletuesin tënd.
 
 **[Shiko prezantimin katërminutësh në YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
-[Faqja e Kepuli-TV](https://bigtimesam.github.io/kepuli-tv/) ka udhëzime hap
+[Faqja e Kepuli-TV](https://kepuli.tv/) ka udhëzime hap
 pas hapi për çdo shfletues, telefon dhe lloj abonimi, në tridhjetë gjuhë.
 
 ## Veçoritë kryesore
@@ -161,5 +161,5 @@ ose rekomanduar ndonjë prej tyre.
 Kredencialet e tua mbahen në hapësirën e ruajtjes së vetë shfletuesit në
 kompjuterin tënd, dhe mbërrijnë në kompjuterë të tjerë vetëm nëse ndez
 sinkronizimin dhe përfshin fjalëkalimet. Shih
-[politikën e privatësisë](https://bigtimesam.github.io/kepuli-tv/privacy/) dhe
-[kushtet e përdorimit](https://bigtimesam.github.io/kepuli-tv/terms/).
+[politikën e privatësisë](https://kepuli.tv/privacy/) dhe
+[kushtet e përdorimit](https://kepuli.tv/terms/).

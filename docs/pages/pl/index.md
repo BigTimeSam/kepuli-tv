@@ -16,7 +16,7 @@ przeglądarce.
 
 **[Obejrzyj czterominutową prezentację w YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
-Na [stronie Kepuli-TV](https://bigtimesam.github.io/kepuli-tv/) są poradniki
+Na [stronie Kepuli-TV](https://kepuli.tv/) są poradniki
 krok po kroku dla każdej przeglądarki, telefonu i rodzaju subskrypcji, w
 trzydziestu językach.
 
@@ -167,5 +167,5 @@ reklamowania ani polecania żadnego z nich.
 Twoje dane logowania są przechowywane w pamięci samej przeglądarki na Twoim
 komputerze i trafiają na inne komputery tylko wtedy, gdy włączysz
 synchronizację i dołączysz hasła. Zobacz
-[politykę prywatności](https://bigtimesam.github.io/kepuli-tv/privacy/) i
-[warunki korzystania](https://bigtimesam.github.io/kepuli-tv/terms/).
+[politykę prywatności](https://kepuli.tv/privacy/) i
+[warunki korzystania](https://kepuli.tv/terms/).

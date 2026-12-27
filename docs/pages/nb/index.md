@@ -15,7 +15,7 @@ installere og ingen konto hos oss, og opplysningene dine blir i nettleseren.
 
 **[Se omvisningen på fire minutter på YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
-[Nettstedet til Kepuli-TV](https://bigtimesam.github.io/kepuli-tv/) har
+[Nettstedet til Kepuli-TV](https://kepuli.tv/) har
 trinnvise veiledninger for hver nettleser, telefon og type abonnement, på
 tretti språk.
 
@@ -161,5 +161,5 @@ ingen tilknytning til noen leverandør, og navnet og logoen kan ikke brukes til
 Innloggingsopplysningene dine oppbevares i nettleserens egen lagring på
 datamaskinen din, og når andre datamaskiner bare hvis du slår på
 synkronisering og tar med passord. Se
-[personvernerklæringen](https://bigtimesam.github.io/kepuli-tv/privacy/) og
-[vilkårene for bruk](https://bigtimesam.github.io/kepuli-tv/terms/).
+[personvernerklæringen](https://kepuli.tv/privacy/) og
+[vilkårene for bruk](https://kepuli.tv/terms/).

@@ -15,7 +15,7 @@ lietotne un nav jāveido konts pie mums, un tavi dati paliek tavā pārlūkā.
 
 **[Noskaties četru minūšu ieskatu vietnē YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
-[Kepuli-TV vietnē](https://bigtimesam.github.io/kepuli-tv/) ir soli pa
+[Kepuli-TV vietnē](https://kepuli.tv/) ir soli pa
 solim rakstītas pamācības katram pārlūkam, telefonam un abonementa veidam,
 trīsdesmit valodās.
 
@@ -161,5 +161,5 @@ lai kādu no tiem reklamētu vai ieteiktu.
 
 Tavi pieteikšanās dati glabājas paša pārlūka krātuvē tavā datorā un citus
 datorus sasniedz tikai tad, ja ieslēdz sinhronizāciju un iekļauj paroles.
-Skati [privātuma politiku](https://bigtimesam.github.io/kepuli-tv/privacy/)
-un [lietošanas noteikumus](https://bigtimesam.github.io/kepuli-tv/terms/).
+Skati [privātuma politiku](https://kepuli.tv/privacy/)
+un [lietošanas noteikumus](https://kepuli.tv/terms/).

@@ -15,7 +15,7 @@ and your details stay in your browser.
 
 **[Watch the four-minute tour on YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
-The [Kepuli-TV website](https://bigtimesam.github.io/kepuli-tv/) has
+The [Kepuli-TV website](https://kepuli.tv/) has
 step-by-step guides for each browser, phone and kind of subscription, in
 thirty languages.
 
@@ -154,8 +154,8 @@ recommend one.
 
 Your credentials are kept in the browser's own storage on your computer, and
 reach other computers only if you turn on sync and include passwords. See the
-[privacy policy](https://bigtimesam.github.io/kepuli-tv/privacy/) and the
-[terms of use](https://bigtimesam.github.io/kepuli-tv/terms/).
+[privacy policy](https://kepuli.tv/privacy/) and the
+[terms of use](https://kepuli.tv/terms/).
 
 ## Development
 
@@ -199,6 +199,6 @@ build commands are in `dev/wasm/build.sh`, so that the relinking required by
 LGPL 2.1 §6 is possible. The app for the iPhone and the iPad also contains
 Google's Cast SDK, which is fetched at build time and is not in this
 repository; every notice is on the
-[licences page](https://bigtimesam.github.io/kepuli-tv/licences/).
+[licences page](https://kepuli.tv/licences/).
 
 Copyright (c) 2026 Samuli Vainio

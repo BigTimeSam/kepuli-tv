@@ -245,7 +245,7 @@ final class ServicesTests: XCTestCase {
     }
 
     func testWebPagesOpenOverThePlayer() throws {
-        for address in ["https://bigtimesam.github.io/kepuli-tv/iptv-app-iphone-ipad/", "https://bigtimesam.github.io/kepuli-tv/privacy/",
+        for address in ["https://kepuli.tv/iptv-app-iphone-ipad/", "https://kepuli.tv/privacy/",
                         "https://www.imdb.com/title/tt0000001/", "http://example.org/trailer", "HTTPS://www.themoviedb.org/movie/1"] {
             XCTAssertEqual(try route(address), .page, address)
         }

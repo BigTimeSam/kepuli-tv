@@ -184,7 +184,7 @@ that way (`KEPULI_LOAD_EXTENSION=1`, see `dev/screenshot.mjs`).
 ### The Pages site
 
 `docs/` is the GitHub Pages site at
-[bigtimesam.github.io/kepuli-tv](https://bigtimesam.github.io/kepuli-tv/). The
+[kepuli.tv](https://kepuli.tv/). The
 privacy policy, the terms of use and the licences are hand-written HTML in
 `docs/privacy/`, `docs/terms/` and `docs/licences/` (the last holds the
 notices of `vendor/` and, for the iPhone and iPad app, those of Google's

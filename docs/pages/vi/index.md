@@ -16,7 +16,7 @@ bạn nằm lại trong trình duyệt.
 
 **[Xem video giới thiệu dài bốn phút trên YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
-[Trang web của Kepuli-TV](https://bigtimesam.github.io/kepuli-tv/) có hướng
+[Trang web của Kepuli-TV](https://kepuli.tv/) có hướng
 dẫn từng bước cho mỗi trình duyệt, điện thoại và loại gói, bằng ba mươi ngôn
 ngữ.
 
@@ -162,5 +162,5 @@ liên kết với bất kỳ nhà cung cấp nào, và tên cùng logo của nó
 Thông tin đăng nhập của bạn được giữ trong bộ nhớ của chính trình duyệt trên
 máy tính của bạn, và chỉ đến các máy tính khác nếu bạn bật đồng bộ và chọn
 gồm cả mật khẩu. Xem
-[chính sách quyền riêng tư](https://bigtimesam.github.io/kepuli-tv/privacy/) và
-[điều khoản sử dụng](https://bigtimesam.github.io/kepuli-tv/terms/).
+[chính sách quyền riêng tư](https://kepuli.tv/privacy/) và
+[điều khoản sử dụng](https://kepuli.tv/terms/).

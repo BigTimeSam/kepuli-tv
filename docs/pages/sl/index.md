@@ -16,7 +16,7 @@ tvojem brskalniku.
 
 **[Oglej si štiriminutno predstavitev na YouTubu](https://youtu.be/Wr4FcXlTbOM)**
 
-Na [spletnem mestu Kepuli-TV](https://bigtimesam.github.io/kepuli-tv/) so
+Na [spletnem mestu Kepuli-TV](https://kepuli.tv/) so
 vodniki po korakih za vsak brskalnik, telefon in vrsto naročnine, v
 tridesetih jezikih.
 
@@ -161,5 +161,5 @@ za oglaševanje ali priporočanje katerega od njih.
 
 Tvoji prijavni podatki so shranjeni v lastni shrambi brskalnika na tvojem
 računalniku, do drugih računalnikov pa pridejo le, če vklopiš sinhronizacijo
-in vključiš gesla. Glej [pravilnik o zasebnosti](https://bigtimesam.github.io/kepuli-tv/privacy/)
-in [pogoje uporabe](https://bigtimesam.github.io/kepuli-tv/terms/).
+in vključiš gesla. Glej [pravilnik o zasebnosti](https://kepuli.tv/privacy/)
+in [pogoje uporabe](https://kepuli.tv/terms/).

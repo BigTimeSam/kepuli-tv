@@ -15,7 +15,7 @@ perlu dipasang dan tidak ada akun pada kami, dan datamu tetap di browsermu.
 
 **[Tonton tur empat menit di YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
-[Situs web Kepuli-TV](https://bigtimesam.github.io/kepuli-tv/) memuat panduan
+[Situs web Kepuli-TV](https://kepuli.tv/) memuat panduan
 langkah demi langkah untuk tiap browser, ponsel, dan jenis langganan, dalam
 tiga puluh bahasa.
 
@@ -162,5 +162,5 @@ untuk mengiklankan atau merekomendasikan penyedia.
 Data loginmu disimpan di penyimpanan milik browser di komputermu, dan baru
 sampai ke komputer lain jika kamu menyalakan sinkronisasi dan menyertakan
 kata sandi. Lihat
-[kebijakan privasi](https://bigtimesam.github.io/kepuli-tv/privacy/) dan
-[ketentuan penggunaan](https://bigtimesam.github.io/kepuli-tv/terms/).
+[kebijakan privasi](https://kepuli.tv/privacy/) dan
+[ketentuan penggunaan](https://kepuli.tv/terms/).

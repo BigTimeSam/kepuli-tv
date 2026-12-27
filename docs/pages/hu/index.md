@@ -16,7 +16,7 @@ böngésződben maradnak.
 
 **[Nézd meg a négyperces bemutatót a YouTube-on](https://youtu.be/Wr4FcXlTbOM)**
 
-A [Kepuli-TV webhelyén](https://bigtimesam.github.io/kepuli-tv/) lépésről
+A [Kepuli-TV webhelyén](https://kepuli.tv/) lépésről
 lépésre vezető útmutatók vannak minden böngészőhöz, telefonhoz és
 előfizetésfajtához, harminc nyelven.
 
@@ -170,5 +170,5 @@ szolgáltató reklámozására vagy ajánlására.
 A belépési adataidat a böngésző saját tárolója őrzi a számítógépeden, és
 csak akkor jutnak el más számítógépekre, ha bekapcsolod a szinkronizálást a
 jelszavakkal együtt. Lásd az
-[adatvédelmi irányelveket](https://bigtimesam.github.io/kepuli-tv/privacy/) és a
-[felhasználási feltételeket](https://bigtimesam.github.io/kepuli-tv/terms/).
+[adatvédelmi irányelveket](https://kepuli.tv/privacy/) és a
+[felhasználási feltételeket](https://kepuli.tv/terms/).

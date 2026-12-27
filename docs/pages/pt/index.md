@@ -15,7 +15,7 @@ cadastro conosco, e os seus dados ficam no seu navegador.
 
 **[Assista ao tour de quatro minutos no YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
-O [site do Kepuli-TV](https://bigtimesam.github.io/kepuli-tv/) tem guias
+O [site do Kepuli-TV](https://kepuli.tv/) tem guias
 passo a passo para cada navegador, celular e tipo de assinatura, em trinta
 idiomas.
 
@@ -163,5 +163,5 @@ anunciar ou recomendar nenhum.
 As suas credenciais ficam no armazenamento do próprio navegador, no seu
 computador, e só chegam a outros computadores se você ativar a sincronização
 e incluir as senhas. Veja a
-[política de privacidade](https://bigtimesam.github.io/kepuli-tv/privacy/) e
-os [termos de uso](https://bigtimesam.github.io/kepuli-tv/terms/).
+[política de privacidade](https://kepuli.tv/privacy/) e
+os [termos de uso](https://kepuli.tv/terms/).

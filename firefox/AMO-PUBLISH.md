@@ -166,7 +166,7 @@ The extension has no content scripts and does not read the pages you browse. Acc
 Homepage:
 
 ```text
-https://bigtimesam.github.io/kepuli-tv/
+https://kepuli.tv/
 ```
 
 Support website:
@@ -179,7 +179,7 @@ Privacy policy URL (the full policy can be copied from this page if the form
 requires policy text):
 
 ```text
-https://bigtimesam.github.io/kepuli-tv/privacy/
+https://kepuli.tv/privacy/
 ```
 
 License: MIT for project code; bundled libraries retain their own licences.

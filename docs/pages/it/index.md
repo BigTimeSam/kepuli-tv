@@ -16,7 +16,7 @@ tuo browser.
 
 **[Guarda la presentazione di quattro minuti su YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
-Il [sito di Kepuli-TV](https://bigtimesam.github.io/kepuli-tv/) ha guide
+Il [sito di Kepuli-TV](https://kepuli.tv/) ha guide
 passo passo per ogni browser, telefono e tipo di abbonamento, in trenta
 lingue.
 
@@ -162,5 +162,5 @@ pubblicizzarne o raccomandarne uno.
 
 Le tue credenziali sono conservate nell'archivio del browser sul tuo
 computer, e raggiungono altri computer solo se attivi la sincronizzazione e
-includi le password. Vedi l'[informativa sulla privacy](https://bigtimesam.github.io/kepuli-tv/privacy/)
-e le [condizioni d'uso](https://bigtimesam.github.io/kepuli-tv/terms/).
+includi le password. Vedi l'[informativa sulla privacy](https://kepuli.tv/privacy/)
+e le [condizioni d'uso](https://kepuli.tv/terms/).

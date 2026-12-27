@@ -15,7 +15,7 @@ instalirati ni računa kod nas, a tvoji podaci ostaju u tvom pregledniku.
 
 **[Pogledaj četverominutnu turu na YouTubeu](https://youtu.be/Wr4FcXlTbOM)**
 
-Na [web-stranici Kepuli-TV-a](https://bigtimesam.github.io/kepuli-tv/) nalaze
+Na [web-stranici Kepuli-TV-a](https://kepuli.tv/) nalaze
 se upute korak po korak za svaki preglednik, telefon i vrstu pretplate, na
 trideset jezika.
 
@@ -158,5 +158,5 @@ oglašavanje ili preporučivanje nekog od njih.
 
 Tvoji podaci za prijavu čuvaju se u vlastitoj pohrani preglednika na tvom
 računalu, a do drugih računala stižu samo ako uključiš sinkronizaciju i
-uključiš lozinke. Vidi [pravila o privatnosti](https://bigtimesam.github.io/kepuli-tv/privacy/)
-i [uvjete korištenja](https://bigtimesam.github.io/kepuli-tv/terms/).
+uključiš lozinke. Vidi [pravila o privatnosti](https://kepuli.tv/privacy/)
+i [uvjete korištenja](https://kepuli.tv/terms/).
