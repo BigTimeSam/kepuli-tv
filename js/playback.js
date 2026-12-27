@@ -263,6 +263,7 @@ export class Playback {
     this.engine = null;
     /** @type {string|null} */
     this.engineKey = null;
+    this.said = freshSaid();
     this.token = 0;
     /** @type {(() => void)|null} */
     this.cleanup = null;
@@ -358,6 +359,7 @@ export class Playback {
     const engine = this.engine;
     this.engine = null;
     this.engineKey = null;
+    this.said = freshSaid();
     this.spec = null;
     this.reconnects = 0;
     if (engine) {
@@ -1005,6 +1007,7 @@ export class Playback {
     if (typeof Hls === 'undefined' || !Hls.isSupported()) return finish(false, 'hls.js not supported');
     const hls = new Hls(HLS_CONFIG);
     this.engine = hls;
+    const said = this.said = freshSaid();
     let recovered = 0;
     // hls.js numbers its levels anew when it leaves one out: they are kept
     // here by themselves.
@@ -1037,6 +1040,7 @@ export class Playback {
       const stats = data.frag && data.frag.stats;
       load.done += stats ? stats.loaded || 0 : 0;
       if (load.frag === data.frag) load.frag = null;
+      if (stats) paced(said, data.frag.type, stats.loaded, data.frag.duration);
       if (!quality || !stats || data.frag.type !== 'main') return;
       // A part that takes longer to come than it lasts, or a picture whose
       // every fourth is not drawn: a computer too slow for the size.
@@ -1047,6 +1051,10 @@ export class Playback {
       quality.started();
       if (slow || (!document.hidden && total > 40 && lost > total / 4)) quality.strain();
       else quality.calm();
+    });
+    hls.on(Hls.Events.BUFFER_CODECS, (_e, data) => {
+      if (data.video?.codec) said.video = data.video.codec;
+      if (data.audio?.codec) said.audio = data.audio.levelCodec || data.audio.codec;
     });
     hls.on(Hls.Events.LEVELS_UPDATED, offer);
     hls.on(Hls.Events.MANIFEST_LOADED, () => onData());
@@ -1146,7 +1154,12 @@ export class Playback {
     this.engine = player;
     const quality = this.keepQuality((id) => player.choosePicture(id));
     player.onPictures = (variants) => quality?.offer(variants);
-    player.onPace = (inTime) => { quality?.started(); if (inTime) quality?.calm(); else quality?.strain(); };
+    const said = this.said = freshSaid();
+    player.onPace = (inTime, stream, bytes, seconds) => {
+      paced(said, stream.kind, bytes, seconds);
+      if (stream.kind === 'video' || stream.kind === 'audio') said[stream.kind] = /codecs="([^"]+)"/.exec(stream.mime)?.[1] || '';
+      quality?.started(); if (inTime) quality?.calm(); else quality?.strain();
+    };
     player.start();
   }
 
@@ -1769,23 +1782,79 @@ export class Playback {
   }
 
   /**
-   * Technical details to display: resolution, engine, bitrate.
-   * @returns {{ width: number, height: number, engine: string|null, kbps?: number }|null}
+   * What the picture is and what carries it, for the corner of the picture
+   * (js/nextepisode.js renderStatBadge). The bit rate is measured from the
+   * parts as they come: a playlist's own claim was six times the truth on
+   * a 4K channel. Null before there is a picture.
+   * @returns {StreamStats | null}
    */
   stats() {
     const video = this.video;
     if (!video.videoWidth) return null;
-    /** @type {{ width: number, height: number, engine: string|null, kbps?: number }} */
-    const out = { width: video.videoWidth, height: video.videoHeight, engine: this.engineName };
+    const { said } = this;
+    const key = this.engineKey || '';
+    /** @type {any} */
     const engine = this.engine;
-    if (engine && typeof Hls !== 'undefined' && engine instanceof Hls) {
-      const level = engine.levels && engine.levels[engine.currentLevel];
-      if (level && level.bitrate) out.kbps = Math.round(level.bitrate / 1000);
-    } else if (engine && engine.statisticsInfo && engine.statisticsInfo.speed) {
-      out.kbps = Math.round(engine.statisticsInfo.speed * 8);
+    /** @type {StreamStats} */
+    const out = { width: video.videoWidth, height: video.videoHeight, engine: this.engineName, stream: STREAMS[key] || (this.spec?.ext || 'HTML5').toUpperCase(), video: said.video, audio: said.audio };
+    const kbps = pace(said);
+    if (kbps) out.kbps = kbps;
+    if (key === 'mpegts') {
+      if (engine?.statisticsInfo?.speed) out.kbps = Math.round(engine.statisticsInfo.speed * 8);
+      out.video = engine?.mediaInfo?.videoCodec;
+      out.audio = engine?.mediaInfo?.audioCodec;
+    } else if (key === 'remux') {
+      out.video = engine?.videoTrack?.codecId;
+      out.audio = engine?.audioTrack?.codecId;
+    } else if (key === 'mp4') {
+      out.video = engine?.tracks?.find((/** @type {any} */ x) => x.kind === 'video')?.codec;
+      out.audio = engine?.tracks?.find((/** @type {any} */ x) => x.kind === 'audio')?.codec;
+    } else if (key === 'soft') {
+      out.video = engine?.comp?.videoCodec;
+      out.audio = [...(engine?.comp?.sound?.values() || [])][0]?.codec;
     }
+    // Pictures drawn since a moment ago: what is seen, not what is claimed.
+    const drawn = video.getVideoPlaybackQuality?.();
+    if (drawn) {
+      const now = performance.now(), { at, total } = said.drawn;
+      if (drawn.totalVideoFrames < total || !at) said.drawn = { at: now, total: drawn.totalVideoFrames };
+      else if (now - at >= 1500) {
+        // Stopped, or out of sight, it says nothing of the stream.
+        if (!video.paused && !document.hidden && drawn.totalVideoFrames > total) said.fps = Math.round((drawn.totalVideoFrames - total) * 1000 / (now - at) / (video.playbackRate || 1));
+        said.drawn = { at: now, total: drawn.totalVideoFrames };
+      }
+      out.fps = said.fps;
+      out.dropped = drawn.droppedVideoFrames;
+      out.drawn = drawn.totalVideoFrames;
+    }
+    out.buffer = Math.max(0, bufferedEnd(video) - video.currentTime);
     return out;
   }
+}
+
+/**
+ * @typedef {{ width: number, height: number, engine: string|null, stream?: string, kbps?: number, fps?: number, video?: string, audio?: string, dropped?: number, drawn?: number, buffer?: number }} StreamStats
+ */
+
+const STREAMS = /** @type {Record<string, string>} */ ({ hls: 'HLS', dash: 'DASH', mpegts: 'TS', soft: 'TS', remux: 'MKV', mp4: 'MP4' });
+
+/** What an engine has said of its stream while it plays, for stats(). */
+const freshSaid = () => ({ video: '', audio: '', fps: 0, drawn: { at: 0, total: 0 }, parts: /** @type {Record<string, [number, number][]>} */ ({}) });
+
+/**
+ * A part of the stream come: its bytes and how long it lasts. The last few of each kind are kept, the picture's and the sound's own.
+ * @param {ReturnType<typeof freshSaid>} said @param {string} kind @param {number} bytes @param {number} seconds
+ */
+function paced(said, kind, bytes, seconds) {
+  if (!(bytes > 0 && seconds > 0) || kind === 'subtitle') return;
+  (said.parts[kind] ||= []).push([bytes, seconds]);
+  if (said.parts[kind].length > 4) said.parts[kind].shift();
+}
+
+/** The stream's own kilobits a second, by the parts that have come; 0 before any. @param {ReturnType<typeof freshSaid>} said */
+function pace(said) {
+  const rate = (/** @type {[number, number][]} */ parts) => parts.reduce((sum, [bytes]) => sum + bytes, 0) * 8 / parts.reduce((sum, [, seconds]) => sum + seconds, 0);
+  return Math.round(Object.values(said.parts).reduce((sum, parts) => sum + rate(parts), 0) / 1000);
 }
 
 /**

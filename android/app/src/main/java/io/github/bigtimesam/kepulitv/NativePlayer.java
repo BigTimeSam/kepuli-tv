@@ -29,6 +29,7 @@ import androidx.media3.common.TrackSelectionParameters;
 import androidx.media3.common.Tracks;
 import androidx.media3.common.VideoSize;
 import androidx.media3.datasource.DefaultHttpDataSource;
+import androidx.media3.exoplayer.DecoderCounters;
 import androidx.media3.exoplayer.DefaultLoadControl;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
@@ -701,10 +702,24 @@ final class NativePlayer {
                 if (window() > 0) word.put("duration", window()).put("wound", true);
                 else if (!live && duration != C.TIME_UNSET && duration > 0) word.put("duration", duration / 1000.0);
                 if (size.width > 0 && size.height > 0) word.put("width", size.width).put("height", size.height);
+                facts(word);
                 host.say(word);
             } catch (JSONException e) {
                 Log.w(TAG, "the player's state not said", e);
             }
+        }
+
+        /** What the stream is made of and how it is keeping up, for the page's statistics over the picture. */
+        private void facts(JSONObject word) throws JSONException {
+            Format video = player.getVideoFormat(), audio = player.getAudioFormat();
+            if (video != null && video.sampleMimeType != null) word.put("video", video.sampleMimeType);
+            if (audio != null && audio.sampleMimeType != null) word.put("audio", audio.sampleMimeType);
+            DecoderCounters counters = player.getVideoDecoderCounters();
+            if (counters != null) {
+                counters.ensureUpdated();
+                word.put("dropped", counters.droppedBufferCount).put("drawn", counters.renderedOutputBufferCount + counters.droppedBufferCount);
+            }
+            word.put("buffer", Math.max(0, player.getTotalBufferedDuration()) / 1000.0);
         }
 
         /** The end, or a failure: the page is told where the picture had got to, and the view goes. */

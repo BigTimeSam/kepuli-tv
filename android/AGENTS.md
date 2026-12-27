@@ -164,7 +164,8 @@ listed at the head of `ios/App/Player/NativePlayer.swift`.
   `player.pip`, `player.look` (the subtitles' look chosen in Settings, for
   the stream's own subtitles, which this player draws), `player.stop`; it says `player.state` (loading, playing,
   paused; idle with `finished` or `error`) when it changes and every two
-  seconds while the picture runs, `player.track` when the viewer chooses
+  seconds while the picture runs (with the codecs, the pictures drawn and
+  dropped and the buffer for the page's statistics), `player.track` when the viewer chooses
   a track, and `player.command` for a press that is the page's to do. The
   app says `host` with `player: true` as the page connects, which is what
   makes the page hand anything over. It is two slots, as in the iPhone's

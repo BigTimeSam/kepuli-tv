@@ -233,6 +233,12 @@ html.kb-tall #setup:modal .modal-actions { position: static; margin-bottom: 0; p
 .setup-group { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
 .setup-group:first-of-type { padding-top: 0; border-top: 0; }
 .setup-group h3, .setup-panel > .group-head h3, .sublook > h3 { margin: 0; font-size: 0.8125rem; font-weight: 600; }
+#record-format { display: flex; flex-direction: column; gap: 8px; }
+#record-format[hidden] { display: none; }
+.field-label { font-size: var(--fs-m); color: var(--muted); }
+.recname-example { display: flex; flex-wrap: wrap; gap: 0 8px; overflow-wrap: anywhere; }
+.recname-example[hidden] { display: none; }
+.recname-example b { color: var(--text); font-weight: 600; }
 .setup-group .field-hint { margin: 0; }
 /* A setting's explanation waits behind a ? beside it, and opens under it. */
 .toggle-line, .group-head { display: flex; align-items: center; gap: 6px; }

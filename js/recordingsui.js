@@ -9,7 +9,8 @@
 // builds, from js/state.js.
 
 import { PAD_AFTER_MS, PAD_BEFORE_MS, Recorder, changeRecordings, deleteRecordingFiles, loadRecordings, newRecordingId, patchRecording, recordingBlob, recordingFileName, recordingSupported, settleOrphans, watchRecordings } from './recorder.js';
-import { QUALITIES, compressFormats } from './compress.js';
+import { COPY, QUALITIES, compressFormats } from './compress.js';
+import { recordingFacts } from './streamfacts.js';
 import { lend, whenLent } from './appcodec.js';
 import { on } from './host.js';
 import { catchupAvailable, reminderDelay } from './epggrid.js';
@@ -48,6 +49,7 @@ export let compressible = [];
 /** What Settings asks a recording to be compressed to, or null for as broadcast. */
 function compressChoice() {
   const format = state.settings?.recordingFormat;
+  if (format === COPY) return { format, quality: 'medium' };
   if (!compressible.includes(format)) return null;
   return { format, quality: QUALITIES.includes(state.settings.recordingQuality) ? state.settings.recordingQuality : 'medium' };
 }
@@ -64,7 +66,7 @@ export async function loadRecordingList() {
   // What a closed tab left half compressed is gone on with (a tab that
   // still has one keeps it: the recorder asks for the recording's lock).
   const goOn = () => {
-    if (compressible.length) for (const r of recordings) if (r.comp?.state === 'running' && !activeRecording(r)) recorder.compress(r);
+    for (const r of recordings) if ((compressible.length || r.comp?.format === COPY) && r.comp?.state === 'running' && !activeRecording(r)) recorder.compress(r);
   };
   whenLent(async () => { compressible = canRecord ? await compressFormats().catch(() => []) : []; goOn(); });
   showRecordings(await loadRecordings());
@@ -281,7 +283,7 @@ export function openRecordings() {
 }
 
 /** When, how long and how much: "Today 20.00–21.05", "1 h 5 min", "1.2 GB". */
-function recordingFacts(r) {
+function rowFacts(r) {
   const from = r.startedAt || r.start;
   const to = r.state === 'recording' ? Date.now() : r.endedAt || r.stop;
   const bits = [];
@@ -327,7 +329,7 @@ function renderRecordingsList() {
     // When, how long and how much, apart by space rather than by dots.
     const facts = document.createElement('small');
     facts.className = 'rec-facts';
-    facts.append(...recordingFacts(r).map((text) => Object.assign(document.createElement('span'), { textContent: text })));
+    facts.append(...rowFacts(r).map((text) => Object.assign(document.createElement('span'), { textContent: text })));
     info.append(title, channel, facts);
     if (RECORDING_STATES[r.state]) {
       const stateLine = document.createElement('small');
@@ -344,8 +346,8 @@ function renderRecordingsList() {
       // Said plainly, not in the colour of something gone wrong: neither is.
       const line = document.createElement('small');
       line.textContent = compressing
-        ? t('rec.compressing', { percent: Math.min(99, Math.floor(100 * (r.comp.s?.raw || 0) / (r.comp.total || 1))) })
-        : t('rec.kept');
+        ? t(r.comp.format === COPY ? 'rec.packing' : 'rec.compressing', { percent: Math.min(99, Math.floor(100 * (r.comp.s?.raw || 0) / (r.comp.total || 1))) })
+        : t(r.comp.format === COPY ? 'rec.kept.mp4' : 'rec.kept');
       info.appendChild(line);
     }
     const actions = document.createElement('div');
@@ -369,7 +371,7 @@ function renderRecordingsList() {
       button(t('rec.play'), () => playRecording(r));
       // One recorded as broadcast, compressed afterwards to what Settings says.
       const choice = (r.ext || 'ts') === 'ts' && !r.comp?.state ? compressChoice() : null;
-      if (choice) button(t('rec.compress'), () => recorder.compress({ ...r, comp: choice }));
+      if (choice) button(t(choice.format === COPY ? 'rec.pack' : 'rec.compress'), () => recorder.compress({ ...r, comp: choice }));
       button(t('rec.save'), () => saveRecording(r), { mark: 'save' });
     }
     if (r.state !== 'planned' && r.state !== 'recording') {
@@ -403,7 +405,12 @@ async function saveRecording(r) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = recordingFileName(r);
+    // What the settings ask the name to tell is read from the file; a file
+    // that cannot be read so is saved by its plain name.
+    const asked = state.settings || {};
+    const facts = asked.recNameCodecs || asked.recNameSize || asked.recNameFps
+      ? await recordingFacts(blob, r.ext || 'ts', Boolean(r.comp)).catch((err) => { console.warn('[iptv] the recording\'s details could not be read', err); return {}; }) : {};
+    link.download = recordingFileName(r, facts, asked);
     document.body.appendChild(link);
     link.click();
     link.remove();

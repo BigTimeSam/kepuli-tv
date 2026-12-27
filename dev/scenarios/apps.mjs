@@ -2322,6 +2322,16 @@ export async function androidplayer(page, { target }) {
       (await import('./js/nextepisode.js')).renderStatBadge(); return true; })()`);
     const details = await evaluate(page, `(() => { const b = document.getElementById('statbadge'); return { hidden: b.hidden, text: b.textContent, width: b.getBoundingClientRect().width }; })()`);
     assert(!details.hidden && details.text === '1280×720, ExoPlayer', `the stream's details in the app: ${JSON.stringify(details)}`);
+    // Every detail asked for: what the app says with its player's state.
+    const facts = (drawn) => say({ type: 'player.state', id: load.id, state: 'playing', position: 43, duration: 6000, width: 1280, height: 720, video: 'video/hevc', audio: 'audio/eac3', dropped: 3, drawn, buffer: 12.4 });
+    await facts(1000);
+    await sleep(2000);
+    await facts(1100);
+    const all = await evaluate(page, `(async () => { const { state } = await import('./js/state.js'), { renderStatBadge } = await import('./js/nextepisode.js'), b = document.getElementById('statbadge');
+      state.settings = { ...state.settings, statsDetails: true }; renderStatBadge();
+      const lines = [...b.querySelectorAll('b')].map((x) => x.textContent);
+      state.settings = { ...state.settings, statsDetails: false }; renderStatBadge(); return lines; })()`);
+    assert(all.length === 5 && /ExoPlayer$/.test(all[0]) && /^H\.265, 1280×720, (4[0-9]|50) fps$/.test(all[1]) && all[2] === 'E-AC-3' && all[3] === '3 / 1,100' && all[4] === '12 s', `every detail in the app: ${JSON.stringify(all)}`);
     await waitFor(page, `window.__sent.filter((m) => m.type === 'player.frame').at(-1).holes.some((h) => Math.abs(h.width - ${details.width}) < 1)`, 'the details said as a hole in the app\'s view', 5000);
     await evaluate(page, `(async () => { const { state } = await import('./js/state.js'); state.settings = { ...state.settings, statsEnabled: false };
       (await import('./js/nextepisode.js')).renderStatBadge(); return true; })()`);

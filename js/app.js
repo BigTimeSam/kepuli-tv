@@ -80,7 +80,7 @@ import { fitIdleHome, watchInterest } from './idlehome.js';
 import { accountProblem, addOverlayAction, playItem, playback, renderNowSub, showOverlayActions, tabs } from './playing.js';
 import { applySubtitleLook, chooseAudio, chooseQuality, chooseSubtitle, cycleAudio, goHome, leavePlayback, stepSubtitleSize, toggleSubtitleLook } from './tracksui.js';
 import { nextEpisode, playEpisode, showInPlace } from './nextepisode.js';
-import { adoptSyncedAccount, configured, offerUpdate, openSetup, renderSyncBox, setupDirty, showStoredSettings, sync, wireSetup, renderThemeAuto } from './setupui.js';
+import { adoptSyncedAccount, configured, offerUpdate, openSetup, renderSyncBox, setupDirty, showRecordFormat, showStoredSettings, sync, wireSetup, renderThemeAuto } from './setupui.js';
 
 // Live channels are read through js/streamhub.js, so that a recording of
 // the channel on screen shares the player's connection.
@@ -2265,7 +2265,8 @@ function wirePlayerBar() {
 function wireRecordingControls() {
   $('recordings-close').addEventListener('click', () => $dialog('recordings').close());
   $('f-record').addEventListener('change', askRecordingConsent);
-  $select('f-recformat').addEventListener('change', () => { $('recquality-field').hidden = $select('f-recformat').value === 'source'; });
+  for (const id of ['f-recformat', 'f-recname-codecs', 'f-recname-size', 'f-recname-fps']) $(id).addEventListener('change', showRecordFormat);
+  $('f-stats').addEventListener('change', () => { $('stats-details').hidden = !$input('f-stats').checked; });
   // The switch is the permission itself, asked of the browser in the click
   // and not kept with the settings: it shows what the browser answered.
   $('f-notify').addEventListener('change', async (event) => {

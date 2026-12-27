@@ -140,8 +140,9 @@ newer formats lose less at the same size and take more work. H.264 and
 H.265 are usually encoded by the graphics card and keep up with the
 programme; VP9 and AV1 are encoded in software, which on a 1080-line
 channel is slower than the programme in Firefox, so the compressing goes on
-after it. Leave the setting at **As broadcast** and nothing is compressed;
-it is not shown where there is no encoder at all.
+after it. Leave the setting at **As broadcast** and nothing is compressed.
+Where there is no encoder at all, only the two choices that encode nothing
+are listed: **As broadcast** and **MP4 without re-encoding** (below).
 
 A format missing from the list is one the browser says it cannot encode, and
 there is nothing to install for it in Kepuli-TV. H.265 is the usual one:
@@ -185,6 +186,35 @@ the format there. Recorded as broadcast it keeps its HDR.
   and its movement and leaves no comb in it.
 - A recording already made as broadcast has **Compress** in the list while
   a format is chosen in Settings.
+
+### An MP4 with nothing re-encoded
+
+**MP4 without re-encoding**, in the same list, lays the picture and the
+sound into an `.mp4` as they were broadcast. The codecs and the quality stay
+what they were, it takes hardly any processing power, and the file is a few
+per cent smaller than the transport stream (`.ts`), which carries what a
+broadcast needs against errors on the way. Many devices and programs open an
+MP4 and not a TS.
+
+- It holds H.264 and H.265 pictures. An MPEG-2 channel stays as broadcast,
+  and the list says so.
+- The sound tracks, the stereo track added beside AC-3 and E-AC-3, and the
+  subtitles that are not kept are as for a compressed recording, above.
+- A recording already made as broadcast has **Make MP4** in the list while
+  this format is chosen.
+
+### The name of a saved file
+
+A recording is saved under the programme, the channel and the time. Under
+**Add to the name of the saved file**, in **Settings › Playback**,
+**Codecs**, **Resolution** and **Frame rate** each add a piece, and an
+example under them shows how the name will read:
+
+`Programme – Channel 2026-12-27 20.00 H264 AAC 1080p 50fps.mp4`
+
+They are off to begin with. The details are read from the recording itself as
+it is saved, so earlier recordings get them too; one that the file does not
+tell is left out. An interlaced picture reads `1080i`.
 
 ## Sync between computers
 
@@ -978,8 +1008,13 @@ day, lists six hours). **Help** opens this user guide. Full screen is the
 browser's own button at the right end of its control bar, in Chrome and
 Firefox alike: it takes the bare video full screen, where the browser draws the
 subtitles itself, at the chosen height. `f` takes the picture full screen with
-the player's own subtitle layer. Video statistics are at the top left. The
-remaining player controls are below the picture:
+the player's own subtitle layer. With **Show stream statistics over the
+picture** ticked in **Settings › Playback**, the picture's size, the bit rate
+and the engine stand at the top left; **Show codecs, frame rate, dropped
+frames and buffer too**, under it, gives them a line each with the stream's
+kind (HLS, TS, DASH, MKV). The bit rate is measured from what arrives, not
+taken from the playlist's claim, and what an engine or an app does not know is
+left out. The remaining player controls are below the picture:
 
 | Button | Action |
 | --- | --- |

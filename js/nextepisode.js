@@ -16,6 +16,7 @@ import { playItem, playback, showOverlayActions } from './playing.js';
 import { renderInfoStrip } from './infostrip.js';
 import { t } from './i18n.js';
 import { nativeStats } from './nativeplayer.js';
+import { codecLabel } from './streamfacts.js';
 import { toast } from './toast.js';
 import * as store from './config.js';
 import { goToRoute, refreshRows, state, visibleGroups, vlist } from './state.js';
@@ -250,11 +251,24 @@ export function renderStatBadge() {
   const stats = state.settings?.statsEnabled ? nativeStats() || playback.stats() : null;
   if (!stats) { el.statbadge.hidden = true; return; }
   el.statbadge.hidden = false;
-  el.statbadge.textContent = [
-    `${stats.width}×${stats.height}`,
-    stats.kbps ? `${nf.format(stats.kbps)} kbit/s` : null,
-    stats.engine,
-  ].filter(Boolean).join(', ');
+  const size = `${stats.width}×${stats.height}`;
+  const rate = stats.kbps ? t('info.bitrate.value', { n: nf.format(stats.kbps) }) : '';
+  const details = state.settings.statsDetails === true;
+  el.statbadge.classList.toggle('details', details);
+  if (!details) { el.statbadge.textContent = [size, rate, stats.engine].filter(Boolean).join(', '); return; }
+  // A line for each thing known of the stream, and none for what is not.
+  const lines = [
+    ['info.format', [stats.stream, stats.engine === stats.stream ? '' : stats.engine]],
+    ['info.video', [codecLabel(stats.video), size, stats.fps ? `${nf.format(stats.fps)} fps` : '']],
+    ['info.audio', [codecLabel(stats.audio)]],
+    ['info.bitrate', [rate]],
+    ['stats.dropped', [stats.dropped === undefined ? '' : stats.drawn ? `${nf.format(stats.dropped)} / ${nf.format(stats.drawn)}` : nf.format(stats.dropped)]],
+    ['stats.buffer', [stats.buffer === undefined ? '' : `${nf.format(Math.round(stats.buffer))} s`]],
+  ].map(([name, facts]) => [name, /** @type {string[]} */ (facts).filter(Boolean).join(', ')]).filter(([, text]) => text);
+  el.statbadge.replaceChildren(...lines.flatMap(([name, text]) => [
+    Object.assign(document.createElement('span'), { textContent: t(/** @type {string} */ (name)) }),
+    Object.assign(document.createElement('b'), { textContent: text }),
+  ]));
 }
 
 // The bit rate is measured, not reported, so it is read again rather than

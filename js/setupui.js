@@ -22,7 +22,8 @@ import { autoNext, renderStatBadge } from './nextepisode.js';
 import { renderInfoStrip } from './infostrip.js';
 import { cacheClear, storageEstimate, wipeStorage } from './db.js';
 import { canRecord, compressible, renderRecordingState } from './recordingsui.js';
-import { FORMAT_NAMES, QUALITIES } from './compress.js';
+import { COPY, FORMAT_NAMES, QUALITIES } from './compress.js';
+import { recordingFileName } from './recorder.js';
 import { lent } from './appcodec.js';
 import { canNotify, forgetNotifications, notifying, showRefusal } from './remindersui.js';
 import { clock, dateFmt, dateTimeFmt, megabytes, nf } from './format.js';
@@ -76,6 +77,8 @@ export function openSetup({ section, adding = false } = {}) {
   $input('f-resume').checked = state.settings.resumeEnabled;
   $input('f-autonext').checked = state.settings.autoNext;
   $input('f-stats').checked = state.settings.statsEnabled;
+  $input('f-statsdetails').checked = state.settings.statsDetails === true;
+  $('stats-details').hidden = !state.settings.statsEnabled;
   $input('f-tech').checked = state.settings.techDetails;
   $input('f-shownew').checked = state.settings.showNew === true;
   $input('f-record').checked = state.settings.recordingEnabled === true;
@@ -85,14 +88,15 @@ export function openSetup({ section, adding = false } = {}) {
   $input('f-record').disabled = !canRecord;
   // The formats this browser can encode, asked when the player started.
   const format = $select('f-recformat');
-  while (format.options.length > 1) format.remove(1);
+  while (format.options.length > 2) format.remove(2);
   for (const f of compressible) format.add(new Option(FORMAT_NAMES[f], f));
-  format.value = compressible.includes(state.settings.recordingFormat) ? state.settings.recordingFormat : 'source';
+  format.value = [COPY, ...compressible].includes(state.settings.recordingFormat) ? state.settings.recordingFormat : 'source';
   $select('f-recquality').value = QUALITIES.includes(state.settings.recordingQuality) ? state.settings.recordingQuality : 'medium';
-  $('record-format').hidden = !canRecord || !compressible.length;
-  // The device's encoder, which an Android app lends, makes eight bits of every picture.
-  $('recformat-hdr').hidden = !lent();
-  $('recquality-field').hidden = format.value === 'source';
+  $('record-format').hidden = !canRecord;
+  $input('f-recname-codecs').checked = state.settings.recNameCodecs === true;
+  $input('f-recname-size').checked = state.settings.recNameSize === true;
+  $input('f-recname-fps').checked = state.settings.recNameFps === true;
+  showRecordFormat();
   $input('f-notify').checked = notifying;
   // Not offered where it can never be turned on (Safari; js/remindersui.js).
   /** @type {HTMLElement} */ ($('f-notify').closest('.toggle')).hidden = !canNotify;
@@ -265,6 +269,25 @@ export function pickAccount(target) {
     kind?.scrollIntoView({ block: 'nearest' });
   }
 }
+/**
+ * What goes with the recording format chosen in the form: the picture's
+ * quality and the words under it, and, with something ticked for the
+ * file's name, how the name of such a recording would read.
+ */
+export function showRecordFormat() {
+  const format = $select('f-recformat').value;
+  const compressed = compressible.includes(format);
+  $('recquality-field').hidden = !compressed;
+  $('recformat-hint').hidden = !compressed;
+  $('recformat-mp4').hidden = format !== COPY;
+  // The device's encoder, which an Android app lends, makes eight bits of every picture.
+  $('recformat-hdr').hidden = !compressed || !lent();
+  const asked = { recNameCodecs: $input('f-recname-codecs').checked, recNameSize: $input('f-recname-size').checked, recNameFps: $input('f-recname-fps').checked };
+  $('recname-example').hidden = !Object.values(asked).some(Boolean);
+  const made = { title: t('setup.recname.programme'), channel: { n: t('hidden.channel') }, ext: format === 'source' ? 'ts' : 'mp4' };
+  $('recname-file').textContent = recordingFileName(made, { video: compressed ? format : 'h264', audio: 'aac', height: 1080, fps: 50 }, asked);
+}
+
 let setupInitial = null;
 let setupSaving = false;
 
@@ -277,11 +300,15 @@ function readSetupSettings() {
     resumeEnabled: $input('f-resume').checked,
     autoNext: $input('f-autonext').checked,
     statsEnabled: $input('f-stats').checked,
+    statsDetails: $input('f-statsdetails').checked,
     techDetails: $input('f-tech').checked,
     showNew: $input('f-shownew').checked,
     recordingEnabled: $input('f-record').checked,
     recordingFormat: $select('f-recformat').value,
     recordingQuality: $select('f-recquality').value,
+    recNameCodecs: $input('f-recname-codecs').checked,
+    recNameSize: $input('f-recname-size').checked,
+    recNameFps: $input('f-recname-fps').checked,
     homePicks: $input('f-home-picks').checked,
     homeContinue: $input('f-home-continue').checked,
     homeRecent: $input('f-home-recent').checked,

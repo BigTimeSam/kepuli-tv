@@ -219,6 +219,8 @@ const SETTINGS_DEFAULTS = {
   // engine carrying the stream. Diagnostics rather than viewing, so it is
   // asked for rather than given: see the stat badge in js/app.js.
   statsEnabled: false,
+  // The same with a line for everything the stream says of itself.
+  statsDetails: false,
   // A film's technical details (how it plays, format, picture, audio, bit
   // rate, size) among what is said of it under the picture. Off: the owner
   // found them in too large a part for what an average viewer wants, and
@@ -235,8 +237,15 @@ const SETTINGS_DEFAULTS = {
   // A recording as it was broadcast ('source'), or its picture encoded
   // again smaller as it is recorded (js/compress.js): 'h264', 'hevc', 'vp9'
   // or 'av1', at a 'high', 'medium' or 'low' picture quality.
+  // 'mp4' is the picture as it was broadcast, in an MP4.
   recordingFormat: 'source',
   recordingQuality: 'medium',
+  // What a recording saved as a file tells of itself in its name, each its
+  // own switch: the codecs, the picture's size and its pictures a second.
+  // Off: most viewers want the programme and the time, and nothing else.
+  recNameCodecs: false,
+  recNameSize: false,
+  recNameFps: false,
   // The sections of the empty player's page, each shown unless turned off:
   // the picks, Continue watching and the channels watched lately.
   homePicks: true,

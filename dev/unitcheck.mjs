@@ -2390,6 +2390,18 @@ check('accounts: what it takes to connect', [isConfigured({ type: 'm3u', url: 'h
   const at = new Date(2026, 10, 3, 20, 5).getTime();
   check('recorder: the file name says what, where and when, and nothing a disk refuses',
     recordingFileName({ title: 'Uutiset: "Ilta"/Sää', channel: { displayName: 'Yle TV1' }, startedAt: at, ext: 'ts' }), 'Uutiset Ilta Sää – Yle TV1 2026-11-03 20.05.ts');
+  {
+    const { codecLabel, nameTags, recordingFacts } = await import('../js/streamfacts.js');
+    const facts = { video: 'hevc', audio: 'eac3', width: 3840, height: 2160, fps: 23.98 };
+    const named = (asked, of = facts) => recordingFileName({ title: 'News', startedAt: at, ext: 'mp4' }, of, asked);
+    check('a file\'s name tells only what is ticked in the settings',
+      [named({}), named({ recNameCodecs: true }), named({ recNameSize: true }), named({ recNameFps: true }), named({ recNameCodecs: true, recNameSize: true, recNameFps: true })],
+      ['', ' H265 EAC3', ' 2160p', ' 23.98fps', ' H265 EAC3 2160p 23.98fps'].map((tags) => `News 2026-11-03 20.05${tags}.mp4`));
+    check('and nothing of what the file does not say', named({ recNameCodecs: true, recNameSize: true, recNameFps: true }, { video: 'h264', height: 576, interlaced: true }), 'News 2026-11-03 20.05 H264 576i.mp4');
+    check('a codec has one name however it is written', ['avc1.640028', 'V_MPEG4/ISO/AVC', 'video/hevc', 'hev1.1.6.L93', 'vp09.00.10.08', 'mp4a.40.2', 'mp4a.6B', 'audio/mp4a-latm', 'audio/mpeg-L2', 'ec-3', 'A_AC3', 'Opus', 'odd', undefined].map(codecLabel),
+      ['H.264', 'H.264', 'H.265', 'H.265', 'VP9', 'AAC', 'MP2', 'AAC', 'MP2', 'E-AC-3', 'AC-3', 'Opus', '', '']);
+    check('a file cut to pieces says nothing, and does not throw', [await recordingFacts(new Blob([new Uint8Array(4000).fill(0x47)]), 'ts'), await recordingFacts(new Blob([new Uint8Array(40).fill(9)]), 'mp4')], [{}, {}]);
+  }
   const { outgoingAccounts: going } = await import('../js/sync.js');
   check('sync: a Stalker account stays home without passwords, goes with them', [going([portal], false).length, going([portal], true).length], [0, 1]);
 }

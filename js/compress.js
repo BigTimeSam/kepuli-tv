@@ -59,6 +59,12 @@
 // is used from the first picture, the encoder is told to keep pace, and
 // one sound track is laid in, in a form the browser plays.
 //
+// Asked for an MP4 without compressing (`COPY`), the picture is not decoded
+// at all: it is laid into the file as it was sent, as the sound is, which
+// takes next to no processing power and loses nothing. A file is written
+// up to a key picture at a time, and the stream before that one deleted, so
+// that one gone on with after its tab was closed has every picture once.
+//
 // In the Android apps the engine has no decoder or encoder for the page at
 // all, and the device's own are borrowed (`app`, js/appcodec.js): the
 // picture goes to the app a piece at a time, ten seconds from one key
@@ -78,6 +84,8 @@ import { SoftDecoder, SOFT_CODECS, softDecoding } from './ffvideo.js';
 import { videoPiece, madePictures, askApp, lent } from './appcodec.js';
 
 export const FORMATS = ['h264', 'hevc', 'vp9', 'av1'];
+/** Not a codec but the picture as it was sent, in an MP4. Every browser can, having nothing to encode. */
+export const COPY = 'mp4';
 export const QUALITIES = ['high', 'medium', 'low'];
 /** The formats by the names they are known by; the same in every language. */
 export const FORMAT_NAMES = { h264: 'H.264', hevc: 'H.265 (HEVC)', vp9: 'VP9', av1: 'AV1' };
@@ -147,6 +155,8 @@ export function targetBitrate(format, quality, width, height, fps, source = 0) {
 }
 
 // The sound a browser does not decode, by the name the wasm decoder knows it by.
+// As it was sent, pictures held at most without a key picture among them: twenty seconds of fifty a second.
+const COPY_HELD = 1000;
 const STEREO = { ac3: 'A_AC3', eac3: 'A_EAC3' };
 
 /** @type {Promise<string[]>|null} */
@@ -321,8 +331,8 @@ async function unwoven(frame) {
  * @property {number} end where the picture's time has got to, in 90 kHz ticks
  * @property {boolean} started the file's header is written: its tracks are fixed
  * @property {boolean} done
- * @property {number|null} [shift] with the app's encoder: what is taken off the stream's times, kept so that a compressing gone on with stands where it stood
- * @property {number} [shown] with the app's encoder: the time of the last picture written
+ * @property {number|null} [shift] with the app's encoder, or the picture as it was sent: what is taken off the stream's times, kept so that a compressing gone on with stands where it stood
+ * @property {number} [shown] likewise: the time of the last picture written
  * @property {{ id: number, pid: number, kind: string, next: number|null, rate: number, stereo?: number }[]} tracks the sound tracks; `stereo` is the id of the one added for a browser
  *
  * @typedef {object} PartIo
@@ -339,7 +349,8 @@ export class Compressor {
    */
   constructor({ format, quality, io, saved = null, onProgress = () => {}, play = null, app = null }) {
     this.play = play;
-    this.app = app;
+    this.copy = format === COPY;
+    this.app = this.copy ? null : app;
     this.format = format;
     this.quality = quality;
     this.io = io;
@@ -385,12 +396,16 @@ export class Compressor {
     // and begins at the first key picture after the last picture written:
     // the pieces end at key pictures, so nothing is lost and nothing is
     // there twice.
-    this.shift = this.app && this.s.started && typeof this.s.shift === 'number' ? this.s.shift : null;
+    this.shift = (this.app || this.copy) && this.s.started && typeof this.s.shift === 'number' ? this.s.shift : null;
     this.shown = this.s.shown ?? -1;
+    /** The file is gone on with where it ended, with nothing missing between. */
+    this.goingOn = this.copy && this.shift !== null;
     this.needKey = true;
     /** The time of the picture the decoder started from: nothing shown before it is decoded. */
     this.entry = 0;
     this.lastDts = -1;
+    /** As it was sent (COPY): the earliest a picture may be decoded, the ones before it written. */
+    this.nextDts = 0;
     this.tick = 3600;
     this.vNext = this.s.end;
     this.sourceRate = 0;
@@ -429,7 +444,7 @@ export class Compressor {
     this.lastKeyUs = -Infinity;
     this.lastUs = -Infinity;
     this.forceKey = true;
-    /** @type {{ data: Uint8Array, pts: number, key: boolean }[]} */
+    /** @type {{ data: Uint8Array, pts: number, key: boolean, dts?: number, part?: number }[]} */
     this.pictures = [];
     /** @type {object|null} the picture's track of the header */
     this.videoTrack = null;
@@ -587,7 +602,7 @@ export class Compressor {
         // The first picture: is there anything here to compress?
         const sounds = this.demux.tracks.filter((x) => x.kind === 'audio');
         // MPEG-2 no browser decodes: FFmpeg's decoder from the first picture, where it can be had.
-        if (track.codec === 'mpeg2' && softDecoding()) this.soft = true;
+        if (track.codec === 'mpeg2' && softDecoding() && !this.copy) this.soft = true;
         else if (track.codec !== 'h264' && track.codec !== 'hevc') return this.keep('picture');
         if (sounds.length && !sounds.some((x) => SOUND_CODECS.includes(x.codec))) return this.keep('sound');
         this.videoPid = unit.pid;
@@ -633,7 +648,7 @@ export class Compressor {
     // What was gathered for the app before the break is sent as it stands.
     if ((jumped || unit.gap) && this.app) this.sendStretch();
     if (jumped) this.shift = null;
-    if (jumped || unit.gap) this.needKey = true;
+    if (jumped || unit.gap) { this.needKey = true; this.goingOn = false; }
     else if (this.lastDts >= 0 && unit.dts > this.lastDts) this.tick = unit.dts - this.lastDts;
     this.lastDts = unit.dts;
 
@@ -643,7 +658,7 @@ export class Compressor {
       // comes: the stream before it is no longer there to keep.
       if (!this.s.started) {
         this.depth = info.depth || 8;
-        if (!encoderCodec(this.format, 1280, 720, 25, this.depth)) return this.keep('depth');
+        if (!this.copy && !encoderCodec(this.format, 1280, 720, 25, this.depth)) return this.keep('depth');
       }
       // The graphics card's decoder refuses a picture sent as fields.
       if (Boolean(info.interlaced) !== this.interlaced) { this.interlaced = Boolean(info.interlaced); this.decoderCodec = ''; }
@@ -651,12 +666,16 @@ export class Compressor {
       // picture shown four later than it is decoded stood before the
       // break, and the key picture after it came out earlier than that.
       // Written already, before the app was closed: on to the key picture after it.
-      if (this.app && this.shift !== null && unit.pts - this.shift <= this.shown) return;
-      if (this.shift === null) this.shift = unit.pts - this.vNext;
-      if (!this.app && (!this.decoder || this.decoderCodec !== info.codec)) this.startDecoder(info.codec);
+      if ((this.app || this.copy) && this.shift !== null && unit.pts - this.shift <= this.shown) return;
+      // As it was sent, a picture is decoded before it is shown, and that
+      // is not before the last one of the stream before the break either.
+      if (this.shift === null) this.shift = this.copy ? Math.min(unit.pts - this.vNext, unit.dts - this.nextDts) : unit.pts - this.vNext;
+      if (!this.app && !this.copy && (!this.decoder || this.decoderCodec !== info.codec)) this.startDecoder(info.codec);
       this.needKey = false;
       this.forceKey = true;
-      this.entry = unit.pts;
+      // Gone on with, what those pictures lean on is in the file already.
+      this.entry = this.goingOn ? -Infinity : unit.pts;
+      this.goingOn = false;
     } else if (unit.pts < this.entry) {
       // Pictures shown before the one the decoder started from, sent
       // after it: where a broadcast starts a group without an IDR picture
@@ -668,6 +687,7 @@ export class Compressor {
     if (this.shift === null) return;
     this.vNext = Math.max(this.vNext, unit.pts - this.shift + this.tick);
     if (this.app) return void this.lentPicture(unit, info);
+    if (this.copy) return void this.asSent(unit, info);
     if (!this.decoder) return;
     try {
       const picture = { type: /** @type {EncodedVideoChunkType} */ (info.key ? 'key' : 'delta'), timestamp: micros(unit.pts - this.shift), data: unit.data };
@@ -675,6 +695,40 @@ export class Compressor {
     } catch (err) {
       this.decoderLost(err);
     }
+  }
+
+  /**
+   * A picture laid into the file as it was sent (COPY).
+   * @param {import('./tsdemux.js').TsUnit} unit @param {ReturnType<typeof pictureInfo>} info
+   */
+  asSent(unit, info) {
+    if (unit.pts === null || unit.dts === null || this.shift === null) return;
+    const units = nalUnits(unit.data);
+    if (!this.videoTrack) {
+      const priv = this.videoCodec === 'hevc' ? hevcConfig(units, this.depth) : avcConfig(units);
+      if (!priv || !info.width || !info.height) { this.needKey = true; return; }
+      this.videoTrack = { id: 1, kind: 'video', timescale: SECOND, codec: this.videoCodec === 'hevc' ? 'hevc' : 'avc', priv, width: info.width, height: info.height, colour: null };
+      this.steady = true;
+    }
+    const dts = Math.max(this.nextDts, unit.dts - this.shift);
+    this.nextDts = dts + 1;
+    this.pictures.push({ data: lengthPrefixed(units), pts: unit.pts - this.shift, dts, key: Boolean(info.key && info.codec), part: this.partNow });
+  }
+
+  /**
+   * How many of the pictures gathered are written now. As they were sent,
+   * those before the last key picture: the file then ends where a
+   * compressing gone on with begins. Without a key picture for long they
+   * are written all the same, before they fill the memory.
+   * @param {boolean} final
+   */
+  ready(final) {
+    const count = this.pictures.length;
+    if (final || this.app) return count;
+    if (!this.copy) return count - 1;                        // the last one waits for the next, which says how long it lasts
+    let key = count - 1;
+    while (key > 0 && !this.pictures[key].key) key--;
+    return key > 0 || count < COPY_HELD ? key : count - 1;
   }
 
   /**
@@ -990,9 +1044,8 @@ export class Compressor {
       if (stereo.coder) stereo.samples.push(...stereo.coder.take());
       else if (!this.s.started) x.stereo = null;             // it could not be opened: no such track
     }
-    // The last picture waits for the next one, which says how long it lasts.
     // (The app's pieces come whole, each ending before a key picture: its last picture lasts as one does.)
-    const take = this.pictures.length - (final || this.app ? 0 : 1);
+    const take = this.ready(final);
     // The file is begun, and the stream deleted behind it, only once the
     // decoder has shown that it reads this picture (STEADY).
     if (take > 0 && !this.s.started && (this.steady || final)) {
@@ -1020,7 +1073,11 @@ export class Compressor {
       /** @type {{ trackId: number, at: number, sample: object }[]} */
       const all = [];
       if (take > 0) {
-        const { dts, cts } = decodeTimes(this.pictures.map((p) => p.pts));
+        // An encoder here gives its pictures in the order they are shown,
+        // or nearly: when each is decoded is worked out. As it was sent, the stream says it.
+        const { dts, cts } = this.copy
+          ? { dts: this.pictures.map((p) => p.dts || 0), cts: this.pictures.map((p) => p.pts - (p.dts || 0)) }
+          : decodeTimes(this.pictures.map((p) => p.pts));
         const lasts = durations(dts, this.tick);
         // The very last picture lasts as long as one does, not as long as
         // the one before it happened to (seconds, after a hole).
@@ -1029,12 +1086,19 @@ export class Compressor {
         this.pictures.slice(0, take).forEach((p, i) => all.push({ trackId: 1, at: dts[i] / SECOND, sample: { data: p.data, dts: dts[i], cts: cts[i], duration: lasts[i], keyframe: p.key } }));
         this.pictures = this.pictures.slice(take);
       }
+      // The sound of a picture still held is held with it: laid seconds
+      // ahead of its picture, it is not heard by a player that reads the
+      // file from front to back.
+      const until = this.copy && !final ? (this.pictures[0]?.dts ?? Infinity) / SECOND : Infinity;
+      const due = (/** @type {any[]} */ samples, /** @type {number} */ trackId, /** @type {number} */ rate) => {
+        const from = samples.findIndex((f) => f.dts / rate >= until);
+        const now = from < 0 ? samples : samples.slice(0, from);
+        for (const f of now) all.push({ trackId, at: f.dts / rate, sample: { ...f, cts: 0, keyframe: true } });
+        return from < 0 ? [] : samples.slice(from);
+      };
       for (const x of this.sound.values()) {
-        if (x.id && x.head) for (const f of x.samples) all.push({ trackId: x.id, at: f.dts / x.head.rate, sample: { ...f, cts: 0, keyframe: true } });
-        x.samples = [];
-        if (!x.stereo?.id) continue;
-        for (const f of x.stereo.samples) all.push({ trackId: x.stereo.id, at: f.dts / STEREO_RATE, sample: { ...f, cts: 0, keyframe: true } });
-        x.stereo.samples = [];
+        x.samples = x.id && x.head ? due(x.samples, x.id, x.head.rate) : [];
+        if (x.stereo?.id) x.stereo.samples = due(x.stereo.samples, x.stereo.id, STEREO_RATE);
       }
       /** @type {Map<number, Map<number, object[]>>} second → track → samples */
       const seconds = new Map();
@@ -1071,17 +1135,21 @@ export class Compressor {
       // With the app's encoder a part is done with only when the pictures
       // that came in it are written: what is at the app, or still being
       // gathered for it, would be lost with the app.
-      const waits = this.app && !final ? Math.min(next, this.piecesFrom[0] ?? Infinity, this.stretch[0]?.part ?? Infinity) : next;
+      // As it was sent, likewise the key picture the file goes on from. It
+      // is known whole only where the next one begins, and the stream's
+      // table stands before it: two parts back has both.
+      const waits = final ? next : this.app ? Math.min(next, this.piecesFrom[0] ?? Infinity, this.stretch[0]?.part ?? Infinity)
+        : this.copy ? Math.min(next, (this.pictures[0]?.part ?? Infinity) - 2) : next;
       this.s.next = Math.max(this.s.next, waits);
       this.s.raw = this.raw;
       for (const [index, size] of this.sizes) if (index >= this.s.next) this.s.raw -= size;
       this.s.end = this.vNext;
-      if (this.app) { this.s.shift = this.shift; this.s.shown = this.shown; }
+      if (this.app || this.copy) { this.s.shift = this.shift; this.s.shown = this.shown; }
       this.s.done = final;
       // A track not heard since the tab was opened again keeps its place.
       this.s.tracks = [
         ...this.s.tracks.filter((x) => !this.sound.has(x.pid)),
-        ...[...this.sound.values()].map((x) => ({ id: x.id, pid: x.pid, kind: 'audio', next: x.next, rate: x.head?.rate || 0, ...(x.stereo?.id ? { stereo: x.stereo.id } : {}) })),
+        ...[...this.sound.values()].map((x) => ({ id: x.id, pid: x.pid, kind: 'audio', next: x.samples[0]?.dts ?? x.next, rate: x.head?.rate || 0, ...(x.stereo?.id ? { stereo: x.stereo.id } : {}) })),
       ];
     }
     await this.onProgress(this.s);

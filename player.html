@@ -724,12 +724,13 @@
           <button type="button" class="hint-btn" aria-expanded="false" aria-controls="record-hint" data-i18n-label="btn.help">?</button>
         </div>
         <p class="field-hint" id="record-hint" data-i18n="setup.record.hint" hidden>A Record button in the player and in the guide. Recordings stay in the player until you save them as files.</p>
-        <!-- Shown where the browser has an encoder (js/compress.js); the
-             formats it has are added when Settings opens (openSetup). -->
+        <!-- Shown where recordings can be kept; the formats the browser can
+             encode (js/compress.js) are added when Settings opens (openSetup). -->
         <div id="record-format" hidden>
           <label class="field"><span data-i18n="setup.recformat">Recording format</span>
             <select id="f-recformat" aria-describedby="recformat-hint">
               <option value="source" data-i18n="setup.recformat.source">As broadcast (largest file)</option>
+              <option value="mp4" data-i18n="setup.recformat.mp4">MP4 without re-encoding</option>
             </select>
           </label>
           <label class="field" id="recquality-field"><span data-i18n="setup.recquality">Picture quality</span>
@@ -740,7 +741,17 @@
             </select>
           </label>
           <p class="field-hint" id="recformat-hint" data-i18n="setup.recformat.hint">A compressed recording takes about half the space or less, and its picture loses a little. Compressing takes processing power; on a slow device it goes on after the programme has ended. The compressing runs a little behind the programme, so the recording is ready a moment after it ends. Subtitles sent as pictures are not kept. A picture that cannot be compressed here is kept as broadcast.</p>
+          <p class="field-hint" id="recformat-mp4" data-i18n="setup.recformat.mp4.hint" hidden>The picture and the sound go into an MP4 file as they were broadcast. Nothing is encoded again, so nothing is lost and it takes hardly any processing power, and an MP4 opens in more devices and programs than a TS file. Subtitles sent as pictures are not kept. A channel an MP4 cannot hold is kept as broadcast.</p>
           <p class="field-hint" id="recformat-hdr" data-i18n="setup.recformat.hdr" hidden>In this app an HDR picture is compressed to ordinary colours (SDR). Recorded as broadcast it keeps its HDR.</p>
+          <div role="group" aria-labelledby="recname-label">
+            <span class="field-label" id="recname-label" data-i18n="setup.recname">Add to the name of the saved file</span>
+            <div class="toggles">
+              <label class="toggle"><input type="checkbox" id="f-recname-codecs"><span data-i18n="setup.recname.codecs">Codecs</span></label>
+              <label class="toggle"><input type="checkbox" id="f-recname-size"><span data-i18n="setup.recname.size">Resolution</span></label>
+              <label class="toggle"><input type="checkbox" id="f-recname-fps"><span data-i18n="setup.recname.fps">Frame rate</span></label>
+            </div>
+            <p class="field-hint recname-example" id="recname-example" role="status" hidden><span data-i18n="setup.recname.example">Example</span> <b id="recname-file"></b></p>
+          </div>
         </div>
       </section>
       <section class="setup-group" aria-labelledby="group-trouble">
@@ -750,6 +761,9 @@
           <button type="button" class="hint-btn" aria-expanded="false" aria-controls="stats-hint" data-i18n-label="btn.help">?</button>
         </div>
         <p class="field-hint" id="stats-hint" data-i18n="setup.stats.hint" hidden>Resolution, bit rate and the engine playing the stream, in the corner of the picture. For working out why a stream stutters.</p>
+        <div id="stats-details" hidden>
+          <label class="toggle"><input type="checkbox" id="f-statsdetails"><span data-i18n="setup.statsdetails">Show codecs, frame rate, dropped frames and buffer too</span></label>
+        </div>
       </section>
     </section>
 

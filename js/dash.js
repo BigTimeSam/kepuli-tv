@@ -228,7 +228,7 @@ export class DashPlayer {
     // that this browser plays, and whether each segment came in its time.
     /** @type {(variants: import('./quality.js').Variant[]) => void} */
     this.onPictures = () => {};
-    /** @type {(inTime: boolean) => void} */
+    /** @type {(inTime: boolean, stream: { kind: string, mime: string }, bytes: number, seconds: number) => void} */
     this.onPace = () => {};
     this.picture = '';      // the picture track asked for, by its id
     /** @type {DashTrack[]} */
@@ -333,7 +333,7 @@ export class DashPlayer {
       await this.append(stream.sb, data);
       stream.last = segment.key;
       this.place();
-      this.onPace(performance.now() - asked < segment.duration * 1000);
+      this.onPace(performance.now() - asked < segment.duration * 1000, { kind: stream.mime.slice(0, 5), mime: stream.mime }, data.length, segment.duration);
     }
     const behind = this.video.currentTime - KEEP_BEHIND;
     for (const { sb } of this.streams) {

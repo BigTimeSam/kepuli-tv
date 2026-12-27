@@ -55,7 +55,7 @@ let offered = false;
  * got to.
  * `page` when the picture is the page's own and the app has only its
  * controls over it.
- * @type {{ item: any, spec: import('./playback.js').PlaySpec, id: number, page: boolean, position: number, duration: number | null, running: boolean, width: number, height: number } | null}
+ * @type {{ item: any, spec: import('./playback.js').PlaySpec, url?: string, id: number, page: boolean, position: number, duration: number | null, running: boolean, width: number, height: number } | null}
  */
 let showing = null;
 /** The size of the app's picture on a stream sent in several (js/quality.js). @type {QualityKeeper | null} */
@@ -237,9 +237,32 @@ export const nativeSize = () => { const now = held(); return now && now.width > 
  * renderStatBadge) while the app's player has the picture, whose <video>
  * holds nothing: the details were seen only of what the page itself played,
  * a channel being recorded or wound back.
- * @returns {{ width: number, height: number, engine: string, kbps?: number } | null}
+ * The Android player says what the stream is made of with its state, and
+ * how many pictures it has drawn, from which their rate is counted.
+ * @returns {import('./playback.js').StreamStats | null}
  */
-export const nativeStats = () => { const size = nativeSize(); return size && { ...size, engine: ios ? 'AVPlayer' : 'ExoPlayer' }; };
+export const nativeStats = () => {
+  const size = nativeSize();
+  if (!size) return null;
+  // By the address the app was given: a channel's own may be another form of it.
+  const { spec, url, facts = {} } = /** @type {any} */ (held());
+  const stream = /\.m3u8($|\?)/i.test(url) ? 'HLS' : /\.mpd($|\?)/i.test(url) ? 'DASH' : (/\.(ts|mp4|mkv)($|\?)/i.exec(url)?.[1] || spec.ext || '').toUpperCase();
+  return { ...size, engine: ios ? 'AVPlayer' : 'ExoPlayer', stream, ...facts };
+};
+
+/** What the app said of the stream with its player's state (nativeStats). */
+function factsHeard(/** @type {any} */ now, /** @type {Record<string, any>} */ word) {
+  const { video, audio, dropped, drawn, buffer } = word;
+  if (!video && !audio) return;
+  const at = performance.now(), past = now.counted;
+  let fps = now.facts?.fps;
+  if (drawn >= 0 && (!past || drawn < past.drawn || word.state !== 'playing')) now.counted = { at, drawn };
+  else if (drawn > past?.drawn && at - past.at >= 1500) {
+    fps = Math.round((drawn - past.drawn) * 1000 / (at - past.at));
+    now.counted = { at, drawn };
+  }
+  now.facts = { video, audio, dropped, drawn, buffer, fps };
+}
 
 /** The size picked under the picture: true when the app's player has it. */
 export function nativeQuality(/** @type {string | null} */ label) {
@@ -538,7 +561,7 @@ export function nativeOrPlay(item, spec) {
   el.overlay.classList.remove('loading');
   quality?.stop();
   quality = null;
-  showing = { item, spec, id: nextId++, page: false, position: spec.startAt || 0, duration: null, running: false, width: 0, height: 0 };
+  showing = { item, spec, url: media.url, id: nextId++, page: false, position: spec.startAt || 0, duration: null, running: false, width: 0, height: 0 };
   send('player.load', {
     id: showing.id, url: media.url, live: media.live, startAt: media.live ? 0 : spec.startAt || 0,
     title: el.nowTitle.textContent, subtitle: nowPlace(), labels: labels(),
@@ -586,6 +609,7 @@ function heard(word) {
     if (word.state === 'loading' && showing.running && Math.abs(word.position - showing.position) < 4) quality?.strain();
     if (word.state === 'playing') quality?.started();
     showing.running = word.state === 'playing';
+    factsHeard(showing, word);
     showing.duration = word.duration ?? null;
     if (word.width > 0 && word.height > 0 && (word.width !== showing.width || word.height !== showing.height)) {
       showing.width = word.width;

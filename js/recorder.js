@@ -31,11 +31,12 @@
 // Asked for in Settings, a recording is compressed behind the writing
 // (js/compress.js): each part is read back, its picture encoded again and
 // the part deleted, and the compressed parts (.cpart) are the file then, an
-// MP4. What a closed tab left uncompressed is taken up by the next player.
+// MP4. The same course lays the picture into an MP4 as it was sent. What a closed tab left uncompressed is taken up by the next player.
 
 import { api } from './browser.js';
 import { tap } from './streamhub.js';
 import { Compressor } from './compress.js';
+import { nameTags } from './streamfacts.js';
 import { lent } from './appcodec.js';
 import { SoundJoiner } from './hlssound.js';
 import { loadMpd, trackOf, joinKey } from './dash.js';
@@ -150,14 +151,19 @@ export async function deleteRecordingFiles(id) {
   }
 }
 
-/** "Uutiset – Yle TV1 2026-11-03 20.00.ts", with nothing a file system refuses. */
-export function recordingFileName(entry) {
+/**
+ * "Uutiset – Yle TV1 2026-11-03 20.00.ts", with nothing a file system
+ * refuses, and before the ending what the settings ask to be told of the
+ * file itself: "… 20.00 H264 AAC 1080p 50fps.ts" (js/streamfacts.js).
+ * @param {any} entry @param {import('./streamfacts.js').Facts} [facts] @param {any} [asked] the settings
+ */
+export function recordingFileName(entry, facts = {}, asked = {}) {
   const d = new Date(entry.startedAt || entry.start || Date.now());
   const p = (n) => String(n).padStart(2, '0');
   const when = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}.${p(d.getMinutes())}`;
   const name = [entry.title, entry.channel?.displayName || entry.channel?.n].filter(Boolean).join(' – ');
   const safe = name.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120) || 'Kepuli-TV';
-  return `${safe} ${when}.${entry.ext || 'ts'}`;
+  return `${[safe, when, nameTags(facts, asked)].filter(Boolean).join(' ')}.${entry.ext || 'ts'}`;
 }
 
 /* ------------------------------------------------------------------ HLS */

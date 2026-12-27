@@ -2,6 +2,7 @@
 // Run by name, `node dev/playcheck.mjs <name>`; what each one is for is said
 // over it, and in the list at the top of dev/playcheck.mjs.
 
+import { writeFileSync } from 'node:fs';
 import { connectionStats, session, sleep, evaluate, waitFor, DEVTOOLS_PORT, COMB_ON_SCREEN, CONNECTED, PLAYING, bare, click, messagesSeen, openLiveList, playEpisode, videoState, watchMessages } from './shared.mjs';
 
 /**
@@ -559,6 +560,138 @@ export async function recordcompress(page) {
     process.env.KEPULI_MOCK_LIVE_TS = '';
     process.env.KEPULI_MOCK_LIMIT = '';
     await evaluate(page, `chrome.storage.local.get('settings').then((d) => chrome.storage.local.set({ settings: { ...d.settings, recordingFormat: 'source' } }))`).catch(() => {});
+  }
+}
+
+/**
+ * A recording laid into an MP4 as it was sent (js/compress.js COPY): every
+ * picture and frame of sound of the stream is in the file, also when the
+ * work was broken off and gone on with; the name it is saved by tells what
+ * was ticked in Settings, whose example shows it; and the statistics over
+ * the picture name the stream's codecs when asked for the details.
+ */
+export async function recordmp4(page) {
+  // KEPULI_SHOTS_DIR: what the new parts look like, to be judged by eye.
+  const shoot = async (name) => {
+    if (!process.env.KEPULI_SHOTS_DIR) return;
+    const { data } = await page.call('Page.captureScreenshot', { format: 'png' });
+    writeFileSync(`${process.env.KEPULI_SHOTS_DIR}/${name}.png`, Buffer.from(data, 'base64'));
+  };
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const list = () => evaluate(page, `chrome.storage.local.get('recordings').then((d) => d.recordings || [])`);
+  const recordFor = async (ms) => {
+    await waitFor(page, `!document.getElementById('btn-record').hidden`, 'the Record button');
+    await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).some((r) => r.state === 'recording'))`, 'the recording under way');
+    await sleep(ms);
+    await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).every((r) => r.state === 'done' && r.comp?.state !== 'running'))`, 'the recording saved', 30000);
+  };
+  const openPlayback = async () => {
+    await evaluate(page, `document.getElementById('btn-settings').click()`);
+    await waitFor(page, `document.getElementById('setup').open`, 'settings');
+    await evaluate(page, `document.getElementById('tab-playback').click()`);
+  };
+  const save = async () => {
+    await evaluate(page, `document.getElementById('f-save').click()`);
+    await waitFor(page, `!document.getElementById('setup').open`, 'settings saved');
+  };
+  // Saved by the button in the list, the name read from the link it presses.
+  const savedAs = async (id) => {
+    await evaluate(page, `(() => { window.__names = []; window.__click ||= HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.download) window.__names.push(this.download); else window.__click.call(this); }; document.getElementById('btn-recordings-menu').click(); })()`);
+    await waitFor(page, `document.getElementById('recordings').open`, 'the recordings');
+    await evaluate(page, `document.querySelectorAll('#recordings-list .choice-row')[${id}].querySelector('button[aria-label="Save as a file"], button[title^="Save"]').click()`);
+    await waitFor(page, `window.__names.length === 1`, 'the file saved');
+    return evaluate(page, `(() => { HTMLAnchorElement.prototype.click = window.__click; document.getElementById('recordings').close(); return window.__names[0]; })()`);
+  };
+  process.env.KEPULI_MOCK_LIVE_TS = '1';
+  try {
+    await evaluate(page, `chrome.storage.local.remove('recordings')`);
+    await openLiveList(page, 2);
+    await click(page, '#groups', 'Finland');
+    await waitFor(page, `document.querySelectorAll('#list .row').length > 2`, 'the channels');
+    await evaluate(page, `document.querySelectorAll('#list .row')[0].click()`, { gesture: true });
+    await waitFor(page, PLAYING, 'the channel', 40000);
+    // As broadcast, with a plain name.
+    await recordingFormat(page, 'source');
+    await recordFor(9000);
+    const [plain] = await list();
+    const plainName = await savedAs(0);
+    assert(/ \d{4}-\d\d-\d\d \d\d\.\d\d\.ts$/.test(plainName), `the plain name: ${plainName}`);
+
+    // Its stream laid into an MP4 here, in one go and broken off half way: the same pictures and sound.
+    const counted = await evaluate(page, `(async () => {
+      const { recordingBlob } = await import('./js/recorder.js');
+      const { Compressor } = await import('./js/compress.js');
+      const { TsDemuxer } = await import('./js/tsdemux.js');
+      const src = new Uint8Array(await (await recordingBlob(${JSON.stringify(plain.id)})).arrayBuffer());
+      const SIZE = Math.ceil(src.length / 9);
+      const make = async (breakAt) => {
+        const parts = new Map(), out = [];
+        let n = 0, state = null;
+        for (let at = 0; at < src.length; at += SIZE) parts.set(n++, src.slice(at, at + SIZE));
+        const start = () => new Compressor({ format: 'mp4', quality: 'medium', saved: state, onProgress: (s) => { state = structuredClone(s); },
+          io: { read: async (i) => { if (!parts.has(i)) throw new Error('part ' + i + ' is gone'); return parts.get(i); }, write: async (i, chunks) => { out[i] = new Uint8Array(await new Blob(chunks).arrayBuffer()); }, remove: async (i) => { parts.delete(i); } } });
+        let comp = start();
+        if (breakAt) { await comp.through(breakAt); comp.stop(); comp = start(); }
+        if (!(await comp.finish(n))) return comp.kept || String(comp.fatal);
+        const b = new Uint8Array(await new Blob(out).arrayBuffer()), view = new DataView(b.buffer);
+        const count = {};
+        let last = -1, back = 0;
+        const walk = (from, to, id) => { for (let at = from; at + 8 <= to;) { const size = view.getUint32(at), type = String.fromCharCode(...b.subarray(at + 4, at + 8));
+          if (type === 'moof' || type === 'traf') id = walk(at + 8, at + size, id);
+          if (type === 'tfhd') id = view.getUint32(at + 12);
+          if (type === 'tfdt' && id === 1) { const now = view.getUint32(at + 12) * 2 ** 32 + view.getUint32(at + 16); if (now <= last) back++; last = now; }
+          if (type === 'trun') count[id] = (count[id] || 0) + view.getUint32(at + 12);
+          at += size; } return id; };
+        walk(0, b.length, 0);
+        return { pictures: count[1], sound: count[2], back, left: parts.size };
+      };
+      const demux = new TsDemuxer(), units = demux.push(src);
+      const pid = demux.tracks.find((x) => x.kind === 'video').pid;
+      return { sent: units.filter((u) => u.pid === pid).length, whole: await make(0), broken: await make(6) };
+    })()`);
+    // The pictures before the first key picture have nothing to be drawn from; a mock channel begins with one.
+    assert(counted.whole.pictures >= counted.sent - 2 && counted.whole.sound > 100 && !counted.whole.back && !counted.whole.left, `laid into an MP4: ${JSON.stringify(counted)}`);
+    assert(JSON.stringify(counted.broken) === JSON.stringify(counted.whole), `broken off and gone on with: ${JSON.stringify(counted)}`);
+
+    // Settings: the example appears with the first tick and follows the format.
+    await openPlayback();
+    const example = `(() => { const p = document.getElementById('recname-example'); return p.hidden ? '' : document.getElementById('recname-file').textContent; })()`;
+    const tick = (id) => evaluate(page, `(document.getElementById('${id}').click(), ${example})`);
+    const names = [await evaluate(page, example), await tick('f-recname-codecs'), await tick('f-recname-size'), await tick('f-recname-fps')];
+    const format = await evaluate(page, `(() => { const f = document.getElementById('f-recformat'); f.value = 'mp4'; f.dispatchEvent(new Event('change', { bubbles: true })); return { example: ${example}, quality: !document.getElementById('recquality-field').hidden, hint: !document.getElementById('recformat-mp4').hidden, other: !document.getElementById('recformat-hint').hidden }; })()`);
+    const details = await evaluate(page, `(() => { const box = document.getElementById('stats-details'), was = box.hidden; document.getElementById('f-stats').click(); document.getElementById('f-statsdetails').click(); return { was, now: box.hidden }; })()`);
+    await shoot('recname');
+    assert(names[0] === '' && / H264 AAC\.ts$/.test(names[1]) && / H264 AAC 1080p\.ts$/.test(names[2]) && / H264 AAC 1080p 50fps\.ts$/.test(names[3]), `the example of the name: ${JSON.stringify(names)}`);
+    assert(/ 50fps\.mp4$/.test(format.example) && !format.quality && format.hint && !format.other, `MP4 without re-encoding in Settings: ${JSON.stringify(format)}`);
+    assert(details.was && !details.now, `the statistics' details follow their switch: ${JSON.stringify(details)}`);
+    await save();
+    const kept = await evaluate(page, `chrome.storage.local.get('settings').then((d) => d.settings)`);
+    assert(kept.recNameCodecs && kept.recNameSize && kept.recNameFps && kept.statsDetails && kept.recordingFormat === 'mp4', 'the settings were not kept');
+
+    // Said over the picture, a line each. The rate is counted over two rounds.
+    const badge = () => evaluate(page, `(() => { const b = document.getElementById('statbadge'); return Object.fromEntries([...b.querySelectorAll('span')].map((s) => [s.textContent, s.nextSibling.textContent])); })()`);
+    await waitFor(page, `/\\d fps/.test(document.getElementById('statbadge').textContent)`, 'the pictures a second counted', 15000);
+    const said = await badge();
+    assert(/^TS, /.test(said.Format) && /^H\.264, \d+×\d+, \d+ fps$/.test(said.Video) && said.Audio === 'AAC' && /\d \/ \d/.test(said['Dropped frames']) && / s$/.test(said.Buffer), `the statistics' details: ${JSON.stringify(said)}`);
+    await shoot('statistics');
+
+    // Recorded so, and the earlier one made so from the list.
+    await recordFor(8000);
+    const made = (await list()).find((r) => r.id !== plain.id);
+    assert(made.ext === 'mp4' && made.comp.state === 'done' && made.bytes > made.comp.total * 0.85 && made.bytes < made.comp.total, `recorded into an MP4: ${JSON.stringify(made.comp)}, ${made.ext}, ${made.bytes}`);
+    const madeName = await savedAs(0);
+    assert(/ H264 AAC \d+p \d+fps\.mp4$/.test(madeName), `the name with its details: ${madeName}`);
+    await evaluate(page, `document.getElementById('btn-recordings-menu').click()`);
+    await evaluate(page, `[...document.querySelectorAll('#recordings-list button')].find((b) => b.textContent === 'Make MP4').click()`);
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => d.recordings.every((r) => r.comp?.state === 'done' && r.ext === 'mp4'))`, 'the earlier one made an MP4', 30000);
+    await evaluate(page, `[...document.querySelectorAll('#recordings-list button')].find((b) => b.textContent === 'Play').click()`, { gesture: true });
+    await waitFor(page, `${PLAYING} && Number.isFinite(document.getElementById('video').duration) && document.getElementById('video').currentTime > 2`, 'the MP4 played back', 30000);
+    return { ok: true, detail: `${counted.whole.pictures} of ${counted.sent} pictures and ${counted.whole.sound} frames of sound laid into an MP4, the same when broken off; saved as "${plainName}" and "${madeName}"; the statistics said ${JSON.stringify(said)}` };
+  } finally {
+    process.env.KEPULI_MOCK_LIVE_TS = '';
+    await evaluate(page, `chrome.storage.local.get('settings').then((d) => chrome.storage.local.set({ recordings: [], settings: { ...d.settings, recordingFormat: 'source', recNameCodecs: false, recNameSize: false, recNameFps: false, statsEnabled: false, statsDetails: false } }))`).catch(() => {});
   }
 }
 
