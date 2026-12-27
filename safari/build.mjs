@@ -4,6 +4,7 @@
 //   node safari/build.mjs              the extension's files, the Xcode project and the app, for this Mac
 //   node safari/build.mjs --project    … without building the app
 //   node safari/build.mjs --take-over  … after taking away a copy that another checkout registered
+//   node safari/build.mjs --store      the Mac App Store's: a Release archive in dist/safari/, unsigned
 //   node safari/build.mjs --unregister every registered copy taken away, and nothing built
 //
 // Safari takes a web extension only inside an app: Apple's converter
@@ -29,8 +30,12 @@
 // from the repository. Without one the app is signed ad hoc ("-"), and
 // Safari loads it only while "Allow unsigned extensions" is on in its
 // Developer settings, which it turns off when it quits and asks the
-// user's password to turn on again. The Mac App Store's signing needs the
-// paid membership and is not done here.
+// user's password to turn on again.
+//
+// THE STORE'S ARCHIVE (--store) is made apart from the copy this Mac's
+// Safari runs, in dist/safari/, and leaves that copy alone. It is
+// unsigned: it proves that the Release app builds with the version, the
+// category and the icon the store asks for. Its signing is not written yet.
 //
 // ONE COPY. macOS keeps a register of the extensions Safari may load, by
 // the path of each built app. Two apps with this extension's identifier in
@@ -48,12 +53,13 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { dirname, join, resolve, sep } from 'node:path';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
-const DIST = join(HERE, 'dist');
+const STORE = process.argv.includes('--store');
+const DIST = STORE ? join(ROOT, 'dist', 'safari') : join(HERE, 'dist');
 const EXTENSION = join(DIST, 'extension');
 const PROJECT = join(DIST, 'project');
 const BUILD = join(DIST, 'build');
@@ -94,7 +100,7 @@ if (process.argv.includes('--unregister')) {
   console.log(copies.length ? `${copies.length} copy(ies) of the extension unregistered; Safari no longer has it` : 'no copy of the extension is registered');
   process.exit(0);
 }
-const elsewhere = registered().filter((appex) => !appex.startsWith(BUILD + sep));
+const elsewhere = STORE ? [] : registered().filter((appex) => !appex.startsWith(BUILD + sep));
 if (elsewhere.length) {
   if (!process.argv.includes('--take-over')) {
     fail(`a copy of the extension built elsewhere is registered with macOS:\n  ${elsewhere.join('\n  ')}\n`
@@ -118,7 +124,7 @@ delete manifest.browser_specific_settings;
 manifest.optional_permissions = (manifest.optional_permissions || []).filter((name) => name !== 'notifications');
 if (!manifest.optional_permissions.length) delete manifest.optional_permissions;
 writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
-console.log(`safari/dist/extension  version ${manifest.version}`);
+console.log(`${relative(ROOT, EXTENSION)}  version ${manifest.version}`);
 
 /* 2. The Xcode project. */
 const said = run('xcrun', ['safari-web-extension-converter', EXTENSION, '--project-location', PROJECT, '--app-name', NAME,
@@ -132,10 +138,48 @@ if (!existsSync(pbx)) fail(`the converter left no project at ${pbx}:\n${said}`);
 // the ones that end in ".Extension".
 writeFileSync(pbx, readFileSync(pbx, 'utf8').replace(/PRODUCT_BUNDLE_IDENTIFIER = "?([^";]+)"?;/g,
   (line, id) => `PRODUCT_BUNDLE_IDENTIFIER = ${/\.Extension$/.test(id) ? EXTENSION_ID : APP_ID};`));
-console.log('safari/dist/project    the Xcode project');
+console.log(`${relative(ROOT, PROJECT)}    the Xcode project`);
 if (process.argv.includes('--project')) process.exit(0);
 
-/* 3. The app. */
+/* 3. The store's archive. */
+if (STORE) {
+  // The oldest macOS is the one whose WebKit is that of the iPhone app's
+  // oldest iOS: no older Safari has been tried. The build number rises
+  // with the version, as the iPhone app's does (ios/build.mjs).
+  const [major, minor, patch] = manifest.version.split('.').map(Number);
+  const settings = {
+    MARKETING_VERSION: manifest.version,
+    CURRENT_PROJECT_VERSION: `${major * 10000 + minor * 100 + patch}.1`,
+    MACOSX_DEPLOYMENT_TARGET: '26.0',
+    INFOPLIST_KEY_LSApplicationCategoryType: 'public.app-category.entertainment',
+    INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: 'NO',
+  };
+  // The converter's icon is the 128 px one drawn large; the store asks for 1024.
+  const icons = join(projectDir, NAME, 'Assets.xcassets', 'AppIcon.appiconset');
+  const master = join(DIST, 'icon-1024.png');
+  run('xcrun', ['swift', join(ROOT, 'ios', 'icon.swift'), join(ROOT, 'brand', 'tv-master-1024.png'), master]);
+  for (const file of readdirSync(icons)) {
+    const [, points, scale] = /-(\d+)@(\d)x\.png$/.exec(file) || [];
+    if (points) run('sips', ['-z', `${points * scale}`, `${points * scale}`, master, '--out', join(icons, file)]);
+  }
+  const archive = join(DIST, `${NAME}-${manifest.version}.xcarchive`);
+  run('xcodebuild', ['-project', join(projectDir, `${NAME}.xcodeproj`), '-scheme', NAME, '-configuration', 'Release', '-derivedDataPath', BUILD,
+    '-destination', 'generic/platform=macOS', '-archivePath', archive, 'CODE_SIGNING_ALLOWED=NO',
+    ...Object.entries(settings).map(([key, value]) => `${key}=${value}`), 'archive'], { maxBuffer: 1 << 28 });
+  const plist = (path, key) => run('plutil', ['-extract', key, 'raw', path]).trim();
+  const made = join(archive, 'Products', 'Applications', `${NAME}.app`, 'Contents');
+  for (const [key, want] of [['CFBundleShortVersionString', settings.MARKETING_VERSION], ['CFBundleVersion', settings.CURRENT_PROJECT_VERSION],
+    ['LSMinimumSystemVersion', settings.MACOSX_DEPLOYMENT_TARGET], ['LSApplicationCategoryType', settings.INFOPLIST_KEY_LSApplicationCategoryType]]) {
+    const got = plist(join(made, 'Info.plist'), key);
+    if (got !== want) fail(`the archive's ${key} is ${got}, not ${want}`);
+  }
+  // A second registered copy is what Safari crashed with.
+  registered().filter((appex) => appex.startsWith(DIST + sep)).forEach((appex) => spawnSync('pluginkit', ['-r', appex]));
+  console.log(`${relative(ROOT, archive)}  version ${settings.MARKETING_VERSION} (${settings.CURRENT_PROJECT_VERSION}), unsigned`);
+  process.exit(0);
+}
+
+/* 4. The app. */
 const teamFile = join(homedir(), '.config', 'kepuli-tv', 'safari', 'team');
 const team = process.env.KEPULI_APPLE_TEAM || (existsSync(teamFile) ? readFileSync(teamFile, 'utf8').trim() : '');
 run('xcodebuild', ['-project', join(projectDir, `${NAME}.xcodeproj`), '-scheme', NAME, '-configuration', 'Debug', '-derivedDataPath', BUILD,

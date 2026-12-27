@@ -1,10 +1,10 @@
 # ios/: packages, the App Store and the device checklist
 
 Nothing here is run without the owner's go in the conversation (root
-`AGENTS.md`, rule 2), and the owner has decided (2026-11-17) that the
-Apple Developer Program membership waits until the app is finished on the
-simulators: do not ask for the membership, signing or App Store Connect
-steps before the owner says so. `node ios/release.mjs status` says what is
+`AGENTS.md`, rule 2). The owner joined the Apple Developer Program on
+2026-12-28 and wants the app and the Safari extension taken forward, so
+signing and App Store Connect may be worked on; an upload and a submission
+still wait for their own go. `node ios/release.mjs status` says what is
 missing, and reads the device checklist below.
 
 ## Packages and the App Store

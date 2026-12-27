@@ -6,15 +6,16 @@ that wraps it and the driver that runs it in this Mac's Safari. Nothing
 generated is committed (`safari/dist/`).
 
 Not released anywhere. Distribution is the Mac App Store's, which needs the
-paid Apple Developer membership; until the owner takes it, the extension
-runs locally, signed with the free development certificate of the owner's
-Apple account.
+paid Apple Developer membership. The owner took it on 2026-12-28; until
+the App Store build is made the extension runs locally, signed with the
+free development certificate of the owner's Apple account.
 
 ## Files
 
 | File | What |
 | --- | --- |
 | `build.mjs` | `safari/dist/extension` (the Firefox package with the manifest rewritten), the Xcode project by `xcrun safari-web-extension-converter`, and the ad hoc signed app `dist/build/Build/Products/Debug/Kepuli-TV.app` |
+| `build.mjs --store` | the Mac App Store's Release archive, unsigned, in `dist/safari/`, with the version, the category and the icon; the copy this Mac's Safari runs is left alone. Missing before a submission: signing, the app's own window (the converter's, in English alone), the store's texts and pictures |
 | `drive.mjs` | Safari driven by AppleScript: `start`, `eval`, `press`, `dialog` |
 | `check.mjs` | the scenarios: `node safari/check.mjs [scenario …]` (start, connect, deny, live, mp4, mkv, record, cast, reminders), against a mock of its own on 8794 |
 | `scripts/*.applescript` | what `drive.mjs` runs |
