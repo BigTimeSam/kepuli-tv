@@ -492,6 +492,9 @@ Only on the owner's go, as every release (root `AGENTS.md` rule 2).
   installed release build: `adb root`, `tcpdump -i any -n port 53` on the
   emulator, three minutes with no account (Android's own
   `connectivitycheck.gstatic.com` and `www.google.com` are not the app's).
+  Google Play services ask for `infinitedata-pa.googleapis.com` too. The
+  television's image does not allow `adb root`: start its emulator with
+  `-tcpdump <file>` and read the file on this machine.
   A released engine takes another address for the settings service only
   with `MOZ_REMOTE_SETTINGS_DEVTOOLS` in the file's `env`.
 
