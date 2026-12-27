@@ -157,6 +157,8 @@ export function targetBitrate(format, quality, width, height, fps, source = 0) {
 // The sound a browser does not decode, by the name the wasm decoder knows it by.
 // As it was sent, pictures held at most without a key picture among them: twenty seconds of fifty a second.
 const COPY_HELD = 1000;
+// Pictures from an encoder held for one shown earlier, at most: far more than any encoder reorders.
+const REORDER_HELD = 100;
 const STEREO = { ac3: 'A_AC3', eac3: 'A_EAC3' };
 
 /** @type {Promise<string[]>|null} */
@@ -725,7 +727,23 @@ export class Compressor {
   ready(final) {
     const count = this.pictures.length;
     if (final || this.app) return count;
-    if (!this.copy) return count - 1;                        // the last one waits for the next, which says how long it lasts
+    if (!this.copy) {
+      // The last one waits for the next, which says how long it lasts. And
+      // an encoder may give a picture before those shown ahead of it (B
+      // pictures, Firefox on Linux): when each is decoded is worked out from
+      // the times of them all, so what is written ends only where nothing
+      // still to be written is shown earlier. Cut anywhere, the times went
+      // back at the cut, and the browser threw the pictures away from there
+      // to the next key picture: the channel stopped in a hole.
+      let least = Infinity;
+      const before = this.pictures.map((p) => p.pts);
+      for (let i = 1; i < count; i++) before[i] = Math.max(before[i], before[i - 1]);
+      for (let i = count - 1; i > 0; i--) {
+        least = Math.min(least, this.pictures[i].pts);
+        if (before[i - 1] < least) return i;
+      }
+      return count < REORDER_HELD ? 0 : count - 1;
+    }
     let key = count - 1;
     while (key > 0 && !this.pictures[key].key) key--;
     return key > 0 || count < COPY_HELD ? key : count - 1;

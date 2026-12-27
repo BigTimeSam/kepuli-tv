@@ -3412,6 +3412,35 @@ check('VLC for iOS is handed the stream address, encoded whole',
   check('an answer without a status is a failure too', outcome({ id: 'x', message: 'An error occurred while processing the request.' }).state, 'failed');
 }
 
+{
+  // An encoder that gives its pictures out of the order they are shown in
+  // (B pictures), written a few at a time: each must be decoded just after
+  // the one before it, over the cuts too. Cut anywhere, the times went back
+  // there, and Firefox on Linux threw away what came up to the next key
+  // picture (CI, December 2026).
+  const { Compressor } = await import('../js/compress.js');
+  const { decodeTimes } = await import('../js/mp4.js');
+  const TICK = 3600;
+  const orders = { plain: [0, 1, 2, 3], 'B pictures': [1, 0, 3, 2], pyramid: [3, 1, 0, 2] };
+  for (const [name, order] of Object.entries(orders)) {
+    const sent = Array.from({ length: 200 }, (_, i) => ({ pts: (4 * Math.floor(i / 4) + order[i % 4]) * TICK, key: false }));
+    let worst = 0;
+    for (const size of [1, 2, 3, 5, 7, 24]) {
+      const comp = Object.assign(Object.create(Compressor.prototype), { pictures: [], app: null, copy: false });
+      const written = [];
+      for (let at = 0; at < sent.length; at += size) {
+        comp.pictures.push(...sent.slice(at, at + size));
+        const take = comp.ready(at + size >= sent.length);
+        written.push(...decodeTimes(comp.pictures.map((p) => p.pts)).dts.slice(0, take));
+        comp.pictures = comp.pictures.slice(take);
+        worst = Math.max(worst, comp.pictures.length);
+      }
+      check(`${name}, ${size} at a time: decoded one after another without a break`, written.length === sent.length && written.every((dts, i) => dts === i * TICK), true);
+    }
+    check(`${name}: few pictures are held`, worst <= 5, true);
+  }
+}
+
 /* ------------------------------------------------------------------ done */
 
 console.log(failed ? `${failed} of ${count} cases failed` : `PASS: ${count} cases`);
