@@ -38,5 +38,6 @@ alebo portál Stalker sa potom prehrá na karte Orionu.
 
 - Kepuli-TV je odskúšaný na iPhone. Orion beží aj na iPade, kde
   sme ho ešte neskúšali.
-- Na Androide vedie cesta cez Firefox: pozri [Android](/iptv-player-android/).
+- Samostatnú aplikáciu pre iPhone a iPad pripravujeme. Pre Android už
+  existuje: pozri [aplikáciu pre Android](/iptv-app-android/).
 - Všetko ostatné je v [používateľskej príručke](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (po anglicky).

@@ -1,0 +1,67 @@
+---
+title: Licenças | Kepuli-TV
+description: O código aberto em que o Kepuli-TV se baseia, na extensão de navegador e no aplicativo para o iPhone e o iPad, com cada licença e onde está o código-fonte.
+note: Esta é uma tradução. Se ela divergir do texto em inglês, prevalece o texto em inglês:
+---
+
+<h1>Licenças</h1>
+<p class="meta">O código em que o Kepuli-TV se baseia, na extensão de navegador e no aplicativo para o iPhone e o iPad. Para o Kepuli-TV 1.15.0 e o SDK do Google Cast 4.8.6.</p>
+
+<h2><span class="num">1.</span>Kepuli-TV</h2>
+<p>
+  O código próprio do Kepuli-TV é aberto, sob a licença MIT. O código-fonte está em
+  <a href="https://github.com/BigTimeSam/kepuli-tv">github.com/BigTimeSam/kepuli-tv</a>.
+</p>
+<!-- notices -->
+<h2><span class="num">2.</span>hls.js e mpegts.js</h2>
+<p>
+  O <a href="https://github.com/video-dev/hls.js">hls.js</a> 1.7.4 reproduz transmissões HLS e o
+  <a href="https://github.com/xqq/mpegts.js">mpegts.js</a> 1.8.2 reproduz transmissões MPEG-TS. Ambos
+  são usados sem alterações sob a licença Apache License, versão 2.0; o mpegts.js inclui o es6-promise
+  (licença MIT, © 2014 Yehuda Katz, Tom Dale, Stefan Penner e colaboradores). O texto da
+  licença está em <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>
+  e, na íntegra, entre os avisos da seção 4.
+</p>
+
+<h2><span class="num">3.</span>Decodificadores de áudio do FFmpeg</h2>
+<p>
+  O som em AC-3, E-AC-3 e DTS é decodificado, e codificado em AAC, por uma compilação WebAssembly de
+  partes do <a href="https://ffmpeg.org/">FFmpeg</a> (tag n7.1.5, © 2000–2024 os desenvolvedores do
+  FFmpeg): os decodificadores <code>ac3</code>, <code>eac3</code> e <code>dca</code>, os
+  analisadores <code>ac3</code> e <code>dca</code>, e o codificador <code>aac</code>. O FFmpeg é
+  licenciado sob a GNU Lesser General Public License, versão 2.1 ou posterior. A compilação
+  não contém nenhuma parte GPL nem não livre, e o código-fonte do FFmpeg é compilado como está, sem alterações.
+</p>
+<div class="note">
+  <p>
+    <strong>O código-fonte e como recompilá-lo.</strong> Os comandos de compilação completos estão em
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/build.sh"><code>dev/wasm/build.sh</code></a>,
+    no repositório do Kepuli-TV, que busca o código-fonte do FFmpeg na tag indicada acima em
+    <a href="https://github.com/FFmpeg/FFmpeg">github.com/FFmpeg/FFmpeg</a>; o único código
+    escrito para usar a biblioteca é
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffaudio.c"><code>dev/wasm/ffaudio.c</code></a>.
+    Executar o script gera o mesmo <code>ffaudio.wasm</code>, e outra versão do FFmpeg
+    gera a mesma interface a partir dessa versão. A biblioteca é um arquivo à parte
+    (<code>vendor/ffaudio/ffaudio.wasm</code>), carregado quando necessário, e todo o
+    Kepuli-TV é de código aberto, então a extensão e o aplicativo podem ser compilados com uma versão
+    modificada dela.
+  </p>
+</div>
+<p>
+  Uma segunda compilação do mesmo código-fonte do FFmpeg contém somente os decodificadores H.264 e MPEG-2 dele
+  (<code>vendor/ffvideo/ffvideo.wasm</code>; o código que a usa é
+  <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffvideo.c"><code>dev/wasm/ffvideo.c</code></a>).
+  Ela decodifica a imagem de um canal onde o decodificador do próprio navegador não a lê, sobretudo a de um
+  canal entrelaçado no Chrome. A mesma licença, o mesmo
+  script e os mesmos termos se aplicam a ela.
+</p>
+<!-- notices -->
+<h2><span class="num">4.</span>SDK do Google Cast, no aplicativo para o iPhone e o iPad</h2>
+<p>
+  O aplicativo envia o endereço de uma transmissão para um Chromecast com o SDK do Cast do Google para iOS (4.8.6),
+  que é software do próprio Google, usado sob os
+  <a href="https://developers.google.com/cast/docs/terms">Google Cast SDK Additional Developer Terms of Service</a>.
+  A extensão de navegador não o contém. O SDK se baseia nas bibliotecas de código aberto
+  abaixo; estes são os avisos delas, como o Google os fornece com o SDK.
+</p>
+<!-- notices -->

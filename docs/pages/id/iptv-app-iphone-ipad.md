@@ -76,9 +76,8 @@ Xtream Codes, atau portal Stalker yang sudah kamu miliki.
 ## Perlu diketahui
 
 - Kepuli-TV sendiri tidak mengumpulkan apa pun. Apa yang dikirim bagian
-  Chromecast aplikasi ke Google ada di [kebijakan privasi](/privacy/) (dalam
-  bahasa Inggris).
+  Chromecast aplikasi ke Google ada di [kebijakan privasi](/privacy/).
 - Lisensi kode yang menjadi dasar aplikasi ada di [halaman
-  lisensi](/licences/) (dalam bahasa Inggris).
+  lisensi](/licences/).
 - Pertanyaan dan gangguan: [isu proyek di
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).

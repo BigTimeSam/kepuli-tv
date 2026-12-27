@@ -1,17 +1,19 @@
 # Kepuli-TV – IPTV Player
 
-Pemutar IPTV gratis dan sumber terbuka untuk Chrome dan Firefox. Siapkan akun
-Xtream Codes, daftar putar M3U, atau portal Stalker milikmu sendiri, lalu
-tonton TV langsung, film, dan serial di tab browser. Tidak ada aplikasi yang
-perlu dipasang dan tidak ada akun pada kami, dan datamu tetap di browsermu.
+Pemutar IPTV gratis dan sumber terbuka untuk Chrome, Firefox, dan Edge, serta
+aplikasi untuk ponsel, tablet, dan televisi Android. Siapkan akun Xtream
+Codes, daftar putar M3U, atau portal Stalker milikmu sendiri, lalu tonton TV
+langsung, film, dan serial. Tidak ada akun pada kami, dan datamu tetap di
+perangkatmu.
 
-| Browser | Pasang |
+| Perangkat atau browser | Pasang |
 | --- | --- |
 | Google Chrome 116 atau lebih baru | [Chrome Web Store](https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi) |
 | Mozilla Firefox 130 atau lebih baru | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
+| Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj) |
+| Ponsel, tablet, atau televisi Android: aplikasinya | Sedang diuji di Google Play, lihat [Aplikasi Android](#aplikasi-android) |
 | Android: Firefox untuk Android 142 atau lebih baru | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), lihat [Di ponsel atau tablet](#di-ponsel-atau-tablet) |
 | iPhone (iOS): Orion | Daftar ekstensi milik Orion sendiri, lihat [Di ponsel atau tablet](#di-ponsel-atau-tablet) |
-| Ponsel, tablet, atau televisi Android: aplikasinya | Sedang diuji di Google Play, lihat [Aplikasi Android](#aplikasi-android) |
 
 **[Tonton tur empat menit di YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -22,19 +24,22 @@ tiga puluh bahasa.
 ## Fitur utama
 
 - **TV langsung** menurut negara dan topik, dengan acara yang sedang tayang,
-  panduan acara interaktif, catch-up, dan pencarian acara
-- **Film dan serial** sebagai sampul atau daftar, disaring menurut kategori dan
-  durasi, dengan sinopsis, rating, sutradara, pemeran, judul serupa, format
-  file, dan apakah file itu bisa diputar di browsermu; film ditandai sudah
-  ditonton, pemutaran berlanjut dari titik terakhir, dan episode berikutnya
-  menyusul
+  panduan acara interaktif, catch-up, dan pencarian acara; saluran yang
+  siarannya menyimpan bagian sebelumnya bisa diputar mundur sejauh yang
+  tersedia
+- **Film dan serial** sebagai sampul atau daftar, disaring menurut kategori
+  dan durasi, dengan sinopsis, rating, sutradara, pemeran, judul serupa,
+  format file, dan apakah file itu bisa diputar di perangkatmu; film ditandai
+  sudah ditonton, pemutaran berlanjut dari titik terakhir, dan episode
+  berikutnya menyusul
 - **Halaman awal** berisi tontonan yang belum selesai, acara yang sedang dan
   segera tayang di saluranmu, dan saluran yang baru-baru ini kamu tonton
 - **MKV di browser**, termasuk lompat ke bagian mana pun, dengan subtitel
   dalam ukuran dan gaya pilihanmu dan semua trek audio, juga AC-3, E-AC-3,
   dan DTS
 - **Perekaman** saluran yang kamu tonton, atau acara yang dijadwalkan dari
-  panduan, disimpan di browser dan dijadikan file kapan pun kamu mau
+  panduan, disimpan di pemutar dan dijadikan file kapan pun kamu mau, seperti
+  aslinya saat disiarkan atau dikompres menjadi sekitar setengah ukuran
 - **Dua saluran berdampingan**, jika langgananmu mengizinkan dua siaran atau
   kamu punya akun kedua di penyedia yang sama
 - **Favorit** di mana-mana, daftar saluran pribadi, dan hanya negara serta
@@ -42,11 +47,13 @@ tiga puluh bahasa.
 - **Beberapa akun** berdampingan, dan sinkronisasi antarkomputer lewat
   sinkronisasi milik browser, mati sampai kamu menyalakannya
 - **Chromecast**, picture-in-picture, dan pengalihan ke VLC atau pemutar lain
-- **Dibuat untuk keyboard**, dalam tiga puluh bahasa, gelap atau terang
+- **Dibuat untuk keyboard**, jari, dan remote, dalam tiga puluh bahasa, gelap
+  atau terang
 
 ## Memulai
 
-1. Pasang Kepuli-TV dari toko browsermu dan klik ikonnya di bilah alat.
+1. Pasang Kepuli-TV dari toko browsermu dan klik ikonnya di bilah alat, atau
+   buka aplikasi Android.
 2. Tempel alamat M3U dari penyedia (atau pilih daftar putar sebagai file),
    atau isi server, nama pengguna, dan kata sandi Xtream Codes, atau portal
    Stalker dengan alamat MAC yang terdaftar pada langgananmu.
@@ -67,7 +74,7 @@ gratis:
 
 1. Bergabunglah dengan
    [grup penguji Kepuli-TV](https://groups.google.com/g/kepuli-tv-testers)
-   memakai akun Google yang digunakan ponsel atau televisi Anda di Play Store:
+   memakai akun Google yang digunakan ponsel atau televisimu di Play Store:
    buka halamannya dalam keadaan login dan tekan **Gabung ke grup**.
 2. Buka
    [halaman pengujian di Google Play](https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv)
@@ -75,7 +82,7 @@ gratis:
 3. Instal
    [Kepuli-TV dari Google Play](https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv).
    Selama beberapa menit halaman itu mungkin mengatakan aplikasi tidak
-   ditemukan; itu hilang setelah Google mencatat Anda sebagai penguji.
+   ditemukan; itu hilang setelah Google mencatatmu sebagai penguji.
 
 **Di televisi**, lakukan langkah 1 dan 2 di ponsel atau komputer, dengan login
 ke akun yang dipakai televisi. Lalu buka halaman Play dari langkah 3 di sana,
@@ -83,10 +90,10 @@ tekan **Instal** dan pilih televisi sebagai perangkat, atau cari Kepuli-TV di
 Play Store televisi itu sendiri.
 
 Aplikasi ini adalah pemutar yang sama dengan yang ada di browser dan mendapat
-versi yang sama, dan Anda menambahkan akun di dalamnya seperti pada
+versi yang sama, dan kamu menambahkan akun di dalamnya seperti pada
 [Memulai](#memulai). Grup itu hanyalah daftar penguji yang diminta Google
-Play: saat bergabung, alamat akun Google Anda terlihat oleh pemilik grup dan
-tidak oleh orang lain, tidak dipakai untuk apa pun, dan Anda dapat keluar dari
+Play: saat bergabung, alamat akun Google-mu terlihat oleh pemilik grup dan
+tidak oleh orang lain, tidak dipakai untuk apa pun, dan kamu dapat keluar dari
 grup dan pengujian kapan saja. Beri tahu apa yang tidak berfungsi di
 [isu GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).
 
@@ -159,8 +166,7 @@ penyedia IPTV, dan isu GitHub yang memintanya akan ditutup. Kepuli-TV tidak
 terikat dengan penyedia mana pun, dan nama serta logonya tidak boleh digunakan
 untuk mengiklankan atau merekomendasikan penyedia.
 
-Data loginmu disimpan di penyimpanan milik browser di komputermu, dan baru
-sampai ke komputer lain jika kamu menyalakan sinkronisasi dan menyertakan
-kata sandi. Lihat
-[kebijakan privasi](https://kepuli.tv/privacy/) dan
-[ketentuan penggunaan](https://kepuli.tv/terms/).
+Data loginmu disimpan di penyimpanan milik pemutar di perangkatmu, dan baru
+sampai ke komputer lain jika kamu menyalakan sinkronisasi dan menyertakan kata
+sandi. Lihat [kebijakan privasi](https://kepuli.tv/privacy/) dan [ketentuan
+penggunaan](https://kepuli.tv/terms/).

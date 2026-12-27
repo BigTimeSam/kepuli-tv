@@ -1,0 +1,408 @@
+---
+title: Gizlilik Politikası | Kepuli-TV
+description: Kepuli-TV tarayıcı eklentisinin ve Android, iPhone ve iPad için Kepuli-TV uygulamalarının gizlilik politikası: hangi verileri işledikleri, verilerin nereye gönderildiği ve nasıl silindiği.
+note: Bu bir çeviridir. İngilizce metinden farklı olduğu yerlerde İngilizce metin geçerlidir:
+---
+
+<h1>Gizlilik Politikası</h1>
+<p class="meta">Chrome, Firefox ve Edge için Kepuli-TV tarayıcı eklentisi ile Android telefonlar, tabletler ve televizyonlar ve iPhone ve iPad için Kepuli-TV uygulamaları hakkında geçerlidir. Yürürlük tarihi 27 Aralık 2026, sürüm 1.9</p>
+
+<section class="summary">
+  <h2>Kısaca</h2>
+  <ul>
+    <li><strong>Geliştiriciye hiçbir veri gönderilmez</strong>; tek istisna, eklentiyi kaldırdığında açılan tek soruluk formda vermeyi seçebileceğin yanıttır. Analiz, izleme, reklam ve geliştirici nezdinde bir hesap yoktur.</li>
+    <li><strong>Ayarlar ve kişisel listeler kendi cihazında saklanır</strong>; yalnızca eşitlemeyi açarsan, tarayıcının kendi eşitleme alanında da saklanır ve tarayıcın bunları diğer bilgisayarlarına taşır. Giriş bilgileri, isteklerin kimliğini doğrulamak için senin yapılandırdığın hizmete gönderilir.</li>
+    <li><strong>Geliştirici hiçbir verini asla almaz, görmez veya saklamaz.</strong> Eklentinin arka uç sunucusu yoktur.</li>
+    <li><strong>Ağ istekleri senin gösterdiğin adreslere gider</strong>: kendi IPTV sunucuna ya da oynatma listene ve onun belirttiği program rehberine; kanal logoları için de herkese açık bir logo koleksiyonunu barındıran GitHub dosya sunucusuna (bkz. bölüm 3).</li>
+    <li><strong>Eklenti, gezindiğin sayfaları göremez.</strong> İçerik betiği (content script) yoktur ve kurulum sırasında hiçbir web sitesine erişim istemez.</li>
+    <li><strong>Android, iPhone ve iPad uygulamaları aynı oynatıcıdır.</strong> Uygulama, uygulamanın içindeki bir tarayıcı motorunun çalıştırdığı eklentidir; bu yüzden buradaki her şey onun için de geçerlidir. Bir uygulamada farklı olanlar (sistemden neye izin vermesinin istendiği, motorun kendisinin neleri sorguladığı, Google Play’in geliştiriciye ne bildirdiği ve bir Chromecast’e yansıtmaya başladığında Google’ın Cast yazılımının Google’a ne gönderdiği) 6. bölümdedir.</li>
+  </ul>
+</section>
+
+<h2><span class="num">1.</span>Kepuli-TV nedir</h2>
+<p>
+  Kepuli-TV, <strong>kullanıcının kendi</strong> Xtream Codes IPTV hesabının, M3U oynatma
+  listesinin ya da Stalker portalının içeriğini tarayıcı sekmesinde oynatan bir tarayıcı
+  eklentisidir. Yanında medya, kanal listesi ya da kendi hesapları gelmez: o bir oynatıcıdır ve
+  kullanıcı kendi sağlayıcısından bir hesap ya da oynatma listesi ekleyene kadar hiçbir şey
+  oynatmaz.
+</p>
+<p>
+  Geliştirici ve bu politikanın yazarı, özel bir kişi olan <strong>BigTimeSam</strong>’dir.
+  Kepuli-TV bir şirket ürünü değil, kişisel bir projedir. İletişim:
+  <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>.
+</p>
+
+<h2><span class="num">2.</span>Eklentinin işlediği veriler</h2>
+<p>
+  Aşağıdakilerin hepsi, kullanıcının eklentinin kendi sekmesinde yaptığı işlemlerle oluşur ve
+  <strong>yalnızca yerel olarak</strong>, kullanıldığı cihazda, tarayıcının eklentiye özel
+  depolama alanında (<code>chrome.storage.local</code> ve <code>IndexedDB</code>) saklanır.
+</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Veri</th><th>Neden tutulur</th><th>Nerede bulunur</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Eklediğin her hesabın bağlantı ayarları: sunucu adresi, bağlantı noktası, kullanıcı adı ve parola, oynatma listesi adresi ve program rehberi adresi ya da Stalker portalı adresi ve sağlayıcının kaydettiği MAC adresi; ayrıca hesaba verdiğin ad</td>
+      <td>Her açılışta giriş bilgilerini yeniden yazmadan kendi IPTV sunucuna bağlanmak için</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Oynatıcı tercihleri: altyazı dili ve boyutu, yayın modu, yetişkin kategorilerinin gizlenmesi, harici oynatıcı şablonu</td>
+      <td>Arayüz ve oynatma ayarlarını hatırlamak için</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Favoriler, izleme geçmişi, kaldığın yerler ve birkaç dakika izlediğin programların adları (boş oynatıcının sayfasındaki öneriler için)</td>
+      <td>Kendi listelerini göstermek ve oynatmayı durduğu yerden sürdürmek için</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Eşitleme isteyip istemediğin ve son eşitlemenin zamanı</td>
+      <td>Yalnızca istediğinde eşitlemek için</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Yaptığın kayıtlar ve planladığın kayıtlar</td>
+      <td>İstediğinde oynatmak ya da dosya olarak kaydetmek için</td>
+      <td>Tarayıcının eklentiye ayırdığı özel dosya alanı (origin private file system) ve <code>chrome.storage.local</code>; asla eşitlenmez</td>
+    </tr>
+    <tr>
+      <td>Katalog önbelleği: kanal, film ve dizi listeleri, kategoriler ve program rehberi verileri</td>
+      <td>Her açılışta bütün kataloğu yeniden indirmemek için</td>
+      <td><code>IndexedDB</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  <strong>Bilgisayarlar arasında eşitleme, sen açmadıkça kapalıdır</strong> (<em>Ayarlar → Hesap
+  ve veriler</em>). Açık olduğunda hesapların, ayarların, favorilerin, kanal listelerin,
+  hatırlatmaların ile izleme geçmişinin ve kaldığın yerlerin en yenileri tarayıcının eşitleme
+  alanına da (<code>chrome.storage.sync</code>) yazılır; bu alanı Chrome Google hesabında,
+  Firefox Firefox hesabında, Edge ise Microsoft hesabında tutar ve aynı hesapla oturum açılmış
+  bilgisayarlara taşır. Bu alan tarayıcınındır ve Google’ın, Mozilla’nın ya da Microsoft’un
+  koşullarına tabidir; geliştiricinin ona erişimi yoktur. Parolalar oraya yalnızca
+  <em>Parolaları dahil et</em> seçeneğini de işaretlersen gider; işaretlemezsen bir Xtream
+  hesabı parolası olmadan gider, giriş bilgisi taşıyan bir program rehberi adresi boş gider,
+  favorilerinin ve geçmişinin yayın adresleri geride kalır (bunlar çoğu zaman kullanıcı adını ve
+  parolanı taşır) ve adresi giriş bilgisi taşıyan bir oynatma listesi hiç gitmez, listeleri de
+  gitmez. İşaretlemezsen bir Stalker portalı hesabı da gitmez, çünkü MAC adresi parola işlevi
+  görür. Listeler eşitleme alanında hesabın adresiyle değil, hesaptan üretilen bir kodla
+  adlandırılır. Eşitlemeyi kapatmak onu durdurur; katalog önbelleği asla eşitlenmez.
+</p>
+<p>
+  Eklenti; ad, e-posta adresi, konum, ödeme bilgisi, sağlık bilgisi, kişiler, mesajlar ya da
+  tarama geçmişi istemez ve bunları işlemez.
+</p>
+
+<h2><span class="num">3.</span>Veriler nereye gönderilir</h2>
+<p>
+  Eklentinin kendi sunucusu ya da bulut hizmeti yoktur ve geliştiriciye hiçbir şey göndermez. Ağ
+  trafiği yalnızca şu durumlarda oluşur:
+</p>
+<ul>
+  <li>
+    <strong>Kendi IPTV sunucun.</strong> Eklenti katalogları, program verilerini ve medya
+    yayınlarını ayarlarda girdiğin adresten alır. Xtream Codes API’sinin çalışma biçimi gereği
+    kullanıcı adı ve parola istek URL’sinde taşınır. Sağlayıcın, IP adresin ve ne izlediğin
+    dahil bu trafiği görür; bu, buradaki politikaya değil <strong>onun</strong> koşullarına ve
+    gizlilik politikasına tabidir.
+  </li>
+  <li>
+    <strong>Oynatma listen ve program rehberi.</strong> M3U oynatma listesi hesabında eklenti,
+    oynatma listesini girdiğin adresten, XMLTV program rehberini ise girdiğin adresten ya da
+    oynatma listesinin belirttiği adresten indirir. Bu sunucular, IP adresin dahil isteği görür.
+  </li>
+  <li>
+    <strong>Stalker portalın.</strong> Stalker portalı hesabında eklenti, girdiğin portal
+    adresiyle bir MAG set üstü kutunun yaptığı gibi iletişim kurar: girdiğin MAC adresi bir
+    çerezde gönderilir ve istek, User-Agent bilgisinde bir MAG kutusunu belirtir. Kayıt,
+    izleyebileceğin aynı yayınlardan yapılır ve cihazında kalır.
+  </li>
+  <li>
+    <strong>Tarayıcının eşitlemesi, yalnızca açarsan.</strong> Bkz. bölüm 2. Bu verileri
+    Google’ın, Mozilla’nın ya da Microsoft’un sunucularına eklenti değil, tarayıcı gönderir.
+  </li>
+  <li>
+    <strong>Eklentiyi kaldırdığında.</strong> Tarayıcı, nedenini soran tek soruluk bir Google
+    Formlar sayfası açar. Sayfanın adresi, forma önceden doldurulmuş olarak eklentinin sürümünü,
+    tarayıcının türünü (Chrome ya da Firefox) ve arayüz dilini taşır, başka hiçbir şey taşımaz:
+    hesap, sunucu, oynatma listesi ya da izleme bilgisi yoktur. Sen bir yanıt seçip Gönder’e
+    basmadıkça hiçbir şey gönderilmez; form e-posta adresini toplamaz ve oturum açmanı istemez.
+    Yanıtlar geliştiriciye Google Formlar aracılığıyla, Google’ın gizlilik politikası kapsamında
+    ulaşır. Sayfayı doğrudan kapatabilirsin.
+  </li>
+  <li>
+    <strong>Kanal logoları.</strong> Birçok sağlayıcının logo adresleri hiçbir yere çıkmaz; bu
+    yüzden eklenti her kanalın logosunu önce GitHub’daki herkese açık TV kanalı logoları
+    koleksiyonu tv-logos’ta arar ve eşleşeni <code>raw.githubusercontent.com</code> adresinden
+    yükler. Koleksiyondaki dosyaların listesi eklentinin içinde gelir, dolayısıyla aramanın
+    kendisi hiçbir şey göndermez; yalnızca resim yüklenir, herhangi bir web sayfasının resim
+    yüklemesi gibi. GitHub; IP adresini, tarayıcı bilgilerini ve hangi logo dosyalarının
+    yüklendiğini görür, bu nedenle açtığın listelerde hangi kanalların bulunduğunu anlayabilir.
+    İstek sana ait bir hesap, sunucu, giriş bilgisi ya da tanımlayıcı taşımaz. Koleksiyonda
+    eşleşme yoksa logo, sağlayıcının verdiği adresten gelir.
+  </li>
+  <li>
+    <strong>Kapak resimleri ve sağlayıcının logoları.</strong> Tarayıcı bu resimleri,
+    sağlayıcının listeye koyduğu adreslerden yükler (github.com’daki bir dosya sayfasının
+    adresi, aynı dosyanın <code>raw.githubusercontent.com</code> üzerindeki adresi olarak
+    okunur; GitHub dosyayı oradan sunar). Bunlar üçüncü bir tarafın sunucusunu gösterebilir; o
+    sunucu da IP adresini ve tarayıcı bilgilerini, tıpkı herhangi bir web sayfası resim
+    yüklediğinde olduğu gibi görür. Eklenti bu adresleri seçmez ve onlara hiçbir tanımlayıcı
+    eklemez.
+  </li>
+  <li>
+    <strong>Harici oynatıcıya devretme.</strong> Devretme özelliğini kullanırsan (VLC, IINA,
+    mpv) eklenti bir oynatma listesi dosyası ya da URL oluşturur ve bunu işletim sistemine
+    verir. Adres IPTV giriş bilgilerini içerir, ama cihazından çıkmaz: yerel olarak, senin
+    kurduğun oynatıcıya iletilir; o da yayını kendi sunucundan açar.
+  </li>
+  <li>
+    <strong>Tıkladığın bağlantılar.</strong> Bir filmin ya da dizinin IMDb sayfası ve
+    YouTube’daki fragmanı, künyesindeki bir kişi için IMDb’de arama ve GitHub’daki kullanım
+    kılavuzunu açan Yardım, yalnızca tıkladığında yeni bir sekmede açılır; o site ziyareti diğer
+    her ziyaret gibi görür. IMDb araması kişinin adını gönderir; hesabın ya da ne izlediğin
+    hakkında hiçbir şey göndermez.
+  </li>
+  <li>
+    <strong>Panoya kopyalama ve oynatma listesi dosyaları.</strong> Bir yayın URL’si yalnızca
+    kopyalamak için açıkça tıkladığında kopyalanır, bir oynatma listesi dosyası
+    (<code>.m3u</code>) da yalnızca bunu seçtiğinde kaydedilir. İkisi de giriş bilgilerini
+    içerir: onlara parolan gibi davran ve nereye yapıştırdığına ya da kiminle paylaştığına
+    dikkat et.
+  </li>
+</ul>
+
+<h2><span class="num">4.</span>Giriş bilgilerinin saklanması ve güvenliği</h2>
+<div class="note">
+  <p>
+    IPTV giriş bilgilerin, yerel eklenti verilerinde genellikle olduğu gibi, tarayıcının eklenti
+    depolama alanında <strong>şifrelenmemiş</strong> olarak saklanır. O cihazdaki kullanıcı
+    hesabına ya da tarayıcı profiline erişimi olan herkes bunları okuyabilir. Bu seni
+    kaygılandırıyorsa eklentiyi ortak kullanılan ya da başında kimsenin bulunmadığı bir
+    bilgisayarda kullanma.
+  </p>
+</div>
+<p>
+  Giriş bilgileri verdiğin adrese olduğu gibi gönderilir. Sunucun <code>http</code> kullanıyorsa
+  bu trafik ağda da şifrelenmemiştir; sağlayıcın sunduğu her durumda bir <code>https</code>
+  adresi kullan.
+</p>
+
+<h2><span class="num">5.</span>İzinler ve neden istendikleri</h2>
+<ul>
+  <li><strong><code>storage</code></strong>: ayarları, giriş bilgilerini, favorileri, geçmişi ve kaldığın yerleri cihazda ve eşitlemeyi açarsan tarayıcının eşitleme alanında tutmak için.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong>: yalnızca Stalker portalı hesabı için: tarayıcı oturumu boyunca geçerli bir kural, MAC adresi çerezini ve bir MAG kutusunun User-Agent bilgisini <strong>yalnızca o portalın adresine</strong> giden isteklere ekler; bir sayfa bunu kendisi yapamaz. Yalnızca erişim izni verdiğin adreslerde işler, başka hiçbir isteği değiştirmez ve tarayıcı kapandığında ortadan kalkar.</li>
+  <li><strong><code>alarms</code></strong>: oynatıcı kapalıyken bir hatırlatmanın ya da planlanmış bir kaydın zamanını tutmak için; böylece kayıt başlar ve hatırlatma verilir. Cihazdan hiçbir şey çıkmaz.</li>
+  <li><strong><code>notifications</code></strong> (isteğe bağlı): kurulum sırasında <em>istenmez</em>. Tarayıcı, ilk hatırlatmanı kurduğunda ya da ayarlardan bildirimleri açtığında sorar; bundan sonra hatırlatma, oynatıcı kapalıyken ya da görünürde değilken bildirim olarak gösterilir. Programın ve kanalının adını içerir ve yalnızca senin cihazında gösterilir.</li>
+  <li><strong><code>unlimitedStorage</code></strong>: katalog önbelleği ve kayıtlar için. Tipik bir IPTV kataloğu onlarca megabayttır ve tarayıcının varsayılan kotasını aşar.</li>
+  <li>
+    <strong>İsteğe bağlı sunucu erişimi</strong> (<code>http://*/*</code>,
+    <code>https://*/*</code>): kurulum sırasında <em>istenmez</em>. Tarayıcı yalnızca kendi
+    sunucu adresini girdiğinde izin ister ve bu izni <strong>yalnızca o adres için</strong>
+    verir. Sunucunun adresi önceden bilinemeyeceği için gereklidir. Sağlayıcın yayınlarını başka
+    bir sunucuya yönlendirirse tarayıcı bunun hangisi olduğunu açıklamaz; o zaman oynatıcı
+    <strong>Tüm adreslere izin ver</strong> seçeneğini sunar ve her adrese erişim yalnızca buna
+    tıklayıp tarayıcının sorusunu kabul edersen verilir. Yalnızca sağlayıcının yayınlarını
+    oynatmak için kullanılır.
+  </li>
+</ul>
+<p>
+  Eklentinin içerik betiği yoktur: başka hiçbir sekmeyi ya da web sayfasını okumaz, değiştirmez
+  veya gözlemlemez. Yalnızca kendi sekmesinde çalışır.
+</p>
+
+<h2><span class="num">6.</span>Android, iPhone ve iPad uygulamaları</h2>
+<p>
+  Android telefonlar, tabletler ve televizyonlar için uygulama (Google Play) ile iPhone ve iPad
+  için uygulama (App Store), her ikisi de <code>io.github.bigtimesam.kepulitv</code>, aynı
+  oynatıcıdır: eklentinin, uygulamanın içinde bir tarayıcı motorunun çalıştırdığı kendi
+  dosyaları. 1 ile 5 arasındaki bölümler, “eklenti” yerine “uygulama” okunmak üzere, aşağıdaki
+  farklarla onları da eklentiyi anlattığı gibi anlatır.
+</p>
+<ul>
+  <li>
+    <strong>Verilerin bulunduğu yer.</strong> 2. bölümdeki her şey, cihazda uygulamanın diğer
+    uygulamaların okuyamadığı kendi özel depolama alanında tutulur, başka hiçbir yerde tutulmaz.
+    Uygulamanın arkasında bir tarayıcı hesabı yoktur, bu yüzden hiçbir şey başka bir cihazla
+    eşitlenmez.
+  </li>
+  <li>
+    <strong>Kaldırma sorusu yok.</strong> Uygulamayı kaldırmak hiçbir form açmaz ve hiçbir şey
+    göndermez.
+  </li>
+  <li>
+    <strong>Sunucunun adresi.</strong> Uygulama adına soracak bir tarayıcı yoktur; bu yüzden
+    uygulama 5. bölümdeki tarayıcı izinlerinin hiçbirini istemez: oynatıcının istediği adreslere
+    (sunucuna ve sağlayıcının yayınlarını gönderdiği yere) sormadan kendisi izin verir. Yine de
+    yalnızca 3. bölümdeki adreslerle iletişim kurar.
+  </li>
+  <li>
+    <strong>Hatırlatmalar.</strong> İlk hatırlatmanı kurduğunda ya da ayarlardan bildirimleri
+    açtığında sistem, Kepuli-TV’nin <strong>bildirim</strong> gösterip gösteremeyeceğini sorar.
+    Hatırlatma, cihazın kendisinde zamanlanan bir bildirimdir: programın ve kanalının adını
+    içerir ve onunla ilgili hiçbir şey hiçbir yere gönderilmez.
+  </li>
+  <li>
+    <strong>Chromecast’e yansıtma.</strong> Telefon, tablet, iPhone ve iPad uygulamaları
+    Google’ın Cast yazılımını içerir; televizyon uygulaması içermez. Sen ilk kez yansıtmayı
+    seçene kadar başlatılmaz: hiç yansıtma yapmayan bir uygulama Google’a hiçbir şey göndermez
+    ve ağda arama yapmaz. O andan sonra yerel ağında Cast cihazları arar. Yansıttığında, IPTV
+    giriş bilgilerini taşıyan yayın adresi yerel ağın üzerinden seçtiğin cihaza verilir ve cihaz
+    yayını sağlayıcından kendisi alır. Google’ın yazılımı bir kez başladıktan sonra Google’a
+    kendi verilerini gönderir; bunlar aşağıda her uygulama için anlatılır ve
+    <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google’ın gizlilik
+    politikasına</a> tabidir. Kepuli-TV’nin geliştiricisi bunları asla almaz ve göremez.
+  </li>
+  <li>
+    <strong>Geliştirici yine hiçbir şey almaz.</strong> Uygulamaların kendilerine ait analizi,
+    reklamı, hesabı ya da sunucusu yoktur.
+  </li>
+</ul>
+
+<h3>Android’de</h3>
+<ul>
+  <li>
+    <strong>Motor kendi hâlinde kalır.</strong> Uygulamanın motoru, uygulamanın bir parçası
+    olan, Android için Firefox’un motoru GeckoView’dur. Kendi hâline bırakılan bir tarayıcı
+    motoru başlarken Mozilla’ya ve Google’a birkaç şey sorar (ağın önünde bir oturum açma
+    sayfası olup olmadığı, cihazın hangi ülkede bulunduğu, zararlı sitelerin listeleri, motorun
+    kendi ayarları). Uygulama bunların hepsini kapatır: yeni kurulmuş bir uygulamada yapılan
+    ölçümde (sürüm 1.13.0.1, hesap eklenmeden üç dakika) hiçbir adres sorgulamadı. Android’in
+    kendisi, her uygulamada olduğu gibi ağı kendi yöntemiyle denetler.
+  </li>
+  <li>
+    <strong>Google Play’in geliştiriciye bildirdikleri.</strong> Google Play uygulamayı yükler
+    ve günceller; geliştiriciye toplam sayıları gösterir: uygulamanın kaç cihazda, ne tür
+    cihazlarda ve hangi ülkelerde bulunduğunu ve tanılama verilerini Google ile paylaşmayı kabul
+    ettiysen, hesap ya da izleme verilerin olmadan kilitlenme raporlarını. Bunları uygulama
+    değil, Google’ın gizlilik politikası kapsamında Google toplar ve içlerinde seni, sağlayıcını
+    ya da ne izlediğini belirten hiçbir şey yoktur.
+  </li>
+  <li>
+    <strong>Android’den izin vermesi istenenler.</strong> Sunucun için ağ erişimi. Telefonda ya
+    da tablette ayrıca: hatırlatmalar için bildirimler; ekran kapalıyken ya da önde başka bir
+    uygulama varken sesin sürmesi için, bir şey oynarken kendi bildirimiyle birlikte ön planda
+    çalışma; bu sırada yayın için cihazı uyanık tutma; ve yalnızca hatırlatmaların alarmlarını
+    yeniden kurmak için cihaz yeniden başlatıldıktan sonra başlama. Uygulama kapalıyken bir
+    hatırlatmanın gelebilmesi için programın adı, kanalı ve saati, program bitene kadar
+    uygulamanın depolama alanında tutulur. Bunların hiçbiri cihazdan çıkmaz.
+  </li>
+  <li>
+    <strong>Google’ın Cast yazılımının gönderdikleri.</strong> Bir kez başlatıldıktan sonra
+    uygulamayla birlikte başlar ve Google’a kendi kullanım verilerini gönderir (cihaz
+    arandığını, bir oturumun başladığını ya da bittiğini, telefonun türünü ve uygulamanın adını
+    ve sürümünü); bunlar, Google’ın
+    <a href="https://developers.google.com/cast/docs/android_sender/data_disclosure" rel="noopener noreferrer">Cast
+    yazılımı için veri açıklamasında</a> anlattığı gibi, sana kadar izlenebilecek bir
+    tanımlayıcı olmadan ve aktarım sırasında şifrelenerek gönderilir. Bunu yansıtma yapmamak
+    dışında ne sen ne de geliştirici kapatabilir.
+  </li>
+  <li>
+    <strong>Dosyalar.</strong> Oynatıcıdan kaydettiğin bir dosya (başka bir oynatıcı için
+    oynatma listesi, ayarların, bir kayıt) cihazın İndirilenler klasörüne gider; orada izin
+    verdiğin diğer uygulamalar onu okuyabilir. Oynatma listesi dosyası giriş bilgilerini içerir.
+    Oynatıcı için seçtiğin bir dosya, okunmak üzere uygulamanın kendi depolama alanına
+    kopyalanır ve yerini bir sonraki dosya alır.
+  </li>
+  <li>
+    <strong>Bağlantılar ve diğer oynatıcılar.</strong> Bir bağlantı cihazın tarayıcısında,
+    harici oynatıcıya devredilen yayın da o oynatıcının uygulamasında açılır (bölüm 3),
+    Kepuli-TV’nin içinde değil.
+  </li>
+</ul>
+
+<h3>iPhone ve iPad’de</h3>
+<ul>
+  <li>
+    <strong>Kayıt yok.</strong> Uygulamada kayıt özelliği yoktur; bu yüzden 2. bölümün kayıtlar
+    hakkında söyledikleri onun için geçerli değildir.
+  </li>
+  <li>
+    <strong>Yerel ağın.</strong> Sistem, Kepuli-TV’nin <strong>yerel ağına</strong> erişip
+    erişemeyeceğini ilk kez yansıttığında ya da sağlayıcının adresi kendi ağındaysa daha önce
+    sorar.
+  </li>
+  <li>
+    <strong>Google’ın Cast yazılımının gönderdikleri.</strong> Yayının adresiyle birlikte
+    Chromecast’e başlık ve varsa kapak resminin adresi verilir. Google’ın Cast SDK’sı için
+    yaptığı kendi beyanına göre SDK; analiz için ve SDK’nın çalışması için bir <strong>cihaz
+    tanımlayıcısını</strong>, cihazın <strong>yaklaşık konumunu</strong>, <strong>Cast iletişim
+    kutularının nasıl kullanıldığını</strong> ve <strong>performans verileri ile diğer tanılama
+    verilerini</strong> toplayıp Google’a gönderebilir; bunların hiçbiri kimliğinle
+    ilişkilendirilmez ya da izleme için kullanılmaz. Kepuli-TV, SDK’nın analiz günlüğünü
+    kapatır.
+  </li>
+  <li>
+    <strong>Bağlantılar ve diğer uygulamalar.</strong> Bir bağlantı (IMDb, bir fragman, kılavuz,
+    bu politika) sistemin kendi web görünümünde, oynatıcının üzerinde açılır ve o site ziyareti
+    diğer her ziyaret gibi görür. <em>VLC’de aç</em>, yayının adresini giriş bilgilerinle
+    birlikte aynı cihazdaki VLC uygulamasına devreder.
+  </li>
+</ul>
+
+<h2><span class="num">7.</span>Uzak kod</h2>
+<p>
+  Eklenti, paketinin dışından hiçbir kod yüklemez ve çalıştırmaz. Medya kitaplıkları ve
+  WebAssembly ses kod çözücüsü dahil bütün çalıştırılabilir kod, eklenti paketinin içinde gelir.
+  Ağdan yalnızca medya ve katalog verileri alınır; asla kod alınmaz.
+</p>
+
+<h2><span class="num">8.</span>Verilerini silme</h2>
+<ul>
+  <li><strong>Önbellek:</strong> eklentinin ayarlarından istediğin zaman temizlenebilir
+    (<em>Ayarlar → Önbelleği temizle</em>).</li>
+  <li><strong>Eklentinin sakladığı her şey:</strong> <em>Ayarlar → Her şeyi sıfırla</em>
+    (“sıfırla”) giriş bilgilerini, tercihleri, favorileri, izleme geçmişini, kaldığın yerleri ve
+    bütün önbellek veritabanını, ayrıca eklentinin tarayıcının eşitleme alanına koyduklarını
+    kaldırır.</li>
+  <li><strong>Android’de:</strong> aynı ayarlar uygulamada da vardır; Android’in kendi
+    <strong>Ayarlar → Uygulamalar → Kepuli-TV → Depolama → Depolama alanını temizle</strong>
+    seçeneği ya da uygulamayı kaldırmak, uygulamanın sakladığı her şeyi siler. İndirilenler’e
+    kaydettiğin dosyalar senindir ve sen silene kadar kalır.</li>
+  <li><strong>iPhone ve iPad’de:</strong> aynı ayarlar uygulamada da vardır ve uygulamayı
+    kaldırmak, uygulamanın sakladığı her şeyi siler.</li>
+  <li><strong>Her şey:</strong> eklentiyi kaldırmak, cihazda sakladığı bütün verileri siler. Geliştiricinin silecek bir şeyi yoktur, çünkü geliştiriciye hiçbir zaman bir şey gönderilmemiştir; tek istisna, kaldırırken vermeyi seçmiş olabileceğin yanıttır ve o da kimliğini belirleyen hiçbir şey taşımaz.</li>
+</ul>
+
+<h2><span class="num">9.</span>Verilerin satışı ve aktarımı</h2>
+<p>
+  Kullanıcı verileri üçüncü taraflara satılmaz ve aktarılmaz. Eklentinin tek amacıyla ilgisi
+  olmayan amaçlarla, kredi itibarını belirlemek için ya da kredi verme amacıyla kullanılmaz ve
+  aktarılmaz. Bu, teknik olarak güvence altındadır: geliştirici, vermeyi seçersen kaldırma
+  sorusuna verilen anonim yanıt dışında hiçbir veri almaz.
+</p>
+
+<h2><span class="num">10.</span>Çocuklar</h2>
+<p>
+  Eklenti 13 yaşından küçük çocuklara yönelik değildir ve onlardan hiçbir veri toplamaz; başka
+  hiç kimseden de toplamaz.
+</p>
+
+<h2><span class="num">11.</span>Veri sorumlusu ve GDPR</h2>
+<p>
+  Geliştirici kişisel verileri almadığı, işlemediği ve saklamadığı için eklentinin kullanılması,
+  geliştiricinin tuttuğu bir kişisel veri kaydı oluşturmaz. Cihazındaki veriler senin
+  denetimindedir ve yukarıda anlatıldığı gibi silinebilir. İlgili kişi talepleri (erişim,
+  düzeltme, silme, taşınabilirlik) uygulamada, kendi başına veri sorumlusu olan IPTV sağlayıcına
+  yöneltilir.
+</p>
+
+<h2><span class="num">12.</span>Değişiklikler</h2>
+<p>
+  Bu politika değişirse güncellenmiş sürüm bu adreste yayımlanır ve sayfanın başındaki tarih
+  değişir. Önemli değişiklikler eklentinin sürüm notlarında belirtilir.
+</p>
+
+<h2><span class="num">13.</span>İletişim</h2>
+<p>
+  BigTimeSam<br>
+  <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>
+</p>

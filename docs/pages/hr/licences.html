@@ -1,0 +1,70 @@
+---
+title: Licence | Kepuli-TV
+description: Kod otvorenog koda na kojem je Kepuli-TV izgrađen, u proširenju za preglednik i u aplikaciji za iPhone i iPad, sa svakom licencom i mjestom na kojem je izvorni kod.
+note: Ovo je prijevod. Ako se razlikuje od engleskog teksta, vrijedi engleski tekst:
+---
+
+<h1>Licence</h1>
+<p class="meta">Kod na kojem je Kepuli-TV izgrađen, u proširenju za preglednik i u aplikaciji za iPhone i iPad. Za Kepuli-TV 1.15.0 i Google Cast SDK 4.8.6.</p>
+
+<h2><span class="num">1.</span>Kepuli-TV</h2>
+<p>
+  Vlastiti kod Kepuli-TV-a otvorenog je koda pod licencom MIT. Izvorni kod nalazi se na
+  <a href="https://github.com/BigTimeSam/kepuli-tv">github.com/BigTimeSam/kepuli-tv</a>.
+</p>
+<!-- notices -->
+<h2><span class="num">2.</span>hls.js i mpegts.js</h2>
+<p>
+  <a href="https://github.com/video-dev/hls.js">hls.js</a> 1.7.4 reproducira HLS tokove, a
+  <a href="https://github.com/xqq/mpegts.js">mpegts.js</a> 1.8.2 MPEG-TS tokove. Oba se koriste
+  nepromijenjena pod licencom Apache License, Version 2.0; mpegts.js sadrži es6-promise (licenca
+  MIT, © 2014 Yehuda Katz, Tom Dale, Stefan Penner i suradnici). Tekst licence nalazi se na
+  <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a> i, u
+  cijelosti, među obavijestima u odjeljku 4.
+</p>
+
+<h2><span class="num">3.</span>FFmpegovi dekoderi zvuka</h2>
+<p>
+  Zvuk u formatima AC-3, E-AC-3 i DTS dekodira se, i kodira u AAC, pomoću WebAssembly verzije
+  dijelova <a href="https://ffmpeg.org/">FFmpega</a> (oznaka n7.1.5, © 2000–2024 razvojni
+  programeri FFmpega): dekodera <code>ac3</code>, <code>eac3</code> i <code>dca</code>, parsera
+  <code>ac3</code> i <code>dca</code> te kodera <code>aac</code>. FFmpeg je licenciran pod
+  licencom GNU Lesser General Public License, verzija 2.1 ili novija. Ta verzija ne sadrži
+  nijedan dio pod licencom GPL ni neslobodan dio, a FFmpegov izvorni kod prevodi se takav kakav
+  jest, bez izmjena.
+</p>
+<div class="note">
+  <p>
+    <strong>Izvorni kod i kako ponovno izgraditi biblioteku.</strong> Potpune naredbe za
+    izgradnju nalaze se u datoteci
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/build.sh"><code>dev/wasm/build.sh</code></a>
+    u repozitoriju Kepuli-TV-a, koja dohvaća FFmpegov izvorni kod s gore navedenom oznakom s
+    adrese <a href="https://github.com/FFmpeg/FFmpeg">github.com/FFmpeg/FFmpeg</a>; jedini kod
+    napisan za rad s bibliotekom jest
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffaudio.c"><code>dev/wasm/ffaudio.c</code></a>.
+    Pokretanjem skripte dobiva se isti <code>ffaudio.wasm</code>, a druga verzija FFmpega daje
+    isto sučelje iz te verzije. Biblioteka je zasebna datoteka
+    (<code>vendor/ffaudio/ffaudio.wasm</code>) koja se učitava kad je potrebna, a cijeli je
+    Kepuli-TV otvorenog koda, pa se proširenje i aplikacija mogu izgraditi s njezinom
+    izmijenjenom verzijom.
+  </p>
+</div>
+<p>
+  Druga izgradnja istog FFmpegova izvornog koda sadrži samo njegove dekodere za H.264 i MPEG-2
+  (<code>vendor/ffvideo/ffvideo.wasm</code>, a kod za rad s njom je
+  <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffvideo.c"><code>dev/wasm/ffvideo.c</code></a>).
+  Ona dekodira sliku kanala ondje gdje je vlastiti dekoder preglednika ne čita, prije svega
+  kanal s isprepletenom slikom u Chromeu. Na nju se primjenjuju ista licenca, ista skripta i
+  isti uvjeti.
+</p>
+<!-- notices -->
+<h2><span class="num">4.</span>Google Cast SDK, u aplikaciji za iPhone i iPad</h2>
+<p>
+  Aplikacija šalje adresu toka na Chromecast pomoću Googleova Cast SDK-a za iOS (4.8.6), koji je
+  Googleov vlastiti softver i koristi se u skladu s uvjetima
+  <a href="https://developers.google.com/cast/docs/terms">Google Cast SDK Additional Developer
+  Terms of Service</a>. Proširenje za preglednik ne sadrži ga. SDK je izgrađen na bibliotekama
+  otvorenog koda navedenima u nastavku; ovo su njihove obavijesti onako kako ih Google
+  isporučuje uz SDK.
+</p>
+<!-- notices -->

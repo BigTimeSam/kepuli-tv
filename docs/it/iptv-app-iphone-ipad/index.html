@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Chiudi" data-previous="Immagine precedente" data-next="Immagine successiva" data-screenshot="Schermata">
@@ -107,22 +107,29 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>Kepuli-TV su iPhone e iPad</h1>
 <p class="lead">L'app Kepuli-TV riproduce il tuo abbonamento IPTV su un iPhone o un iPad:
 canali in diretta con guida programmi, film e serie. Non contiene canali né
 provider. Porti tu la playlist M3U, l'account Xtream Codes o il portale
 Stalker che hai già.</p>
 
+</div>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="collega-il-tuo-abbonamento">Collega il tuo abbonamento</h2>
 
-<ol>
+<ol class="steps">
   <li>Apri Kepuli-TV. La prima volta chiede come raggiungere il tuo provider.</li>
   <li>Incolla l'indirizzo che ti ha mandato il provider. Un link che contiene
 il tuo nome utente e la tua password compila da solo gli altri campi.</li>
   <li>Premi <strong>Connetti</strong>. Compaiono i tuoi canali, film e serie.</li>
 </ol>
-
+</section>
+<section class="panel">
 <h2 id="i-tre-tipi-di-abbonamento">I tre tipi di abbonamento</h2>
 
 <ul>
@@ -134,7 +141,8 @@ dall'indirizzo XMLTV indicato dalla playlist o da uno che inserisci tu.</li>
   <li><strong>Portale Stalker</strong>: l'indirizzo del portale e l'indirizzo MAC che il
 provider ha registrato per il tuo box.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="trasmettere-a-un-chromecast">Trasmettere a un Chromecast</h2>
 
 <ul>
@@ -153,7 +161,8 @@ solo quando il server del provider lo lascia leggere a un altro
 dispositivo. Tutto il resto, per esempio un film MKV, viene riprodotto
 qui, e Kepuli-TV lo dice.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="promemoria">Promemoria</h2>
 
 <ul>
@@ -164,7 +173,8 @@ qui, e Kepuli-TV lo dice.</li>
 dell'inizio del programma, anche con Kepuli-TV chiuso. Toccala e il canale
 parte.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="come-si-comporta-l-app">Come si comporta l'app</h2>
 
 <ul>
@@ -188,23 +198,25 @@ permesso di quel provider, perciò il pulsante <strong>Registra</strong>, le
 L'archivio di un canale (catch-up) si riproduce come sempre, e Kepuli-TV
 in un browser su un computer registra.</li>
 </ul>
-
+</section>
+<section class="panel wide">
 <h2 id="buono-a-sapersi">Buono a sapersi</h2>
 
 <ul>
   <li>Kepuli-TV di per sé non raccoglie nulla. Ciò che la parte Chromecast
-dell'app invia a Google è nell'<a href="../../privacy/">informativa sulla privacy</a> (in
-inglese).</li>
-  <li>Le licenze del codice su cui si basa l'app sono nella <a href="../../licences/">pagina delle
-licenze</a> (in inglese).</li>
+dell'app invia a Google è nell'<a href="../../it/privacy/">informativa sulla privacy</a>.</li>
+  <li>Le licenze del codice su cui si basa l'app sono nella <a href="../../it/licences/">pagina delle
+licenze</a>.</li>
   <li>Domande e problemi: <a href="https://github.com/BigTimeSam/kepuli-tv/issues" target="_blank" rel="noopener">le issue del progetto su
 GitHub</a>.</li>
 </ul>
+</section>
+</div>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, Licenza MIT. <a href="../../privacy/">Informativa sulla privacy</a>, <a href="../../terms/">Condizioni d'uso</a> (in inglese)</p>
-  <p>Kepuli-TV è solo un lettore e non è affiliato ad alcun provider IPTV, né a Google, Mozilla o Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Licenza MIT. <a href="../../it/privacy/">Informativa sulla privacy</a>, <a href="../../it/terms/">Condizioni d'uso</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Codice sorgente su GitHub</a>. Versione 1.19.1.</p>
+  <p>Kepuli-TV è solo un lettore: un progetto indipendente, non affiliato ad alcun provider IPTV né ad altre aziende. I nomi e i loghi dei browser sono marchi dei rispettivi proprietari.</p>
 </footer>
 
 </div>

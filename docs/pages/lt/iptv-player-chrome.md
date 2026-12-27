@@ -43,9 +43,10 @@ galioja tik tam serveriui.
 
 ## Verta žinoti
 
-- Chrome Android įrenginiuose ir iPhone plėtinių nediegia. Apie telefonus
-  žr. [Android](/iptv-player-android/) ir
-  [iPhone](/iptv-player-iphone/).
+- Microsoft Edge tą patį plėtinį turi savo parduotuvėje Edge Add-ons.
+- Chrome Android įrenginiuose ir iPhone plėtinių nediegia. Telefonui,
+  planšetei ar televizoriui skirta [Android programėlė](/iptv-app-android/), o
+  [iPhone](/iptv-player-iphone/) turi savo puslapį.
 - MKV failai groja skirtuke, taip pat ir persukami, su AC-3, E-AC-3 ir DTS
   garsu: žr. [MKV naršyklėje](/mkv-player-browser/).
 - Visa kita rasi [naudotojo vadove](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (anglų kalba).

@@ -58,7 +58,7 @@ alt: Το πλέγμα του οδηγού προγράμματος του Kepul
 
 Σε στενή οθόνη ο οδηγός δίνει σχεδόν τα πάντα στο πλέγμα: σύρε για να
 κινηθείς στον χρόνο, και ένα άγγιγμα σε εκπομπή ανοίγει τα στοιχεία της σε
-φύλλο από κάτω. Δες [Android](/iptv-player-android/) και
+φύλλο από κάτω. Δες [Android](/iptv-app-android/) και
 [iPhone](/iptv-player-iphone/).
 
 Όλα αναλυτικά είναι στον [οδηγό χρήσης](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (στα αγγλικά).

@@ -1,0 +1,67 @@
+---
+title: Licences | Kepuli-TV
+description: Atvērtais pirmkods, uz kura balstās Kepuli-TV pārlūka paplašinājumā un iPhone un iPad lietotnē, ar katru licenci un pirmkoda atrašanās vietu.
+note: Šis ir tulkojums. Ja tas atšķiras no angļu teksta, spēkā ir angļu teksts:
+---
+
+<h1>Licences</h1>
+<p class="meta">Kods, uz kura balstās Kepuli-TV pārlūka paplašinājumā un iPhone un iPad lietotnē. Attiecas uz Kepuli-TV 1.15.0 un Google Cast SDK 4.8.6.</p>
+
+<h2><span class="num">1.</span>Kepuli-TV</h2>
+<p>
+  Paša Kepuli-TV kods ir atvērtais pirmkods ar MIT licenci. Pirmkods atrodas vietnē
+  <a href="https://github.com/BigTimeSam/kepuli-tv">github.com/BigTimeSam/kepuli-tv</a>.
+</p>
+<!-- notices -->
+<h2><span class="num">2.</span>hls.js un mpegts.js</h2>
+<p>
+  <a href="https://github.com/video-dev/hls.js">hls.js</a> 1.7.4 atskaņo HLS straumes, un
+  <a href="https://github.com/xqq/mpegts.js">mpegts.js</a> 1.8.2 atskaņo MPEG-TS straumes. Abas
+  bibliotēkas tiek lietotas nemainītas ar licenci Apache License, Version 2.0; mpegts.js ietver es6-promise
+  (MIT licence, © 2014 Yehuda Katz, Tom Dale, Stefan Penner un līdzautori). Licences
+  teksts ir vietnē <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>
+  un pilnā apjomā starp 4. sadaļas paziņojumiem.
+</p>
+
+<h2><span class="num">3.</span>FFmpeg audio dekodētāji</h2>
+<p>
+  Skaņu AC-3, E-AC-3 un DTS formātā dekodē un AAC formātā kodē WebAssembly būvējums no
+  <a href="https://ffmpeg.org/">FFmpeg</a> daļām (birka n7.1.5, © 2000–2024 FFmpeg
+  izstrādātāji): dekodētājiem <code>ac3</code>, <code>eac3</code> un <code>dca</code>,
+  parsētājiem <code>ac3</code> un <code>dca</code> un kodētāja <code>aac</code>. FFmpeg
+  licence ir GNU Lesser General Public License, versija 2.1 vai jaunāka. Būvējumā
+  nav nevienas GPL vai nebrīvas daļas, un FFmpeg pirmkods tiek kompilēts tāds, kāds tas ir, bez izmaiņām.
+</p>
+<div class="note">
+  <p>
+    <strong>Pirmkods un kā to uzbūvēt no jauna.</strong> Visas būvēšanas komandas ir Kepuli-TV repozitorija failā
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/build.sh"><code>dev/wasm/build.sh</code></a>,
+    kas iegūst FFmpeg pirmkodu ar iepriekš minēto birku no
+    <a href="https://github.com/FFmpeg/FFmpeg">github.com/FFmpeg/FFmpeg</a>; vienīgais kods,
+    kas rakstīts darbam ar šo bibliotēku, ir
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffaudio.c"><code>dev/wasm/ffaudio.c</code></a>.
+    Palaižot skriptu, iegūst to pašu <code>ffaudio.wasm</code>, bet ar citu FFmpeg versiju
+    iegūst to pašu saskarni no šīs versijas. Bibliotēka ir atsevišķs fails
+    (<code>vendor/ffaudio/ffaudio.wasm</code>), ko ielādē, kad tas ir vajadzīgs, un viss
+    Kepuli-TV ir atvērtais pirmkods, tāpēc paplašinājumu un lietotni var uzbūvēt ar pārveidotu
+    tās versiju.
+  </p>
+</div>
+<p>
+  Otrs tā paša FFmpeg pirmkoda būvējums ietver tikai tā H.264 un MPEG-2 dekodētājus
+  (<code>vendor/ffvideo/ffvideo.wasm</code>, kods darbam ar to ir
+  <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffvideo.c"><code>dev/wasm/ffvideo.c</code></a>).
+  Tas dekodē kanāla attēlu tur, kur to nenolasa paša pārlūka dekodētājs, galvenokārt
+  rindpārlēces kanālus pārlūkā Chrome. Uz to attiecas tā pati licence, tas pats
+  skripts un tie paši noteikumi.
+</p>
+<!-- notices -->
+<h2><span class="num">4.</span>Google Cast SDK iPhone un iPad lietotnē</h2>
+<p>
+  Lietotne straumes adresi uz Chromecast sūta ar Google Cast SDK sistēmai iOS (4.8.6),
+  kas ir paša Google programmatūra un tiek lietota saskaņā ar
+  <a href="https://developers.google.com/cast/docs/terms">Google Cast SDK Additional Developer Terms of Service</a>.
+  Pārlūka paplašinājumā tā nav. SDK balstās uz turpmāk minētajām atvērtā pirmkoda
+  bibliotēkām; šie ir to paziņojumi tādi, kādus Google tos piegādā kopā ar SDK.
+</p>
+<!-- notices -->

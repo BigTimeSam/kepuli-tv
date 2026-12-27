@@ -59,7 +59,7 @@ dienst.
 
 Op een smal scherm geeft de gids bijna alles aan het raster: veeg om door
 de tijd te gaan, en een tik op een programma opent de details in een paneel
-dat van onderen omhoogkomt. Zie [Android](/iptv-player-android/) en
+dat van onderen omhoogkomt. Zie [Android](/iptv-app-android/) en
 [iPhone](/iptv-player-iphone/).
 
 Alles erover staat in de [handleiding](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (in het Engels).

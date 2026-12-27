@@ -1,17 +1,19 @@
 # Kepuli-TV – IPTV Player
 
-Un player IPTV gratuit și open source pentru Chrome și Firefox. Adu-ți contul
+Un player IPTV gratuit și open source pentru Chrome, Firefox și Edge și o
+aplicație pentru telefoane, tablete și televizoare cu Android. Adu-ți contul
 Xtream Codes, playlistul M3U sau portalul Stalker și urmărește TV în direct,
-filme și seriale într-o filă de browser. Nu instalezi nicio aplicație și nu
-îți faci cont la noi, iar datele tale rămân în browserul tău.
+filme și seriale. Nu îți faci cont la noi, iar datele tale rămân pe
+dispozitivul tău.
 
-| Browser | Instalare |
+| Dispozitiv sau browser | Instalare |
 | --- | --- |
 | Google Chrome 116 sau mai nou | [Chrome Web Store](https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi) |
 | Mozilla Firefox 130 sau mai nou | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
+| Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj) |
+| Telefon, tabletă sau televizor cu Android: aplicația | În testare pe Google Play, vezi [Aplicația pentru Android](#aplicația-pentru-android) |
 | Android: Firefox pentru Android 142 sau mai nou | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), vezi [Pe telefon sau pe tabletă](#pe-telefon-sau-pe-tabletă) |
 | iPhone (iOS): Orion | Lista de extensii a lui Orion, vezi [Pe telefon sau pe tabletă](#pe-telefon-sau-pe-tabletă) |
-| Telefon, tabletă sau televizor cu Android: aplicația | În testare pe Google Play, vezi [Aplicația pentru Android](#aplicația-pentru-android) |
 
 **[Urmărește turul de patru minute pe YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -22,10 +24,11 @@ limbi.
 ## Funcții principale
 
 - **TV în direct** după țară și temă, cu ce rulează acum, un ghid de programe
-  interactiv, catch-up și căutare de emisiuni
+  interactiv, catch-up și căutare de emisiuni; un canal al cărui flux
+  păstrează și ce s-a difuzat deja poate fi derulat înapoi până unde ajunge
 - **Filme și seriale** ca coperți sau ca listă, filtrate după categorie și
   durată, cu subiectul, nota, regizorul, distribuția, titluri asemănătoare și
-  formatul fișierului, plus dacă se redă în browserul tău; filmele văzute
+  formatul fișierului, plus dacă se redă pe dispozitivul tău; filmele văzute
   sunt marcate, redarea se reia de unde te-ai oprit, iar episodul următor
   pornește singur
 - **O pagină de start** cu ce ai lăsat la jumătate, ce rulează acum și în
@@ -33,7 +36,8 @@ limbi.
 - **MKV în browser**, cu derulare, cu subtitrări în mărimea și stilul alese de
   tine și cu toate pistele audio, inclusiv AC-3, E-AC-3 și DTS
 - **Înregistrarea** canalului pe care îl urmărești sau a unei emisiuni
-  programate din ghid, păstrată în browser și salvată ca fișier când vrei
+  programate din ghid, păstrată în player și salvată ca fișier când vrei, așa
+  cum a fost transmisă sau comprimată la aproximativ jumătate din mărime
 - **Două canale alăturat**, dacă abonamentul permite două fluxuri sau ai un al
   doilea cont la același furnizor
 - **Favorite** peste tot, liste de canale personale și doar țările și
@@ -42,12 +46,13 @@ limbi.
   prin sincronizarea proprie a browserului, oprită până o pornești tu
 - **Chromecast**, imagine în imagine și predarea fluxului către VLC sau alt
   player
-- **Gândit pentru tastatură**, în treizeci de limbi, întunecat sau luminos
+- **Gândit pentru tastatură**, deget și telecomandă, în treizeci de limbi,
+  întunecat sau luminos
 
 ## Primii pași
 
-1. Instalează Kepuli-TV din magazinul browserului tău și dă clic pe
-   pictograma lui din bara de instrumente.
+1. Instalează Kepuli-TV din magazinul browserului tău și dă clic pe pictograma
+   lui din bara de instrumente, sau deschide aplicația pentru Android.
 2. Lipește adresa M3U primită de la furnizor (sau alege playlistul ca fișier),
    ori introdu serverul Xtream Codes, numele de utilizator și parola, ori un
    portal Stalker cu adresa MAC înregistrată pe abonamentul tău.
@@ -160,8 +165,8 @@ sesizările de pe GitHub care le cer sunt închise. Kepuli-TV nu are nicio
 legătură cu vreun furnizor, iar numele și sigla sa nu pot fi folosite pentru a
 promova sau a recomanda vreunul.
 
-Datele tale de autentificare sunt păstrate în stocarea proprie a browserului,
-pe calculatorul tău, și ajung pe alte calculatoare doar dacă pornești
+Datele tale de autentificare sunt păstrate în stocarea proprie a playerului,
+pe dispozitivul tău, și ajung pe alte calculatoare doar dacă pornești
 sincronizarea și incluzi parolele. Vezi
 [politica de confidențialitate](https://kepuli.tv/privacy/) și
 [condițiile de utilizare](https://kepuli.tv/terms/).

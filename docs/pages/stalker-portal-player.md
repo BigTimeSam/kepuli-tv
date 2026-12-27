@@ -3,7 +3,7 @@ title: Stalker portal player in the browser, with your MAC address | Kepuli-TV
 description: Watch a Stalker (MAG) portal in Chrome or Firefox without a set-top box. Kepuli-TV takes the portal address and the MAC address registered to your subscription.
 shot: 01-channels
 alt: Live channels in Kepuli-TV, one of them playing beside the list
-stores: chrome,firefox
+stores: chrome, firefox, edge, android
 order: 7
 ---
 

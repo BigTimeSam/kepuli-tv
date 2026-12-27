@@ -1,0 +1,67 @@
+---
+title: Licencie | Kepuli-TV
+description: Otvorený kód, na ktorom Kepuli-TV stojí, v rozšírení prehliadača a v aplikácii pre iPhone a iPad, s licenciou každej časti a miestom, kde je zdrojový kód.
+note: Toto je preklad. Ak sa líši od anglického znenia, platí anglické znenie:
+---
+
+<h1>Licencie</h1>
+<p class="meta">Kód, na ktorom Kepuli-TV stojí, v rozšírení prehliadača a v aplikácii pre iPhone a iPad. Pre Kepuli-TV 1.15.0 a Google Cast SDK 4.8.6.</p>
+
+<h2><span class="num">1.</span>Kepuli-TV</h2>
+<p>
+  Vlastný kód Kepuli-TV je otvorený pod licenciou MIT. Zdrojový kód je na adrese
+  <a href="https://github.com/BigTimeSam/kepuli-tv">github.com/BigTimeSam/kepuli-tv</a>.
+</p>
+<!-- notices -->
+<h2><span class="num">2.</span>hls.js a mpegts.js</h2>
+<p>
+  <a href="https://github.com/video-dev/hls.js">hls.js</a> 1.7.4 prehráva streamy HLS a
+  <a href="https://github.com/xqq/mpegts.js">mpegts.js</a> 1.8.2 streamy MPEG-TS. Obe knižnice
+  sa používajú bez zmien pod licenciou Apache License, Version 2.0; mpegts.js obsahuje es6-promise
+  (licencia MIT, © 2014 Yehuda Katz, Tom Dale, Stefan Penner a prispievatelia). Text licencie
+  je na adrese <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>
+  a v plnom znení medzi textami v oddiele 4.
+</p>
+
+<h2><span class="num">3.</span>Zvukové dekodéry FFmpeg</h2>
+<p>
+  Zvuk v AC-3, E-AC-3 a DTS dekóduje a do AAC kóduje zostavenie WebAssembly z
+  častí <a href="https://ffmpeg.org/">FFmpeg</a> (tag n7.1.5, © 2000–2024 vývojári
+  FFmpeg): dekodéry <code>ac3</code>, <code>eac3</code> a <code>dca</code>,
+  parsery <code>ac3</code> a <code>dca</code> a kodér <code>aac</code>. FFmpeg je
+  licencovaný pod GNU Lesser General Public License, verzia 2.1 alebo novšia. Zostavenie
+  neobsahuje žiadnu časť pod GPL ani žiadnu neslobodnú časť a zdrojový kód FFmpeg sa kompiluje tak, ako je, bez zmien.
+</p>
+<div class="note">
+  <p>
+    <strong>Zdrojový kód a ako knižnicu znova zostaviť.</strong> Úplné príkazy zostavenia sú v súbore
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/build.sh"><code>dev/wasm/build.sh</code></a>
+    v repozitári Kepuli-TV, ktorý stiahne zdrojový kód FFmpeg s vyššie uvedeným tagom z
+    <a href="https://github.com/FFmpeg/FFmpeg">github.com/FFmpeg/FFmpeg</a>; jediný kód
+    napísaný voči tejto knižnici je
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffaudio.c"><code>dev/wasm/ffaudio.c</code></a>.
+    Spustením skriptu vznikne rovnaký <code>ffaudio.wasm</code> a iná verzia FFmpeg
+    dá rovnaké rozhranie z danej verzie. Knižnica je samostatný súbor
+    (<code>vendor/ffaudio/ffaudio.wasm</code>), ktorý sa načíta, keď je potrebný, a celé
+    Kepuli-TV má otvorený kód, takže rozšírenie aj aplikáciu možno zostaviť s upravenou
+    verziou tejto knižnice.
+  </p>
+</div>
+<p>
+  Druhé zostavenie toho istého zdrojového kódu FFmpeg obsahuje iba jeho dekodéry H.264 a MPEG-2
+  (<code>vendor/ffvideo/ffvideo.wasm</code>, kód napísaný voči nemu je
+  <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffvideo.c"><code>dev/wasm/ffvideo.c</code></a>).
+  Dekóduje obraz kanála tam, kde ho vlastný dekodér prehliadača neprečíta, predovšetkým
+  pri prekladanom kanáli v Chrome. Platí preň rovnaká licencia, rovnaký
+  skript a rovnaké podmienky.
+</p>
+<!-- notices -->
+<h2><span class="num">4.</span>Google Cast SDK v aplikácii pre iPhone a iPad</h2>
+<p>
+  Aplikácia posiela adresu streamu do Chromecastu pomocou Google Cast SDK pre iOS (4.8.6),
+  čo je vlastný softvér Googlu, používaný podľa
+  <a href="https://developers.google.com/cast/docs/terms">Google Cast SDK Additional Developer Terms of Service</a>.
+  Rozšírenie prehliadača ho neobsahuje. SDK je postavené na nižšie uvedených knižniciach s otvoreným
+  kódom; toto sú ich texty tak, ako ich Google s SDK dodáva.
+</p>
+<!-- notices -->

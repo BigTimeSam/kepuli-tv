@@ -1,0 +1,67 @@
+---
+title: Licenties | Kepuli-TV
+description: De opensourcecode waarop Kepuli-TV is gebouwd, in de browserextensie en in de app voor de iPhone en de iPad, met elke licentie en waar de broncode te vinden is.
+note: Dit is een vertaling. Als die afwijkt van de Engelse tekst, geldt de Engelse tekst:
+---
+
+<h1>Licenties</h1>
+<p class="meta">De code waarop Kepuli-TV is gebouwd, in de browserextensie en in de app voor de iPhone en de iPad. Voor Kepuli-TV 1.15.0 en de Google Cast SDK 4.8.6.</p>
+
+<h2><span class="num">1.</span>Kepuli-TV</h2>
+<p>
+  De eigen code van Kepuli-TV is open source onder de MIT-licentie. De broncode staat op
+  <a href="https://github.com/BigTimeSam/kepuli-tv">github.com/BigTimeSam/kepuli-tv</a>.
+</p>
+<!-- notices -->
+<h2><span class="num">2.</span>hls.js en mpegts.js</h2>
+<p>
+  <a href="https://github.com/video-dev/hls.js">hls.js</a> 1.7.4 speelt HLS-streams af en
+  <a href="https://github.com/xqq/mpegts.js">mpegts.js</a> 1.8.2 speelt MPEG-TS-streams af. Beide
+  worden ongewijzigd gebruikt onder de Apache License, Version 2.0; mpegts.js bevat es6-promise
+  (MIT-licentie, © 2014 Yehuda Katz, Tom Dale, Stefan Penner en bijdragers). De licentietekst
+  staat op <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>
+  en, volledig, bij de licentieteksten van paragraaf 4.
+</p>
+
+<h2><span class="num">3.</span>Audiodecoders van FFmpeg</h2>
+<p>
+  Geluid in AC-3, E-AC-3 en DTS wordt gedecodeerd, en naar AAC gecodeerd, door een WebAssembly-build van
+  delen van <a href="https://ffmpeg.org/">FFmpeg</a> (tag n7.1.5, © 2000–2024 de ontwikkelaars van
+  FFmpeg): de decoders <code>ac3</code>, <code>eac3</code> en <code>dca</code>, de
+  parsers <code>ac3</code> en <code>dca</code>, en de encoder <code>aac</code>. FFmpeg valt
+  onder de GNU Lesser General Public License, versie 2.1 of later. De build
+  bevat geen GPL- of niet-vrij onderdeel, en de broncode van FFmpeg wordt gecompileerd zoals ze is, zonder wijzigingen.
+</p>
+<div class="note">
+  <p>
+    <strong>De broncode en hoe je die opnieuw bouwt.</strong> De volledige buildopdrachten staan in
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/build.sh"><code>dev/wasm/build.sh</code></a>
+    in de repository van Kepuli-TV; dat script haalt de broncode van FFmpeg bij de hierboven genoemde tag op van
+    <a href="https://github.com/FFmpeg/FFmpeg">github.com/FFmpeg/FFmpeg</a>; de enige code
+    die voor de bibliotheek is geschreven, is
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffaudio.c"><code>dev/wasm/ffaudio.c</code></a>.
+    Het uitvoeren van het script levert dezelfde <code>ffaudio.wasm</code> op, en een andere versie van FFmpeg
+    levert dezelfde interface op uit die versie. De bibliotheek is een apart bestand
+    (<code>vendor/ffaudio/ffaudio.wasm</code>) dat wordt geladen wanneer het nodig is, en heel
+    Kepuli-TV is open source, zodat de extensie en de app met een gewijzigde
+    versie ervan kunnen worden gebouwd.
+  </p>
+</div>
+<p>
+  Een tweede build van dezelfde FFmpeg-broncode bevat alleen de decoders voor H.264 en MPEG-2
+  (<code>vendor/ffvideo/ffvideo.wasm</code>, met als code ervoor
+  <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffvideo.c"><code>dev/wasm/ffvideo.c</code></a>).
+  Die decodeert het beeld van een zender waar de eigen decoder van de browser het niet kan lezen, vooral bij een
+  zender met geïnterlinieerd beeld in Chrome. Dezelfde licentie, hetzelfde
+  script en dezelfde voorwaarden zijn erop van toepassing.
+</p>
+<!-- notices -->
+<h2><span class="num">4.</span>Google Cast SDK, in de app voor de iPhone en de iPad</h2>
+<p>
+  De app stuurt het adres van een stream naar een Chromecast met Googles Cast SDK voor iOS (4.8.6),
+  software van Google zelf, gebruikt onder de
+  <a href="https://developers.google.com/cast/docs/terms">Google Cast SDK Additional Developer Terms of Service</a>.
+  De browserextensie bevat die niet. De SDK is gebouwd op de opensourcebibliotheken
+  hieronder; dit zijn hun licentieteksten zoals Google ze bij de SDK levert.
+</p>
+<!-- notices -->

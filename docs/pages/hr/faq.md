@@ -1,18 +1,18 @@
 ---
 title: Pitanja i odgovori | Kepuli-TV – IPTV reproduktor
-description: Je li Kepuli-TV besplatan? Dolazi li s kanalima? Radi li na Androidu i iPhoneu? Kratki odgovori o proširenju, IPTV reproduktoru (IPTV playeru) za Chrome i Firefox.
+description: Je li Kepuli-TV besplatan? Dolazi li s kanalima? Radi li na Androidu i iPhoneu? Kratki odgovori o IPTV reproduktoru (IPTV playeru) za Chrome, Firefox, Edge i Android.
 alt: Kepuli-TV reproducira kanal uživo pokraj popisa kanala
 ---
 
 # Pitanja i odgovori
 
-Kratki odgovori o Kepuli-TV-u, besplatnom proširenju i IPTV reproduktoru za
-Chrome i Firefox, s poveznicom na stranicu s koracima.
+Kratki odgovori o Kepuli-TV-u, besplatnom IPTV reproduktoru za Chrome,
+Firefox, Edge i Android, s poveznicom na stranicu s koracima.
 
 ## Je li Kepuli-TV besplatan?
 
 Da. Besplatan je i otvorenog koda, pod licencom MIT. Nema računa kod nas ni
-plaćene verzije, a proširenje nam ništa ne šalje.
+plaćene verzije, a reproduktor nam ništa ne šalje.
 
 ## Dolazi li Kepuli-TV s kanalima?
 
@@ -23,25 +23,36 @@ IPTV pretplate.
 
 ## U kojim preglednicima radi?
 
-U Google Chromeu 116 ili novijem i Mozilla Firefoxu 130 ili novijem na
-računalu, u Firefoxu za Android 142 ili novijem te u Orionu na iPhoneu. Vidi
+Na računalu u Google Chromeu 116 ili novijem, Mozilla Firefoxu 130 ili
+novijem i Microsoft Edgeu, zatim u Firefoxu za Android 142 ili novijem te u
+Orionu na iPhoneu. Vidi
 [Chrome](/iptv-player-chrome/), [Firefox](/iptv-player-firefox/),
 [Android](/iptv-player-android/) i [iPhone](/iptv-player-iphone/).
 
 ## Je li Kepuli-TV povezan s nekim pružateljem IPTV-a?
 
-Nije, a ni s Googleom, Mozillom ni Kagijem. Koristi ga samo za sadržaj koji
-imaš pravo gledati.
+Nije, a ni s bilo kojom drugom tvrtkom: to je neovisan projekt. Koristi ga
+samo za sadržaj koji imaš pravo gledati.
 
 ## Radi li na Androidu?
 
-Da, u Firefoxu za Android. Chrome za Android ne instalira proširenja. Koraci
-su na [stranici za Android](/iptv-player-android/).
+Da. Kepuli-TV je zasebna aplikacija za Android telefone i tablete, na
+testiranju na Google Playu: testiranju se pridružuješ u tri koraka, koji su na
+[stranici aplikacije za Android](/iptv-app-android/). Radi i u
+[Firefoxu za Android](/iptv-player-android/). Chrome za Android ne instalira
+proširenja.
+
+## Radi li na Android TV-u i Google TV-u?
+
+Da, kao ista [aplikacija za Android](/iptv-app-android/), kojom upravljaš
+daljinskim upravljačem. Testiranju se pridružuješ na telefonu ili računalu, a
+aplikaciju instaliraš iz Trgovine Play na samom televizoru.
 
 ## Radi li na iPhoneu?
 
 Da, u pregledniku Orion, koji na iOS-u instalira dodatke za Firefox. Safari
-to ne može. Koraci su na [stranici za iPhone](/iptv-player-iphone/).
+to ne može. Koraci su na [stranici za iPhone](/iptv-player-iphone/). Uskoro
+stiže i zasebna aplikacija za iPhone i iPad.
 
 ## Kako dodati M3U popis za reprodukciju?
 
@@ -71,8 +82,8 @@ Vidi [MKV u pregledniku](/mkv-player-browser/).
 
 ## Treba li mi zaseban medijski reproduktor?
 
-Ne. Sve se reproducira u kartici preglednika. Za rijetku datoteku koju
-preglednik ne može reproducirati izbornik reproduktora predaje tok VLC-u.
+Ne. Sve se reproducira u samom Kepuli-TV-u. Za rijetku datoteku koju ne može
+reproducirati izbornik reproduktora predaje tok VLC-u.
 
 ## Mogu li snimati?
 
@@ -81,7 +92,7 @@ dok ga ne uključiš u postavkama, a snimke su za vlastitu upotrebu.
 
 ## Gdje se čuvaju moje korisničko ime i lozinka?
 
-U vlastitoj pohrani preglednika na tvom uređaju. Do tvojih drugih računala
+U vlastitoj pohrani reproduktora na tvom uređaju. Do tvojih drugih računala
 stižu samo ako uključiš sinkronizaciju i uključiš lozinke. Vidi
 [pravila o privatnosti](/privacy/).
 
@@ -93,4 +104,4 @@ Trideset, a mijenjaju se u postavkama.
 
 [Korisnički priručnik](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (na engleskom) opisuje uobičajene uzroke. Za
 grešku otvori [prijavu na GitHubu](https://github.com/BigTimeSam/kepuli-tv/issues)
-i navedi preglednik i korake, a podatke za prijavu izostavi.
+i navedi preglednik ili uređaj i korake, a podatke za prijavu izostavi.

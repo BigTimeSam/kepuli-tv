@@ -39,5 +39,6 @@ fane i Orion.
 
 - Kepuli-TV er testet på iPhone. Orion kjører også på iPad, men der er den
   ikke prøvd ennå.
-- På Android går veien gjennom Firefox: se [Android](/iptv-player-android/).
+- En egen app for iPhone og iPad er på vei. For Android finnes det allerede en:
+  se [Android-appen](/iptv-app-android/).
 - Alt annet står i [brukerveiledningen](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (på engelsk).

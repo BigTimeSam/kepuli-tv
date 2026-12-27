@@ -1,18 +1,18 @@
 ---
 title: Questions et réponses | Kepuli-TV – Lecteur IPTV
-description: Kepuli-TV est-il gratuit ? Contient-il des chaînes ? Fonctionne-t-il sur Android et sur iPhone ? Des réponses courtes sur l’extension lecteur IPTV pour Chrome et Firefox.
+description: Kepuli-TV est-il gratuit ? Contient-il des chaînes ? Fonctionne-t-il sur Android et sur iPhone ? Des réponses courtes sur le lecteur IPTV pour Chrome, Firefox, Edge et Android.
 alt: Kepuli-TV lit une chaîne en direct à côté de la liste des chaînes
 ---
 
 # Questions et réponses
 
-Des réponses courtes sur Kepuli-TV, l’extension lecteur IPTV gratuite pour
-Chrome et Firefox, avec un lien vers la page qui décrit les étapes.
+Des réponses courtes sur Kepuli-TV, le lecteur IPTV gratuit pour Chrome,
+Firefox, Edge et Android, avec un lien vers la page qui décrit les étapes.
 
 ## Kepuli-TV est-il gratuit ?
 
 Oui. Il est gratuit et open source, sous licence MIT. Il n’y a ni compte à
-créer chez nous ni version payante, et l’extension ne nous envoie rien.
+créer chez nous ni version payante, et le lecteur ne nous envoie rien.
 
 ## Kepuli-TV est-il livré avec des chaînes ?
 
@@ -23,26 +23,38 @@ recommandons aucun abonnement IPTV.
 
 ## Dans quels navigateurs fonctionne-t-il ?
 
-Google Chrome 116 ou plus récent et Mozilla Firefox 130 ou plus récent sur
-un ordinateur, Firefox pour Android 142 ou plus récent, et Orion sur iPhone.
-Voir [Chrome](/iptv-player-chrome/), [Firefox](/iptv-player-firefox/),
-[Android](/iptv-player-android/) et [iPhone](/iptv-player-iphone/).
+Google Chrome 116 ou plus récent, Mozilla Firefox 130 ou plus récent et
+Microsoft Edge sur un ordinateur, Firefox pour Android 142 ou plus récent, et
+Orion sur iPhone. Voir [Chrome](/iptv-player-chrome/),
+[Firefox](/iptv-player-firefox/), [Android](/iptv-player-android/) et
+[iPhone](/iptv-player-iphone/).
 
 ## Kepuli-TV est-il affilié à un fournisseur IPTV ?
 
-Non, pas plus qu’à Google, Mozilla ou Kagi. Ne l’utilisez que pour des
-contenus que vous avez le droit de regarder.
+Non, ni à aucune autre entreprise : c’est un projet indépendant. Ne l’utilisez
+que pour des contenus que vous avez le droit de regarder.
 
 ## Fonctionne-t-il sur Android ?
 
-Oui, dans Firefox pour Android. Chrome pour Android n’installe pas
-d’extensions. Les étapes sont sur la [page Android](/iptv-player-android/).
+Oui. Kepuli-TV est une application à part entière pour les téléphones et les
+tablettes Android, en test sur Google Play : rejoindre le test se fait en
+trois étapes, décrites sur la [page de l’application
+Android](/iptv-app-android/). Il fonctionne aussi dans [Firefox pour
+Android](/iptv-player-android/). Chrome pour Android n’installe pas
+d’extensions.
+
+## Fonctionne-t-il sur Android TV et Google TV ?
+
+Oui, avec la même [application Android](/iptv-app-android/), qui se pilote à
+la télécommande. Vous rejoignez le test sur un téléphone ou un ordinateur, et
+vous installez l’application depuis le Play Store du téléviseur.
 
 ## Fonctionne-t-il sur iPhone ?
 
 Oui, dans le navigateur Orion, qui installe les modules complémentaires de
-Firefox sur iOS. Safari ne le fait pas. Les étapes sont sur la
-[page iPhone](/iptv-player-iphone/).
+Firefox sur iOS. Safari ne le fait pas. Les étapes sont sur la [page
+iPhone](/iptv-player-iphone/). Une application pour l’iPhone et l’iPad arrive
+bientôt.
 
 ## Comment ajouter une playlist M3U ?
 
@@ -72,8 +84,8 @@ et reprise de la lecture, et les fichiers MKV se lisent dans l’onglet. Voir
 
 ## Faut-il un lecteur multimédia à part ?
 
-Non. Tout se lit dans l’onglet du navigateur. Pour le rare fichier que le
-navigateur ne sait pas lire, le menu du lecteur passe le flux à VLC.
+Non. Tout se lit dans Kepuli-TV même. Pour le rare fichier qu’il ne sait pas
+lire, le menu du lecteur passe le flux à VLC.
 
 ## Puis-je enregistrer ?
 
@@ -83,9 +95,9 @@ les réglages, et les enregistrements sont réservés à votre usage personnel.
 
 ## Où sont conservés mon nom d’utilisateur et mon mot de passe ?
 
-Dans le stockage du navigateur, sur votre appareil. Ils n’atteignent vos
-autres ordinateurs que si vous activez la synchronisation et y incluez les
-mots de passe. Voir la [politique de confidentialité](/privacy/).
+Dans le stockage du lecteur, sur votre appareil. Ils n’atteignent vos autres
+ordinateurs que si vous activez la synchronisation et y incluez les mots de
+passe. Voir la [politique de confidentialité](/privacy/).
 
 ## Quelles langues parle-t-il ?
 
@@ -93,6 +105,9 @@ Trente, à choisir dans les réglages.
 
 ## Quelque chose ne fonctionne pas. Où demander ?
 
-Le [guide d’utilisation](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (en anglais) passe en revue les causes
-habituelles. Pour un bogue, ouvrez un [ticket sur GitHub](https://github.com/BigTimeSam/kepuli-tv/issues)
-en indiquant votre navigateur et les étapes, sans vos identifiants.
+Le [guide
+d’utilisation](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong)
+(en anglais) passe en revue les causes habituelles. Pour un bogue, ouvrez un
+[ticket sur GitHub](https://github.com/BigTimeSam/kepuli-tv/issues) en
+indiquant votre navigateur ou votre appareil et les étapes, sans vos
+identifiants.

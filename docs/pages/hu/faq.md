@@ -1,19 +1,19 @@
 ---
 title: Kérdések és válaszok | Kepuli-TV – IPTV-lejátszó
-description: Ingyenes a Kepuli-TV? Járnak hozzá csatornák? Működik Androidon és iPhone-on? Rövid válaszok a Chrome-hoz és Firefoxhoz készült IPTV-lejátszó bővítményről.
+description: Ingyenes a Kepuli-TV? Járnak hozzá csatornák? Működik Androidon és iPhone-on? Rövid válaszok az IPTV-lejátszóról, amely Chrome-hoz, Firefoxhoz, Edge-hez és Androidra készült.
 alt: A Kepuli-TV élő csatornát játszik le a csatornalista mellett
 ---
 
 # Kérdések és válaszok
 
-Rövid válaszok a Kepuli-TV-ről, a Chrome-hoz és Firefoxhoz készült ingyenes
-IPTV-lejátszó bővítményről, hivatkozással arra az oldalra, ahol a lépések
-vannak.
+Rövid válaszok a Kepuli-TV-ről, a Chrome-hoz, Firefoxhoz, Edge-hez és
+Androidra készült ingyenes IPTV-lejátszóról, hivatkozással arra az oldalra,
+ahol a lépések vannak.
 
 ## Ingyenes a Kepuli-TV?
 
 Igen. Ingyenes és nyílt forráskódú, MIT-licenc alatt. Nálunk nem kell fiókot
-nyitni, nincs fizetős változat, és a bővítmény semmit sem küld nekünk.
+nyitni, nincs fizetős változat, és a lejátszó semmit sem küld nekünk.
 
 ## Járnak csatornák a Kepuli-TV-hez?
 
@@ -24,25 +24,36 @@ nem ajánlunk IPTV-előfizetéseket.
 
 ## Milyen böngészőkben fut?
 
-Számítógépen Google Chrome 116 vagy újabb és Mozilla Firefox 130 vagy újabb,
-emellett Firefox for Android 142 vagy újabb, iPhone-on pedig az Orion. Lásd:
+Számítógépen Google Chrome 116 vagy újabb, Mozilla Firefox 130 vagy újabb és
+Microsoft Edge, emellett Firefox for Android 142 vagy újabb, iPhone-on pedig
+az Orion. Lásd:
 [Chrome](/iptv-player-chrome/), [Firefox](/iptv-player-firefox/),
 [Android](/iptv-player-android/) és [iPhone](/iptv-player-iphone/).
 
 ## Kapcsolatban áll a Kepuli-TV valamelyik IPTV-szolgáltatóval?
 
-Nem, és a Google-lel, a Mozillával vagy a Kagival sem. Csak olyan
-tartalomhoz használd, amelyet jogod van nézni.
+Nem, és más céggel sem: független projekt. Csak olyan tartalomhoz használd,
+amelyet jogod van nézni.
 
 ## Működik Androidon?
 
-Igen, az androidos Firefoxban. Az androidos Chrome nem telepít
-bővítményeket. A lépések az [Android-oldalon](/iptv-player-android/) vannak.
+Igen. A Kepuli-TV önálló alkalmazás androidos telefonra és táblagépre, és
+tesztelés alatt áll a Google Playen: a teszthez három lépésben csatlakozhatsz,
+ezek az [androidos alkalmazás oldalán](/iptv-app-android/) vannak. Fut az
+[androidos Firefoxban](/iptv-player-android/) is. Az androidos Chrome nem
+telepít bővítményeket.
+
+## Működik Android TV-n és Google TV-n?
+
+Igen, ugyanaz az [androidos alkalmazás](/iptv-app-android/) fut rajtuk,
+távirányítóval kezelve. A teszthez telefonon vagy számítógépen csatlakozol, az
+alkalmazást pedig a tévé saját Play Áruházából telepíted.
 
 ## Működik iPhone-on?
 
 Igen, az Orion böngészőben, amely iOS-en telepíti a Firefox-kiegészítőket.
 A Safari nem. A lépések az [iPhone-oldalon](/iptv-player-iphone/) vannak.
+Hamarosan önálló alkalmazás is érkezik iPhone-ra és iPadre.
 
 ## Hogyan adok hozzá M3U lejátszási listát?
 
@@ -72,8 +83,8 @@ játszhatók le. Lásd: [MKV a böngészőben](/mkv-player-browser/).
 
 ## Kell hozzá külön médialejátszó?
 
-Nem. Minden a böngészőlapon játszódik le. Annál a ritka fájlnál, amelyet a
-böngésző nem tud lejátszani, a lejátszó menüje átadja az adatfolyamot a
+Nem. Minden magában a Kepuli-TV-ben játszódik le. Annál a ritka fájlnál,
+amelyet nem tud lejátszani, a lejátszó menüje átadja az adatfolyamot a
 VLC-nek.
 
 ## Tudok felvenni?
@@ -84,7 +95,7 @@ felvételek saját használatra szólnak.
 
 ## Hol tárolódik a felhasználónevem és a jelszavam?
 
-A böngésző saját tárolójában, az eszközödön. A többi számítógépedre csak
+A lejátszó saját tárolójában, az eszközödön. A többi számítógépedre csak
 akkor jutnak el, ha bekapcsolod a szinkronizálást a jelszavakkal együtt.
 Lásd az [adatvédelmi irányelveket](/privacy/).
 
@@ -96,4 +107,5 @@ Harmincon, a beállításokban váltható.
 
 A [felhasználói útmutató](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (angolul) leírja a szokásos okokat.
 Hiba esetén nyiss egy [GitHub-hibajegyet](https://github.com/BigTimeSam/kepuli-tv/issues),
-írd meg a böngésződet és a lépéseket, a belépési adataidat pedig hagyd ki.
+írd meg a böngésződet vagy az eszközödet és a lépéseket, a belépési adataidat
+pedig hagyd ki.

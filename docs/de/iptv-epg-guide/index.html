@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Schließen" data-previous="Vorheriges Bild" data-next="Nächstes Bild" data-screenshot="Screenshot">
@@ -60,9 +60,11 @@
   <button type="button" class="site-menu" aria-label="Menü" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../../de/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Startseite</a>
+    <a href="../../de/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android-App</a>
     <details class="current">
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Anleitungen</summary>
       <ul>
+        <li><a href="../../de/iptv-app-android/">IPTV-Player für Android</a></li>
         <li><a href="../../de/iptv-player-chrome/">IPTV-Player für Chrome</a></li>
         <li><a href="../../de/iptv-player-firefox/">IPTV-Player für Firefox</a></li>
         <li><a href="../../de/iptv-player-android/">IPTV-Player für Android, in Firefox</a></li>
@@ -125,22 +127,41 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>IPTV-Player mit Programmübersicht</h1>
 <p class="lead">Kepuli-TV liest die Programmdaten (EPG) deines Abos und zeigt sie dort, wo
 du auswählst, was du sehen willst: in der Zeile jedes Kanals, unter dem Bild
 und als ganze Übersicht mit der Zeit in der Waagerechten und den Kanälen
 untereinander.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Browsererweiterung</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-epg-guide" target="_blank" rel="noopener">Zu Chrome hinzufügen</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-epg-guide" target="_blank" rel="noopener">Zu Firefox hinzufügen</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-epg-guide" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-epg-guide" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-epg-guide" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Auf Android wird Kepuli-TV in Firefox installiert: <a href="../../de/iptv-player-android/">so richtest du es ein</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">App</p>
+<p class="stores">
+  <a data-store="android" href="../../de/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone und iPad<small>Demnächst</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Lieber im Browser? Auf Android lässt sich Kepuli-TV auch in Firefox installieren: <a href="../../de/iptv-player-android/">so richtest du es ein</a>.</p>
 <p class="phone-note ios">Auf dem iPhone wird Kepuli-TV im Browser Orion installiert: <a href="../../de/iptv-player-iphone/">so richtest du es ein</a>.</p>
+</div>
 <figure class="shot">
   <a href="../../img/02-guide.png"><img src="../../img/02-guide.png" width="1280" height="800" alt="Das Raster der Programmübersicht von Kepuli-TV, die Details der gewählten Sendung und daneben das Bild"></a>
   <figcaption>Alles Gezeigte sind erfundene Demo-Inhalte.</figcaption>
 </figure>
+</section>
 
+<div class="panels">
+<section class="panel">
 <h2 id="woher-die-programmdaten-kommen">Woher die Programmdaten kommen</h2>
 
 <ul>
@@ -151,7 +172,8 @@ du trägst eine unter <strong>Adresse der Programmübersicht (XMLTV)</strong> ei
 <a href="../../de/m3u-playlist-player/">M3U-Playlists</a>.</li>
   <li><strong>Ein Stalker-Portal</strong> bringt ebenfalls seine eigenen mit.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="die-übersicht">Die Übersicht</h2>
 
 <p><strong>Programmübersicht</strong> in der oberen Leiste oder die Taste <code>g</code> macht aus dem
@@ -167,13 +189,15 @@ Favoriten.</li>
 oder noch kommende zeigt ihre Beschreibung und was sich mit ihr machen
 lässt.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="catch-up">Catch-up</h2>
 
 <p>Ein Kanal mit Archiv bekommt <strong>Als Catch-up ansehen</strong> bei seinen vergangenen
 Sendungen und <strong>Von Anfang an</strong> bei der laufenden. Das ist das Archiv des
 Anbieters, wie weit es zurückreicht, hängt also vom Dienst ab.</p>
-
+</section>
+<section class="panel">
 <h2 id="erinnerungen-suche-und-aufnahmen">Erinnerungen, Suche und Aufnahmen</h2>
 
 <ul>
@@ -187,30 +211,47 @@ Aufnahme ist aus, bis du sie in den Einstellungen einschaltest.</li>
 </ul>
 
 <aside class="note important"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.6"/><circle cx="10" cy="6.3" r=".9" fill="currentColor" stroke="none"/></svg><p>Nimm nur Sendungen auf, die du behalten darfst, für den eigenen Gebrauch.</p></aside>
-
+</section>
+<section class="panel wide">
 <h2 id="auf-dem-handy">Auf dem Handy</h2>
 
 <p>Auf einem schmalen Bildschirm überlässt die Übersicht fast alles dem Raster:
 Wische, um dich in der Zeit zu bewegen, und ein Tippen auf eine Sendung
 öffnet ihre Details als Blatt von unten. Siehe
-<a href="../../de/iptv-player-android/">Android</a> und <a href="../../de/iptv-player-iphone/">iPhone</a>.</p>
+<a href="../../de/iptv-app-android/">Android</a> und <a href="../../de/iptv-player-iphone/">iPhone</a>.</p>
 
 <p>Alles Weitere steht im <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide" target="_blank" rel="noopener">Benutzerhandbuch</a> (auf Englisch).</p>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Kepuli-TV holen</h2>
 <p>Kostenlos und Open Source. Kanäle sind nicht dabei: Bring dein eigenes Abo mit und nutze es nur für Inhalte, die du ansehen darfst.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Browsererweiterung</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-epg-guide-end" target="_blank" rel="noopener">Zu Chrome hinzufügen</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-epg-guide-end" target="_blank" rel="noopener">Zu Firefox hinzufügen</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-epg-guide-end" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-epg-guide-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-epg-guide-end" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Auf Android wird Kepuli-TV in Firefox installiert: <a href="../../de/iptv-player-android/">so richtest du es ein</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">App</p>
+<p class="stores">
+  <a data-store="android" href="../../de/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone und iPad<small>Demnächst</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Lieber im Browser? Auf Android lässt sich Kepuli-TV auch in Firefox installieren: <a href="../../de/iptv-player-android/">so richtest du es ein</a>.</p>
 <p class="phone-note ios">Auf dem iPhone wird Kepuli-TV im Browser Orion installiert: <a href="../../de/iptv-player-iphone/">so richtest du es ein</a>.</p>
 </section>
 
 <nav class="guides" aria-labelledby="guides">
 <h2 id="guides">Anleitungen</h2>
 <ul>
+  <li><a href="../../de/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-Player für Android</strong></a></li>
   <li><a href="../../de/iptv-player-chrome/"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-Player für Chrome</strong></a></li>
   <li><a href="../../de/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-Player für Firefox</strong></a></li>
   <li><a href="../../de/iptv-player-android/"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-Player für Android, in Firefox</strong></a></li>
@@ -220,14 +261,13 @@ Wische, um dich in der Zeit zu bewegen, und ein Tippen auf eine Sendung
   <li><a href="../../de/stalker-portal-player/"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Stalker-Portal-Player im Browser</strong></a></li>
   <li><a href="../../de/iptv-epg-guide/" aria-current="page"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-Player mit Programmübersicht</strong></a></li>
   <li><a href="../../de/mkv-player-browser/"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV im Browser, mit Ton und Untertiteln</strong></a></li>
-  <li><a href="../../de/faq/"><img src="../../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Fragen und Antworten</strong></a></li>
 </ul>
 </nav>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, MIT-Lizenz. <a href="../../privacy/">Datenschutzerklärung</a>, <a href="../../terms/">Nutzungsbedingungen</a> (auf Englisch)</p>
-  <p>Kepuli-TV ist nur ein Player und steht in keiner Verbindung zu einem IPTV-Anbieter, zu Google, Mozilla oder Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, MIT-Lizenz. <a href="../../de/privacy/">Datenschutzerklärung</a>, <a href="../../de/terms/">Nutzungsbedingungen</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Quellcode auf GitHub</a>. Version 1.19.1.</p>
+  <p>Kepuli-TV ist nur ein Player: ein unabhängiges Projekt, das mit keinem IPTV-Anbieter und keinem anderen Unternehmen in Verbindung steht. Die Namen und Logos der Browser sind Marken ihrer Inhaber.</p>
 </footer>
 
 </div>

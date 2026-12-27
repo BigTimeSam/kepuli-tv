@@ -37,5 +37,6 @@ Codes hesabın ya da Stalker portalın bir Orion sekmesinde oynar.
 
 - Kepuli-TV iPhone’da ölçülerek denendi. Orion iPad’de de çalışır, ama
   orada henüz denenmedi.
-- Android’de yol Firefox’tur: bkz. [Android](/iptv-player-android/).
+- iPhone ve iPad için ayrı bir uygulama yolda. Android için zaten var: bkz.
+  [Android uygulaması](/iptv-app-android/).
 - Gerisi [kullanım kılavuzunda](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (İngilizce).

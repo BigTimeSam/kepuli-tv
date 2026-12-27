@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Închide" data-previous="Imaginea anterioară" data-next="Imaginea următoare" data-screenshot="Captură de ecran">
@@ -60,9 +60,11 @@
   <button type="button" class="site-menu" aria-label="Meniu" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../../ro/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Acasă</a>
+    <a href="../../ro/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Aplicația Android</a>
     <details class="current">
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Ghiduri</summary>
       <ul>
+        <li><a href="../../ro/iptv-app-android/">Player IPTV pentru Android</a></li>
         <li><a href="../../ro/iptv-player-chrome/">Player IPTV pentru Chrome</a></li>
         <li><a href="../../ro/iptv-player-firefox/">Player IPTV pentru Firefox</a></li>
         <li><a href="../../ro/iptv-player-android/">Player IPTV pentru Android, în Firefox</a></li>
@@ -125,6 +127,8 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>Player IPTV pentru iPhone, în Orion</h1>
 <p class="lead">Safari și celelalte browsere de pe iOS nu instalează extensii de browser de
 acest fel. Orion, un browser de la Kagi, o face: instalează suplimente
@@ -132,16 +136,20 @@ Firefox pe iPhone, iar Kepuli-TV este unul dintre ele. Propriul tău
 playlist M3U, cont Xtream Codes sau portal Stalker se redă apoi într-o filă
 Orion.</p>
 <p class="stores">
-  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone" target="_blank" rel="noopener">Adaugă în Firefox</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Adaugă în Firefox</a>
 </p>
+</div>
 <figure class="shot">
   <a href="../../img/05-movie.png"><img src="../../img/05-movie.png" width="1280" height="800" alt="Kepuli-TV redă un film, cu descrierea lui lângă catalog"></a>
   <figcaption>Tot ce se vede este conținut demonstrativ fictiv.</figcaption>
 </figure>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="instalează-l-pe-iphone">Instalează-l pe iPhone</h2>
 
-<ol>
+<ol class="steps">
   <li>Instalează <a href="https://apps.apple.com/app/orion-browser-by-kagi/id1484498200" target="_blank" rel="noopener">Orion Browser by Kagi</a>
 din App Store.</li>
   <li>În meniul Orion alege <strong>Extensions</strong>, apoi <strong>+</strong> și <strong>Install Firefox
@@ -149,7 +157,8 @@ extension</strong>, caută Kepuli-TV și instalează-l.</li>
   <li>Alege <strong>Kepuli-TV</strong> din meniul Orion. Playerul se deschide într-o filă.</li>
   <li>Lipește adresa trimisă de furnizor și apasă <strong>Conectează</strong>.</li>
 </ol>
-
+</section>
+<section class="panel">
 <h2 id="cum-redă-pe-iphone">Cum redă pe iPhone</h2>
 
 <ul>
@@ -166,27 +175,33 @@ Fără VLC, se deschide pagina lui din App Store.</li>
   <li><strong>O înregistrare programată</strong> așteaptă ca playerul să fie deschis într-o
 filă.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="bine-de-știut">Bine de știut</h2>
 
 <ul>
   <li>Kepuli-TV a fost măsurat pe iPhone. Orion merge și pe iPad, unde nu a
 fost încă încercat.</li>
-  <li>Pe Android calea este Firefox: vezi <a href="../../ro/iptv-player-android/">Android</a>.</li>
+  <li>O aplicație proprie pentru iPhone și iPad va apărea în curând. Pentru
+Android există deja una: vezi
+<a href="../../ro/iptv-app-android/">aplicația pentru Android</a>.</li>
   <li>Restul se află în <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md" target="_blank" rel="noopener">ghidul utilizatorului</a> (în engleză).</li>
 </ul>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Instalează Kepuli-TV</h2>
 <p>Gratuit și open source. Nu vine cu niciun canal: adu-ți propriul abonament și folosește-l doar pentru conținut pe care ai dreptul să-l vezi.</p>
 <p class="stores">
-  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone-end" target="_blank" rel="noopener">Adaugă în Firefox</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Adaugă în Firefox</a>
 </p>
 </section>
 
 <nav class="guides" aria-labelledby="guides">
 <h2 id="guides">Ghiduri</h2>
 <ul>
+  <li><a href="../../ro/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Player IPTV pentru Android</strong></a></li>
   <li><a href="../../ro/iptv-player-chrome/"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>Player IPTV pentru Chrome</strong></a></li>
   <li><a href="../../ro/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>Player IPTV pentru Firefox</strong></a></li>
   <li><a href="../../ro/iptv-player-android/"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Player IPTV pentru Android, în Firefox</strong></a></li>
@@ -196,14 +211,13 @@ fost încă încercat.</li>
   <li><a href="../../ro/stalker-portal-player/"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Player de portal Stalker în browser</strong></a></li>
   <li><a href="../../ro/iptv-epg-guide/"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>Player IPTV cu ghid de programe</strong></a></li>
   <li><a href="../../ro/mkv-player-browser/"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV în browser, cu sunet și subtitrări</strong></a></li>
-  <li><a href="../../ro/faq/"><img src="../../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Întrebări și răspunsuri</strong></a></li>
 </ul>
 </nav>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, Licența MIT. <a href="../../privacy/">Politica de confidențialitate</a>, <a href="../../terms/">Condiții de utilizare</a> (în engleză)</p>
-  <p>Kepuli-TV este doar un player și nu are nicio legătură cu vreun furnizor IPTV, cu Google, Mozilla sau Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Licența MIT. <a href="../../ro/privacy/">Politica de confidențialitate</a>, <a href="../../ro/terms/">Condiții de utilizare</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Codul sursă pe GitHub</a>. Versiunea 1.19.1.</p>
+  <p>Kepuli-TV este doar un player: un proiect independent, fără legătură cu vreun furnizor IPTV sau cu vreo altă companie. Numele și siglele browserelor sunt mărci ale proprietarilor lor.</p>
 </footer>
 
 </div>

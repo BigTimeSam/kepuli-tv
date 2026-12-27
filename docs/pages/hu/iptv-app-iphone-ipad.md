@@ -83,9 +83,8 @@ Codes fiókot vagy a Stalker portált, amely már megvan.
 ## Jó tudni
 
 - Maga a Kepuli-TV semmit sem gyűjt. Hogy az alkalmazás Chromecast-része mit
-  küld a Google-nek, az az [adatvédelmi szabályzatban](/privacy/) áll
-  (angolul).
+  küld a Google-nek, az az [adatvédelmi szabályzatban](/privacy/) áll.
 - Az alkalmazás alapjául szolgáló kód licencei a [licencek
-  oldalán](/licences/) vannak (angolul).
+  oldalán](/licences/) vannak.
 - Kérdések és hibák: [a projekt hibajegyei a
   GitHubon](https://github.com/BigTimeSam/kepuli-tv/issues).

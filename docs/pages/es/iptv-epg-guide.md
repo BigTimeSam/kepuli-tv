@@ -60,6 +60,6 @@ proveedor, así que hasta dónde llega depende del servicio.
 En una pantalla estrecha la guía deja casi todo el espacio a la parrilla:
 desliza para moverte en el tiempo, y un toque en un programa abre sus
 detalles en un panel que sube desde abajo. Consulta
-[Android](/iptv-player-android/) e [iPhone](/iptv-player-iphone/).
+[Android](/iptv-app-android/) e [iPhone](/iptv-player-iphone/).
 
 Todo ello está en la [guía de usuario](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (en inglés).

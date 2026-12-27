@@ -1,16 +1,19 @@
 ---
 title: Pemutar IPTV untuk Android di Firefox, gratis | Kepuli-TV
-description: Tonton langganan IPTV milikmu di ponsel atau tablet Android tanpa aplikasi terpisah. Kepuli-TV dipasang di Firefox untuk Android sebagai pengaya, gratis dan sumber terbuka.
+description: Tonton langganan IPTV milikmu di Firefox pada ponsel atau tablet Android. Kepuli-TV dipasang di Firefox untuk Android sebagai pengaya, gratis dan sumber terbuka.
 alt: Kepuli-TV memutar saluran langsung di samping daftar saluran
 ---
 
 # Pemutar IPTV untuk Android, di Firefox
 
-Di ponsel atau tablet Android, Kepuli-TV berjalan di Firefox, yang memasang
-pengaya di sana seperti di komputer. Chrome untuk Android tidak memasang
-ekstensi, jadi pilihannya Firefox. Pemutarnya sama: saluran langsung dengan
-panduan acara, film, dan serial dari daftar putar M3U, akun Xtream Codes,
-atau portal Stalker milikmu sendiri.
+Kepuli-TV punya [aplikasi Android tersendiri](/iptv-app-android/), yang sedang
+diuji di Google Play, untuk ponsel, tablet, dan televisi. Halaman ini untuk
+kamu yang lebih suka memakainya di browser: di ponsel atau tablet Android,
+Kepuli-TV berjalan di Firefox, yang memasang pengaya di sana seperti di
+komputer. Chrome untuk Android tidak memasang ekstensi, jadi pilihannya
+Firefox. Pemutarnya sama: saluran langsung dengan panduan acara, film, dan
+serial dari daftar putar M3U, akun Xtream Codes, atau portal Stalker milikmu
+sendiri.
 
 ## Memasang di Android
 
@@ -41,8 +44,8 @@ atau portal Stalker milikmu sendiri.
 
 ## Perlu diketahui
 
-- Android TV atau set-top box belum dicoba: ini untuk ponsel dan tablet
-  dengan Firefox.
+- Untuk Android TV dan Google TV ada [aplikasinya](/iptv-app-android/):
+  halaman ini untuk ponsel dan tablet dengan Firefox.
 - Di iPhone jalannya lewat browser lain: lihat
   [iPhone](/iptv-player-iphone/).
 - Selebihnya ada di [panduan pengguna](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (dalam bahasa Inggris).

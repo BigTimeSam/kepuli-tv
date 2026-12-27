@@ -72,8 +72,8 @@ Stalkeri portaali, mis sul juba on.
 ## Hea teada
 
 - Kepuli-TV ise ei kogu midagi. Mida rakenduse Chromecasti osa Google’ile
-  saadab, on kirjas [privaatsuspoliitikas](/privacy/) (inglise keeles).
+  saadab, on kirjas [privaatsuspoliitikas](/privacy/).
 - Koodi litsentsid, millele rakendus tugineb, on [litsentside
-  lehel](/licences/) (inglise keeles).
+  lehel](/licences/).
 - Küsimused ja vead: [projekti probleemid
   GitHubis](https://github.com/BigTimeSam/kepuli-tv/issues).

@@ -1,18 +1,18 @@
 ---
 title: Frågor och svar | Kepuli-TV – IPTV-spelare
-description: Är Kepuli-TV gratis? Ingår det kanaler? Fungerar det på Android och iPhone? Korta svar om IPTV-spelaren, ett tillägg för Chrome och Firefox.
+description: Är Kepuli-TV gratis? Ingår det kanaler? Fungerar det på Android och iPhone? Korta svar om IPTV-spelaren för Chrome, Firefox, Edge och Android.
 alt: Kepuli-TV spelar en direktsänd kanal bredvid kanallistan
 ---
 
 # Frågor och svar
 
-Korta svar om Kepuli-TV, den kostnadsfria IPTV-spelaren som är ett tillägg
-för Chrome och Firefox, med en länk till sidan där stegen finns.
+Korta svar om Kepuli-TV, den kostnadsfria IPTV-spelaren för Chrome, Firefox,
+Edge och Android, med en länk till sidan där stegen finns.
 
 ## Är Kepuli-TV gratis?
 
 Ja. Det är gratis och har öppen källkod under MIT-licensen. Det finns inget
-konto hos oss och ingen betalversion, och tillägget skickar ingenting till
+konto hos oss och ingen betalversion, och spelaren skickar ingenting till
 oss.
 
 ## Ingår det kanaler i Kepuli-TV?
@@ -24,25 +24,36 @@ rekommenderar IPTV-abonnemang.
 
 ## Vilka webbläsare fungerar det i?
 
-Google Chrome 116 eller senare och Mozilla Firefox 130 eller senare på en
-dator, Firefox för Android 142 eller senare, och Orion på iPhone. Se
+Google Chrome 116 eller senare, Mozilla Firefox 130 eller senare och
+Microsoft Edge på en dator, Firefox för Android 142 eller senare, och Orion på
+iPhone. Se
 [Chrome](/iptv-player-chrome/), [Firefox](/iptv-player-firefox/),
 [Android](/iptv-player-android/) och [iPhone](/iptv-player-iphone/).
 
 ## Har Kepuli-TV någon koppling till en IPTV-leverantör?
 
-Nej, och inte heller till Google, Mozilla eller Kagi. Använd det bara för
-innehåll du har rätt att se.
+Nej, och inte heller till något annat företag: det är ett oberoende projekt.
+Använd det bara för innehåll du har rätt att se.
 
 ## Fungerar det på Android?
 
-Ja, i Firefox för Android. Chrome för Android installerar inga tillägg.
-Stegen finns på [Android-sidan](/iptv-player-android/).
+Ja. Kepuli-TV finns som en egen app för Android-telefoner och surfplattor och
+testas på Google Play: du går med i testet i tre steg, som finns på
+[Android-appens sida](/iptv-app-android/). Det fungerar också i
+[Firefox för Android](/iptv-player-android/). Chrome för Android installerar
+inga tillägg.
+
+## Fungerar det på Android TV och Google TV?
+
+Ja, som samma [Android-app](/iptv-app-android/), styrd med fjärrkontrollen.
+Du går med i testet på en telefon eller dator och installerar appen från tv:ns
+egen Play Butik.
 
 ## Fungerar det på iPhone?
 
 Ja, i webbläsaren Orion, som installerar Firefox-tillägg på iOS. Safari gör
-det inte. Stegen finns på [iPhone-sidan](/iptv-player-iphone/).
+det inte. Stegen finns på [iPhone-sidan](/iptv-player-iphone/). En egen app
+för iPhone och iPad är på väg.
 
 ## Hur lägger jag till en M3U-spellista?
 
@@ -72,8 +83,8 @@ fortsätter där du slutade. MKV-filer spelas i fliken. Se
 
 ## Behöver jag en separat mediaspelare?
 
-Nej. Allt spelas i webbläsarfliken. För den sällsynta fil som webbläsaren
-inte kan spela lämnar spelarens meny över strömmen till VLC.
+Nej. Allt spelas i Kepuli-TV självt. För den sällsynta fil som det inte kan
+spela lämnar spelarens meny över strömmen till VLC.
 
 ## Kan jag spela in?
 
@@ -83,7 +94,7 @@ inspelningarna är för eget bruk.
 
 ## Var sparas mitt användarnamn och lösenord?
 
-I webbläsarens egen lagring på din enhet. De når dina andra datorer bara om
+I spelarens egen lagring på din enhet. De når dina andra datorer bara om
 du slår på synkronisering och tar med lösenord. Se
 [integritetspolicyn](/privacy/).
 
@@ -95,4 +106,4 @@ Trettio, och du byter i inställningarna.
 
 [Användarhandboken](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (på engelska) tar upp de vanliga orsakerna. Gäller
 det en bugg öppnar du ett [ärende på GitHub](https://github.com/BigTimeSam/kepuli-tv/issues)
-med din webbläsare och stegen, utan dina inloggningsuppgifter.
+med din webbläsare eller enhet och stegen, utan dina inloggningsuppgifter.

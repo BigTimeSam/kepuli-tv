@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Mbyll" data-previous="Figura e mëparshme" data-next="Figura tjetër" data-screenshot="Pamje ekrani">
@@ -107,22 +107,29 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>Kepuli-TV në iPhone dhe iPad</h1>
 <p class="lead">Aplikacioni Kepuli-TV luan abonimin tënd IPTV në një iPhone ose iPad: kanale
 drejtpërdrejt me udhëzues programesh, filma dhe seriale. Nuk ka kanale dhe
 asnjë ofrues. Ti sjell listën M3U, llogarinë Xtream Codes ose portalin
 Stalker që e ke tashmë.</p>
 
+</div>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="lidh-abonimin-tënd">Lidh abonimin tënd</h2>
 
-<ol>
+<ol class="steps">
   <li>Hap Kepuli-TV. Herën e parë pyet si arrihet ofruesi yt.</li>
   <li>Ngjit adresën që të ka dërguar ofruesi. Një lidhje që mban emrin tënd të
 përdoruesit dhe fjalëkalimin i plotëson vetë fushat e tjera.</li>
   <li>Shtyp <strong>Lidhu</strong>. Shfaqen kanalet, filmat dhe serialet e tua.</li>
 </ol>
-
+</section>
+<section class="panel">
 <h2 id="tri-llojet-e-abonimit">Tri llojet e abonimit</h2>
 
 <ul>
@@ -134,7 +141,8 @@ nga adresa XMLTV që përmend lista ose që e shkruan vetë.</li>
   <li><strong>Portal Stalker</strong>: adresa e portalit dhe adresa MAC që ofruesi ka
 regjistruar për pajisjen tënde.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="transmeto-në-chromecast">Transmeto në Chromecast</h2>
 
 <ul>
@@ -153,7 +161,8 @@ kanal vetëm kur serveri i ofruesit lejon që ta lexojë një pajisje tjetër.
 Çdo gjë tjetër, për shembull një film MKV, luhet këtu, dhe Kepuli-TV e
 thotë.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="kujtesat">Kujtesat</h2>
 
 <ul>
@@ -163,7 +172,8 @@ zgjidh <strong>Më kujto</strong>.</li>
 si njoftim një minutë para se të fillojë programi, edhe kur Kepuli-TV
 është i mbyllur. Prek njoftimin dhe kanali nis.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="si-sillet-aplikacioni">Si sillet aplikacioni</h2>
 
 <ul>
@@ -186,23 +196,25 @@ ofruesi, prandaj butoni <strong>Incizo</strong>, <strong>Incizimet</strong> dhe 
 planifikuara mungojnë në iPhone dhe iPad. Arkivi i një kanali (catch-up)
 luhet si zakonisht, dhe Kepuli-TV në një shfletues në kompjuter incizon.</li>
 </ul>
-
+</section>
+<section class="panel wide">
 <h2 id="mirë-të-dihet">Mirë të dihet</h2>
 
 <ul>
   <li>Vetë Kepuli-TV nuk mbledh asgjë. Çfarë i dërgon Google-it pjesa e
-Chromecast-it në aplikacion gjendet te <a href="../../privacy/">politika e privatësisë</a>
-(në anglisht).</li>
-  <li>Licencat e kodit mbi të cilin ngrihet aplikacioni janë te <a href="../../licences/">faqja e
-licencave</a> (në anglisht).</li>
+Chromecast-it në aplikacion gjendet te <a href="../../sq/privacy/">politika e privatësisë</a>.</li>
+  <li>Licencat e kodit mbi të cilin ngrihet aplikacioni janë te <a href="../../sq/licences/">faqja e
+licencave</a>.</li>
   <li>Pyetje dhe defekte: <a href="https://github.com/BigTimeSam/kepuli-tv/issues" target="_blank" rel="noopener">çështjet e projektit në
 GitHub</a>.</li>
 </ul>
+</section>
+</div>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, Licenca MIT. <a href="../../privacy/">Politika e privatësisë</a>, <a href="../../terms/">Kushtet e përdorimit</a> (në anglisht)</p>
-  <p>Kepuli-TV është vetëm një luajtës dhe nuk ka lidhje me asnjë ofrues IPTV, as me Google, Mozilla apo Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Licenca MIT. <a href="../../sq/privacy/">Politika e privatësisë</a>, <a href="../../sq/terms/">Kushtet e përdorimit</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Kodi burim në GitHub</a>. Versioni 1.19.1.</p>
+  <p>Kepuli-TV është vetëm një luajtës: një projekt i pavarur, pa lidhje me asnjë ofrues IPTV apo me ndonjë kompani tjetër. Emrat dhe logot e shfletuesve janë marka tregtare të pronarëve të tyre.</p>
 </footer>
 
 </div>

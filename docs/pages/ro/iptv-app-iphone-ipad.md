@@ -79,8 +79,8 @@ Stalker pe care îl ai deja.
 
 - Kepuli-TV în sine nu colectează nimic. Ce trimite către Google partea de
   Chromecast a aplicației se află în [politica de
-  confidențialitate](/privacy/) (în engleză).
+  confidențialitate](/privacy/).
 - Licențele codului pe care se bazează aplicația sunt pe [pagina
-  licențelor](/licences/) (în engleză).
+  licențelor](/licences/).
 - Întrebări și defecte: [tichetele proiectului pe
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).

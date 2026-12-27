@@ -3,7 +3,7 @@ title: Play MKV in the browser with AC-3, DTS and subtitles | Kepuli-TV
 description: Kepuli-TV plays the MKV films and episodes of your IPTV subscription in a browser tab: seeking, every audio track, AC-3, E-AC-3 and DTS sound, and text subtitles in a style you choose.
 shot: 04-subtitles
 alt: An MKV episode playing in Kepuli-TV with subtitles, and the choice of their language and size
-stores: chrome,firefox
+stores: chrome, firefox, edge, android
 order: 9
 ---
 

@@ -54,7 +54,7 @@ na službě, jak daleko zpět sahá.
 
 Na úzké obrazovce dá průvodce skoro všechno místo mřížce: přejetím se
 posouváš v čase a klepnutí na pořad otevře jeho podrobnosti jako list
-vysunutý zdola. Viz [Android](/iptv-player-android/) a
+vysunutý zdola. Viz [Android](/iptv-app-android/) a
 [iPhone](/iptv-player-iphone/).
 
 Všechno je popsáno v [uživatelské příručce](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (anglicky).

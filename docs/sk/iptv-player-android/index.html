@@ -5,12 +5,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IPTV prehrávač pre Android vo Firefoxe, zadarmo | Kepuli-TV</title>
-<meta name="description" content="Pozeraj vlastné predplatné IPTV na telefóne alebo tablete s Androidom bez samostatnej aplikácie. Kepuli-TV sa inštaluje do Firefoxu pre Android ako doplnok, zadarmo a s otvoreným kódom.">
+<meta name="description" content="Pozeraj vlastné predplatné IPTV vo Firefoxe na telefóne alebo tablete s Androidom. Kepuli-TV sa inštaluje do Firefoxu pre Android ako doplnok, zadarmo a s otvoreným kódom.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kepuli-TV">
 <meta property="og:title" content="IPTV prehrávač pre Android vo Firefoxe, zadarmo | Kepuli-TV">
-<meta property="og:description" content="Pozeraj vlastné predplatné IPTV na telefóne alebo tablete s Androidom bez samostatnej aplikácie. Kepuli-TV sa inštaluje do Firefoxu pre Android ako doplnok, zadarmo a s otvoreným kódom.">
+<meta property="og:description" content="Pozeraj vlastné predplatné IPTV vo Firefoxe na telefóne alebo tablete s Androidom. Kepuli-TV sa inštaluje do Firefoxu pre Android ako doplnok, zadarmo a s otvoreným kódom.">
 <meta property="og:url" content="https://kepuli.tv/sk/iptv-player-android/">
 <meta property="og:image" content="https://kepuli.tv/img/01-channels.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Zavrieť" data-previous="Predchádzajúci obrázok" data-next="Nasledujúci obrázok" data-screenshot="Snímka obrazovky">
@@ -60,9 +60,11 @@
   <button type="button" class="site-menu" aria-label="Ponuka" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../../sk/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Domov</a>
+    <a href="../../sk/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Aplikácia pre Android</a>
     <details class="current">
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Návody</summary>
       <ul>
+        <li><a href="../../sk/iptv-app-android/">IPTV prehrávač pre Android</a></li>
         <li><a href="../../sk/iptv-player-chrome/">IPTV prehrávač pre Chrome</a></li>
         <li><a href="../../sk/iptv-player-firefox/">IPTV prehrávač pre Firefox</a></li>
         <li><a href="../../sk/iptv-player-android/" aria-current="page">IPTV prehrávač pre Android, vo Firefoxe</a></li>
@@ -125,23 +127,31 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>IPTV prehrávač pre Android, vo Firefoxe</h1>
-<p class="lead">Na telefóne alebo tablete s Androidom beží Kepuli-TV vo Firefoxe, ktorý tam
-inštaluje doplnky rovnako ako na počítači. Chrome pre Android rozšírenia
-neinštaluje, takže ostáva Firefox. Dostaneš ten istý prehrávač: živé kanály
-s programovým sprievodcom, filmy a seriály z vlastného playlistu M3U, účtu
-Xtream Codes alebo portálu Stalker.</p>
+<p class="lead">Kepuli-TV má <a href="../../sk/iptv-app-android/">vlastnú aplikáciu pre Android</a>, v testovaní
+na Google Play, pre telefón, tablet aj televízor. Táto stránka je pre tých,
+ktorí ho chcú radšej v prehliadači: na telefóne alebo tablete s Androidom beží
+vo Firefoxe, ktorý tam inštaluje doplnky rovnako ako na počítači. Chrome pre
+Android rozšírenia neinštaluje, takže ostáva Firefox. Dostaneš ten istý
+prehrávač: živé kanály s programovým sprievodcom, filmy a seriály z vlastného
+playlistu M3U, účtu Xtream Codes alebo portálu Stalker.</p>
 <p class="stores">
-  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-android" target="_blank" rel="noopener">Pridať do Firefoxu</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-android" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Pridať do Firefoxu</a>
 </p>
+</div>
 <figure class="shot">
   <a href="../../img/01-channels.png"><img src="../../img/01-channels.png" width="1280" height="800" alt="Kepuli-TV prehráva živý kanál vedľa zoznamu kanálov"></a>
   <figcaption>Všetko, čo vidíš, je fiktívny ukážkový obsah.</figcaption>
 </figure>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="inštalácia-na-androide">Inštalácia na Androide</h2>
 
-<ol>
+<ol class="steps">
   <li>Nainštaluj <a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox" target="_blank" rel="noopener">Firefox</a>
 (142 alebo novší) z Play Store.</li>
   <li>Otvor túto stránku vo Firefoxe a vyber hore <strong>Pridať do Firefoxu</strong>, alebo
@@ -152,7 +162,8 @@ Prehrávač sa otvorí na karte.</li>
 sa spýta, či sa Kepuli-TV smie pripojiť k tomuto serveru: vyber
 <strong>Povoliť</strong>.</li>
 </ol>
-
+</section>
+<section class="panel">
 <h2 id="čo-je-na-telefóne-inak">Čo je na telefóne inak</h2>
 
 <ul>
@@ -171,28 +182,32 @@ Store.</li>
 táto možnosť neponúka.</li>
   <li><strong>Obrazovka zostane zapnutá</strong>, kým hrá obraz.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="dobré-vedieť">Dobré vedieť</h2>
 
 <ul>
-  <li>Android TV ani set-top box sme neskúšali: toto je pre telefóny a tablety
-s Firefoxom.</li>
+  <li>Pre Android TV a Google TV je tu <a href="../../sk/iptv-app-android/">aplikácia</a>: toto je
+pre telefóny a tablety s Firefoxom.</li>
   <li>Na iPhone vedie cesta cez iný prehliadač: pozri
 <a href="../../sk/iptv-player-iphone/">iPhone</a>.</li>
   <li>Všetko ostatné je v <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md" target="_blank" rel="noopener">používateľskej príručke</a> (po anglicky).</li>
 </ul>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Získaj Kepuli-TV</h2>
 <p>Zadarmo a s otvoreným kódom. Neobsahuje žiadne kanály: prines si vlastné predplatné a používaj ho len na obsah, ktorý smieš sledovať.</p>
 <p class="stores">
-  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-android-end" target="_blank" rel="noopener">Pridať do Firefoxu</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-android-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Pridať do Firefoxu</a>
 </p>
 </section>
 
 <nav class="guides" aria-labelledby="guides">
 <h2 id="guides">Návody</h2>
 <ul>
+  <li><a href="../../sk/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV prehrávač pre Android</strong></a></li>
   <li><a href="../../sk/iptv-player-chrome/"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV prehrávač pre Chrome</strong></a></li>
   <li><a href="../../sk/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV prehrávač pre Firefox</strong></a></li>
   <li><a href="../../sk/iptv-player-android/" aria-current="page"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV prehrávač pre Android, vo Firefoxe</strong></a></li>
@@ -202,14 +217,13 @@ s Firefoxom.</li>
   <li><a href="../../sk/stalker-portal-player/"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Prehrávač portálov Stalker v prehliadači</strong></a></li>
   <li><a href="../../sk/iptv-epg-guide/"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV prehrávač s programovým sprievodcom</strong></a></li>
   <li><a href="../../sk/mkv-player-browser/"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV v prehliadači, so zvukom a titulkami</strong></a></li>
-  <li><a href="../../sk/faq/"><img src="../../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Otázky a odpovede</strong></a></li>
 </ul>
 </nav>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, Licencia MIT. <a href="../../privacy/">Zásady ochrany súkromia</a>, <a href="../../terms/">Podmienky používania</a> (po anglicky)</p>
-  <p>Kepuli-TV je iba prehrávač a nie je spojený so žiadnym poskytovateľom IPTV ani so spoločnosťami Google, Mozilla či Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Licencia MIT. <a href="../../sk/privacy/">Zásady ochrany súkromia</a>, <a href="../../sk/terms/">Podmienky používania</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Zdrojový kód na GitHube</a>. Verzia 1.19.1.</p>
+  <p>Kepuli-TV je iba prehrávač: nezávislý projekt, ktorý nie je spojený so žiadnym poskytovateľom IPTV ani so žiadnou inou spoločnosťou. Názvy a logá prehliadačov sú ochranné známky ich vlastníkov.</p>
 </footer>
 
 </div>

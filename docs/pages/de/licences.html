@@ -1,0 +1,67 @@
+---
+title: Lizenzen | Kepuli-TV
+description: Der Open-Source-Code, auf dem Kepuli-TV aufbaut, in der Browsererweiterung und in der App für das iPhone und das iPad, mit jeder Lizenz und dem Ort des Quellcodes.
+note: Dies ist eine Übersetzung. Weicht sie vom englischen Text ab, gilt der englische Text:
+---
+
+<h1>Lizenzen</h1>
+<p class="meta">Der Code, auf dem Kepuli-TV aufbaut, in der Browsererweiterung und in der App für das iPhone und das iPad. Für Kepuli-TV 1.15.0 und das Google Cast SDK 4.8.6.</p>
+
+<h2><span class="num">1.</span>Kepuli-TV</h2>
+<p>
+  Der eigene Code von Kepuli-TV ist Open Source unter der MIT-Lizenz. Der Quellcode liegt unter
+  <a href="https://github.com/BigTimeSam/kepuli-tv">github.com/BigTimeSam/kepuli-tv</a>.
+</p>
+<!-- notices -->
+<h2><span class="num">2.</span>hls.js und mpegts.js</h2>
+<p>
+  <a href="https://github.com/video-dev/hls.js">hls.js</a> 1.7.4 spielt HLS-Streams ab und
+  <a href="https://github.com/xqq/mpegts.js">mpegts.js</a> 1.8.2 MPEG-TS-Streams. Beide
+  werden unverändert unter der Apache License, Version 2.0, verwendet; mpegts.js enthält es6-promise
+  (MIT-Lizenz, © 2014 Yehuda Katz, Tom Dale, Stefan Penner und Mitwirkende). Der Lizenztext
+  steht unter <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>
+  und vollständig unter den Hinweisen in Abschnitt 4.
+</p>
+
+<h2><span class="num">3.</span>Audiodecoder von FFmpeg</h2>
+<p>
+  Ton in AC-3, E-AC-3 und DTS wird von einem WebAssembly-Build aus Teilen von
+  <a href="https://ffmpeg.org/">FFmpeg</a> (Tag n7.1.5, © 2000–2024 die FFmpeg-Entwickler)
+  decodiert und nach AAC codiert: den Decodern <code>ac3</code>, <code>eac3</code> und <code>dca</code>, den
+  Parsern <code>ac3</code> und <code>dca</code> und dem Encoder <code>aac</code>. FFmpeg ist
+  unter der GNU Lesser General Public License, Version 2.1 oder später, lizenziert. Der Build
+  enthält keinen GPL-Teil und keinen unfreien Teil, und der Quellcode von FFmpeg wird ohne Änderungen so kompiliert, wie er ist.
+</p>
+<div class="note">
+  <p>
+    <strong>Der Quellcode und wie man ihn neu baut.</strong> Die vollständigen Build-Befehle stehen in
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/build.sh"><code>dev/wasm/build.sh</code></a>
+    im Repository von Kepuli-TV; das Skript holt den Quellcode von FFmpeg beim oben genannten Tag von
+    <a href="https://github.com/FFmpeg/FFmpeg">github.com/FFmpeg/FFmpeg</a>. Der einzige Code,
+    der gegen die Bibliothek geschrieben wurde, ist
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffaudio.c"><code>dev/wasm/ffaudio.c</code></a>.
+    Das Ausführen des Skripts ergibt dieselbe <code>ffaudio.wasm</code>, und eine andere FFmpeg-Version
+    ergibt dieselbe Schnittstelle aus jener Version. Die Bibliothek ist eine eigene Datei
+    (<code>vendor/ffaudio/ffaudio.wasm</code>), die geladen wird, wenn sie gebraucht wird, und ganz
+    Kepuli-TV ist Open Source, sodass sich die Erweiterung und die App mit einer geänderten
+    Version davon bauen lassen.
+  </p>
+</div>
+<p>
+  Ein zweiter Build desselben FFmpeg-Quellcodes enthält allein dessen Decoder für H.264 und MPEG-2
+  (<code>vendor/ffvideo/ffvideo.wasm</code>, der Code dagegen ist
+  <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffvideo.c"><code>dev/wasm/ffvideo.c</code></a>).
+  Er decodiert das Bild eines Kanals dort, wo der eigene Decoder des Browsers es nicht liest, vor allem
+  einen Kanal mit Zeilensprungverfahren in Chrome. Für ihn gelten dieselbe Lizenz, dasselbe
+  Skript und dieselben Bedingungen.
+</p>
+<!-- notices -->
+<h2><span class="num">4.</span>Google Cast SDK, in der App für das iPhone und das iPad</h2>
+<p>
+  Die App sendet die Adresse eines Streams mit dem Cast SDK von Google für iOS (4.8.6) an einen Chromecast.
+  Es ist Googles eigene Software und wird unter den
+  <a href="https://developers.google.com/cast/docs/terms">Google Cast SDK Additional Developer Terms of Service</a> verwendet.
+  Die Browsererweiterung enthält es nicht. Das SDK baut auf den unten genannten Open-Source-Bibliotheken
+  auf; dies sind deren Hinweise, wie Google sie mit dem SDK ausliefert.
+</p>
+<!-- notices -->

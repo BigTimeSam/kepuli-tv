@@ -53,7 +53,7 @@ pa o usluzi ovisi koliko daleko unatrag seže.
 
 Na uskom zaslonu vodič gotovo sve prepušta mreži: povlačenjem se krećeš kroz
 vrijeme, a dodir na emisiju otvara njezine pojedinosti kao list koji izlazi
-odozdo. Vidi [Android](/iptv-player-android/) i
+odozdo. Vidi [Android](/iptv-app-android/) i
 [iPhone](/iptv-player-iphone/).
 
 Sve o tome nalazi se u [korisničkom priručniku](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (na engleskom).

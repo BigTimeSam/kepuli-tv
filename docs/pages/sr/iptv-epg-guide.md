@@ -53,7 +53,7 @@ zavisi koliko daleko unazad seže.
 
 Na uskom ekranu vodič gotovo sve prepušta mreži: prevlači da se krećeš kroz
 vreme, a dodir na emisiju otvara njene detalje kao list koji izlazi odozdo.
-Vidi [Android](/iptv-player-android/) i
+Vidi [Android](/iptv-app-android/) i
 [iPhone](/iptv-player-iphone/).
 
 Sve o tome je u [korisničkom uputstvu](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (na engleskom).

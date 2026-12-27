@@ -4,13 +4,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kepuli-TV – IPTV plejer za Chrome i Firefox, besplatan i otvorenog koda</title>
-<meta name="description" content="Besplatan IPTV plejer otvorenog koda za Chrome i Firefox. Donesi svoj Xtream Codes nalog, M3U plejlistu ili Stalker portal i gledaj TV uživo, filmove i serije u kartici pregledača. Nema aplikacije za instaliranje ni naloga kod nas, a tvoji podaci ostaju u tvom pregledaču.">
+<title>Kepuli-TV – IPTV plejer za Chrome, Firefox, Edge i Android, besplatan i otvorenog koda</title>
+<meta name="description" content="Besplatan IPTV plejer otvorenog koda za Chrome, Firefox i Edge i aplikacija za Android telefone, tablete i televizore. Donesi svoj Xtream Codes nalog, M3U plejlistu ili Stalker portal i gledaj TV uživo, filmove i serije. Nema naloga kod nas, a tvoji podaci ostaju na tvom uređaju.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kepuli-TV">
-<meta property="og:title" content="Kepuli-TV – IPTV plejer za Chrome i Firefox, besplatan i otvorenog koda">
-<meta property="og:description" content="Besplatan IPTV plejer otvorenog koda za Chrome i Firefox. Donesi svoj Xtream Codes nalog, M3U plejlistu ili Stalker portal i gledaj TV uživo, filmove i serije u kartici pregledača. Nema aplikacije za instaliranje ni naloga kod nas, a tvoji podaci ostaju u tvom pregledaču.">
+<meta property="og:title" content="Kepuli-TV – IPTV plejer za Chrome, Firefox, Edge i Android, besplatan i otvorenog koda">
+<meta property="og:description" content="Besplatan IPTV plejer otvorenog koda za Chrome, Firefox i Edge i aplikacija za Android telefone, tablete i televizore. Donesi svoj Xtream Codes nalog, M3U plejlistu ili Stalker portal i gledaj TV uživo, filmove i serije. Nema naloga kod nas, a tvoji podaci ostaju na tvom uređaju.">
 <meta property="og:url" content="https://kepuli.tv/sr/">
 <meta property="og:image" content="https://kepuli.tv/img/01-channels.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../img/icon128.png">
 <link rel="stylesheet" href="../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../site.js"></script>
 <script type="application/ld+json">
 {
@@ -57,12 +57,11 @@
  "@type": "SoftwareApplication",
  "name": "Kepuli-TV",
  "alternateName": "Kepuli-TV – IPTV Player",
- "description": "Besplatan IPTV plejer otvorenog koda za Chrome i Firefox. Donesi svoj Xtream Codes nalog, M3U plejlistu ili Stalker portal i gledaj TV uživo, filmove i serije u kartici pregledača. Nema aplikacije za instaliranje ni naloga kod nas, a tvoji podaci ostaju u tvom pregledaču.",
+ "description": "Besplatan IPTV plejer otvorenog koda za Chrome, Firefox i Edge i aplikacija za Android telefone, tablete i televizore. Donesi svoj Xtream Codes nalog, M3U plejlistu ili Stalker portal i gledaj TV uživo, filmove i serije. Nema naloga kod nas, a tvoji podaci ostaju na tvom uređaju.",
  "url": "https://kepuli.tv/sr/",
  "inLanguage": "sr",
  "applicationCategory": "MultimediaApplication",
- "applicationSubCategory": "Browser extension",
- "operatingSystem": "Chrome 116 or newer, Firefox 130 or newer, Firefox for Android 142 or newer, Orion on iOS",
+ "operatingSystem": "Chrome 116 or newer, Firefox 130 or newer, Microsoft Edge, Android 8.0 or newer (phone, tablet, Android TV), Firefox for Android 142 or newer, Orion on iOS",
  "softwareVersion": "1.19.1",
  "isAccessibleForFree": true,
  "offers": {
@@ -73,23 +72,29 @@
  "license": "https://opensource.org/license/mit",
  "installUrl": [
   "https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi",
-  "https://addons.mozilla.org/firefox/addon/kepuli-tv/"
+  "https://addons.mozilla.org/firefox/addon/kepuli-tv/",
+  "https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj"
  ],
  "screenshot": [
   "https://kepuli.tv/img/01-channels.png",
   "https://kepuli.tv/img/02-guide.png",
   "https://kepuli.tv/img/03-series.png",
   "https://kepuli.tv/img/04-subtitles.png",
-  "https://kepuli.tv/img/05-movie.png"
+  "https://kepuli.tv/img/05-movie.png",
+  "https://kepuli.tv/img/android/tv-channels.webp",
+  "https://kepuli.tv/img/android/tablet-guide.webp",
+  "https://kepuli.tv/img/android/phone-channels.webp",
+  "https://kepuli.tv/img/android/phone-player.webp"
  ],
  "author": {
   "@type": "Person",
-  "name": "Samuli Vainio"
+  "name": "BigTimeSam"
  },
  "sameAs": [
   "https://github.com/BigTimeSam/kepuli-tv",
   "https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi",
   "https://addons.mozilla.org/firefox/addon/kepuli-tv/",
+  "https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj",
   "https://youtu.be/Wr4FcXlTbOM"
  ]
 }
@@ -103,9 +108,11 @@
   <button type="button" class="site-menu" aria-label="Meni" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../sr/" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Početna</a>
+    <a href="../sr/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Aplikacija za Android</a>
     <details>
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Uputstva</summary>
       <ul>
+        <li><a href="../sr/iptv-app-android/">IPTV plejer za Android</a></li>
         <li><a href="../sr/iptv-player-chrome/">IPTV plejer za Chrome</a></li>
         <li><a href="../sr/iptv-player-firefox/">IPTV plejer za Firefox</a></li>
         <li><a href="../sr/iptv-player-android/">IPTV plejer za Android, u Firefoxu</a></li>
@@ -168,22 +175,61 @@
 <div class="wrap">
 
 <main>
-<h1>Kepuli-TV – IPTV Player</h1>
-<p class="meta">README proširenja za pregledače Kepuli-TV, verzija 1.19.1. <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Izvorni kod na GitHubu</a></p>
-
-<section class="hero" aria-label="Preuzmi Kepuli-TV">
-<p class="lead">Tvoja IPTV pretplata u kartici pregledača: TV uživo sa vodičem kroz program, filmovi i serije, snimanje, na trideset jezika. Besplatan i otvorenog koda.</p>
+<section class="hero">
+<div class="hero-words">
+<h1>Tvoja IPTV pretplata na računaru, telefonu i televizoru</h1>
+<p class="lead">TV uživo sa vodičem kroz program, filmovi, serije i snimanje: u kartici pregledača, a na Androidu i u sopstvenoj aplikaciji. Besplatan, otvorenog koda i na trideset jezika.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Proširenje za pregledač</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener">Dodaj u Chrome</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener">Dodaj u Firefox</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener"><img src="../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener"><img src="../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener"><img src="../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Na Androidu se Kepuli-TV instalira u Firefox: <a href="../sr/iptv-player-android/">kako se podešava</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Aplikacija</p>
+<p class="stores">
+  <a data-store="android" href="../sr/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone i iPad<small>Uskoro</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Radije bi u pregledaču? Na Androidu se Kepuli-TV instalira i u Firefox: <a href="../sr/iptv-player-android/">kako se podešava</a>.</p>
 <p class="phone-note ios">Na iPhone-u se Kepuli-TV instalira u pregledač Orion: <a href="../sr/iptv-player-iphone/">kako se podešava</a>.</p>
+</div>
+<div class="hero-picture">
 <a class="video" href="https://youtu.be/Wr4FcXlTbOM" target="_blank" rel="noopener">
   <img src="../img/01-channels.png" width="1280" height="800" alt="Kepuli-TV pušta kanal uživo pored liste kanala">
   <span class="play"><span>▶ Pogledaj obilazak od četiri minuta</span></span>
 </a>
+<span class="device phone"><img src="../img/android/phone-player.webp" width="800" height="1688" alt=""></span>
 <p class="video-note">Otvara se na YouTube-u. Sve prikazano je izmišljen demo sadržaj.</p>
+</div>
+</section>
+
+<section class="android" aria-labelledby="aplikacija-za-android">
+<div class="android-top">
+<div>
+<h2 id="aplikacija-za-android">Na telefonu, tabletu i televizoru</h2>
+<p>Aplikacija za Android je isti plejer, prilagođen prstu i daljinskom upravljaču. Na testiranju je na Google Play-u i svako može da se pridruži: tri koraka, par minuta, besplatno.</p>
+</div>
+<div class="devices">
+  <span class="device tv"><img src="../img/android/tv-channels.webp" width="1920" height="1080" loading="lazy" alt="Kepuli-TV na televizoru, tabletu i telefonu"></span>
+  <span class="device tablet"><img src="../img/android/tablet-guide.webp" width="1920" height="1200" loading="lazy" alt=""></span>
+  <span class="device phone"><img src="../img/android/phone-channels.webp" width="800" height="1688" loading="lazy" alt=""></span>
+</div>
+</div>
+<ol class="steps">
+  <li><h3>Pridruži se testerima</h3><p>Otvori grupu prijavljen na Google nalog koji tvoj uređaj koristi u Play prodavnici i pritisni „Pridruži se grupi”.</p><a class="button" href="https://groups.google.com/g/kepuli-tv-testers" target="_blank" rel="noopener">Otvori grupu</a></li>
+  <li><h3>Postani tester</h3><p>Otvori stranicu za testiranje na Google Play-u istim nalogom i pritisni „Postanite tester”.</p><a class="button alt" href="https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv" target="_blank" rel="noopener">Otvori stranicu za testiranje</a></li>
+  <li><h3>Instaliraj aplikaciju</h3><p>Instaliraj Kepuli-TV sa Google Play-a. Ako stranica nije pronađena, sačekaj nekoliko minuta i pokušaj ponovo.</p><a class="button alt" href="https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv" target="_blank" rel="noopener">Otvori Google Play</a></li>
+</ol>
+<p class="android-more">Za televizor uradi prva dva koraka na telefonu ili računaru, pa potraži Kepuli-TV u Play prodavnici na samom televizoru. <a href="../sr/iptv-app-android/">Potpuna uputstva za svaki uređaj</a></p>
+</section>
+
+<section class="gallery" aria-label="Snimci ekrana">
 <div class="side-scroll">
 <button type="button" class="side-scroll-arrow prev" aria-label="Prethodna slika" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg></button>
 <div class="shots" tabindex="0" aria-label="Snimci ekrana">
@@ -204,88 +250,43 @@
 </div>
 </section>
 
-<p>Besplatan IPTV plejer otvorenog koda za Chrome i Firefox. Donesi svoj Xtream
-Codes nalog, M3U plejlistu ili Stalker portal i gledaj TV uživo, filmove i
-serije u kartici pregledača. Nema aplikacije za instaliranje ni naloga kod
-nas, a tvoji podaci ostaju u tvom pregledaču.</p>
-
-<div class="table-scroll">
-<table>
-  <thead><tr><th>Pregledač</th><th>Instalacija</th></tr></thead>
-  <tbody>
-    <tr><td>Google Chrome 116 ili noviji</td><td><a href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi" target="_blank" rel="noopener">Chrome Web Store</a></td></tr>
-    <tr><td>Mozilla Firefox 130 ili noviji</td><td><a href="https://addons.mozilla.org/firefox/addon/kepuli-tv/" target="_blank" rel="noopener">Firefox Add-ons</a></td></tr>
-    <tr><td>Android: Firefox za Android 142 ili noviji</td><td><a href="https://addons.mozilla.org/firefox/addon/kepuli-tv/" target="_blank" rel="noopener">Firefox Add-ons</a>, vidi <a href="#na-telefonu-ili-tabletu">Na telefonu ili tabletu</a></td></tr>
-    <tr><td>iPhone (iOS): Orion</td><td>Orionova lista proširenja, vidi <a href="#na-telefonu-ili-tabletu">Na telefonu ili tabletu</a></td></tr>
-    <tr><td>Android telefon, tablet ili televizor: aplikacija</td><td>Na testiranju na Google Play-u, vidi <a href="#aplikacija-za-android">Aplikacija za Android</a></td></tr>
-  </tbody>
-</table>
-</div>
-
-<p><strong><a href="https://youtu.be/Wr4FcXlTbOM" target="_blank" rel="noopener">Pogledaj obilazak od četiri minuta na YouTube-u</a></strong></p>
-
-<p>Na <a href="https://kepuli.tv/">veb-sajtu Kepuli-TV</a> su uputstva
-korak po korak za svaki pregledač, telefon i vrstu pretplate, na trideset
-jezika.</p>
-
-<nav class="guides" aria-labelledby="guides">
-<h2 id="guides">Uputstva</h2>
-<ul>
-  <li><a href="../sr/iptv-player-chrome/"><img src="../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV plejer za Chrome</strong><span>Kepuli-TV je besplatan IPTV plejer otvorenog koda, proširenje za Google Chrome. Dodaj svoju M3U plejlistu, Xtream Codes nalog ili Stalker portal i gledaj u kartici.</span></a></li>
-  <li><a href="../sr/iptv-player-firefox/"><img src="../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV plejer za Firefox</strong><span>Kepuli-TV je besplatan IPTV dodatak otvorenog koda za Mozilla Firefox. Pusti svoju M3U plejlistu, Xtream Codes nalog ili Stalker portal u kartici, sa vodičem kroz program.</span></a></li>
-  <li><a href="../sr/iptv-player-android/"><img src="../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV plejer za Android, u Firefoxu</strong><span>Gledaj svoju IPTV pretplatu na Android telefonu ili tabletu bez posebne aplikacije. Kepuli-TV se instalira u Firefox za Android kao dodatak, besplatan i otvorenog koda.</span></a></li>
-  <li><a href="../sr/iptv-player-iphone/"><img src="../img/guides/iptv-player-iphone.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV plejer za iPhone, u Orionu</strong><span>Kepuli-TV pušta tvoju IPTV pretplatu na iPhone-u u pregledaču Orion, koji na iOS-u instalira Firefox dodatke. Besplatan, otvorenog koda, bez posebne IPTV aplikacije.</span></a></li>
-  <li><a href="../sr/m3u-playlist-player/"><img src="../img/guides/m3u-playlist-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Plejer za M3U plejliste u pregledaču</strong><span>Pusti M3U ili M3U8 plejlistu u Chrome-u ili Firefoxu uz Kepuli-TV. Nalepi adresu plejliste ili izaberi datoteku i dobijaš grupe, logotipe, XMLTV vodič kroz program i catch-up.</span></a></li>
-  <li><a href="../sr/xtream-codes-player/"><img src="../img/guides/xtream-codes-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Xtream Codes plejer u pregledaču</strong><span>Koristi svoj Xtream Codes nalog u pregledaču. Kepuli-TV prima server, korisničko ime i lozinku i prikazuje TV uživo, filmove, serije, vodič kroz program i catch-up.</span></a></li>
-  <li><a href="../sr/stalker-portal-player/"><img src="../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Plejer za Stalker portal u pregledaču</strong><span>Gledaj Stalker (MAG) portal u Chrome-u ili Firefoxu bez risivera. Kepuli-TV prima adresu portala i MAC adresu registrovanu za tvoju pretplatu.</span></a></li>
-  <li><a href="../sr/iptv-epg-guide/"><img src="../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV plejer sa vodičem kroz program</strong><span>Kepuli-TV prikazuje vodič kroz program tvog provajdera kao mrežu u pregledaču: šta je sada na programu, pet dana unapred, catch-up iz arhive, pretraga emisija, podsetnici i snimanje.</span></a></li>
-  <li><a href="../sr/mkv-player-browser/"><img src="../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV u pregledaču, sa zvukom i titlovima</strong><span>Kepuli-TV pušta MKV filmove i epizode tvoje IPTV pretplate u kartici pregledača: premotavanje, svaki zvučni zapis, AC-3, E-AC-3 i DTS zvuk i tekstualni titlovi u stilu koji izabereš.</span></a></li>
-  <li><a href="../sr/faq/"><img src="../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Pitanja i odgovori</strong><span>Da li je Kepuli-TV besplatan? Da li sadrži kanale? Da li radi na Androidu i iPhone-u? Kratki odgovori o IPTV plejeru, proširenju za Chrome i Firefox.</span></a></li>
-</ul>
-</nav>
-
-<nav class="toc" aria-label="Sadržaj">
-<ul>
-  <li><a href="#glavne-mogućnosti">Glavne mogućnosti</a></li>
-  <li><a href="#prvi-koraci">Prvi koraci</a></li>
-  <li><a href="#aplikacija-za-android">Aplikacija za Android</a></li>
-  <li><a href="#na-telefonu-ili-tabletu">Na telefonu ili tabletu</a></li>
-  <li><a href="#korisničko-uputstvo">Korisničko uputstvo</a></li>
-  <li><a href="#namena">Namena</a></li>
-</ul>
-</nav>
-
+<section>
 <h2 id="glavne-mogućnosti">Glavne mogućnosti</h2>
 
-<ul>
-  <li><strong>TV uživo</strong> po zemlji i temi, sa onim što je sada na programu,
-interaktivnim vodičem kroz program, catch-upom i pretragom emisija</li>
-  <li><strong>Filmovi i serije</strong> kao omoti ili lista, filtrirani po kategoriji i
+<ul class="features">
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg><strong>TV uživo</strong> po zemlji i temi, sa onim što je sada na programu,
+interaktivnim vodičem kroz program, catch-upom i pretragom emisija; kanal
+čiji strim čuva već emitovano premotava se unazad dokle god strim seže</li>
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3.5" width="14" height="13" rx="1.6"/><path d="M6.5 3.5v13M13.5 3.5v13M3 10h14M3 6.8h3.5M3 13.2h3.5M13.5 6.8H17M13.5 13.2H17"/></svg><strong>Filmovi i serije</strong> kao omoti ili lista, filtrirani po kategoriji i
 trajanju, sa radnjom, ocenom, rediteljem, glumcima, sličnim naslovima i
-formatom datoteke, i sa oznakom da li se reprodukuje u tvom pregledaču;
+formatom datoteke, i sa oznakom da li se reprodukuje na tvom uređaju;
 pogledani filmovi su označeni, reprodukcija se nastavlja tamo gde si stao,
 a sledeća epizoda kreće sama</li>
-  <li><strong>Početna stranica</strong> sa onim što si ostavio na pola, onim što je na tvojim
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.2 10 3.4l7 5.8M5 8v8.5h10V8M8.3 16.5v-4.6h3.4v4.6"/></svg><strong>Početna stranica</strong> sa onim što si ostavio na pola, onim što je na tvojim
 kanalima sada i uskoro, i kanalima koje si nedavno gledao</li>
-  <li><strong>MKV u pregledaču</strong>, zajedno sa premotavanjem, sa titlovima u veličini i
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.8"/><path d="M5.5 12.3h4M11.5 12.3h3M5.5 9.5h2"/></svg><strong>MKV u pregledaču</strong>, zajedno sa premotavanjem, sa titlovima u veličini i
 stilu koje izabereš i svakim zvučnim zapisom, uključujući AC-3, E-AC-3 i DTS</li>
-  <li><strong>Snimanje</strong> kanala koji gledaš ili emisije zakazane iz vodiča; snimak se
-čuva u pregledaču, a kao datoteku ga sačuvaš kad poželiš</li>
-  <li><strong>Dva kanala uporedo</strong>, ako tvoja pretplata dozvoljava dva strima ili imaš
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><circle cx="10" cy="10" r="2.8" fill="currentColor" stroke="none"/></svg><strong>Snimanje</strong> kanala koji gledaš ili emisije zakazane iz vodiča; snimak se
+čuva u plejeru, a kao datoteku ga sačuvaš kad poželiš, onako kako je
+emitovan ili komprimovan na otprilike pola veličine</li>
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.8"/><path d="M10 4.5v11"/></svg><strong>Dva kanala uporedo</strong>, ako tvoja pretplata dozvoljava dva strima ili imaš
 drugi nalog kod istog provajdera</li>
-  <li><strong>Omiljeno</strong> svuda, lične liste kanala i samo one zemlje i kategorije koje
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2.8 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.1l5-.7z"/></svg><strong>Omiljeno</strong> svuda, lične liste kanala i samo one zemlje i kategorije koje
 izabereš</li>
-  <li><strong>Više naloga</strong> jedan pored drugog i sinhronizacija između računara preko
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8.2a6.4 6.4 0 0 1 11.6-1.6M16 11.8a6.4 6.4 0 0 1-11.6 1.6M15.9 3.2v3.6h-3.6M4.1 16.8v-3.6h3.6"/></svg><strong>Više naloga</strong> jedan pored drugog i sinhronizacija između računara preko
 sinhronizacije samog pregledača, isključena dok je ne uključiš</li>
-  <li><strong>Chromecast</strong>, slika u slici i prosleđivanje u VLC ili drugi plejer</li>
-  <li><strong>Pravljen za tastaturu</strong>, na trideset jezika, taman ili svetao</li>
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 7V5.8c0-.7.6-1.3 1.3-1.3h12.4c.7 0 1.3.6 1.3 1.3v8.4c0 .7-.6 1.3-1.3 1.3H12M2.5 9.5a6 6 0 0 1 6 6M2.5 12.5a3 3 0 0 1 3 3"/></svg><strong>Chromecast</strong>, slika u slici i prosleđivanje u VLC ili drugi plejer</li>
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="5" width="16" height="10" rx="1.8"/><path d="M5 8h.01M8 8h.01M11 8h.01M14.5 8h.01M6.5 12h7"/></svg><strong>Pravljen za tastaturu</strong>, prst i daljinski upravljač, na trideset jezika,
+taman ili svetao</li>
 </ul>
+</section>
 
+<section>
 <h2 id="prvi-koraci">Prvi koraci</h2>
 
-<ol>
+<ol class="steps">
   <li>Instaliraj Kepuli-TV iz prodavnice svog pregledača i klikni na njegovu
-ikonicu na traci sa alatkama.</li>
+ikonicu na traci sa alatkama, ili otvori aplikaciju za Android.</li>
   <li>Nalepi M3U adresu svog provajdera (ili izaberi plejlistu kao datoteku),
 ili upiši Xtream Codes server, korisničko ime i lozinku, ili Stalker
 portal sa MAC adresom registrovanom za tvoju pretplatu.</li>
@@ -293,87 +294,26 @@ portal sa MAC adresom registrovanom za tvoju pretplatu.</li>
 </ol>
 
 <aside class="note important"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.6"/><circle cx="10" cy="6.3" r=".9" fill="currentColor" stroke="none"/></svg><p>Kepuli-TV ne sadrži kanale ni sadržaj: potrebna ti je sopstvena pretplata.</p></aside>
+</section>
 
-<h2 id="aplikacija-za-android">Aplikacija za Android</h2>
-
-<p>Kepuli-TV je i zasebna aplikacija za Android telefone, tablete i Android TV
-(Google TV), sa plejerom koji prebacuje na Chromecast i kojim se na televizoru
-upravlja daljinskim upravljačem. Nalazi se na zatvorenom testiranju na Google
-Play-u: Google otvara prodavnicu svima tek pošto dovoljno ljudi testira
-aplikaciju dve nedelje, pa svaki tester približava taj dan. Pridruživanje
-traje minut i besplatno je:</p>
-
-<ol>
-  <li>Pridruži se
-<a href="https://groups.google.com/g/kepuli-tv-testers" target="_blank" rel="noopener">grupi testera Kepuli-TV-a</a>
-Google nalogom koji tvoj telefon ili televizor koristi u Play prodavnici:
-otvori stranicu prijavljen i pritisni <strong>Pridruži se grupi</strong>.</li>
-  <li>Otvori
-<a href="https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv" target="_blank" rel="noopener">stranicu za testiranje na Google Play-u</a>
-istim nalogom i pritisni <strong>Postanite tester</strong>.</li>
-  <li>Instaliraj
-<a href="https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv" target="_blank" rel="noopener">Kepuli-TV sa Google Play-a</a>.
-Stranica može nekoliko minuta da javlja da aplikacija nije pronađena; to
-prođe čim te Google zabeleži kao testera.</li>
-</ol>
-
-<p><strong>Na televizoru</strong> korake 1 i 2 uradi na telefonu ili računaru, prijavljen na
-nalog koji koristi televizor. Zatim tamo otvori Play stranicu iz koraka 3,
-pritisni <strong>Instaliraj</strong> i izaberi televizor kao uređaj, ili potraži Kepuli-TV
-u Play prodavnici na samom televizoru.</p>
-
-<p>Aplikacija je isti plejer kao u pregledačima i dobija iste verzije, a nalog u
-nju dodaješ kao u odeljku <a href="#prvi-koraci">Prvi koraci</a>. Grupa je samo spisak
-testera koji traži Google Play: kada se pridružiš, adresu tvog Google naloga
-vidi vlasnik grupe i niko drugi, ne koristi se ni za šta, a grupu i testiranje
-možeš da napustiš kad god želiš. Javi šta ne radi u
-<a href="https://github.com/BigTimeSam/kepuli-tv/issues" target="_blank" rel="noopener">GitHub issues</a>.</p>
-
-<h2 id="na-telefonu-ili-tabletu">Na telefonu ili tabletu</h2>
-
-<p>Kepuli-TV radi i na Androidu i na iPhone-u, u pregledaču koji prima Firefox
-dodatke. Chrome za Android i Safari ne instaliraju proširenja, pa je to jedan
-od ova dva:</p>
-
-<p><strong>Android: Firefox</strong></p>
-
-<ol>
-  <li>Instaliraj <a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox" target="_blank" rel="noopener">Firefox</a>
-(142 ili noviji) iz Play Store-a.</li>
-  <li>Otvori u njemu <a href="https://addons.mozilla.org/firefox/addon/kepuli-tv/" target="_blank" rel="noopener">Kepuli-TV na Firefox Add-ons</a>
-i dodirni <strong>Dodaj u Firefox</strong>, ili izaberi <strong>Proširenja</strong> u meniju
-Firefoxa i tamo potraži Kepuli-TV.</li>
-  <li>Otvori meni Firefoxa, izaberi <strong>Proširenja</strong>, pa <strong>Kepuli-TV</strong>: plejer se
-otvara u kartici.</li>
-</ol>
-
-<p><strong>iPhone (iOS): Orion</strong></p>
-
-<ol>
-  <li>Instaliraj <a href="https://apps.apple.com/app/orion-browser-by-kagi/id1484498200" target="_blank" rel="noopener">Orion Browser by Kagi</a>
-iz App Store-a. On instalira Firefox dodatke, što Safari i ostali
-pregledači na iOS-u ne rade.</li>
-  <li>U meniju Oriona izaberi <strong>Extensions</strong>, zatim <strong>+</strong> i <strong>Install Firefox
-extension</strong>, potraži Kepuli-TV i instaliraj ga.</li>
-  <li>Izaberi <strong>Kepuli-TV</strong> u meniju Oriona da otvoriš plejer.</li>
-</ol>
-
-<p>Dalje je sve kao na računaru: dodaj svoj nalog kao u odeljku
-<a href="#prvi-koraci">Prvi koraci</a>, a liste, vodič kroz program i plejer sami se
-prilagođavaju ekranu. Šta je drugačije na telefonu:</p>
-
+<nav class="guides" aria-labelledby="guides">
+<h2 id="guides">Uputstva</h2>
 <ul>
-  <li><strong>Pun ekran</strong> je na Androidu dugme u zaglavlju, a na iPhone-u njegov
-sopstveni video plejer.</li>
-  <li><strong>Otvori u VLC-u</strong> u meniju plejera prosleđuje strim aplikaciji VLC; ako
-VLC nije instaliran, otvara se njegova stranica u prodavnici.</li>
-  <li><strong>Chromecast</strong> se ne nudi na iPhone-u, gde nijedan pregledač ne može da ga
-dosegne; AirPlay je među kontrolama sopstvenog plejera iPhone-a u punom
-ekranu. Na Androidu VLC može da prosledi strim na Chromecast.</li>
-  <li><strong>Na iPhone-u</strong> kanal uživo može da sačeka dodir na <strong>Pusti</strong> pre nego što
-krene, jer iOS dozvoljava zvuk tek posle dodira.</li>
+  <li><a href="../sr/iptv-app-android/"><img src="../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV plejer za Android</strong><span>Kepuli-TV je besplatna IPTV aplikacija za Android telefone, tablete i Android TV, na testiranju na Google Play-u. Postani tester u tri koraka i instaliraj je na svoje uređaje.</span></a></li>
+  <li><a href="../sr/iptv-player-chrome/"><img src="../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV plejer za Chrome</strong><span>Kepuli-TV je besplatan IPTV plejer otvorenog koda, proširenje za Google Chrome. Dodaj svoju M3U plejlistu, Xtream Codes nalog ili Stalker portal i gledaj u kartici.</span></a></li>
+  <li><a href="../sr/iptv-player-firefox/"><img src="../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV plejer za Firefox</strong><span>Kepuli-TV je besplatan IPTV dodatak otvorenog koda za Mozilla Firefox. Pusti svoju M3U plejlistu, Xtream Codes nalog ili Stalker portal u kartici, sa vodičem kroz program.</span></a></li>
+  <li><a href="../sr/iptv-player-android/"><img src="../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV plejer za Android, u Firefoxu</strong><span>Gledaj svoju IPTV pretplatu u Firefoxu na Android telefonu ili tabletu. Kepuli-TV se instalira u Firefox za Android kao dodatak, besplatan i otvorenog koda.</span></a></li>
+  <li><a href="../sr/iptv-player-iphone/"><img src="../img/guides/iptv-player-iphone.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV plejer za iPhone, u Orionu</strong><span>Kepuli-TV pušta tvoju IPTV pretplatu na iPhone-u u pregledaču Orion, koji na iOS-u instalira Firefox dodatke. Besplatan, otvorenog koda, bez posebne IPTV aplikacije.</span></a></li>
+  <li><a href="../sr/m3u-playlist-player/"><img src="../img/guides/m3u-playlist-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Plejer za M3U plejliste u pregledaču</strong><span>Pusti M3U ili M3U8 plejlistu u Chrome-u ili Firefoxu uz Kepuli-TV. Nalepi adresu plejliste ili izaberi datoteku i dobijaš grupe, logotipe, XMLTV vodič kroz program i catch-up.</span></a></li>
+  <li><a href="../sr/xtream-codes-player/"><img src="../img/guides/xtream-codes-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Xtream Codes plejer u pregledaču</strong><span>Koristi svoj Xtream Codes nalog u pregledaču. Kepuli-TV prima server, korisničko ime i lozinku i prikazuje TV uživo, filmove, serije, vodič kroz program i catch-up.</span></a></li>
+  <li><a href="../sr/stalker-portal-player/"><img src="../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Plejer za Stalker portal u pregledaču</strong><span>Gledaj Stalker (MAG) portal u Chrome-u ili Firefoxu bez risivera. Kepuli-TV prima adresu portala i MAC adresu registrovanu za tvoju pretplatu.</span></a></li>
+  <li><a href="../sr/iptv-epg-guide/"><img src="../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV plejer sa vodičem kroz program</strong><span>Kepuli-TV prikazuje vodič kroz program tvog provajdera kao mrežu u pregledaču: šta je sada na programu, pet dana unapred, catch-up iz arhive, pretraga emisija, podsetnici i snimanje.</span></a></li>
+  <li><a href="../sr/mkv-player-browser/"><img src="../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV u pregledaču, sa zvukom i titlovima</strong><span>Kepuli-TV pušta MKV filmove i epizode tvoje IPTV pretplate u kartici pregledača: premotavanje, svaki zvučni zapis, AC-3, E-AC-3 i DTS zvuk i tekstualni titlovi u stilu koji izabereš.</span></a></li>
 </ul>
+</nav>
 
+<div class="pair">
+<section>
 <h2 id="korisničko-uputstvo">Korisničko uputstvo</h2>
 
 <p><a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md" target="_blank" rel="noopener">Korisničko uputstvo</a>
@@ -386,7 +326,8 @@ i navedi svoj pregledač i korake koji do nje dovode.</p>
 
 <aside class="note warning"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2 2.6 16.2h14.8z"/><path d="M10 8.2v3.6"/><circle cx="10" cy="14" r=".9" fill="currentColor" stroke="none"/></svg><p>Ne upisuj u prijavu podatke za prijavu ni adresu strima koja ih sadrži:
 prijava je javna.</p></aside>
-
+</section>
+<section>
 <h2 id="namena">Namena</h2>
 
 <p>Kepuli-TV je samo plejer. Ne sadrži kanale, plejliste ni medijske datoteke,
@@ -401,27 +342,42 @@ a GitHub prijave koje ih traže se zatvaraju. Kepuli-TV nije povezan ni sa
 jednim provajderom, a njegovo ime i logotip ne smeju se koristiti za
 oglašavanje ili preporučivanje nekog od njih.</p>
 
-<p>Tvoji podaci za prijavu čuvaju se u sopstvenom skladištu pregledača na tvom
-računaru, a na druge računare stižu samo ako uključiš sinhronizaciju i u nju
+<p>Tvoji podaci za prijavu čuvaju se u sopstvenom skladištu plejera na tvom
+uređaju, a na druge računare stižu samo ako uključiš sinhronizaciju i u nju
 uključiš lozinke. Pogledaj
-<a href="https://kepuli.tv/privacy/">politiku privatnosti</a> i
-<a href="https://kepuli.tv/terms/">uslove korišćenja</a>.</p>
+<a href="../sr/privacy/">politiku privatnosti</a> i
+<a href="../sr/terms/">uslove korišćenja</a>.</p>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Preuzmi Kepuli-TV</h2>
 <p>Besplatan i otvorenog koda. Ne sadrži kanale: donesi sopstvenu pretplatu i koristi ga samo za sadržaj koji imaš pravo da gledaš.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Proširenje za pregledač</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener">Dodaj u Chrome</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener">Dodaj u Firefox</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener"><img src="../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener"><img src="../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener"><img src="../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Na Androidu se Kepuli-TV instalira u Firefox: <a href="../sr/iptv-player-android/">kako se podešava</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Aplikacija</p>
+<p class="stores">
+  <a data-store="android" href="../sr/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone i iPad<small>Uskoro</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Radije bi u pregledaču? Na Androidu se Kepuli-TV instalira i u Firefox: <a href="../sr/iptv-player-android/">kako se podešava</a>.</p>
 <p class="phone-note ios">Na iPhone-u se Kepuli-TV instalira u pregledač Orion: <a href="../sr/iptv-player-iphone/">kako se podešava</a>.</p>
 </section>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, Licenca MIT. <a href="../privacy/">Politika privatnosti</a>, <a href="../terms/">Uslovi korišćenja</a> (na engleskom)</p>
-  <p>Kepuli-TV je samo plejer i nije povezan ni sa jednim IPTV provajderom, kao ni sa kompanijama Google, Mozilla i Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Licenca MIT. <a href="../sr/privacy/">Politika privatnosti</a>, <a href="../sr/terms/">Uslovi korišćenja</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Izvorni kod na GitHubu</a>. Verzija 1.19.1.</p>
+  <p>Kepuli-TV je samo plejer i nezavisan projekat, koji nije povezan ni sa IPTV provajderima ni sa bilo kojom drugom kompanijom. Imena i logotipi pregledača su žigovi svojih vlasnika.</p>
 </footer>
 
 </div>

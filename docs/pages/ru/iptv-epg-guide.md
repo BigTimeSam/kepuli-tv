@@ -57,7 +57,7 @@ Kepuli-TV читает программу передач (EPG) твоей под
 
 На узком экране телегид отдаёт сетке почти всё место: листай, чтобы
 двигаться во времени, а касание передачи открывает сведения о ней панелью
-снизу. См. [Android](/iptv-player-android/) и
+снизу. См. [Android](/iptv-app-android/) и
 [iPhone](/iptv-player-iphone/).
 
 Всё целиком описано в [руководстве пользователя](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (на английском).

@@ -1,16 +1,19 @@
 ---
 title: Player IPTV pentru Android în Firefox, gratuit | Kepuli-TV
-description: Urmărește-ți abonamentul IPTV pe un telefon sau o tabletă Android, fără o aplicație separată. Kepuli-TV se instalează în Firefox pentru Android ca supliment, gratuit și open source.
+description: Urmărește-ți abonamentul IPTV în Firefox, pe un telefon sau o tabletă Android. Kepuli-TV se instalează în Firefox pentru Android ca supliment, gratuit și open source.
 alt: Kepuli-TV redă un canal în direct lângă lista de canale
 ---
 
 # Player IPTV pentru Android, în Firefox
 
-Pe un telefon sau o tabletă Android, Kepuli-TV merge în Firefox, care
-instalează acolo suplimente la fel ca pe calculator. Chrome pentru Android
-nu instalează extensii, așa că rămâne Firefox. Primești același player:
-canale în direct cu ghid de programe, filme și seriale din propriul tău
-playlist M3U, cont Xtream Codes sau portal Stalker.
+Kepuli-TV are [propria aplicație pentru Android](/iptv-app-android/), în
+testare pe Google Play, pentru telefon, tabletă și televizor. Pagina aceasta
+este pentru cei care îl preferă în browser: pe un telefon sau o tabletă
+Android merge în Firefox, care instalează acolo suplimente la fel ca pe
+calculator. Chrome pentru Android nu instalează extensii, așa că rămâne
+Firefox. Primești același player: canale în direct cu ghid de programe, filme
+și seriale din propriul tău playlist M3U, cont Xtream Codes sau portal
+Stalker.
 
 ## Instalează-l pe Android
 
@@ -41,8 +44,8 @@ playlist M3U, cont Xtream Codes sau portal Stalker.
 
 ## Bine de știut
 
-- Un Android TV sau un set-top box nu a fost încercat: pagina aceasta este
-  pentru telefoane și tablete cu Firefox.
+- Pentru Android TV și Google TV există [aplicația](/iptv-app-android/):
+  pagina aceasta este pentru telefoane și tablete cu Firefox.
 - Pe iPhone calea trece prin alt browser: vezi
   [iPhone](/iptv-player-iphone/).
 - Restul se află în [ghidul utilizatorului](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (în engleză).

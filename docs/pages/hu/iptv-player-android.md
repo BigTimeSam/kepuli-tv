@@ -1,13 +1,16 @@
 ---
 title: IPTV-lejátszó Androidra a Firefoxban, ingyen | Kepuli-TV
-description: Nézd a saját IPTV-előfizetésedet androidos telefonon vagy táblagépen, külön alkalmazás nélkül. A Kepuli-TV kiegészítőként települ az androidos Firefoxba, ingyenes és nyílt forráskódú.
+description: Nézd a saját IPTV-előfizetésedet a Firefoxban, androidos telefonon vagy táblagépen. A Kepuli-TV kiegészítőként települ az androidos Firefoxba, ingyenes és nyílt forráskódú.
 alt: A Kepuli-TV élő csatornát játszik le a csatornalista mellett
 ---
 
 # IPTV-lejátszó Androidra, a Firefoxban
 
-Androidos telefonon vagy táblagépen a Kepuli-TV a Firefoxban fut, amely ott
-ugyanúgy telepít kiegészítőket, mint számítógépen. Az androidos Chrome nem
+A Kepuli-TV-nek [önálló androidos alkalmazása](/iptv-app-android/) is van,
+tesztelés alatt a Google Playen, telefonra, táblagépre és tévére. Ez az oldal
+azoknak szól, akik inkább böngészőben használnák: androidos telefonon vagy
+táblagépen a Firefoxban fut, amely ott ugyanúgy telepít kiegészítőket, mint
+számítógépen. Az androidos Chrome nem
 telepít bővítményeket, ezért marad a Firefox. Ugyanazt a lejátszót kapod:
 élő csatornák műsorfüzettel, filmek és sorozatok a saját M3U lejátszási
 listádról, Xtream Codes fiókodból vagy Stalker portálodról.
@@ -44,8 +47,8 @@ listádról, Xtream Codes fiókodból vagy Stalker portálodról.
 
 ## Jó tudni
 
-- Android TV-n és beltéri egységen nem próbáltuk ki: ez Firefoxot futtató
-  telefonokra és táblagépekre való.
+- Android TV-re és Google TV-re ott van [az alkalmazás](/iptv-app-android/):
+  ez Firefoxot futtató telefonokra és táblagépekre való.
 - iPhone-on másik böngésző az út: lásd
   [iPhone](/iptv-player-iphone/).
 - Minden más a [felhasználói útmutatóban](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (angolul) van.

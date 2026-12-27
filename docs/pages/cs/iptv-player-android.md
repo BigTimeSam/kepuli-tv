@@ -1,16 +1,18 @@
 ---
 title: IPTV přehrávač pro Android ve Firefoxu, zdarma | Kepuli-TV
-description: Sleduj vlastní IPTV předplatné na telefonu nebo tabletu s Androidem bez zvláštní aplikace. Kepuli-TV se instaluje do Firefoxu pro Android jako doplněk, zdarma a s otevřeným kódem.
+description: Sleduj vlastní IPTV předplatné ve Firefoxu na telefonu nebo tabletu s Androidem. Kepuli-TV se instaluje do Firefoxu pro Android jako doplněk, zdarma a s otevřeným kódem.
 alt: Kepuli-TV přehrává živý kanál vedle seznamu kanálů
 ---
 
 # IPTV přehrávač pro Android, ve Firefoxu
 
-Na telefonu nebo tabletu s Androidem běží Kepuli-TV ve Firefoxu, který tam
-instaluje doplňky stejně jako na počítači. Chrome pro Android rozšíření
-neinstaluje, takže zbývá Firefox. Dostaneš stejný přehrávač: živé kanály
-s programovým průvodcem, filmy a seriály z vlastního playlistu M3U, účtu
-Xtream Codes nebo portálu Stalker.
+Kepuli-TV má [vlastní aplikaci pro Android](/iptv-app-android/), v testování
+na Google Play, pro telefon, tablet i televizi. Tahle stránka je pro ty, kdo
+ho chtějí raději v prohlížeči: na telefonu nebo tabletu s Androidem běží ve
+Firefoxu, který tam instaluje doplňky stejně jako na počítači. Chrome pro
+Android rozšíření neinstaluje, takže zbývá Firefox. Dostaneš stejný
+přehrávač: živé kanály s programovým průvodcem, filmy a seriály z vlastního
+playlistu M3U, účtu Xtream Codes nebo portálu Stalker.
 
 ## Instalace na Androidu
 
@@ -41,8 +43,8 @@ Xtream Codes nebo portálu Stalker.
 
 ## Dobré vědět
 
-- Android TV ani set-top box jsme nezkoušeli: tohle je pro telefony a
-  tablety s Firefoxem.
+- Pro Android TV a Google TV je tu [aplikace](/iptv-app-android/): tohle je
+  pro telefony a tablety s Firefoxem.
 - Na iPhonu vede cesta přes jiný prohlížeč: viz
   [iPhone](/iptv-player-iphone/).
 - Všechno ostatní je v [uživatelské příručce](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (anglicky).

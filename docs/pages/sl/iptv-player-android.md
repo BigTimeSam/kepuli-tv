@@ -1,16 +1,18 @@
 ---
 title: Predvajalnik IPTV za Android v Firefoxu, brezplačen | Kepuli-TV
-description: Glej svojo naročnino IPTV na telefonu ali tablici Android brez ločene aplikacije. Kepuli-TV se namesti v Firefox za Android kot dodatek, brezplačen in odprtokoden.
+description: Glej svojo naročnino IPTV v Firefoxu na telefonu ali tablici Android. Kepuli-TV se namesti v Firefox za Android kot dodatek, brezplačen in odprtokoden.
 alt: Kepuli-TV predvaja kanal v živo ob seznamu kanalov
 ---
 
 # Predvajalnik IPTV za Android, v Firefoxu
 
-Na telefonu ali tablici Android Kepuli-TV deluje v Firefoxu, ki tam namešča
-dodatke tako kot na računalniku. Chrome za Android razširitev ne namešča,
-zato ostane Firefox. Dobiš isti predvajalnik: kanale v živo s programskim
-vodičem, filme in serije iz svojega seznama predvajanja M3U, računa Xtream
-Codes ali portala Stalker.
+Kepuli-TV ima [svojo aplikacijo za Android](/iptv-app-android/), v preizkušanju
+v Googlu Play, za telefon, tablico in televizor. Ta stran je za tiste, ki ga
+imajo raje v brskalniku: na telefonu ali tablici Android deluje v Firefoxu, ki
+tam namešča dodatke tako kot na računalniku. Chrome za Android razširitev ne
+namešča, zato ostane Firefox. Dobiš isti predvajalnik: kanale v živo s
+programskim vodičem, filme in serije iz svojega seznama predvajanja M3U,
+računa Xtream Codes ali portala Stalker.
 
 ## Namestitev v Androidu
 
@@ -42,8 +44,8 @@ Codes ali portala Stalker.
 
 ## Dobro je vedeti
 
-- Android TV ali sprejemnik nista bila preizkušena: to je za telefone in
-  tablice s Firefoxom.
+- Za Android TV in Google TV je na voljo [aplikacija](/iptv-app-android/): to
+  je za telefone in tablice s Firefoxom.
 - Na iPhonu pot vodi prek drugega brskalnika: glej
   [iPhone](/iptv-player-iphone/).
 - Vse drugo je v [uporabniškem priročniku](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (v angleščini).

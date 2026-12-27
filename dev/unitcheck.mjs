@@ -2347,8 +2347,8 @@ check('accounts: what it takes to connect', [isConfigured({ type: 'm3u', url: 'h
 /* ----------------------------------------------- dev/listings.mjs */
 
 check('a wrapped paragraph is one line for the store',
-  unwrap('Watch your own\nsubscription.\n\n\nWHAT YOU GET\n\n• A bullet that\n  goes on.\n• Another.\n- Samuli\n\n\nSEE IT\n\nA tour:\nhttps://example.com/v'),
-  'Watch your own subscription.\n\nWHAT YOU GET\n\n• A bullet that goes on.\n• Another.\n- Samuli\n\nSEE IT\n\nA tour: https://example.com/v');
+  unwrap('Watch your own\nsubscription.\n\n\nWHAT YOU GET\n\n• A bullet that\n  goes on.\n• Another.\n- BigTimeSam\n\n\nSEE IT\n\nA tour:\nhttps://example.com/v'),
+  'Watch your own subscription.\n\nWHAT YOU GET\n\n• A bullet that goes on.\n• Another.\n- BigTimeSam\n\nSEE IT\n\nA tour: https://example.com/v');
 check('a word five times is a keyword list; short words and four times are not',
   repeats('stream stream stream stream stream and and and and and IPTV IPTV IPTV IPTV'), [['stream', 5]]);
 check('every listing is within the store\'s limits, and _locales is in step', checkListings(), []);

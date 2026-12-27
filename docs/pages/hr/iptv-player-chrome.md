@@ -43,9 +43,10 @@ za taj poslužitelj.
 
 ## Dobro je znati
 
-- Chrome na Androidu i na iPhoneu ne instalira proširenja. Za telefon vidi
-  [Android](/iptv-player-android/) i
-  [iPhone](/iptv-player-iphone/).
+- Microsoft Edge ima isto proširenje u vlastitoj trgovini, Edge Add-ons.
+- Chrome na Androidu i na iPhoneu ne instalira proširenja. Za telefon, tablet
+  ili televizor vidi [aplikaciju za Android](/iptv-app-android/), a za
+  [iPhone](/iptv-player-iphone/) njegovu vlastitu stranicu.
 - MKV datoteke reproduciraju se u kartici, i s premotavanjem, sa zvukom
   AC-3, E-AC-3 i DTS: vidi [MKV u pregledniku](/mkv-player-browser/).
 - Sve ostalo je u [korisničkom priručniku](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (na engleskom).

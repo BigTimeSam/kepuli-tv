@@ -1,18 +1,18 @@
 ---
 title: Spørsmål og svar | Kepuli-TV – IPTV-spiller
-description: Er Kepuli-TV gratis? Følger det med kanaler? Virker den på Android og iPhone? Korte svar om IPTV-spilleren, en utvidelse for Chrome og Firefox.
+description: Er Kepuli-TV gratis? Følger det med kanaler? Virker den på Android og iPhone? Korte svar om IPTV-spilleren for Chrome, Firefox, Edge og Android.
 alt: Kepuli-TV spiller av en direktekanal ved siden av kanallisten
 ---
 
 # Spørsmål og svar
 
-Korte svar om Kepuli-TV, den gratis IPTV-spilleren som er en utvidelse for
-Chrome og Firefox, med lenke til siden som har trinnene.
+Korte svar om Kepuli-TV, den gratis IPTV-spilleren for Chrome, Firefox, Edge
+og Android, med lenke til siden som har trinnene.
 
 ## Er Kepuli-TV gratis?
 
 Ja. Den er gratis og har åpen kildekode under MIT-lisensen. Det er ingen
-konto hos oss, ingen betalt versjon, og utvidelsen sender oss ingenting.
+konto hos oss, ingen betalt versjon, og spilleren sender oss ingenting.
 
 ## Følger det med kanaler i Kepuli-TV?
 
@@ -23,25 +23,36 @@ IPTV-abonnementer.
 
 ## Hvilke nettlesere kjører den i?
 
-Google Chrome 116 eller nyere og Mozilla Firefox 130 eller nyere på en
-datamaskin, Firefox for Android 142 eller nyere, og Orion på iPhone. Se
+Google Chrome 116 eller nyere, Mozilla Firefox 130 eller nyere og Microsoft
+Edge på en datamaskin, Firefox for Android 142 eller nyere, og Orion på
+iPhone. Se
 [Chrome](/iptv-player-chrome/), [Firefox](/iptv-player-firefox/),
 [Android](/iptv-player-android/) og [iPhone](/iptv-player-iphone/).
 
 ## Er Kepuli-TV tilknyttet noen IPTV-leverandør?
 
-Nei, og heller ikke Google, Mozilla eller Kagi. Bruk den bare til innhold
-du har rett til å se.
+Nei, og heller ikke noe annet selskap: det er et uavhengig prosjekt. Bruk den
+bare til innhold du har rett til å se.
 
 ## Virker den på Android?
 
-Ja, i Firefox for Android. Chrome for Android installerer ikke utvidelser.
-Trinnene står på [Android-siden](/iptv-player-android/).
+Ja. Kepuli-TV finnes som egen app for Android-telefoner og nettbrett og testes
+på Google Play: du blir med i testen i tre trinn, som står på
+[siden om Android-appen](/iptv-app-android/). Den kjører også i
+[Firefox for Android](/iptv-player-android/). Chrome for Android installerer
+ikke utvidelser.
+
+## Virker den på Android TV og Google TV?
+
+Ja, som den samme [Android-appen](/iptv-app-android/), styrt med
+fjernkontrollen. Du blir med i testen på en telefon eller datamaskin og
+installerer appen fra TV-ens egen Play Butikk.
 
 ## Virker den på iPhone?
 
 Ja, i nettleseren Orion, som installerer Firefox-utvidelser på iOS. Det
-gjør ikke Safari. Trinnene står på [iPhone-siden](/iptv-player-iphone/).
+gjør ikke Safari. Trinnene står på [iPhone-siden](/iptv-player-iphone/). En
+egen app for iPhone og iPad er på vei.
 
 ## Hvordan legger jeg til en M3U-spilleliste?
 
@@ -71,8 +82,8 @@ fortsette fra, og MKV-filer spilles av i fanen. Se
 
 ## Trenger jeg en egen mediespiller?
 
-Nei. Alt spilles av i nettleserfanen. For den sjeldne filen nettleseren
-ikke kan spille av, overlater spillerens meny strømmen til VLC.
+Nei. Alt spilles av i selve Kepuli-TV. For den sjeldne filen den ikke kan
+spille av, overlater spillerens meny strømmen til VLC.
 
 ## Kan jeg ta opp?
 
@@ -82,7 +93,7 @@ bruk.
 
 ## Hvor oppbevares brukernavnet og passordet mitt?
 
-I nettleserens egen lagring på enheten din. De når de andre datamaskinene
+I spillerens egen lagring på enheten din. De når de andre datamaskinene
 dine bare hvis du slår på synkronisering og tar med passord. Se
 [personvernerklæringen](/privacy/).
 
@@ -94,4 +105,5 @@ Tretti, og du bytter i innstillingene.
 
 [Brukerveiledningen](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (på engelsk) tar for seg de vanlige årsakene. Gjelder det
 en feil, oppretter du en [sak på GitHub](https://github.com/BigTimeSam/kepuli-tv/issues)
-med nettleseren din og trinnene, uten innloggingsopplysningene dine.
+med nettleseren eller enheten din og trinnene, uten innloggingsopplysningene
+dine.

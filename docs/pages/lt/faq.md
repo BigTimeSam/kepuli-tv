@@ -1,18 +1,18 @@
 ---
 title: Klausimai ir atsakymai | Kepuli-TV – IPTV grotuvas
-description: Ar Kepuli-TV nemokamas? Ar jame yra kanalų? Ar veikia Android ir iPhone? Trumpi atsakymai apie IPTV grotuvo plėtinį, skirtą Chrome ir Firefox.
+description: Ar Kepuli-TV nemokamas? Ar jame yra kanalų? Ar veikia Android ir iPhone? Trumpi atsakymai apie IPTV grotuvą, skirtą Chrome, Firefox, Edge ir Android.
 alt: Kepuli-TV groja tiesioginį kanalą šalia kanalų sąrašo
 ---
 
 # Klausimai ir atsakymai
 
-Trumpi atsakymai apie Kepuli-TV, nemokamą IPTV grotuvo plėtinį, skirtą Chrome
-ir Firefox, su nuoroda į puslapį, kuriame aprašyti veiksmai.
+Trumpi atsakymai apie Kepuli-TV, nemokamą IPTV grotuvą, skirtą Chrome,
+Firefox, Edge ir Android, su nuoroda į puslapį, kuriame aprašyti veiksmai.
 
 ## Ar Kepuli-TV nemokamas?
 
-Taip. Jis nemokamas ir atvirojo kodo, platinamas pagal MIT licenciją. Nėra
-nei paskyros pas mus, nei mokamos versijos, o plėtinys mums nieko nesiunčia.
+Taip. Jis nemokamas ir atvirojo kodo, platinamas pagal MIT licenciją. Nėra nei
+paskyros pas mus, nei mokamos versijos, o grotuvas mums nieko nesiunčia.
 
 ## Ar Kepuli-TV turi kanalų?
 
@@ -22,26 +22,36 @@ prenumeratų neparduodame, neteikiame ir nerekomenduojame.
 
 ## Kuriose naršyklėse jis veikia?
 
-Kompiuteryje – Google Chrome 116 arba naujesnėje ir Mozilla Firefox 130 arba
-naujesnėje, taip pat Firefox for Android 142 arba naujesnėje ir Orion
-naršyklėje iPhone telefone. Žr. [Chrome](/iptv-player-chrome/),
+Kompiuteryje: Google Chrome 116 arba naujesnėje, Mozilla Firefox 130 arba
+naujesnėje ir Microsoft Edge, taip pat Firefox for Android 142 arba naujesnėje
+ir Orion naršyklėje iPhone telefone. Žr. [Chrome](/iptv-player-chrome/),
 [Firefox](/iptv-player-firefox/), [Android](/iptv-player-android/) ir
 [iPhone](/iptv-player-iphone/).
 
 ## Ar Kepuli-TV susijęs su kokiu nors IPTV tiekėju?
 
-Ne, taip pat ir su Google, Mozilla ar Kagi. Naudok jį tik turiniui, kurį
-turi teisę žiūrėti.
+Ne, kaip ir su jokia kita įmone: tai nepriklausomas projektas. Naudok jį tik
+turiniui, kurį turi teisę žiūrėti.
 
 ## Ar jis veikia Android įrenginiuose?
 
-Taip, naršyklėje Firefox for Android. Chrome for Android plėtinių nediegia.
-Veiksmai aprašyti [Android puslapyje](/iptv-player-android/).
+Taip. Android telefonams ir planšetėms Kepuli-TV yra atskira programėlė,
+testuojama Google Play: prie testavimo prisijungsi trimis žingsniais, jie
+aprašyti [Android programėlės puslapyje](/iptv-app-android/). Grotuvas veikia
+ir naršyklėje [Firefox for Android](/iptv-player-android/). Chrome for Android
+plėtinių nediegia.
+
+## Ar jis veikia Android TV ir Google TV?
+
+Taip, tai ta pati [Android programėlė](/iptv-app-android/), valdoma nuotolinio
+valdymo pultu. Prie testavimo prisijungi telefone ar kompiuteryje, o
+programėlę įsidiegi iš paties televizoriaus Play parduotuvės.
 
 ## Ar jis veikia iPhone?
 
-Taip, naršyklėje Orion, kuri iOS sistemoje diegia Firefox priedus. Safari
-to nemoka. Veiksmai aprašyti [iPhone puslapyje](/iptv-player-iphone/).
+Taip, naršyklėje Orion, kuri iOS sistemoje diegia Firefox priedus. Safari to
+nemoka. Veiksmai aprašyti [iPhone puslapyje](/iptv-player-iphone/). Netrukus
+pasirodys ir atskira programėlė, skirta iPhone ir iPad.
 
 ## Kaip pridėti M3U grojaraštį?
 
@@ -71,8 +81,8 @@ vietomis, kur sustojai, o MKV failai groja skirtuke. Žr.
 
 ## Ar reikia atskiro medijos grotuvo?
 
-Ne. Viskas groja naršyklės skirtuke. Retą failą, kurio naršyklė nepaleidžia,
-grotuvo meniu perduoda į VLC.
+Ne. Viskas groja pačiame Kepuli-TV. Retą failą, kurio jis nepaleidžia, grotuvo
+meniu perduoda į VLC.
 
 ## Ar galiu įrašyti?
 
@@ -81,7 +91,7 @@ neįjungi nustatymuose, o įrašai skirti tik tau pačiam.
 
 ## Kur laikomi mano naudotojo vardas ir slaptažodis?
 
-Pačios naršyklės saugykloje tavo įrenginyje. Kitus tavo kompiuterius jie
+Paties grotuvo saugykloje tavo įrenginyje. Kitus tavo kompiuterius jie
 pasiekia tik tada, jei įjungi sinchronizavimą ir įtrauki slaptažodžius. Žr.
 [privatumo politiką](/privacy/).
 
@@ -91,6 +101,8 @@ Trisdešimčia, kalba keičiama nustatymuose.
 
 ## Kažkas neveikia. Kur klausti?
 
-Dažniausios priežastys aprašytos [naudotojo vadove](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (anglų kalba). Radęs
-klaidą, sukurk [GitHub pranešimą](https://github.com/BigTimeSam/kepuli-tv/issues),
-nurodyk naršyklę ir veiksmus, o prisijungimo duomenų nerašyk.
+Dažniausios priežastys aprašytos [naudotojo
+vadove](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong)
+(anglų kalba). Radęs klaidą, sukurk [GitHub
+pranešimą](https://github.com/BigTimeSam/kepuli-tv/issues), nurodyk naršyklę
+ar įrenginį ir veiksmus, o prisijungimo duomenų nerašyk.

@@ -56,7 +56,7 @@ furnizorului, deci cât de departe merge în urmă depinde de serviciu.
 
 Pe un ecran îngust ghidul lasă aproape tot spațiul grilei: glisează ca să
 te miști în timp, iar o atingere pe o emisiune îi deschide detaliile
-într-un panou care urcă de jos. Vezi [Android](/iptv-player-android/) și
+într-un panou care urcă de jos. Vezi [Android](/iptv-app-android/) și
 [iPhone](/iptv-player-iphone/).
 
 Totul este descris în [ghidul utilizatorului](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (în engleză).

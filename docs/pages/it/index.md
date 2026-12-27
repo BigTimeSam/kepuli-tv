@@ -1,18 +1,19 @@
 # Kepuli-TV – IPTV Player
 
-Un lettore IPTV gratuito e open source per Chrome e Firefox. Porta il tuo
-account Xtream Codes, la tua playlist M3U o il tuo portale Stalker e guarda
-TV in diretta, film e serie in una scheda del browser. Non c'è nessuna app da
-installare né un account da creare presso di noi, e i tuoi dati restano nel
-tuo browser.
+Un lettore IPTV gratuito e open source per Chrome, Firefox ed Edge, e un'app
+per telefoni, tablet e televisori Android. Porta il tuo account Xtream Codes,
+la tua playlist M3U o il tuo portale Stalker e guarda TV in diretta, film e
+serie. Non c'è nessun account da creare presso di noi, e i tuoi dati restano
+sul tuo dispositivo.
 
-| Browser | Installazione |
+| Dispositivo o browser | Installazione |
 | --- | --- |
 | Google Chrome 116 o successivo | [Chrome Web Store](https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi) |
 | Mozilla Firefox 130 o successivo | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
+| Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj) |
+| Telefono, tablet o televisore Android: l'app | In prova su Google Play, vedi [L'app per Android](#l-app-per-android) |
 | Android: Firefox per Android 142 o successivo | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), vedi [Su telefono o tablet](#su-telefono-o-tablet) |
 | iPhone (iOS): Orion | L'elenco di estensioni di Orion, vedi [Su telefono o tablet](#su-telefono-o-tablet) |
-| Telefono, tablet o televisore Android: l'app | In prova su Google Play, vedi [L'app per Android](#l-app-per-android) |
 
 **[Guarda la presentazione di quattro minuti su YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -23,10 +24,12 @@ lingue.
 ## Funzioni principali
 
 - **TV in diretta** per paese e argomento, con ciò che è in onda adesso, una
-  guida programmi interattiva, il catch-up e la ricerca dei programmi
+  guida programmi interattiva, il catch-up e la ricerca dei programmi; se il
+  flusso di un canale conserva anche ciò che è già andato in onda, puoi
+  tornare indietro fin dove arriva
 - **Film e serie** come copertine o in elenco, filtrati per categoria e
-  durata, con trama, voto, regista, cast, titoli affini e il formato del
-  file, e se si riproduce nel tuo browser; i film visti sono segnati, la
+  durata, con trama, voto, regista, cast, titoli affini e il formato del file,
+  e se si riproduce sul tuo dispositivo; i film visti sono segnati, la
   riproduzione riprende da dove ti eri fermato e l'episodio successivo parte
   da solo
 - **Una pagina iniziale** con ciò che hai lasciato a metà, ciò che va in onda
@@ -34,8 +37,8 @@ lingue.
 - **MKV nel browser**, con spostamento nel file, sottotitoli nella dimensione
   e nello stile che scegli e tutte le tracce audio, anche AC-3, E-AC-3 e DTS
 - **Registrazione** del canale che stai guardando o di un programma
-  pianificato dalla guida, conservata nel browser e salvata come file quando
-  vuoi
+  pianificato dalla guida, conservata nel lettore e salvata come file quando
+  vuoi, così come viene trasmessa o compressa a circa metà delle dimensioni
 - **Due canali affiancati**, se il tuo abbonamento consente due flussi o se
   hai un secondo account con lo stesso provider
 - **Preferiti** ovunque, elenchi di canali personali, e solo i paesi e le
@@ -43,12 +46,13 @@ lingue.
 - **Più account** uno accanto all'altro, e sincronizzazione tra computer
   tramite quella del browser, disattivata finché non la attivi
 - **Chromecast**, picture in picture e passaggio a VLC o a un altro lettore
-- **Pensato per la tastiera**, in trenta lingue, scuro o chiaro
+- **Pensato per la tastiera**, le dita e il telecomando, in trenta lingue,
+  scuro o chiaro
 
 ## Per iniziare
 
 1. Installa Kepuli-TV dallo store del tuo browser e clicca sulla sua icona
-   nella barra degli strumenti.
+   nella barra degli strumenti, oppure apri l'app per Android.
 2. Incolla l'indirizzo M3U del tuo provider (o scegli la playlist come file),
    oppure inserisci server, nome utente e password di Xtream Codes, o un
    portale Stalker con l'indirizzo MAC registrato per il tuo abbonamento.
@@ -160,7 +164,8 @@ segnalazioni su GitHub che li chiedono vengono chiuse. Kepuli-TV non ha legami
 con alcun fornitore, e il suo nome e il suo logo non possono essere usati per
 pubblicizzarne o raccomandarne uno.
 
-Le tue credenziali sono conservate nell'archivio del browser sul tuo
-computer, e raggiungono altri computer solo se attivi la sincronizzazione e
-includi le password. Vedi l'[informativa sulla privacy](https://kepuli.tv/privacy/)
-e le [condizioni d'uso](https://kepuli.tv/terms/).
+Le tue credenziali sono conservate nell'archivio del lettore sul tuo
+dispositivo, e raggiungono altri computer solo se attivi la sincronizzazione e
+includi le password. Vedi
+l'[informativa sulla privacy](https://kepuli.tv/privacy/) e le
+[condizioni d'uso](https://kepuli.tv/terms/).

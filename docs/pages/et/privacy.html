@@ -1,0 +1,404 @@
+---
+title: Privaatsuspoliitika | Kepuli-TV
+description: Brauserilaienduse Kepuli-TV ning Androidi, iPhone'i ja iPadi Kepuli-TV rakenduste privaatsuspoliitika: milliseid andmeid need käitlevad, kuhu neid saadetakse ja kuidas neid kustutada.
+note: See on tõlge. Kui see erineb ingliskeelsest tekstist, kehtib ingliskeelne tekst:
+---
+
+<h1>Privaatsuspoliitika</h1>
+<p class="meta">Kehtib Kepuli-TV brauserilaienduse kohta Chrome'ile, Firefoxile ja Edge'ile ning Kepuli-TV rakenduste kohta Androidi telefonidele, tahvelarvutitele ja teleritele ning iPhone'ile ja iPadile. Jõustunud 27. detsembril 2026, versioon 1.9</p>
+
+<section class="summary">
+  <h2>Lühidalt</h2>
+  <ul>
+    <li><strong>Arendajale andmeid ei saadeta</strong>, välja arvatud vastus, mille võid soovi korral anda ühe küsimusega vormis, mis avaneb laienduse eemaldamisel. Ei analüütikat, ei jälgimist, ei reklaame ega kontot arendaja juures.</li>
+    <li><strong>Seadeid ja isiklikke loendeid hoitakse sinu enda seadmes</strong> ning ainult siis, kui lülitad sünkroonimise sisse, ka sinu brauseri enda sünkroonimisruumis, mille brauser viib sinu teistesse arvutitesse. Kasutajaandmed saadetakse sinu seadistatud teenusele päringute autentimiseks.</li>
+    <li><strong>Arendaja ei saa, ei näe ega salvesta kunagi ühtegi sinu andmet.</strong> Laiendusel ei ole taustaserverit.</li>
+    <li><strong>Võrgupäringud lähevad aadressidele, mille sa ise ette annad</strong>, see tähendab sinu enda IPTV-serverisse või esitusloendi ja selles nimetatud saatekava aadressile, ning kanalite logode puhul GitHubi failiserverisse, kus asub avalik logode kogu (vaata 3. jaotist).</li>
+    <li><strong>Laiendus ei näe lehti, mida sa sirvid.</strong> Sellel ei ole sisuskripte (content scripts) ja see ei küsi paigaldamisel juurdepääsu ühelegi veebisaidile.</li>
+    <li><strong>Androidi, iPhone'i ja iPadi rakendused on sama mängija.</strong> Rakendus on laiendus, mida käitab rakenduse sees brauserimootor, seega kehtib kõik siin kirjas olev ka selle kohta. Mis on rakenduses teisiti (mida süsteemilt lubada palutakse, mida mootor ise järele vaatab, mida Google Play arendajale teatab ja mida Google'i Casti tarkvara Google'ile saadab, kui oled Chromecastile edastanud), on kirjas 6. jaotises.</li>
+  </ul>
+</section>
+
+<h2><span class="num">1.</span>Mis on Kepuli-TV</h2>
+<p>
+  Kepuli-TV on brauserilaiendus, mis esitab brauseri kaardil <strong>kasutaja enda</strong>
+  Xtream Codesi IPTV-konto, M3U-esitusloendi või Stalkeri portaali sisu. Sellega ei tule kaasa
+  meediat, kanaliloendit ega oma kontosid: see on mängija ega esita midagi enne, kui kasutaja
+  lisab oma teenusepakkuja konto või esitusloendi.
+</p>
+<p>
+  Arendaja ja selle poliitika autor on <strong>BigTimeSam</strong>, eraisik. Kepuli-TV on
+  isiklik projekt, mitte ettevõtte toode. Kontakt:
+  <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>.
+</p>
+
+<h2><span class="num">2.</span>Milliseid andmeid laiendus käitleb</h2>
+<p>
+  Kõik allpool nimetatu tekib kasutaja enda toimingutest laienduse enda kaardil ja seda hoitakse
+  <strong>ainult kohapeal</strong>, brauseri laiendusepõhises salvestusruumis
+  (<code>chrome.storage.local</code> ja <code>IndexedDB</code>) seadmes, kus laiendust
+  kasutatakse.
+</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Andmed</th><th>Miks neid hoitakse</th><th>Kus need asuvad</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Iga lisatud konto ühenduse seaded: serveri aadress, port, kasutajanimi ja parool, esitusloendi aadress ja saatekava aadress või Stalkeri portaali aadress ja sinu pakkuja registreeritud MAC-aadress, ning nimi, mille kontole annad</td>
+      <td>Et ühenduda sinu enda IPTV-serveriga ilma kasutajaandmeid igal käivitamisel uuesti sisestamata</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Mängija eelistused: subtiitrite keel ja suurus, voo režiim, täiskasvanute kategooriate peitmine, välise mängija mall</td>
+      <td>Et liidese ja esituse seaded meeles püsiksid</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Lemmikud, vaatamisajalugu, jätkamiskohad ja nende saadete pealkirjad, mida oled mõne minuti vaadanud (tühja mängija lehel näidatavate soovituste jaoks)</td>
+      <td>Et näidata sinu enda loendeid ja jätkata esitust sealt, kus see pooleli jäi</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Sinu valik, kas sünkroonida, ja viimase sünkroonimise aeg</td>
+      <td>Et sünkroonida ainult siis, kui oled seda palunud</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Sinu tehtud salvestised ja plaanitud salvestused</td>
+      <td>Et neid soovi korral esitada või failina salvestada</td>
+      <td>Brauseri privaatne failiruum laienduse jaoks (origin private file system) ja <code>chrome.storage.local</code>; ei sünkroonita kunagi</td>
+    </tr>
+    <tr>
+      <td>Kataloogi vahemälu: kanalite, filmide ja sarjade loendid, kategooriad ja saatekava andmed</td>
+      <td>Et kogu kataloogi ei peaks igal käivitamisel uuesti alla laadima</td>
+      <td><code>IndexedDB</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  <strong>Arvutitevaheline sünkroonimine on välja lülitatud, kui sa seda just sisse ei
+  lülita</strong> (<em>Seaded → Konto ja andmed</em>). Kui see on sees, kirjutatakse sinu
+  kontod, seaded, lemmikud, kanaliloendid, meeldetuletused ning vaatamisajaloo ja
+  jätkamiskohtade uusim osa ka brauseri sünkroonimisruumi (<code>chrome.storage.sync</code>),
+  mida Chrome hoiab sinu Google'i kontol, Firefox sinu Firefoxi kontol ja Edge sinu Microsofti
+  kontol ning mille need toovad samale kontole sisse logitud arvutitesse. See salvestusruum on
+  brauseri oma ja sellele kehtivad Google'i, Mozilla või Microsofti tingimused; arendajal
+  sellele juurdepääsu ei ole. Paroolid lähevad sinna ainult siis, kui märgid ka valiku <em>Kaasa
+  paroolid</em>; ilma selleta läheb Xtreami konto ilma paroolita, kasutajaandmeid sisaldav
+  saatekava aadress läheb tühjana, sinu lemmikute ja ajaloo vooaadressid jäävad maha (need
+  sisaldavad sageli sinu kasutajanime ja parooli) ning esitusloend, mille aadress sisaldab
+  kasutajaandmeid, ei lähe üldse, ega ka selle loendid. Ilma selleta ei lähe ka Stalkeri
+  portaali konto, sest selle MAC-aadress toimib paroolina. Loendeid tähistab sünkroonimisruumis
+  kontost tuletatud kood, mitte konto aadress. Sünkroonimise väljalülitamine peatab selle;
+  kataloogi vahemälu ei sünkroonita kunagi.
+</p>
+<p>
+  Laiendus ei küsi ega käitle nimesid, e-posti aadresse, asukohta, makseteavet, terviseteavet,
+  kontakte, sõnumeid ega sirvimisajalugu.
+</p>
+
+<h2><span class="num">3.</span>Kuhu andmeid saadetakse</h2>
+<p>
+  Laiendusel ei ole oma serverit ega pilveteenust ning see ei saada arendajale midagi.
+  Võrguliiklus tekib ainult järgmistel juhtudel:
+</p>
+<ul>
+  <li>
+    <strong>Sinu enda IPTV-server.</strong> Laiendus hangib kataloogid, saadete andmed ja
+    meediavood aadressilt, mille seadetes sisestad. Xtream Codesi API toimimisviisi tõttu
+    liiguvad kasutajanimi ja parool päringu URL-is. Sinu pakkuja näeb seda liiklust, sealhulgas
+    sinu IP-aadressi ja seda, mida vaatad; sellele kehtivad <strong>tema</strong> tingimused ja
+    privaatsuspoliitika, mitte käesolev.
+  </li>
+  <li>
+    <strong>Sinu esitusloend ja selle saatekava.</strong> M3U-esitusloendiga konto puhul laadib
+    laiendus esitusloendi alla sinu sisestatud aadressilt ja XMLTV-saatekava sinu sisestatud või
+    esitusloendis nimetatud aadressilt. Need serverid näevad päringut, sealhulgas sinu
+    IP-aadressi.
+  </li>
+  <li>
+    <strong>Sinu Stalkeri portaal.</strong> Stalkeri portaali konto puhul suhtleb laiendus sinu
+    sisestatud portaaliaadressiga nii, nagu teeb seda MAG-digiboks: sinu sisestatud MAC-aadress
+    saadetakse küpsises ja päringu User-Agent nimetab MAG-boksi. Salvestis tehakse samadest
+    voogudest, mida võiksid vaadata, ja see jääb sinu seadmesse.
+  </li>
+  <li>
+    <strong>Sinu brauseri sünkroonimine, ainult kui selle sisse lülitad.</strong> Vaata 2.
+    jaotist. Need andmed saadab Google'i, Mozilla või Microsofti serveritesse brauser, mitte
+    laiendus.
+  </li>
+  <li>
+    <strong>Kui laienduse eemaldad.</strong> Brauser avab Google'i vormide lehe ühe küsimusega,
+    mis küsib põhjust. Selle aadress sisaldab vormi eeltäidetuna laienduse versiooni, brauseri
+    liiki (Chrome'i või Firefoxi oma) ja liidese keelt ning mitte midagi muud: ei konto,
+    serveri, esitusloendi ega vaatamise andmeid. Midagi ei saadeta, kui sa just ei vali vastust
+    ega vajuta nuppu Esita; vorm ei kogu sinu e-posti aadressi ega palu sisse logida. Vastused
+    jõuavad arendajani Google'i vormide kaudu Google'i privaatsuspoliitika alusel. Võid lehe ka
+    lihtsalt sulgeda.
+  </li>
+  <li>
+    <strong>Kanalite logod.</strong> Paljude pakkujate logoaadressid ei vii kuhugi, seepärast
+    otsib laiendus iga kanali logo kõigepealt kogust tv-logos, mis on avalik telekanalite logode
+    kogu GitHubis, ja laadib vaste aadressilt <code>raw.githubusercontent.com</code>. Kogu
+    failide loend on laiendusega kaasas, nii et otsing ise ei saada midagi; laaditakse ainult
+    pilt, nagu iga veebileht pilti laadib. GitHub näeb sinu IP-aadressi, brauseri andmeid ja
+    seda, milliseid logofaile laaditakse, ning võiks seega järeldada, millised kanalid on sinu
+    avatud loendites. Päring ei sisalda sinu kontot, serverit, kasutajaandmeid ega tunnust. Kui
+    kogus vastet ei ole, tuleb logo sinu pakkuja antud aadressilt.
+  </li>
+  <li>
+    <strong>Kaanepildid ja sinu pakkuja logod.</strong> Brauser laadib need pildid aadressidelt,
+    mille sinu pakkuja on loendisse pannud (aadressi, mis viib github.com-i faililehele,
+    loetakse sama failina aadressil <code>raw.githubusercontent.com</code>, kust GitHub seda
+    edastab). Need võivad viia kolmanda osapoole serverisse, mis näeb siis sinu IP-aadressi ja
+    brauseri andmeid täpselt nii, nagu iga veebilehe pildi laadimisel. Laiendus neid aadresse ei
+    vali ega lisa neile mingeid tunnuseid.
+  </li>
+  <li>
+    <strong>Üleandmine välisele mängijale.</strong> Kui kasutad üleandmise võimalust (VLC, IINA,
+    mpv), koostab laiendus esitusloendi faili või URL-i ja annab selle sinu
+    operatsioonisüsteemile. Aadress sisaldab sinu IPTV kasutajaandmeid, kuid ei lahku sinu
+    seadmest: see antakse kohapeal üle sinu paigaldatud mängijale, mis avab voo sinu enda
+    serverist.
+  </li>
+  <li>
+    <strong>Lingid, mida klõpsad.</strong> Filmi või sarja IMDb leht ja treiler YouTube'is,
+    selle tegijate seas nimetatud isiku otsing IMDb-s ning Abi, mis avab kasutusjuhendi
+    GitHubis, avanevad uuel kaardil ainult siis, kui neid klõpsad; see sait näeb siis külastust
+    nagu iga teist. IMDb otsing saadab isiku nime ja mitte midagi sinu konto ega vaadatava
+    kohta.
+  </li>
+  <li>
+    <strong>Lõikelauale kopeerimine ja esitusloendi failid.</strong> Voo URL kopeeritakse ainult
+    siis, kui klõpsad sõnaselgelt selle kopeerimiseks, ja esitusloendi fail (<code>.m3u</code>)
+    salvestatakse ainult siis, kui selle valid. Mõlemad sisaldavad sinu kasutajaandmeid: kohtle
+    neid nagu oma parooli ja ole ettevaatlik, kuhu need kleebid või kellega neid jagad.
+  </li>
+</ul>
+
+<h2><span class="num">4.</span>Kasutajaandmete hoidmine ja turvalisus</h2>
+<div class="note">
+  <p>
+    Sinu IPTV kasutajaandmeid hoitakse brauseri laienduste salvestusruumis
+    <strong>krüptimata</strong>, nagu laienduste kohalikke andmeid üldiselt. Neid saab lugeda
+    igaüks, kellel on juurdepääs sinu kasutajakontole või brauseriprofiilile selles seadmes. Kui
+    see teeb muret, ära kasuta laiendust jagatud ega järelevalveta arvutis.
+  </p>
+</div>
+<p>
+  Kasutajaandmed saadetakse sinu antud aadressile muutmata kujul. Kui sinu server kasutab
+  protokolli <code>http</code>, on see liiklus ka võrgus krüptimata, seega kasuta
+  <code>https</code>-aadressi alati, kui pakkuja seda võimaldab.
+</p>
+
+<h2><span class="num">5.</span>Load ja miks neid küsitakse</h2>
+<ul>
+  <li><strong><code>storage</code></strong>: seadete, kasutajaandmete, lemmikute, ajaloo ja jätkamiskohtade hoidmiseks seadmes ning, kui lülitad sünkroonimise sisse, brauseri sünkroonimisruumis.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong>: ainult Stalkeri portaali konto jaoks: brauseriseansi ajaks kehtiv reegel lisab MAC-aadressi küpsise ja MAG-boksi User-Agenti päringutele, mis lähevad <strong>ainult selle portaali aadressile</strong>, mida leht ise teha ei saa. See toimib ainult aadressidel, millele oled juurdepääsu andnud, ei muuda ühtegi teist päringut ja kaob, kui brauser suletakse.</li>
+  <li><strong><code>alarms</code></strong>: meeldetuletuse või plaanitud salvestuse aja pidamiseks siis, kui mängija on suletud, et salvestus algaks ja meeldetuletus antaks. Midagi ei lahku seadmest.</li>
+  <li><strong><code>notifications</code></strong> (valikuline): paigaldamisel seda <em>ei</em> küsita. Brauser küsib siis, kui lisad esimese meeldetuletuse või lülitad seadetes teavitused sisse; meeldetuletust näidatakse seejärel teavitusena, kui mängija on suletud või pole nähtaval. See nimetab saadet ja selle kanalit ning seda näidatakse ainult sinu seadmes.</li>
+  <li><strong><code>unlimitedStorage</code></strong>: kataloogi vahemälu ja salvestiste jaoks. Tavaline IPTV-kataloog on kümneid megabaite suur ja ületab brauseri vaikekvoodi.</li>
+  <li>
+    <strong>Valikuline juurdepääs serveritele</strong> (<code>http://*/*</code>,
+    <code>https://*/*</code>): paigaldamisel seda <em>ei</em> küsita. Brauser küsib luba ainult
+    siis, kui sisestad oma serveri aadressi, ja annab selle <strong>ainult selle aadressi
+    jaoks</strong>. Seda on vaja, sest sinu serveri aadressi ei saa ette teada. Kui sinu pakkuja
+    suunab oma vood teise serverisse, ei avalda brauser, millisesse; mängija pakub siis valikut
+    <strong>Luba kõik aadressid</strong> ning juurdepääs igale aadressile antakse ainult siis,
+    kui seda klõpsad ja brauseri küsimusega nõustud. Seda kasutatakse üksnes sinu pakkuja
+    voogude esitamiseks.
+  </li>
+</ul>
+<p>
+  Laiendusel ei ole sisuskripte: see ei loe, muuda ega jälgi ühtegi teist kaarti ega veebilehte.
+  See tegutseb üksnes omaenda kaardil.
+</p>
+
+<h2><span class="num">6.</span>Androidi, iPhone'i ja iPadi rakendused</h2>
+<p>
+  Rakendus Androidi telefonidele, tahvelarvutitele ja teleritele (Google Play) ning rakendus
+  iPhone'ile ja iPadile (App Store), mõlemad tunnusega
+  <code>io.github.bigtimesam.kepulitv</code>, on sama mängija: laienduse enda failid, mida
+  käitab rakenduse sees brauserimootor. Jaotised 1 kuni 5 kirjeldavad neid samamoodi nagu
+  laiendust, lugedes „laienduse“ asemel „rakendus“, järgmiste erinevustega.
+</p>
+<ul>
+  <li>
+    <strong>Kus andmed asuvad.</strong> Kõike 2. jaotises nimetatut hoitakse seadmes rakenduse
+    enda privaatses salvestusruumis, mida teised rakendused lugeda ei saa, ja mitte kusagil
+    mujal. Rakenduse taga ei ole brauserikontot, seega ei sünkroonita midagi teise seadmesse.
+  </li>
+  <li>
+    <strong>Eemaldamisel küsimust ei ole.</strong> Rakenduse eemaldamine ei ava ühtegi vormi ega
+    saada midagi.
+  </li>
+  <li>
+    <strong>Sinu serveri aadress.</strong> Ei ole brauserit, mis rakenduse eest küsiks,
+    seepärast ei küsi rakendus ühtegi 5. jaotises nimetatud brauseriluba: see lubab endale ilma
+    küsimata aadressid, mida mängija vajab (sinu server ja koht, kust sinu pakkuja oma vood
+    saadab). Suhtleb see endiselt ainult 3. jaotises nimetatud aadressidega.
+  </li>
+  <li>
+    <strong>Meeldetuletused.</strong> Süsteem küsib, kas Kepuli-TV tohib näidata
+    <strong>teavitusi</strong>, kui lisad esimese meeldetuletuse või lülitad seadetes teavitused
+    sisse. Meeldetuletus on seadmes endas ajastatud teavitus: see nimetab saadet ja selle
+    kanalit ning midagi selle kohta ei saadeta kuhugi.
+  </li>
+  <li>
+    <strong>Edastamine Chromecastile.</strong> Telefoni, tahvelarvuti, iPhone'i ja iPadi
+    rakendused sisaldavad Google'i Casti tarkvara; teleri rakendus seda ei sisalda. Seda ei
+    käivitata enne, kui valid esimest korda edastamise: rakendus, mis kunagi ei edasta, ei saada
+    Google'ile midagi ega otsi võrgust. Sellest alates otsib see sinu kohalikust võrgust Casti
+    seadmeid. Edastamisel antakse voo aadress, mis sisaldab sinu IPTV kasutajaandmeid, sinu
+    kohaliku võrgu kaudu üle valitud seadmele, mis hangib voo sinu pakkujalt ise. Pärast
+    käivitumist saadab Google'i tarkvara Google'ile omi andmeid, mida kirjeldatakse allpool iga
+    rakenduse kohta, vastavalt
+    <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google'i
+    privaatsuspoliitikale</a>; Kepuli-TV arendaja neid kunagi ei saa ega näe.
+  </li>
+  <li>
+    <strong>Arendaja ei saa endiselt midagi.</strong> Rakendustel ei ole oma analüütikat,
+    reklaame, kontot ega serverit.
+  </li>
+</ul>
+
+<h3>Androidis</h3>
+<ul>
+  <li>
+    <strong>Mootor ei võta kellegagi ühendust.</strong> Rakenduse mootor on GeckoView, Androidi
+    Firefoxi mootor, mis on rakenduse osa. Omapäi jäetud brauserimootor küsib käivitudes
+    Mozillalt ja Google'ilt mõnda asja (kas võrgu teel on ees sisselogimisleht, mis riigis seade
+    on, kahjulike saitide loendeid, mootori enda seadeid). Rakendus lülitab need kõik välja:
+    värskelt paigaldatud rakenduses mõõdetuna (versioon 1.13.0.1, kolm minutit ilma lisatud
+    kontota) ei otsinud see ühtegi aadressi. Android ise kontrollib võrku omal viisil, nagu iga
+    rakenduse puhul.
+  </li>
+  <li>
+    <strong>Mida Google Play arendajale teatab.</strong> Google Play paigaldab ja uuendab
+    rakendust ning näitab arendajale koondandmeid: mitmes seadmes see on, millistes, mis
+    riikides ja, kui oled nõustunud diagnostikat Google'iga jagama, krahhiaruandeid ilma sinu
+    konto ja vaatamise andmeteta. Seda kogub Google Google'i privaatsuspoliitika alusel, mitte
+    rakendus, ning miski selles ei nimeta sind, sinu pakkujat ega seda, mida vaatad.
+  </li>
+  <li>
+    <strong>Mida Androidil lubada palutakse.</strong> Võrgujuurdepääsu sinu serveri jaoks.
+    Telefonis ja tahvelarvutis lisaks: teavitusi meeldetuletuste jaoks; esiplaanil töötamist,
+    kuni midagi mängib, koos selle teavitusega, et heli jätkuks ka siis, kui ekraan on väljas
+    või ees on teine rakendus; seadme ärkvel hoidmist sel ajal voo jaoks; ning käivitumist
+    pärast seadme taaskäivitamist, ainult selleks, et meeldetuletuste äratused uuesti seada. Et
+    meeldetuletus tuleks ka siis, kui rakendus on suletud, hoitakse saate nime, selle kanalit ja
+    aega rakenduse salvestusruumis kuni saate lõpuni. Midagi sellest ei lahku seadmest.
+  </li>
+  <li>
+    <strong>Mida Google'i Casti tarkvara saadab.</strong> Kord käivitatuna käivitub see koos
+    rakendusega ja saadab Google'ile omi kasutusandmeid (et seadmeid otsiti, et seanss algas või
+    lõppes, telefoni liik ning rakenduse nimi ja versioon), ilma tunnuseta, mille järgi saaks
+    sinuni jõuda, edastamisel krüptituna, nagu Google kirjeldab oma
+    <a href="https://developers.google.com/cast/docs/android_sender/data_disclosure" rel="noopener noreferrer">Casti
+    tarkvara andmete avalikustamise lehel</a>. Ei sina ega arendaja saa seda välja lülitada muul
+    viisil kui edastamata jättes.
+  </li>
+  <li>
+    <strong>Failid.</strong> Mängijast salvestatud fail (esitusloend teise mängija jaoks, sinu
+    seaded, salvestis) läheb seadme allalaadimiste kausta, kus seda saavad lugeda teised
+    rakendused, millele sa seda lubad; esitusloendi fail sisaldab sinu kasutajaandmeid. Fail,
+    mille mängija jaoks valid, kopeeritakse lugemiseks rakenduse enda salvestusruumi ja järgmine
+    asendab selle.
+  </li>
+  <li>
+    <strong>Lingid ja teised mängijad.</strong> Link avaneb seadme brauseris ja välisele
+    mängijale antud voog selle mängija rakenduses (3. jaotis), mitte Kepuli-TV sees.
+  </li>
+</ul>
+
+<h3>iPhone'is ja iPadis</h3>
+<ul>
+  <li>
+    <strong>Salvestamist ei ole.</strong> Rakenduses salvestamist ei ole, seega ei kehti selle
+    kohta see, mida 2. jaotis salvestiste kohta ütleb.
+  </li>
+  <li>
+    <strong>Sinu kohalik võrk.</strong> Süsteem küsib, kas Kepuli-TV tohib pääseda sinu
+    <strong>kohalikku võrku</strong>, kui esimest korda edastad, või varem, kui sinu pakkuja
+    aadress on sinu enda võrgus.
+  </li>
+  <li>
+    <strong>Mida Google'i Casti tarkvara saadab.</strong> Koos voo aadressiga antakse
+    Chromecastile üle pealkiri ja, kui see on olemas, kaanepildi aadress. Google'i enda Cast
+    SDK-d käsitleva deklaratsiooni järgi võib see koguda ja Google'ile saata <strong>seadme
+    tunnust</strong>, seadme <strong>ligikaudset asukohta</strong>, andmeid selle kohta,
+    <strong>kuidas Casti dialooge kasutatakse</strong>, ning <strong>jõudlus- ja muid
+    diagnostikaandmeid</strong>, analüütika ja SDK toimimise jaoks; midagi sellest ei seostata
+    sinu isikuga ega kasutata jälgimiseks. Kepuli-TV lülitab SDK analüütikalogimise välja.
+  </li>
+  <li>
+    <strong>Lingid ja teised rakendused.</strong> Link (IMDb, treiler, juhend, see poliitika)
+    avaneb süsteemi enda veebivaates mängija kohal ja see sait näeb külastust nagu iga teist.
+    <em>Ava VLC-s</em> annab voo aadressi koos sinu kasutajaandmetega üle samas seadmes olevale
+    VLC rakendusele.
+  </li>
+</ul>
+
+<h2><span class="num">7.</span>Kaugkood</h2>
+<p>
+  Laiendus ei laadi ega käivita ühtegi koodi väljastpoolt oma paketti. Kogu käivitatav kood,
+  sealhulgas meediateegid ja WebAssembly helidekooder, on laienduse paketis kaasas. Võrgust
+  hangitakse ainult meediat ja kataloogi andmeid, mitte kunagi koodi.
+</p>
+
+<h2><span class="num">8.</span>Sinu andmete kustutamine</h2>
+<ul>
+  <li><strong>Vahemälu:</strong> seda saab igal ajal tühjendada laienduse seadetes (<em>Seaded
+    → Tühjenda vahemälu</em>).</li>
+  <li><strong>Kõik, mida laiendus on salvestanud:</strong> <em>Seaded → Lähtesta kõik</em>
+    („lähtesta“) eemaldab kasutajaandmed, eelistused, lemmikud, vaatamisajaloo, jätkamiskohad ja
+    kogu vahemälu andmebaasi ning selle, mille laiendus pani brauseri sünkroonimisruumi.</li>
+  <li><strong>Androidis:</strong> samad seaded on rakenduses ning Androidi enda <strong>Seaded
+    → Rakendused → Kepuli-TV → Salvestusruum → Tühjenda salvestusruum</strong> või rakenduse
+    eemaldamine kustutab kõik, mille rakendus on salvestanud. Allalaadimiste kausta salvestatud
+    failid on sinu omad ja jäävad alles, kuni need ise kustutad.</li>
+  <li><strong>iPhone'is ja iPadis:</strong> samad seaded on rakenduses ning rakenduse
+    eemaldamine kustutab kõik, mille rakendus on salvestanud.</li>
+  <li><strong>Kõik:</strong> laienduse desinstallimine eemaldab kõik andmed, mille see seadmesse salvestas. Arendajal ei ole midagi kustutada, sest arendajale ei ole kunagi midagi saadetud, välja arvatud eemaldamisel antud vastus, kui otsustasid selle anda, ja see ei sisalda midagi, mis sind tuvastaks.</li>
+</ul>
+
+<h2><span class="num">9.</span>Andmete müük ja edastamine</h2>
+<p>
+  Kasutajaandmeid ei müüda ega edastata kolmandatele osapooltele. Neid ei kasutata ega edastata
+  eesmärkidel, mis ei ole seotud laienduse ainsa otstarbega, ega krediidivõimelisuse hindamiseks
+  või laenamisega seotud eesmärkidel. Selle tagab tehniline ülesehitus: arendaja ei saa üldse
+  mingeid andmeid, välja arvatud anonüümne vastus eemaldamisel esitatud küsimusele, kui otsustad
+  selle anda.
+</p>
+
+<h2><span class="num">10.</span>Lapsed</h2>
+<p>
+  Laiendus ei ole suunatud alla 13-aastastele lastele ega kogu neilt andmeid, nagu see ei kogu
+  neid kelleltki teiselt.
+</p>
+
+<h2><span class="num">11.</span>Vastutav töötleja ja isikuandmete kaitse üldmäärus (GDPR)</h2>
+<p>
+  Kuna arendaja ei saa, ei töötle ega säilita isikuandmeid, ei teki laienduse kasutamisest
+  arendaja peetavat isikuandmete registrit. Sinu seadmes olevad andmed on sinu kontrolli all ja
+  neid saab kustutada eespool kirjeldatud viisil. Andmesubjekti taotlused (juurdepääs,
+  parandamine, kustutamine, ülekandmine) tuleb praktikas esitada sinu IPTV-teenusepakkujale, kes
+  on ise vastutav töötleja.
+</p>
+
+<h2><span class="num">12.</span>Muudatused</h2>
+<p>
+  Kui see poliitika muutub, avaldatakse uuendatud versioon sellel aadressil ja lehe ülaosas olev
+  kuupäev muutub. Olulised muudatused märgitakse laienduse väljalaskemärkmetes.
+</p>
+
+<h2><span class="num">13.</span>Kontakt</h2>
+<p>
+  BigTimeSam<br>
+  <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>
+</p>

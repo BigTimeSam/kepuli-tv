@@ -1,0 +1,71 @@
+---
+title: Litsentsid | Kepuli-TV
+description: Avatud lähtekoodiga kood, millele Kepuli-TV on ehitatud, brauserilaienduses ning iPhone'i ja iPadi rakenduses, koos iga litsentsi ja lähtekoodi asukohaga.
+note: See on tõlge. Kui see erineb ingliskeelsest tekstist, kehtib ingliskeelne tekst:
+---
+
+<h1>Litsentsid</h1>
+<p class="meta">Kood, millele Kepuli-TV on ehitatud, brauserilaienduses ning iPhone'i ja iPadi rakenduses. Kepuli-TV 1.15.0 ja Google Cast SDK 4.8.6 kohta.</p>
+
+<h2><span class="num">1.</span>Kepuli-TV</h2>
+<p>
+  Kepuli-TV enda kood on avatud lähtekoodiga MIT-litsentsi all. Lähtekood asub aadressil
+  <a href="https://github.com/BigTimeSam/kepuli-tv">github.com/BigTimeSam/kepuli-tv</a>.
+</p>
+<!-- notices -->
+<h2><span class="num">2.</span>hls.js ja mpegts.js</h2>
+<p>
+  <a href="https://github.com/video-dev/hls.js">hls.js</a> 1.7.4 esitab HLS-vooge ja
+  <a href="https://github.com/xqq/mpegts.js">mpegts.js</a> 1.8.2 esitab MPEG-TS-vooge. Mõlemat
+  kasutatakse muutmata kujul litsentsi Apache License, Version 2.0 alusel; mpegts.js sisaldab
+  teeki es6-promise (MIT-litsents, © 2014 Yehuda Katz, Tom Dale, Stefan Penner ja kaasautorid).
+  Litsentsi tekst on aadressil
+  <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a> ja
+  täies mahus ka 4. jaotise teadete seas.
+</p>
+
+<h2><span class="num">3.</span>FFmpegi helidekoodrid</h2>
+<p>
+  AC-3, E-AC-3 ja DTS heli dekodeerib ja AAC-ks kodeerib
+  <a href="https://ffmpeg.org/">FFmpegi</a> osadest tehtud WebAssembly järk (silt n7.1.5, ©
+  2000–2024 FFmpegi arendajad): dekoodrid <code>ac3</code>, <code>eac3</code> ja
+  <code>dca</code>, parserid <code>ac3</code> ja <code>dca</code> ning kodeerija
+  <code>aac</code>. FFmpeg on litsentsitud GNU Lesser General Public License'i versiooni 2.1 või
+  uuema alusel. Järk ei sisalda ühtegi GPL-i all olevat ega mittevaba osa ning FFmpegi lähtekood
+  kompileeritakse sellisena, nagu see on, muudatusteta.
+</p>
+<div class="note">
+  <p>
+    <strong>Lähtekood ja kuidas seda uuesti kompileerida.</strong> Täielikud kompileerimiskäsud
+    on Kepuli-TV hoidla failis
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/build.sh"><code>dev/wasm/build.sh</code></a>,
+    mis hangib FFmpegi lähtekoodi eespool nimetatud sildi järgi aadressilt
+    <a href="https://github.com/FFmpeg/FFmpeg">github.com/FFmpeg/FFmpeg</a>; ainus teegi jaoks
+    kirjutatud kood on
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffaudio.c"><code>dev/wasm/ffaudio.c</code></a>.
+    Skripti käivitamine annab sama <code>ffaudio.wasm</code>-i ning teine FFmpegi versioon annab
+    sama liidese sellest versioonist. Teek on omaette fail
+    (<code>vendor/ffaudio/ffaudio.wasm</code>), mis laaditakse siis, kui seda vaja on, ja kogu
+    Kepuli-TV on avatud lähtekoodiga, seega saab laienduse ja rakenduse ehitada ka teegi
+    muudetud versiooniga.
+  </p>
+</div>
+<p>
+  Sama FFmpegi lähtekoodi teine järk sisaldab ainult selle H.264 ja MPEG-2 dekoodreid
+  (<code>vendor/ffvideo/ffvideo.wasm</code>, selle jaoks kirjutatud kood on
+  <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffvideo.c"><code>dev/wasm/ffvideo.c</code></a>).
+  See dekodeerib kanali pilti seal, kus brauseri enda dekooder seda ei loe, eelkõige
+  ülerealaotusega kanalit Chrome'is. Selle kohta kehtivad sama litsents, sama skript ja samad
+  tingimused.
+</p>
+<!-- notices -->
+<h2><span class="num">4.</span>Google Cast SDK, iPhone'i ja iPadi rakenduses</h2>
+<p>
+  Rakendus saadab voo aadressi Chromecastile Google'i iOS-i Cast SDK-ga (4.8.6), mis on Google'i
+  enda tarkvara ja mida kasutatakse tingimuste
+  <a href="https://developers.google.com/cast/docs/terms">Google Cast SDK Additional Developer
+  Terms of Service</a> alusel. Brauserilaiendus seda ei sisalda. SDK on ehitatud allpool
+  loetletud avatud lähtekoodiga teekidele; need on nende teated sellisena, nagu Google need
+  SDK-ga kaasa annab.
+</p>
+<!-- notices -->

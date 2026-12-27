@@ -43,6 +43,6 @@ läuft dann in einem Tab von Orion.
 
 - Kepuli-TV wurde auf dem iPhone durchgemessen. Orion läuft auch auf dem
   iPad, dort wurde es noch nicht ausprobiert.
-- Auf Android führt der Weg über Firefox: siehe
-  [Android](/iptv-player-android/).
+- Eine eigene App für iPhone und iPad ist in Arbeit. Für Android gibt es sie
+  schon: siehe [die Android-App](/iptv-app-android/).
 - Alles Weitere steht im [Benutzerhandbuch](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (auf Englisch).

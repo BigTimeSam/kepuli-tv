@@ -1,11 +1,38 @@
 {
- "frontTitle": "Kepuli-TV – Luajtës IPTV për Chrome dhe Firefox, falas dhe me kod të hapur",
- "meta": "README-ja e shtesës së shfletuesit Kepuli-TV, versioni {version}.",
+ "frontTitle": "Kepuli-TV – Luajtës IPTV për Chrome, Firefox, Edge dhe Android, falas dhe me kod të hapur",
+ "version": "Versioni {version}",
+ "heroTitle": "Abonimi yt IPTV në kompjuter, në telefon dhe në televizor",
  "source": "Kodi burim në GitHub",
- "lead": "Abonimi yt IPTV në një skedë të shfletuesit: TV drejtpërdrejt me udhëzues programesh, filma dhe seriale, incizim, në tridhjetë gjuhë. Falas dhe me kod të hapur.",
+ "lead": "TV drejtpërdrejt me udhëzues programesh, filma, seriale dhe incizim: në një skedë të shfletuesit, kurse në Android në një aplikacion më vete. Falas, me kod të hapur dhe në tridhjetë gjuhë.",
  "addChrome": "Shto në Chrome",
  "addFirefox": "Shtoje te Firefox-i",
- "noteAndroid": "Në Android, Kepuli-TV instalohet në Firefox:",
+ "addEdge": "Shto në Edge",
+ "extension": "Shtesë shfletuesi",
+ "app": "Aplikacion",
+ "iosApp": "iPhone dhe iPad",
+ "soon": "Së shpejti",
+ "android": "Aplikacioni Android",
+ "androidTitle": "Në telefon, në tablet dhe në televizor",
+ "androidText": "Aplikacioni për Android është i njëjti luajtës, i bërë për gishtin dhe telekomandën. Është në testim në Google Play dhe mund të bashkohet kushdo: tre hapa, pak minuta, falas.",
+ "stepTitles": [
+  "Bashkohu me testuesit",
+  "Bëhu testues",
+  "Instalo aplikacionin"
+ ],
+ "stepTexts": [
+  "Hap grupin me llogarinë Google që pajisja jote përdor në Play Store dhe shtyp Bashkohu me grupin.",
+  "Hap faqen e testimit në Google Play me të njëjtën llogari dhe shtyp Bëhu testues.",
+  "Instalo Kepuli-TV nga Google Play. Nëse faqja nuk gjendet, prit pak minuta dhe provo sërish."
+ ],
+ "stepButtons": [
+  "Hap grupin",
+  "Hap faqen e testimit",
+  "Hap Google Play"
+ ],
+ "androidTv": "Për televizorin, bëji dy hapat e parë në një telefon ose kompjuter, pastaj kërko Kepuli-TV në Play Store të vetë televizorit.",
+ "androidMore": "Udhëzime të plota për çdo pajisje",
+ "devicesAlt": "Kepuli-TV në një televizor, një tablet dhe një telefon",
+ "noteAndroid": "Parapëlqen një shfletues? Në Android, Kepuli-TV instalohet edhe në Firefox:",
  "noteIos": "Në iPhone, Kepuli-TV instalohet në shfletuesin Orion:",
  "howTo": "si ta vësh në punë",
  "videoAlt": "Kepuli-TV duke luajtur një kanal drejtpërdrejt pranë listës së kanaleve",
@@ -36,6 +63,5 @@
  "licence": "Licenca MIT",
  "privacy": "Politika e privatësisë",
  "terms": "Kushtet e përdorimit",
- "inEnglish": "në anglisht",
- "affiliation": "Kepuli-TV është vetëm një luajtës dhe nuk ka lidhje me asnjë ofrues IPTV, as me Google, Mozilla apo Kagi."
+ "affiliation": "Kepuli-TV është vetëm një luajtës: një projekt i pavarur, pa lidhje me asnjë ofrues IPTV apo me ndonjë kompani tjetër. Emrat dhe logot e shfletuesve janë marka tregtare të pronarëve të tyre."
 }

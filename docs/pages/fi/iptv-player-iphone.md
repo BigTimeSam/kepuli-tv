@@ -39,5 +39,6 @@ välilehdessä.
 
 - Kepuli-TV on testattu iPhonella. Orion toimii myös iPadissa, mutta siinä
   Kepuli-TV:tä ei ole vielä kokeiltu.
-- Androidissa selain on Firefox: katso [Android](/iptv-player-android/).
+- Oma sovellus iPhonelle ja iPadille on tulossa. Androidille se on jo:
+  katso [Android-sovellus](/iptv-app-android/).
 - Kaikki muu on [käyttöoppaassa](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (englanniksi).

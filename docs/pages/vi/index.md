@@ -1,18 +1,19 @@
 # Kepuli-TV – IPTV Player
 
-Trình phát IPTV miễn phí, mã nguồn mở cho Chrome và Firefox. Dùng tài khoản
-Xtream Codes, danh sách phát M3U hoặc cổng Stalker của riêng bạn để xem
-truyền hình trực tiếp, phim và phim bộ ngay trong một thẻ trình duyệt. Không
-phải cài ứng dụng, không cần tạo tài khoản với chúng tôi, và thông tin của
-bạn nằm lại trong trình duyệt.
+Trình phát IPTV miễn phí, mã nguồn mở cho Chrome, Firefox và Edge, cùng ứng
+dụng cho điện thoại, máy tính bảng và TV Android. Dùng tài khoản Xtream Codes,
+danh sách phát M3U hoặc cổng Stalker của riêng bạn để xem truyền hình trực
+tiếp, phim và phim bộ. Không cần tạo tài khoản với chúng tôi, và thông tin của
+bạn nằm lại trên thiết bị của bạn.
 
-| Trình duyệt | Cài đặt |
+| Thiết bị hoặc trình duyệt | Cài đặt |
 | --- | --- |
 | Google Chrome 116 trở lên | [Chrome Web Store](https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi) |
 | Mozilla Firefox 130 trở lên | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
+| Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj) |
+| Điện thoại, máy tính bảng hoặc TV Android: ứng dụng | Đang thử nghiệm trên Google Play, xem [Ứng dụng Android](#ứng-dụng-android) |
 | Android: Firefox cho Android 142 trở lên | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), xem [Trên điện thoại hoặc máy tính bảng](#trên-điện-thoại-hoặc-máy-tính-bảng) |
 | iPhone (iOS): Orion | Danh sách tiện ích của chính Orion, xem [Trên điện thoại hoặc máy tính bảng](#trên-điện-thoại-hoặc-máy-tính-bảng) |
-| Điện thoại, máy tính bảng hoặc TV Android: ứng dụng | Đang thử nghiệm trên Google Play, xem [Ứng dụng Android](#ứng-dụng-android) |
 
 **[Xem video giới thiệu dài bốn phút trên YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -22,19 +23,20 @@ ngữ.
 
 ## Tính năng chính
 
-- **Truyền hình trực tiếp** theo quốc gia và chủ đề, cho biết kênh đang
-  chiếu gì, kèm lịch phát sóng tương tác, catch-up và tìm chương trình
+- **Truyền hình trực tiếp** theo quốc gia và chủ đề, cho biết kênh đang chiếu
+  gì, kèm lịch phát sóng tương tác, catch-up và tìm chương trình; kênh nào có
+  luồng giữ lại phần đã phát thì tua lại được đến hết phần đó
 - **Phim và phim bộ** dạng ảnh bìa hoặc danh sách, lọc theo danh mục và thời
-  lượng, kèm cốt truyện, điểm đánh giá, đạo diễn, diễn viên, các tựa tương
-  tự, định dạng tệp và tệp có phát được trong trình duyệt của bạn hay không;
-  phim đã xem được đánh dấu, phát tiếp từ chỗ bạn dừng, và tập tiếp theo tự
-  chạy
+  lượng, kèm cốt truyện, điểm đánh giá, đạo diễn, diễn viên, các tựa tương tự,
+  định dạng tệp và tệp có phát được trên thiết bị của bạn hay không; phim đã
+  xem được đánh dấu, phát tiếp từ chỗ bạn dừng, và tập tiếp theo tự chạy
 - **Trang bắt đầu** với những gì bạn xem dở, những gì các kênh của bạn đang
   và sắp chiếu, và các kênh bạn xem gần đây
 - **MKV ngay trong trình duyệt**, tua được, với phụ đề theo cỡ chữ và kiểu
   bạn chọn và mọi rãnh âm thanh, kể cả AC-3, E-AC-3 và DTS
 - **Ghi hình** kênh đang xem hoặc một chương trình hẹn trước từ lịch phát
-  sóng, giữ trong trình duyệt và lưu thành tệp khi bạn muốn
+  sóng, giữ trong trình phát và lưu thành tệp khi bạn muốn, nguyên bản như khi
+  phát sóng hoặc nén còn khoảng một nửa dung lượng
 - **Hai kênh song song**, khi gói của bạn cho phép hai luồng hoặc bạn có thêm
   một tài khoản thứ hai của cùng nhà cung cấp
 - **Yêu thích** ở mọi nơi, danh sách kênh riêng, và chỉ những quốc gia và
@@ -43,12 +45,13 @@ ngữ.
   tính năng đồng bộ của trình duyệt, tắt cho đến khi bạn bật
 - **Chromecast**, hình trong hình, và chuyển luồng sang VLC hoặc trình phát
   khác
-- **Làm ra cho bàn phím**, với ba mươi ngôn ngữ, giao diện tối hoặc sáng
+- **Làm ra cho bàn phím**, ngón tay và điều khiển từ xa, với ba mươi ngôn ngữ,
+  giao diện tối hoặc sáng
 
 ## Bắt đầu
 
 1. Cài Kepuli-TV từ cửa hàng của trình duyệt rồi nhấp biểu tượng của nó trên
-   thanh công cụ.
+   thanh công cụ, hoặc mở ứng dụng Android.
 2. Dán địa chỉ M3U của nhà cung cấp (hoặc chọn danh sách phát dưới dạng
    tệp), hoặc nhập máy chủ Xtream Codes, tên người dùng và mật khẩu, hoặc
    cổng Stalker kèm địa chỉ MAC đã đăng ký cho gói của bạn.
@@ -159,8 +162,7 @@ IPTV nào, và các issue trên GitHub hỏi về chúng sẽ bị đóng. Kepul
 liên kết với bất kỳ nhà cung cấp nào, và tên cùng logo của nó không được dùng
 để quảng cáo hay giới thiệu nhà cung cấp nào.
 
-Thông tin đăng nhập của bạn được giữ trong bộ nhớ của chính trình duyệt trên
-máy tính của bạn, và chỉ đến các máy tính khác nếu bạn bật đồng bộ và chọn
-gồm cả mật khẩu. Xem
-[chính sách quyền riêng tư](https://kepuli.tv/privacy/) và
+Thông tin đăng nhập của bạn được giữ trong bộ nhớ của chính trình phát trên
+thiết bị của bạn, và chỉ đến các máy tính khác nếu bạn bật đồng bộ và chọn gồm
+cả mật khẩu. Xem [chính sách quyền riêng tư](https://kepuli.tv/privacy/) và
 [điều khoản sử dụng](https://kepuli.tv/terms/).

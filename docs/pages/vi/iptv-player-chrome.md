@@ -43,9 +43,10 @@ chủ đó.
 
 ## Nên biết
 
-- Chrome trên Android và trên iPhone không cài tiện ích mở rộng. Trên điện
-  thoại, xem [Android](/iptv-player-android/) và
-  [iPhone](/iptv-player-iphone/).
+- Microsoft Edge có cùng tiện ích này trong cửa hàng riêng, Edge Add-ons.
+- Chrome trên Android và trên iPhone không cài tiện ích mở rộng. Với điện
+  thoại, máy tính bảng hoặc TV, xem [ứng dụng Android](/iptv-app-android/),
+  còn [iPhone](/iptv-player-iphone/) có trang riêng.
 - Tệp MKV phát ngay trong thẻ, tua được, có tiếng AC-3, E-AC-3 và DTS: xem
   [MKV trong trình duyệt](/mkv-player-browser/).
 - Mọi thứ khác có trong [hướng dẫn sử dụng](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (bằng tiếng Anh).

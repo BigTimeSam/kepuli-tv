@@ -58,7 +58,7 @@ ulottuu.
 
 Kapealla näytöllä opas antaa lähes kaiken tilan ruudukolle: ajassa liikutaan
 pyyhkäisemällä, ja ohjelman napautus avaa sen tiedot alhaalta nousevaan
-paneeliin. Katso [Android](/iptv-player-android/) ja
+paneeliin. Katso [Android](/iptv-app-android/) ja
 [iPhone](/iptv-player-iphone/).
 
 Kaikki tämä on kuvattu tarkemmin [käyttöoppaassa](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (englanniksi).

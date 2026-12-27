@@ -1,11 +1,38 @@
 {
- "frontTitle": "Kepuli-TV – predvajalnik IPTV za Chrome in Firefox, brezplačen in odprtokoden",
- "meta": "README razširitve za brskalnik Kepuli-TV, različica {version}.",
+ "frontTitle": "Kepuli-TV – predvajalnik IPTV za Chrome, Firefox, Edge in Android, brezplačen in odprtokoden",
+ "version": "Različica {version}",
+ "heroTitle": "Tvoja naročnina IPTV na računalniku, telefonu in televizorju",
  "source": "Izvorna koda na GitHubu",
- "lead": "Tvoja naročnina IPTV v zavihku brskalnika: televizija v živo s programskim vodičem, filmi in serije, snemanje, v tridesetih jezikih. Brezplačno in odprtokodno.",
+ "lead": "Televizija v živo s programskim vodičem, filmi, serije in snemanje: v zavihku brskalnika, v Androidu pa v samostojni aplikaciji. Brezplačno, odprtokodno in v tridesetih jezikih.",
  "addChrome": "Dodaj v Chrome",
  "addFirefox": "Dodaj v Firefox",
- "noteAndroid": "V Androidu se Kepuli-TV namesti v Firefox:",
+ "addEdge": "Dodaj v Edge",
+ "extension": "Razširitev za brskalnik",
+ "app": "Aplikacija",
+ "iosApp": "iPhone in iPad",
+ "soon": "Kmalu",
+ "android": "Aplikacija za Android",
+ "androidTitle": "Na telefonu, tablici in televizorju",
+ "androidText": "Aplikacija za Android je isti predvajalnik, prilagojen prstom in daljinskemu upravljalniku. Je v preizkušanju v Googlu Play in pridruži se lahko vsak: trije koraki, nekaj minut, brezplačno.",
+ "stepTitles": [
+  "Pridruži se preizkuševalcem",
+  "Postani preizkuševalec",
+  "Namesti aplikacijo"
+ ],
+ "stepTexts": [
+  "Odpri skupino, prijavljen v Google Račun, ki ga tvoja naprava uporablja v Trgovini Play, in pritisni »Pridruži se skupini«.",
+  "Z istim računom odpri stran za preizkušanje v Googlu Play in pritisni »Postanite preizkuševalec«.",
+  "Namesti Kepuli-TV iz Googla Play. Če strani ni mogoče najti, počakaj nekaj minut in poskusi znova."
+ ],
+ "stepButtons": [
+  "Odpri skupino",
+  "Odpri stran za preizkušanje",
+  "Odpri Google Play"
+ ],
+ "androidTv": "Za televizor prva dva koraka opravi na telefonu ali računalniku, nato pa Kepuli-TV poišči v Trgovini Play na samem televizorju.",
+ "androidMore": "Celotna navodila za vsako napravo",
+ "devicesAlt": "Kepuli-TV na televizorju, tablici in telefonu",
+ "noteAndroid": "Raje uporabljaš brskalnik? V Androidu se Kepuli-TV namesti tudi v Firefox:",
  "noteIos": "Na iPhonu se Kepuli-TV namesti v brskalnik Orion:",
  "howTo": "kako ga nastaviš",
  "videoAlt": "Kepuli-TV predvaja kanal v živo ob seznamu kanalov",
@@ -36,6 +63,5 @@
  "licence": "licenca MIT",
  "privacy": "Pravilnik o zasebnosti",
  "terms": "Pogoji uporabe",
- "inEnglish": "v angleščini",
- "affiliation": "Kepuli-TV je samo predvajalnik in ni povezan z nobenim ponudnikom IPTV, Googlom, Mozillo ali Kagijem."
+ "affiliation": "Kepuli-TV je samo predvajalnik: neodvisen projekt, ki ni povezan z nobenim ponudnikom IPTV niti z nobenim drugim podjetjem. Imena in logotipi brskalnikov so blagovne znamke njihovih lastnikov."
 }

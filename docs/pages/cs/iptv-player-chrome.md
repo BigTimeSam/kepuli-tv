@@ -43,9 +43,10 @@ tohoto serveru.
 
 ## Dobré vědět
 
-- Chrome na Androidu a na iPhonu rozšíření neinstaluje. Pro telefon viz
-  [Android](/iptv-player-android/) a
-  [iPhone](/iptv-player-iphone/).
+- Microsoft Edge má stejné rozšíření ve vlastním obchodě Edge Add-ons.
+- Chrome na Androidu a na iPhonu rozšíření neinstaluje. Pro telefon, tablet
+  nebo televizi viz [aplikace pro Android](/iptv-app-android/),
+  [iPhone](/iptv-player-iphone/) má vlastní stránku.
 - Soubory MKV se přehrávají v kartě, včetně přetáčení, se zvukem AC-3,
   E-AC-3 a DTS: viz [MKV v prohlížeči](/mkv-player-browser/).
 - Všechno ostatní je v [uživatelské příručce](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (anglicky).

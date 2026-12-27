@@ -1,16 +1,19 @@
 ---
 title: Reproductor IPTV para Android en Firefox, gratis | Kepuli-TV
-description: Ve tu propia suscripción de IPTV en un móvil o una tableta Android sin una app aparte. Kepuli-TV se instala en Firefox para Android como complemento, gratis y de código abierto.
+description: Ve tu propia suscripción de IPTV en Firefox en un móvil o una tableta Android. Kepuli-TV se instala en Firefox para Android como complemento, gratis y de código abierto.
 alt: Kepuli-TV reproduce un canal en directo junto a la lista de canales
 ---
 
 # Reproductor IPTV para Android, en Firefox
 
-En un móvil o una tableta Android, Kepuli-TV funciona en Firefox, que allí
-instala complementos igual que en un ordenador. Chrome para Android no
-instala extensiones, así que tiene que ser Firefox. El reproductor es el
-mismo: canales en directo con guía de programación, películas y series de tu
-propia lista M3U, tu cuenta Xtream Codes o tu portal Stalker.
+Kepuli-TV tiene [su propia aplicación para Android](/iptv-app-android/), en
+pruebas en Google Play, para el móvil, la tableta y el televisor. Esta página
+es para quienes lo prefieren en el navegador: en un móvil o una tableta
+Android funciona en Firefox, que allí instala complementos igual que en un
+ordenador. Chrome para Android no instala extensiones, así que tiene que ser
+Firefox. El reproductor es el mismo: canales en directo con guía de
+programación, películas y series de tu propia lista M3U, tu cuenta Xtream
+Codes o tu portal Stalker.
 
 ## Instálalo en Android
 
@@ -42,8 +45,8 @@ propia lista M3U, tu cuenta Xtream Codes o tu portal Stalker.
 
 ## Conviene saber
 
-- No se ha probado en un Android TV ni en un receptor: esto es para móviles
-  y tabletas con Firefox.
+- Para Android TV y Google TV está [la aplicación](/iptv-app-android/): esto
+  es para móviles y tabletas con Firefox.
 - En un iPhone el camino es otro navegador: consulta
   [iPhone](/iptv-player-iphone/).
 - Todo lo demás está en la [guía de usuario](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (en inglés).

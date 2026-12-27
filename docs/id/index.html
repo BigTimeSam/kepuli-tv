@@ -4,13 +4,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kepuli-TV – Pemutar IPTV untuk Chrome dan Firefox, gratis dan sumber terbuka</title>
-<meta name="description" content="Pemutar IPTV gratis dan sumber terbuka untuk Chrome dan Firefox. Siapkan akun Xtream Codes, daftar putar M3U, atau portal Stalker milikmu sendiri, lalu tonton TV langsung, film, dan serial di tab browser. Tidak ada aplikasi yang perlu dipasang dan tidak ada akun pada kami, dan datamu tetap di browsermu.">
+<title>Kepuli-TV – Pemutar IPTV untuk Chrome, Firefox, Edge, dan Android, gratis dan sumber terbuka</title>
+<meta name="description" content="Pemutar IPTV gratis dan sumber terbuka untuk Chrome, Firefox, dan Edge, serta aplikasi untuk ponsel, tablet, dan televisi Android. Siapkan akun Xtream Codes, daftar putar M3U, atau portal Stalker milikmu sendiri, lalu tonton TV langsung, film, dan serial. Tidak ada akun pada kami, dan datamu tetap di perangkatmu.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kepuli-TV">
-<meta property="og:title" content="Kepuli-TV – Pemutar IPTV untuk Chrome dan Firefox, gratis dan sumber terbuka">
-<meta property="og:description" content="Pemutar IPTV gratis dan sumber terbuka untuk Chrome dan Firefox. Siapkan akun Xtream Codes, daftar putar M3U, atau portal Stalker milikmu sendiri, lalu tonton TV langsung, film, dan serial di tab browser. Tidak ada aplikasi yang perlu dipasang dan tidak ada akun pada kami, dan datamu tetap di browsermu.">
+<meta property="og:title" content="Kepuli-TV – Pemutar IPTV untuk Chrome, Firefox, Edge, dan Android, gratis dan sumber terbuka">
+<meta property="og:description" content="Pemutar IPTV gratis dan sumber terbuka untuk Chrome, Firefox, dan Edge, serta aplikasi untuk ponsel, tablet, dan televisi Android. Siapkan akun Xtream Codes, daftar putar M3U, atau portal Stalker milikmu sendiri, lalu tonton TV langsung, film, dan serial. Tidak ada akun pada kami, dan datamu tetap di perangkatmu.">
 <meta property="og:url" content="https://kepuli.tv/id/">
 <meta property="og:image" content="https://kepuli.tv/img/01-channels.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../img/icon128.png">
 <link rel="stylesheet" href="../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../site.js"></script>
 <script type="application/ld+json">
 {
@@ -57,12 +57,11 @@
  "@type": "SoftwareApplication",
  "name": "Kepuli-TV",
  "alternateName": "Kepuli-TV – IPTV Player",
- "description": "Pemutar IPTV gratis dan sumber terbuka untuk Chrome dan Firefox. Siapkan akun Xtream Codes, daftar putar M3U, atau portal Stalker milikmu sendiri, lalu tonton TV langsung, film, dan serial di tab browser. Tidak ada aplikasi yang perlu dipasang dan tidak ada akun pada kami, dan datamu tetap di browsermu.",
+ "description": "Pemutar IPTV gratis dan sumber terbuka untuk Chrome, Firefox, dan Edge, serta aplikasi untuk ponsel, tablet, dan televisi Android. Siapkan akun Xtream Codes, daftar putar M3U, atau portal Stalker milikmu sendiri, lalu tonton TV langsung, film, dan serial. Tidak ada akun pada kami, dan datamu tetap di perangkatmu.",
  "url": "https://kepuli.tv/id/",
  "inLanguage": "id",
  "applicationCategory": "MultimediaApplication",
- "applicationSubCategory": "Browser extension",
- "operatingSystem": "Chrome 116 or newer, Firefox 130 or newer, Firefox for Android 142 or newer, Orion on iOS",
+ "operatingSystem": "Chrome 116 or newer, Firefox 130 or newer, Microsoft Edge, Android 8.0 or newer (phone, tablet, Android TV), Firefox for Android 142 or newer, Orion on iOS",
  "softwareVersion": "1.19.1",
  "isAccessibleForFree": true,
  "offers": {
@@ -73,23 +72,29 @@
  "license": "https://opensource.org/license/mit",
  "installUrl": [
   "https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi",
-  "https://addons.mozilla.org/firefox/addon/kepuli-tv/"
+  "https://addons.mozilla.org/firefox/addon/kepuli-tv/",
+  "https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj"
  ],
  "screenshot": [
   "https://kepuli.tv/img/01-channels.png",
   "https://kepuli.tv/img/02-guide.png",
   "https://kepuli.tv/img/03-series.png",
   "https://kepuli.tv/img/04-subtitles.png",
-  "https://kepuli.tv/img/05-movie.png"
+  "https://kepuli.tv/img/05-movie.png",
+  "https://kepuli.tv/img/android/tv-channels.webp",
+  "https://kepuli.tv/img/android/tablet-guide.webp",
+  "https://kepuli.tv/img/android/phone-channels.webp",
+  "https://kepuli.tv/img/android/phone-player.webp"
  ],
  "author": {
   "@type": "Person",
-  "name": "Samuli Vainio"
+  "name": "BigTimeSam"
  },
  "sameAs": [
   "https://github.com/BigTimeSam/kepuli-tv",
   "https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi",
   "https://addons.mozilla.org/firefox/addon/kepuli-tv/",
+  "https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj",
   "https://youtu.be/Wr4FcXlTbOM"
  ]
 }
@@ -103,9 +108,11 @@
   <button type="button" class="site-menu" aria-label="Menu" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../id/" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Beranda</a>
+    <a href="../id/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Aplikasi Android</a>
     <details>
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Panduan</summary>
       <ul>
+        <li><a href="../id/iptv-app-android/">Pemutar IPTV untuk Android</a></li>
         <li><a href="../id/iptv-player-chrome/">Pemutar IPTV untuk Chrome</a></li>
         <li><a href="../id/iptv-player-firefox/">Pemutar IPTV untuk Firefox</a></li>
         <li><a href="../id/iptv-player-android/">Pemutar IPTV untuk Android, di Firefox</a></li>
@@ -168,22 +175,61 @@
 <div class="wrap">
 
 <main>
-<h1>Kepuli-TV – IPTV Player</h1>
-<p class="meta">README ekstensi browser Kepuli-TV, versi 1.19.1. <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Kode sumber di GitHub</a></p>
-
-<section class="hero" aria-label="Dapatkan Kepuli-TV">
-<p class="lead">Langganan IPTV milikmu sendiri, diputar di tab browser: TV langsung dengan panduan acara, film dan serial, perekaman, dalam tiga puluh bahasa. Gratis dan sumber terbuka.</p>
+<section class="hero">
+<div class="hero-words">
+<h1>Langganan IPTV-mu di komputer, ponsel, dan televisi</h1>
+<p class="lead">TV langsung dengan panduan acara, film, serial, dan perekaman: di tab browser, dan di Android lewat aplikasi tersendiri. Gratis, sumber terbuka, dan dalam tiga puluh bahasa.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Ekstensi browser</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener">Tambahkan ke Chrome</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener">Tambahkan ke Firefox</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener"><img src="../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener"><img src="../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener"><img src="../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Di Android, Kepuli-TV dipasang di Firefox: <a href="../id/iptv-player-android/">cara menyiapkannya</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Aplikasi</p>
+<p class="stores">
+  <a data-store="android" href="../id/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone dan iPad<small>Segera hadir</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Lebih suka memakai browser? Di Android, Kepuli-TV juga bisa dipasang di Firefox: <a href="../id/iptv-player-android/">cara menyiapkannya</a>.</p>
 <p class="phone-note ios">Di iPhone, Kepuli-TV dipasang di browser Orion: <a href="../id/iptv-player-iphone/">cara menyiapkannya</a>.</p>
+</div>
+<div class="hero-picture">
 <a class="video" href="https://youtu.be/Wr4FcXlTbOM" target="_blank" rel="noopener">
   <img src="../img/01-channels.png" width="1280" height="800" alt="Kepuli-TV memutar saluran langsung di samping daftar saluran">
   <span class="play"><span>▶ Tonton tur empat menit</span></span>
 </a>
+<span class="device phone"><img src="../img/android/phone-player.webp" width="800" height="1688" alt=""></span>
 <p class="video-note">Terbuka di YouTube. Semua yang ditampilkan adalah konten demo fiktif.</p>
+</div>
+</section>
+
+<section class="android" aria-labelledby="aplikasi-android">
+<div class="android-top">
+<div>
+<h2 id="aplikasi-android">Di ponsel, tablet, dan televisimu</h2>
+<p>Aplikasi Android adalah pemutar yang sama, disesuaikan untuk jari dan remote. Aplikasi ini sedang diuji di Google Play, dan siapa pun boleh bergabung: tiga langkah, beberapa menit, tanpa biaya.</p>
+</div>
+<div class="devices">
+  <span class="device tv"><img src="../img/android/tv-channels.webp" width="1920" height="1080" loading="lazy" alt="Kepuli-TV di televisi, tablet, dan ponsel"></span>
+  <span class="device tablet"><img src="../img/android/tablet-guide.webp" width="1920" height="1200" loading="lazy" alt=""></span>
+  <span class="device phone"><img src="../img/android/phone-channels.webp" width="800" height="1688" loading="lazy" alt=""></span>
+</div>
+</div>
+<ol class="steps">
+  <li><h3>Gabung dengan para penguji</h3><p>Buka grupnya dengan login ke akun Google yang dipakai perangkatmu di Play Store, lalu tekan Gabung ke grup.</p><a class="button" href="https://groups.google.com/g/kepuli-tv-testers" target="_blank" rel="noopener">Buka grup</a></li>
+  <li><h3>Jadilah penguji</h3><p>Buka halaman pengujian di Google Play dengan akun yang sama, lalu tekan Jadilah penguji.</p><a class="button alt" href="https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv" target="_blank" rel="noopener">Buka halaman pengujian</a></li>
+  <li><h3>Instal aplikasinya</h3><p>Instal Kepuli-TV dari Google Play. Jika halamannya tidak ditemukan, tunggu beberapa menit lalu coba lagi.</p><a class="button alt" href="https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv" target="_blank" rel="noopener">Buka Google Play</a></li>
+</ol>
+<p class="android-more">Untuk televisi, lakukan dua langkah pertama di ponsel atau komputer, lalu cari Kepuli-TV di Play Store televisi itu sendiri. <a href="../id/iptv-app-android/">Petunjuk lengkap untuk setiap perangkat</a></p>
+</section>
+
+<section class="gallery" aria-label="Tangkapan layar">
 <div class="side-scroll">
 <button type="button" class="side-scroll-arrow prev" aria-label="Gambar sebelumnya" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg></button>
 <div class="shots" tabindex="0" aria-label="Tangkapan layar">
@@ -204,88 +250,45 @@
 </div>
 </section>
 
-<p>Pemutar IPTV gratis dan sumber terbuka untuk Chrome dan Firefox. Siapkan akun
-Xtream Codes, daftar putar M3U, atau portal Stalker milikmu sendiri, lalu
-tonton TV langsung, film, dan serial di tab browser. Tidak ada aplikasi yang
-perlu dipasang dan tidak ada akun pada kami, dan datamu tetap di browsermu.</p>
-
-<div class="table-scroll">
-<table>
-  <thead><tr><th>Browser</th><th>Pasang</th></tr></thead>
-  <tbody>
-    <tr><td>Google Chrome 116 atau lebih baru</td><td><a href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi" target="_blank" rel="noopener">Chrome Web Store</a></td></tr>
-    <tr><td>Mozilla Firefox 130 atau lebih baru</td><td><a href="https://addons.mozilla.org/firefox/addon/kepuli-tv/" target="_blank" rel="noopener">Firefox Add-ons</a></td></tr>
-    <tr><td>Android: Firefox untuk Android 142 atau lebih baru</td><td><a href="https://addons.mozilla.org/firefox/addon/kepuli-tv/" target="_blank" rel="noopener">Firefox Add-ons</a>, lihat <a href="#di-ponsel-atau-tablet">Di ponsel atau tablet</a></td></tr>
-    <tr><td>iPhone (iOS): Orion</td><td>Daftar ekstensi milik Orion sendiri, lihat <a href="#di-ponsel-atau-tablet">Di ponsel atau tablet</a></td></tr>
-    <tr><td>Ponsel, tablet, atau televisi Android: aplikasinya</td><td>Sedang diuji di Google Play, lihat <a href="#aplikasi-android">Aplikasi Android</a></td></tr>
-  </tbody>
-</table>
-</div>
-
-<p><strong><a href="https://youtu.be/Wr4FcXlTbOM" target="_blank" rel="noopener">Tonton tur empat menit di YouTube</a></strong></p>
-
-<p><a href="https://kepuli.tv/">Situs web Kepuli-TV</a> memuat panduan
-langkah demi langkah untuk tiap browser, ponsel, dan jenis langganan, dalam
-tiga puluh bahasa.</p>
-
-<nav class="guides" aria-labelledby="guides">
-<h2 id="guides">Panduan</h2>
-<ul>
-  <li><a href="../id/iptv-player-chrome/"><img src="../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>Pemutar IPTV untuk Chrome</strong><span>Kepuli-TV adalah ekstensi pemutar IPTV gratis dan sumber terbuka untuk Google Chrome. Tambahkan daftar putar M3U, akun Xtream Codes, atau portal Stalker milikmu dan tonton di tab.</span></a></li>
-  <li><a href="../id/iptv-player-firefox/"><img src="../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>Pemutar IPTV untuk Firefox</strong><span>Kepuli-TV adalah pengaya IPTV gratis dan sumber terbuka untuk Mozilla Firefox. Putar daftar putar M3U, akun Xtream Codes, atau portal Stalker milikmu di tab, dengan panduan acara.</span></a></li>
-  <li><a href="../id/iptv-player-android/"><img src="../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Pemutar IPTV untuk Android, di Firefox</strong><span>Tonton langganan IPTV milikmu di ponsel atau tablet Android tanpa aplikasi terpisah. Kepuli-TV dipasang di Firefox untuk Android sebagai pengaya, gratis dan sumber terbuka.</span></a></li>
-  <li><a href="../id/iptv-player-iphone/"><img src="../img/guides/iptv-player-iphone.webp" width="720" height="480" loading="lazy" alt=""><strong>Pemutar IPTV untuk iPhone, di Orion</strong><span>Kepuli-TV memutar langganan IPTV milikmu di iPhone lewat browser Orion, yang memasang pengaya Firefox di iOS. Gratis, sumber terbuka, tanpa aplikasi IPTV terpisah.</span></a></li>
-  <li><a href="../id/m3u-playlist-player/"><img src="../img/guides/m3u-playlist-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Pemutar daftar putar M3U di browser</strong><span>Putar daftar putar (playlist) M3U atau M3U8 di Chrome atau Firefox dengan Kepuli-TV. Tempel alamatnya atau pilih filenya: grup, logo, panduan acara XMLTV, dan catch-up.</span></a></li>
-  <li><a href="../id/xtream-codes-player/"><img src="../img/guides/xtream-codes-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Pemutar Xtream Codes di browser</strong><span>Pakai akun Xtream Codes milikmu di browser. Kepuli-TV menerima server, nama pengguna, dan kata sandi, lalu menampilkan TV langsung, film, serial, panduan acara, dan catch-up.</span></a></li>
-  <li><a href="../id/stalker-portal-player/"><img src="../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Pemutar portal Stalker di browser</strong><span>Tonton portal Stalker (MAG) di Chrome atau Firefox tanpa set-top box. Kepuli-TV memakai alamat portal dan alamat MAC yang terdaftar pada langgananmu.</span></a></li>
-  <li><a href="../id/iptv-epg-guide/"><img src="../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>Pemutar IPTV dengan panduan acara</strong><span>Kepuli-TV menampilkan panduan acara (EPG) penyediamu sebagai kisi di browser: yang sedang tayang, lima hari ke depan, catch-up, pencarian acara, pengingat, dan perekaman.</span></a></li>
-  <li><a href="../id/mkv-player-browser/"><img src="../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV di browser, dengan suara dan subtitel</strong><span>Kepuli-TV memutar film dan episode MKV dari langganan IPTV-mu di tab browser: lompat ke bagian mana pun, semua trek audio, suara AC-3, E-AC-3, dan DTS, serta subtitel teks.</span></a></li>
-  <li><a href="../id/faq/"><img src="../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Tanya jawab</strong><span>Apakah Kepuli-TV gratis? Apakah ada salurannya? Bisakah dipakai di Android dan iPhone? Jawaban singkat tentang ekstensi pemutar IPTV untuk Chrome dan Firefox.</span></a></li>
-</ul>
-</nav>
-
-<nav class="toc" aria-label="Daftar isi">
-<ul>
-  <li><a href="#fitur-utama">Fitur utama</a></li>
-  <li><a href="#memulai">Memulai</a></li>
-  <li><a href="#aplikasi-android">Aplikasi Android</a></li>
-  <li><a href="#di-ponsel-atau-tablet">Di ponsel atau tablet</a></li>
-  <li><a href="#panduan-pengguna">Panduan pengguna</a></li>
-  <li><a href="#tujuan-penggunaan">Tujuan penggunaan</a></li>
-</ul>
-</nav>
-
+<section>
 <h2 id="fitur-utama">Fitur utama</h2>
 
-<ul>
-  <li><strong>TV langsung</strong> menurut negara dan topik, dengan acara yang sedang tayang,
-panduan acara interaktif, catch-up, dan pencarian acara</li>
-  <li><strong>Film dan serial</strong> sebagai sampul atau daftar, disaring menurut kategori dan
-durasi, dengan sinopsis, rating, sutradara, pemeran, judul serupa, format
-file, dan apakah file itu bisa diputar di browsermu; film ditandai sudah
-ditonton, pemutaran berlanjut dari titik terakhir, dan episode berikutnya
-menyusul</li>
-  <li><strong>Halaman awal</strong> berisi tontonan yang belum selesai, acara yang sedang dan
+<ul class="features">
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg><strong>TV langsung</strong> menurut negara dan topik, dengan acara yang sedang tayang,
+panduan acara interaktif, catch-up, dan pencarian acara; saluran yang
+siarannya menyimpan bagian sebelumnya bisa diputar mundur sejauh yang
+tersedia</li>
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3.5" width="14" height="13" rx="1.6"/><path d="M6.5 3.5v13M13.5 3.5v13M3 10h14M3 6.8h3.5M3 13.2h3.5M13.5 6.8H17M13.5 13.2H17"/></svg><strong>Film dan serial</strong> sebagai sampul atau daftar, disaring menurut kategori
+dan durasi, dengan sinopsis, rating, sutradara, pemeran, judul serupa,
+format file, dan apakah file itu bisa diputar di perangkatmu; film ditandai
+sudah ditonton, pemutaran berlanjut dari titik terakhir, dan episode
+berikutnya menyusul</li>
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.2 10 3.4l7 5.8M5 8v8.5h10V8M8.3 16.5v-4.6h3.4v4.6"/></svg><strong>Halaman awal</strong> berisi tontonan yang belum selesai, acara yang sedang dan
 segera tayang di saluranmu, dan saluran yang baru-baru ini kamu tonton</li>
-  <li><strong>MKV di browser</strong>, termasuk lompat ke bagian mana pun, dengan subtitel
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.8"/><path d="M5.5 12.3h4M11.5 12.3h3M5.5 9.5h2"/></svg><strong>MKV di browser</strong>, termasuk lompat ke bagian mana pun, dengan subtitel
 dalam ukuran dan gaya pilihanmu dan semua trek audio, juga AC-3, E-AC-3,
 dan DTS</li>
-  <li><strong>Perekaman</strong> saluran yang kamu tonton, atau acara yang dijadwalkan dari
-panduan, disimpan di browser dan dijadikan file kapan pun kamu mau</li>
-  <li><strong>Dua saluran berdampingan</strong>, jika langgananmu mengizinkan dua siaran atau
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><circle cx="10" cy="10" r="2.8" fill="currentColor" stroke="none"/></svg><strong>Perekaman</strong> saluran yang kamu tonton, atau acara yang dijadwalkan dari
+panduan, disimpan di pemutar dan dijadikan file kapan pun kamu mau, seperti
+aslinya saat disiarkan atau dikompres menjadi sekitar setengah ukuran</li>
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.8"/><path d="M10 4.5v11"/></svg><strong>Dua saluran berdampingan</strong>, jika langgananmu mengizinkan dua siaran atau
 kamu punya akun kedua di penyedia yang sama</li>
-  <li><strong>Favorit</strong> di mana-mana, daftar saluran pribadi, dan hanya negara serta
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2.8 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.1l5-.7z"/></svg><strong>Favorit</strong> di mana-mana, daftar saluran pribadi, dan hanya negara serta
 kategori yang kamu pilih</li>
-  <li><strong>Beberapa akun</strong> berdampingan, dan sinkronisasi antarkomputer lewat
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8.2a6.4 6.4 0 0 1 11.6-1.6M16 11.8a6.4 6.4 0 0 1-11.6 1.6M15.9 3.2v3.6h-3.6M4.1 16.8v-3.6h3.6"/></svg><strong>Beberapa akun</strong> berdampingan, dan sinkronisasi antarkomputer lewat
 sinkronisasi milik browser, mati sampai kamu menyalakannya</li>
-  <li><strong>Chromecast</strong>, picture-in-picture, dan pengalihan ke VLC atau pemutar lain</li>
-  <li><strong>Dibuat untuk keyboard</strong>, dalam tiga puluh bahasa, gelap atau terang</li>
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 7V5.8c0-.7.6-1.3 1.3-1.3h12.4c.7 0 1.3.6 1.3 1.3v8.4c0 .7-.6 1.3-1.3 1.3H12M2.5 9.5a6 6 0 0 1 6 6M2.5 12.5a3 3 0 0 1 3 3"/></svg><strong>Chromecast</strong>, picture-in-picture, dan pengalihan ke VLC atau pemutar lain</li>
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="5" width="16" height="10" rx="1.8"/><path d="M5 8h.01M8 8h.01M11 8h.01M14.5 8h.01M6.5 12h7"/></svg><strong>Dibuat untuk keyboard</strong>, jari, dan remote, dalam tiga puluh bahasa, gelap
+atau terang</li>
 </ul>
+</section>
 
+<section>
 <h2 id="memulai">Memulai</h2>
 
-<ol>
-  <li>Pasang Kepuli-TV dari toko browsermu dan klik ikonnya di bilah alat.</li>
+<ol class="steps">
+  <li>Pasang Kepuli-TV dari toko browsermu dan klik ikonnya di bilah alat, atau
+buka aplikasi Android.</li>
   <li>Tempel alamat M3U dari penyedia (atau pilih daftar putar sebagai file),
 atau isi server, nama pengguna, dan kata sandi Xtream Codes, atau portal
 Stalker dengan alamat MAC yang terdaftar pada langgananmu.</li>
@@ -293,89 +296,26 @@ Stalker dengan alamat MAC yang terdaftar pada langgananmu.</li>
 </ol>
 
 <aside class="note important"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.6"/><circle cx="10" cy="6.3" r=".9" fill="currentColor" stroke="none"/></svg><p>Kepuli-TV tidak berisi saluran atau konten: kamu perlu langganan sendiri.</p></aside>
+</section>
 
-<h2 id="aplikasi-android">Aplikasi Android</h2>
-
-<p>Kepuli-TV juga tersedia sebagai aplikasi tersendiri untuk ponsel dan tablet
-Android serta Android TV (Google TV), dengan pemutar yang mentransmisikan ke
-Chromecast dan, di televisi, dikendalikan dengan remote. Aplikasi ini sedang
-dalam pengujian tertutup di Google Play: Google baru membuka toko untuk semua
-orang setelah cukup banyak orang menguji sebuah aplikasi selama dua minggu,
-jadi setiap penguji mendekatkan hari itu. Bergabung hanya butuh semenit dan
-gratis:</p>
-
-<ol>
-  <li>Bergabunglah dengan
-<a href="https://groups.google.com/g/kepuli-tv-testers" target="_blank" rel="noopener">grup penguji Kepuli-TV</a>
-memakai akun Google yang digunakan ponsel atau televisi Anda di Play Store:
-buka halamannya dalam keadaan login dan tekan <strong>Gabung ke grup</strong>.</li>
-  <li>Buka
-<a href="https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv" target="_blank" rel="noopener">halaman pengujian di Google Play</a>
-dengan akun yang sama dan tekan <strong>Jadilah penguji</strong>.</li>
-  <li>Instal
-<a href="https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv" target="_blank" rel="noopener">Kepuli-TV dari Google Play</a>.
-Selama beberapa menit halaman itu mungkin mengatakan aplikasi tidak
-ditemukan; itu hilang setelah Google mencatat Anda sebagai penguji.</li>
-</ol>
-
-<p><strong>Di televisi</strong>, lakukan langkah 1 dan 2 di ponsel atau komputer, dengan login
-ke akun yang dipakai televisi. Lalu buka halaman Play dari langkah 3 di sana,
-tekan <strong>Instal</strong> dan pilih televisi sebagai perangkat, atau cari Kepuli-TV di
-Play Store televisi itu sendiri.</p>
-
-<p>Aplikasi ini adalah pemutar yang sama dengan yang ada di browser dan mendapat
-versi yang sama, dan Anda menambahkan akun di dalamnya seperti pada
-<a href="#memulai">Memulai</a>. Grup itu hanyalah daftar penguji yang diminta Google
-Play: saat bergabung, alamat akun Google Anda terlihat oleh pemilik grup dan
-tidak oleh orang lain, tidak dipakai untuk apa pun, dan Anda dapat keluar dari
-grup dan pengujian kapan saja. Beri tahu apa yang tidak berfungsi di
-<a href="https://github.com/BigTimeSam/kepuli-tv/issues" target="_blank" rel="noopener">isu GitHub</a>.</p>
-
-<h2 id="di-ponsel-atau-tablet">Di ponsel atau tablet</h2>
-
-<p>Kepuli-TV juga berjalan di Android dan di iPhone, di browser yang menerima
-pengaya Firefox. Chrome untuk Android dan Safari tidak memasang ekstensi,
-jadi pilihannya salah satu dari dua ini:</p>
-
-<p><strong>Android: Firefox</strong></p>
-
-<ol>
-  <li>Pasang <a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox" target="_blank" rel="noopener">Firefox</a>
-(142 atau lebih baru) dari Play Store.</li>
-  <li>Buka <a href="https://addons.mozilla.org/firefox/addon/kepuli-tv/" target="_blank" rel="noopener">Kepuli-TV di Firefox Add-ons</a>
-di sana dan ketuk <strong>Tambahkan ke Firefox</strong>, atau pilih <strong>Ekstensi</strong> di
-menu Firefox dan cari Kepuli-TV di situ.</li>
-  <li>Buka menu Firefox, pilih <strong>Ekstensi</strong>, lalu <strong>Kepuli-TV</strong>: pemutar
-terbuka di sebuah tab.</li>
-</ol>
-
-<p><strong>iPhone (iOS): Orion</strong></p>
-
-<ol>
-  <li>Pasang <a href="https://apps.apple.com/app/orion-browser-by-kagi/id1484498200" target="_blank" rel="noopener">Orion Browser by Kagi</a>
-dari App Store. Orion memasang pengaya Firefox, yang tidak bisa dilakukan
-Safari dan browser lain di iOS.</li>
-  <li>Di menu Orion pilih <strong>Extensions</strong>, lalu <strong>+</strong> dan <strong>Install Firefox
-extension</strong>, cari Kepuli-TV, dan pasang.</li>
-  <li>Pilih <strong>Kepuli-TV</strong> di menu Orion untuk membuka pemutar.</li>
-</ol>
-
-<p>Selanjutnya sama seperti di komputer: tambahkan akunmu seperti di
-<a href="#memulai">Memulai</a>, lalu daftar, panduan acara, dan pemutar menyesuaikan
-diri dengan layar. Yang berbeda di ponsel:</p>
-
+<nav class="guides" aria-labelledby="guides">
+<h2 id="guides">Panduan</h2>
 <ul>
-  <li><strong>Layar penuh</strong> adalah tombol di bagian atas pada Android, dan pemutar
-video bawaan iPhone pada iPhone.</li>
-  <li><strong>Buka di VLC</strong> di menu pemutar menyerahkan siaran ke aplikasi VLC; jika
-VLC belum terpasang, halaman tokonya terbuka.</li>
-  <li><strong>Chromecast</strong> tidak ditawarkan di iPhone, karena di sana tidak ada browser
-yang bisa menjangkaunya; AirPlay ada di kontrol pemutar bawaan iPhone saat
-layar penuh. Di Android, VLC bisa meneruskan siaran ke Chromecast.</li>
-  <li><strong>Di iPhone</strong> saluran langsung mungkin menunggu ketukan pada <strong>Putar</strong>
-sebelum mulai, karena iOS baru mengizinkan suara setelah ada sentuhan.</li>
+  <li><a href="../id/iptv-app-android/"><img src="../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Pemutar IPTV untuk Android</strong><span>Kepuli-TV adalah aplikasi IPTV gratis untuk ponsel, tablet, dan Android TV, sedang diuji di Google Play. Gabung dengan para penguji dalam tiga langkah dan instal di perangkatmu.</span></a></li>
+  <li><a href="../id/iptv-player-chrome/"><img src="../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>Pemutar IPTV untuk Chrome</strong><span>Kepuli-TV adalah ekstensi pemutar IPTV gratis dan sumber terbuka untuk Google Chrome. Tambahkan daftar putar M3U, akun Xtream Codes, atau portal Stalker milikmu dan tonton di tab.</span></a></li>
+  <li><a href="../id/iptv-player-firefox/"><img src="../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>Pemutar IPTV untuk Firefox</strong><span>Kepuli-TV adalah pengaya IPTV gratis dan sumber terbuka untuk Mozilla Firefox. Putar daftar putar M3U, akun Xtream Codes, atau portal Stalker milikmu di tab, dengan panduan acara.</span></a></li>
+  <li><a href="../id/iptv-player-android/"><img src="../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Pemutar IPTV untuk Android, di Firefox</strong><span>Tonton langganan IPTV milikmu di Firefox pada ponsel atau tablet Android. Kepuli-TV dipasang di Firefox untuk Android sebagai pengaya, gratis dan sumber terbuka.</span></a></li>
+  <li><a href="../id/iptv-player-iphone/"><img src="../img/guides/iptv-player-iphone.webp" width="720" height="480" loading="lazy" alt=""><strong>Pemutar IPTV untuk iPhone, di Orion</strong><span>Kepuli-TV memutar langganan IPTV milikmu di iPhone lewat browser Orion, yang memasang pengaya Firefox di iOS. Gratis, sumber terbuka, tanpa aplikasi IPTV terpisah.</span></a></li>
+  <li><a href="../id/m3u-playlist-player/"><img src="../img/guides/m3u-playlist-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Pemutar daftar putar M3U di browser</strong><span>Putar daftar putar (playlist) M3U atau M3U8 di Chrome atau Firefox dengan Kepuli-TV. Tempel alamatnya atau pilih filenya: grup, logo, panduan acara XMLTV, dan catch-up.</span></a></li>
+  <li><a href="../id/xtream-codes-player/"><img src="../img/guides/xtream-codes-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Pemutar Xtream Codes di browser</strong><span>Pakai akun Xtream Codes milikmu di browser. Kepuli-TV menerima server, nama pengguna, dan kata sandi, lalu menampilkan TV langsung, film, serial, panduan acara, dan catch-up.</span></a></li>
+  <li><a href="../id/stalker-portal-player/"><img src="../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Pemutar portal Stalker di browser</strong><span>Tonton portal Stalker (MAG) di Chrome atau Firefox tanpa set-top box. Kepuli-TV memakai alamat portal dan alamat MAC yang terdaftar pada langgananmu.</span></a></li>
+  <li><a href="../id/iptv-epg-guide/"><img src="../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>Pemutar IPTV dengan panduan acara</strong><span>Kepuli-TV menampilkan panduan acara (EPG) penyediamu sebagai kisi di browser: yang sedang tayang, lima hari ke depan, catch-up, pencarian acara, pengingat, dan perekaman.</span></a></li>
+  <li><a href="../id/mkv-player-browser/"><img src="../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV di browser, dengan suara dan subtitel</strong><span>Kepuli-TV memutar film dan episode MKV dari langganan IPTV-mu di tab browser: lompat ke bagian mana pun, semua trek audio, suara AC-3, E-AC-3, dan DTS, serta subtitel teks.</span></a></li>
 </ul>
+</nav>
 
+<div class="pair">
+<section>
 <h2 id="panduan-pengguna">Panduan pengguna</h2>
 
 <p><a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md" target="_blank" rel="noopener">Panduan pengguna</a>
@@ -388,7 +328,8 @@ dengan menyebut browsermu dan langkah-langkah yang memunculkannya.</p>
 
 <aside class="note warning"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2 2.6 16.2h14.8z"/><path d="M10 8.2v3.6"/><circle cx="10" cy="14" r=".9" fill="currentColor" stroke="none"/></svg><p>Jangan sertakan data loginmu, atau alamat siaran yang memuatnya, di dalam
 isu: isu bersifat publik.</p></aside>
-
+</section>
+<section>
 <h2 id="tujuan-penggunaan">Tujuan penggunaan</h2>
 
 <p>Kepuli-TV hanyalah pemutar. Tidak ada saluran, daftar putar, atau media di
@@ -404,27 +345,41 @@ penyedia IPTV, dan isu GitHub yang memintanya akan ditutup. Kepuli-TV tidak
 terikat dengan penyedia mana pun, dan nama serta logonya tidak boleh digunakan
 untuk mengiklankan atau merekomendasikan penyedia.</p>
 
-<p>Data loginmu disimpan di penyimpanan milik browser di komputermu, dan baru
-sampai ke komputer lain jika kamu menyalakan sinkronisasi dan menyertakan
-kata sandi. Lihat
-<a href="https://kepuli.tv/privacy/">kebijakan privasi</a> dan
-<a href="https://kepuli.tv/terms/">ketentuan penggunaan</a>.</p>
+<p>Data loginmu disimpan di penyimpanan milik pemutar di perangkatmu, dan baru
+sampai ke komputer lain jika kamu menyalakan sinkronisasi dan menyertakan kata
+sandi. Lihat <a href="../id/privacy/">kebijakan privasi</a> dan <a href="../id/terms/">ketentuan
+penggunaan</a>.</p>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Dapatkan Kepuli-TV</h2>
 <p>Gratis dan sumber terbuka. Tidak ada saluran di dalamnya: siapkan langgananmu sendiri, dan gunakan hanya untuk konten yang berhak kamu tonton.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Ekstensi browser</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener">Tambahkan ke Chrome</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener">Tambahkan ke Firefox</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener"><img src="../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener"><img src="../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener"><img src="../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Di Android, Kepuli-TV dipasang di Firefox: <a href="../id/iptv-player-android/">cara menyiapkannya</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Aplikasi</p>
+<p class="stores">
+  <a data-store="android" href="../id/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone dan iPad<small>Segera hadir</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Lebih suka memakai browser? Di Android, Kepuli-TV juga bisa dipasang di Firefox: <a href="../id/iptv-player-android/">cara menyiapkannya</a>.</p>
 <p class="phone-note ios">Di iPhone, Kepuli-TV dipasang di browser Orion: <a href="../id/iptv-player-iphone/">cara menyiapkannya</a>.</p>
 </section>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, Lisensi MIT. <a href="../privacy/">Kebijakan Privasi</a>, <a href="../terms/">Ketentuan Penggunaan</a> (dalam bahasa Inggris)</p>
-  <p>Kepuli-TV hanyalah pemutar dan tidak berafiliasi dengan penyedia IPTV mana pun, Google, Mozilla, maupun Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Lisensi MIT. <a href="../id/privacy/">Kebijakan Privasi</a>, <a href="../id/terms/">Ketentuan Penggunaan</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Kode sumber di GitHub</a>. Versi 1.19.1.</p>
+  <p>Kepuli-TV hanyalah pemutar: proyek independen yang tidak berafiliasi dengan penyedia IPTV atau perusahaan lain mana pun. Nama dan logo browser adalah merek dagang pemiliknya masing-masing.</p>
 </footer>
 
 </div>

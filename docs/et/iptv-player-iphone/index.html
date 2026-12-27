@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Sulge" data-previous="Eelmine pilt" data-next="Järgmine pilt" data-screenshot="Ekraanipilt">
@@ -60,9 +60,11 @@
   <button type="button" class="site-menu" aria-label="Menüü" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../../et/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Avaleht</a>
+    <a href="../../et/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Androidi rakendus</a>
     <details class="current">
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Juhendid</summary>
       <ul>
+        <li><a href="../../et/iptv-app-android/">IPTV-mängija Androidile</a></li>
         <li><a href="../../et/iptv-player-chrome/">IPTV-mängija Chrome'ile</a></li>
         <li><a href="../../et/iptv-player-firefox/">IPTV-mängija Firefoxile</a></li>
         <li><a href="../../et/iptv-player-android/">IPTV-mängija Androidile, Firefoxis</a></li>
@@ -125,29 +127,36 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>IPTV-mängija iPhone'ile, Orionis</h1>
 <p class="lead">Safari ja teised iOS-i brauserid selliseid brauserilaiendusi ei paigalda.
 Orion, Kagi brauser, paigaldab: sinna saab iPhone'is lisada Firefoxi
 lisasid ja Kepuli-TV on üks neist. Sinu oma M3U-esitusloend, Xtream Codesi
 konto või Stalkeri portaal mängib siis Orioni kaardil.</p>
 <p class="stores">
-  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone" target="_blank" rel="noopener">Lisa Firefoxile</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Lisa Firefoxile</a>
 </p>
+</div>
 <figure class="shot">
   <a href="../../img/05-movie.png"><img src="../../img/05-movie.png" width="1280" height="800" alt="Kepuli-TV esitab filmi, selle kirjeldus on kogu kõrval"></a>
   <figcaption>Kõik näidatu on väljamõeldud demosisu.</figcaption>
 </figure>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="paigaldamine-iphone-i">Paigaldamine iPhone'i</h2>
 
-<ol>
+<ol class="steps">
   <li>Paigalda App Store'ist <a href="https://apps.apple.com/app/orion-browser-by-kagi/id1484498200" target="_blank" rel="noopener">Orion Browser by Kagi</a>.</li>
   <li>Vali Orioni menüüst <strong>Extensions</strong>, siis <strong>+</strong> ja <strong>Install Firefox
 extension</strong>, otsi Kepuli-TV ja paigalda see.</li>
   <li>Vali Orioni menüüst <strong>Kepuli-TV</strong>. Mängija avaneb kaardil.</li>
   <li>Kleebi pakkuja saadetud aadress ja vajuta <strong>Ühenda</strong>.</li>
 </ol>
-
+</section>
+<section class="panel">
 <h2 id="kuidas-see-iphone-is-mängib">Kuidas see iPhone'is mängib</h2>
 
 <ul>
@@ -162,27 +171,32 @@ VLC-d pole, avaneb selle leht App Store'is.</li>
   <li><strong>Chromecasti</strong> ei pakuta: iPhone'is ei pääse ükski brauser selleni.</li>
   <li><strong>Plaanitud salvestus</strong> ootab, kuni mängija on kaardil avatud.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="hea-teada">Hea teada</h2>
 
 <ul>
   <li>Kepuli-TV-d on mõõdetud iPhone'is. Orion töötab ka iPadis, kus seda
 pole veel proovitud.</li>
-  <li>Androidis käib see Firefoxi kaudu: vaata <a href="../../et/iptv-player-android/">Android</a>.</li>
+  <li>Tulekul on omaette rakendus iPhone'ile ja iPadile. Androidile on see juba
+olemas: vaata <a href="../../et/iptv-app-android/">Androidi rakendust</a>.</li>
   <li>Kõik muu on kirjas <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md" target="_blank" rel="noopener">kasutusjuhendis</a> (inglise keeles).</li>
 </ul>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Hangi Kepuli-TV</h2>
 <p>Tasuta ja avatud lähtekoodiga. Kanaleid sellega kaasas ei ole: võta kaasa oma tellimus ja kasuta seda ainult sisu jaoks, mida sul on õigus vaadata.</p>
 <p class="stores">
-  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone-end" target="_blank" rel="noopener">Lisa Firefoxile</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Lisa Firefoxile</a>
 </p>
 </section>
 
 <nav class="guides" aria-labelledby="guides">
 <h2 id="guides">Juhendid</h2>
 <ul>
+  <li><a href="../../et/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-mängija Androidile</strong></a></li>
   <li><a href="../../et/iptv-player-chrome/"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-mängija Chrome'ile</strong></a></li>
   <li><a href="../../et/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-mängija Firefoxile</strong></a></li>
   <li><a href="../../et/iptv-player-android/"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-mängija Androidile, Firefoxis</strong></a></li>
@@ -192,14 +206,13 @@ pole veel proovitud.</li>
   <li><a href="../../et/stalker-portal-player/"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Stalkeri portaali mängija brauseris</strong></a></li>
   <li><a href="../../et/iptv-epg-guide/"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-mängija saatekavaga</strong></a></li>
   <li><a href="../../et/mkv-player-browser/"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV brauseris, heli ja subtiitritega</strong></a></li>
-  <li><a href="../../et/faq/"><img src="../../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Küsimused ja vastused</strong></a></li>
 </ul>
 </nav>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, MIT-litsents. <a href="../../privacy/">Privaatsuspoliitika</a>, <a href="../../terms/">Kasutustingimused</a> (inglise keeles)</p>
-  <p>Kepuli-TV on ainult mängija ega ole seotud ühegi IPTV-teenusepakkuja, Google'i, Mozilla ega Kagiga.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, MIT-litsents. <a href="../../et/privacy/">Privaatsuspoliitika</a>, <a href="../../et/terms/">Kasutustingimused</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Lähtekood GitHubis</a>. Versioon 1.19.1.</p>
+  <p>Kepuli-TV on ainult mängija: sõltumatu projekt, mis ei ole seotud ühegi IPTV-teenusepakkuja ega muu ettevõttega. Brauserite nimed ja logod on nende omanike kaubamärgid.</p>
 </footer>
 
 </div>

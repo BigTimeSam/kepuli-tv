@@ -37,6 +37,6 @@ ar Stalker portalas groja Orion skirtuke.
 
 - Kepuli-TV išbandytas ir išmatuotas iPhone telefone. Orion veikia ir iPad,
   bet ten jis dar nebandytas.
-- Android įrenginiuose kelias eina per Firefox: žr.
-  [Android](/iptv-player-android/).
+- Netrukus pasirodys atskira programėlė, skirta iPhone ir iPad. Android
+  įrenginiams ji jau yra: žr. [Android programėlė](/iptv-app-android/).
 - Visa kita rasi [naudotojo vadove](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (anglų kalba).

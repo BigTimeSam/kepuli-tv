@@ -54,7 +54,7 @@ så hvor langt tilbake det går, kommer an på tjenesten.
 
 På en smal skjerm gir guiden nesten alt til rutenettet: sveip for å flytte
 deg i tid, og et trykk på et program åpner detaljene som et ark fra bunnen.
-Se [Android](/iptv-player-android/) og
+Se [Android](/iptv-app-android/) og
 [iPhone](/iptv-player-iphone/).
 
 Alt sammen står i [brukerveiledningen](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (på engelsk).

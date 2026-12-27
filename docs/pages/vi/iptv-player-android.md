@@ -1,16 +1,18 @@
 ---
 title: Trình phát IPTV cho Android trong Firefox, miễn phí | Kepuli-TV
-description: Xem gói IPTV của riêng bạn trên điện thoại hoặc máy tính bảng Android mà không cần ứng dụng riêng. Kepuli-TV là tiện ích cài vào Firefox cho Android, miễn phí và mã nguồn mở.
+description: Xem gói IPTV của riêng bạn trong Firefox trên điện thoại hoặc máy tính bảng Android. Kepuli-TV là tiện ích cài vào Firefox cho Android, miễn phí và mã nguồn mở.
 alt: Kepuli-TV đang phát một kênh trực tiếp bên cạnh danh sách kênh
 ---
 
 # Trình phát IPTV cho Android, trong Firefox
 
-Trên điện thoại hoặc máy tính bảng Android, Kepuli-TV chạy trong Firefox,
-trình duyệt cài được tiện ích ở đó như trên máy tính. Chrome cho Android
-không cài tiện ích mở rộng, nên phải dùng Firefox. Bạn có cùng một trình
-phát: kênh trực tiếp kèm lịch phát sóng, phim và phim bộ từ danh sách phát
-M3U, tài khoản Xtream Codes hoặc cổng Stalker của riêng bạn.
+Kepuli-TV có [ứng dụng Android riêng](/iptv-app-android/), đang thử nghiệm
+trên Google Play, cho điện thoại, máy tính bảng và TV. Trang này dành cho ai
+thích dùng trong trình duyệt hơn: trên điện thoại hoặc máy tính bảng Android,
+Kepuli-TV chạy trong Firefox, trình duyệt cài được tiện ích ở đó như trên máy
+tính. Chrome cho Android không cài tiện ích mở rộng, nên phải dùng Firefox.
+Bạn có cùng một trình phát: kênh trực tiếp kèm lịch phát sóng, phim và phim bộ
+từ danh sách phát M3U, tài khoản Xtream Codes hoặc cổng Stalker của riêng bạn.
 
 ## Cài trên Android
 
@@ -41,8 +43,8 @@ M3U, tài khoản Xtream Codes hoặc cổng Stalker của riêng bạn.
 
 ## Nên biết
 
-- Android TV và đầu thu chưa được thử: trang này dành cho điện thoại và máy
-  tính bảng có Firefox.
+- Với Android TV và Google TV đã có [ứng dụng](/iptv-app-android/): trang này
+  dành cho điện thoại và máy tính bảng có Firefox.
 - Trên iPhone phải dùng một trình duyệt khác: xem
   [iPhone](/iptv-player-iphone/).
 - Mọi thứ khác có trong [hướng dẫn sử dụng](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (bằng tiếng Anh).

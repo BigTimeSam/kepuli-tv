@@ -1,18 +1,19 @@
 # Kepuli-TV – IPTV Player
 
-Un lecteur IPTV gratuit et open source pour Chrome et Firefox. Apportez votre
-compte Xtream Codes, votre playlist M3U ou votre portail Stalker, et regardez
-la télé en direct, les films et les séries dans un onglet du navigateur. Il
-n’y a ni application à installer ni compte à créer chez nous, et vos données
-restent dans votre navigateur.
+Un lecteur IPTV gratuit et open source pour Chrome, Firefox et Edge, et une
+application pour les téléphones, les tablettes et les téléviseurs Android.
+Apportez votre compte Xtream Codes, votre playlist M3U ou votre portail
+Stalker, et regardez la télé en direct, les films et les séries. Il n’y a pas
+de compte à créer chez nous, et vos données restent sur votre appareil.
 
-| Navigateur | Installation |
+| Appareil ou navigateur | Installation |
 | --- | --- |
 | Google Chrome 116 ou plus récent | [Chrome Web Store](https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi) |
 | Mozilla Firefox 130 ou plus récent | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
+| Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj) |
+| Téléphone, tablette ou téléviseur Android : l’application | En test sur Google Play, voir [L’application Android](#l-application-android) |
 | Android : Firefox pour Android 142 ou plus récent | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), voir [Sur un téléphone ou une tablette](#sur-un-téléphone-ou-une-tablette) |
 | iPhone (iOS) : Orion | La liste d’extensions d’Orion, voir [Sur un téléphone ou une tablette](#sur-un-téléphone-ou-une-tablette) |
-| Téléphone, tablette ou téléviseur Android : l’application | En test sur Google Play, voir [L’application Android](#l-application-android) |
 
 **[Regarder la visite de quatre minutes sur YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -23,20 +24,23 @@ d’abonnement, en trente langues.
 ## Fonctions principales
 
 - **La télé en direct** par pays et par thème, avec le programme en cours, un
-  guide des programmes interactif, le replay et la recherche de programmes
+  guide des programmes interactif, le replay et la recherche de programmes ;
+  une chaîne dont le flux garde ce qui précède se rembobine aussi loin qu’il
+  remonte
 - **Les films et les séries** en jaquettes ou en liste, filtrés par catégorie
   et par durée, avec le résumé, la note, le réalisateur, la distribution, les
-  titres proches et le format du fichier, et s’il se lit dans votre
-  navigateur ; les films vus sont marqués, la lecture reprend là où vous vous
-  étiez arrêté et l’épisode suivant s’enchaîne
+  titres proches et le format du fichier, et s’il se lit sur votre appareil ;
+  les films vus sont marqués, la lecture reprend là où vous vous étiez arrêté
+  et l’épisode suivant s’enchaîne
 - **Une page d’accueil** avec ce que vous avez laissé à moitié, ce qui passe
   sur vos chaînes maintenant et bientôt, et les chaînes regardées récemment
 - **Le MKV dans le navigateur**, déplacement dans le fichier compris, avec des
   sous-titres à la taille et dans le style de votre choix et toutes les pistes
   audio, AC-3, E-AC-3 et DTS aussi
 - **L’enregistrement** de la chaîne que vous regardez, ou d’une émission
-  programmée depuis le guide, conservé dans le navigateur et sauvegardé dans
-  un fichier quand vous le voulez
+  programmée depuis le guide, conservé dans le lecteur et sauvegardé dans un
+  fichier quand vous le voulez, tel que diffusé ou compressé à environ la
+  moitié de sa taille
 - **Deux chaînes côte à côte**, si votre abonnement autorise deux flux ou si
   vous avez un second compte chez le même fournisseur
 - **Des favoris** partout, des listes de chaînes personnelles, et seulement
@@ -45,12 +49,13 @@ d’abonnement, en trente langues.
   par celle du navigateur, désactivée tant que vous ne l’activez pas
 - **Chromecast**, l’image dans l’image, et le passage du flux à VLC ou à un
   autre lecteur
-- **Pensé pour le clavier**, en trente langues, sombre ou clair
+- **Pensé pour le clavier**, le doigt et la télécommande, en trente langues,
+  sombre ou clair
 
 ## Pour commencer
 
 1. Installez Kepuli-TV depuis la boutique de votre navigateur et cliquez sur
-   son icône dans la barre d’outils.
+   son icône dans la barre d’outils, ou ouvrez l’application Android.
 2. Collez l’adresse M3U de votre fournisseur (ou choisissez la playlist sous
    forme de fichier), ou saisissez le serveur Xtream Codes, le nom
    d’utilisateur et le mot de passe, ou encore un portail Stalker avec
@@ -170,8 +175,8 @@ IPTV, et les tickets GitHub qui en demandent sont fermés. Kepuli-TV n’a de
 lien avec aucun fournisseur, et son nom et son logo ne peuvent pas servir à en
 promouvoir ou en recommander un.
 
-Vos identifiants sont conservés dans le stockage du navigateur, sur votre
-ordinateur, et n’atteignent d’autres ordinateurs que si vous activez la
-synchronisation et y incluez les mots de passe. Voir la
-[politique de confidentialité](https://kepuli.tv/privacy/) et les
-[conditions d’utilisation](https://kepuli.tv/terms/).
+Vos identifiants sont conservés dans le stockage du lecteur, sur votre
+appareil, et n’atteignent d’autres ordinateurs que si vous activez la
+synchronisation et y incluez les mots de passe. Voir la [politique de
+confidentialité](https://kepuli.tv/privacy/) et les [conditions
+d’utilisation](https://kepuli.tv/terms/).

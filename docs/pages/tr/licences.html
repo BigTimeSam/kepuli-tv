@@ -1,0 +1,69 @@
+---
+title: Lisanslar | Kepuli-TV
+description: Kepuli-TV’nin tarayıcı eklentisinde ve iPhone ve iPad uygulamasında üzerine kurulduğu açık kaynak kod, her birinin lisansı ve kaynağın yeriyle birlikte.
+note: Bu bir çeviridir. İngilizce metinden farklı olduğu yerlerde İngilizce metin geçerlidir:
+---
+
+<h1>Lisanslar</h1>
+<p class="meta">Kepuli-TV’nin tarayıcı eklentisinde ve iPhone ve iPad uygulamasında üzerine kurulduğu kod. Kepuli-TV 1.15.0 ve Google Cast SDK 4.8.6 için.</p>
+
+<h2><span class="num">1.</span>Kepuli-TV</h2>
+<p>
+  Kepuli-TV’nin kendi kodu MIT lisansıyla açık kaynaktır. Kaynak şu adrestedir:
+  <a href="https://github.com/BigTimeSam/kepuli-tv">github.com/BigTimeSam/kepuli-tv</a>.
+</p>
+<!-- notices -->
+<h2><span class="num">2.</span>hls.js ve mpegts.js</h2>
+<p>
+  <a href="https://github.com/video-dev/hls.js">hls.js</a> 1.7.4 HLS yayınlarını,
+  <a href="https://github.com/xqq/mpegts.js">mpegts.js</a> 1.8.2 ise MPEG-TS yayınlarını
+  oynatır. İkisi de Apache License, Version 2.0 kapsamında değiştirilmeden kullanılır;
+  mpegts.js, es6-promise’i içerir (MIT lisansı, © 2014 Yehuda Katz, Tom Dale, Stefan Penner ve
+  katkıda bulunanlar). Lisans metni
+  <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>
+  adresinde ve tam olarak 4. bölümdeki bildirimlerin arasındadır.
+</p>
+
+<h2><span class="num">3.</span>FFmpeg ses kod çözücüleri</h2>
+<p>
+  AC-3, E-AC-3 ve DTS sesin kodunu, <a href="https://ffmpeg.org/">FFmpeg</a> parçalarından
+  oluşan bir WebAssembly derlemesi çözer ve sesi AAC’ye kodlar (etiket n7.1.5, © 2000–2024
+  FFmpeg geliştiricileri): <code>ac3</code>, <code>eac3</code> ve <code>dca</code> kod
+  çözücüleri, <code>ac3</code> ve <code>dca</code> ayrıştırıcıları ve <code>aac</code>
+  kodlayıcısı. FFmpeg, GNU Lesser General Public License sürüm 2.1 veya üzeriyle
+  lisanslanmıştır. Derleme GPL lisanslı ya da özgür olmayan hiçbir parça içermez ve FFmpeg’in
+  kaynağı olduğu gibi, değişiklik yapılmadan derlenir.
+</p>
+<div class="note">
+  <p>
+    <strong>Kaynak ve yeniden derleme.</strong> Eksiksiz derleme komutları Kepuli-TV deposundaki
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/build.sh"><code>dev/wasm/build.sh</code></a>
+    dosyasındadır; bu dosya FFmpeg’in kaynağını yukarıda belirtilen etiketle
+    <a href="https://github.com/FFmpeg/FFmpeg">github.com/FFmpeg/FFmpeg</a> adresinden alır.
+    Kitaplığı kullanmak için yazılmış tek kod
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffaudio.c"><code>dev/wasm/ffaudio.c</code></a>
+    dosyasıdır. Betiği çalıştırmak aynı <code>ffaudio.wasm</code> dosyasını verir, başka bir
+    FFmpeg sürümü de o sürümden aynı arayüzü verir. Kitaplık, gerektiğinde yüklenen ayrı bir
+    dosyadır (<code>vendor/ffaudio/ffaudio.wasm</code>) ve Kepuli-TV’nin tamamı açık kaynaktır;
+    bu yüzden eklenti ve uygulama, kitaplığın değiştirilmiş bir sürümüyle derlenebilir.
+  </p>
+</div>
+<p>
+  Aynı FFmpeg kaynağının ikinci bir derlemesi yalnızca H.264 ve MPEG-2 kod çözücülerini içerir
+  (<code>vendor/ffvideo/ffvideo.wasm</code>; onu kullanan kod
+  <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffvideo.c"><code>dev/wasm/ffvideo.c</code></a>).
+  Tarayıcının kendi kod çözücüsünün okumadığı yerlerde, her şeyden önce Chrome’daki geçmeli
+  taramalı bir kanalda, kanalın görüntüsünün kodunu çözer. Onun için de aynı lisans, aynı betik
+  ve aynı koşullar geçerlidir.
+</p>
+<!-- notices -->
+<h2><span class="num">4.</span>iPhone ve iPad uygulamasında Google Cast SDK</h2>
+<p>
+  Uygulama, bir yayının adresini Chromecast’e Google’ın iOS için Cast SDK’sı (4.8.6) ile
+  gönderir; bu, Google’ın kendi yazılımıdır ve
+  <a href="https://developers.google.com/cast/docs/terms">Google Cast SDK Additional Developer
+  Terms of Service</a> kapsamında kullanılır. Tarayıcı eklentisi onu içermez. SDK, aşağıdaki
+  açık kaynak kitaplıklar üzerine kurulmuştur; bunlar, Google’ın SDK ile birlikte sunduğu
+  hâliyle onların bildirimleridir.
+</p>
+<!-- notices -->

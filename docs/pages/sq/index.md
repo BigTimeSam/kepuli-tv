@@ -1,18 +1,19 @@
 # Kepuli-TV – IPTV Player
 
-Një luajtës IPTV falas dhe me kod të hapur për Chrome dhe Firefox. Sill
-llogarinë tënde Xtream Codes, listën M3U ose portalin Stalker dhe shiko TV
-drejtpërdrejt, filma dhe seriale në një skedë të shfletuesit. Nuk ka
-aplikacion për të instaluar dhe as llogari te ne, dhe të dhënat e tua mbeten
-në shfletuesin tënd.
+Një luajtës IPTV falas dhe me kod të hapur për Chrome, Firefox dhe Edge, dhe
+një aplikacion për telefona, tabletë dhe televizorë Android. Sill llogarinë
+tënde Xtream Codes, listën M3U ose portalin Stalker dhe shiko TV
+drejtpërdrejt, filma dhe seriale. Nuk ka llogari te ne, dhe të dhënat e tua
+mbeten në pajisjen tënde.
 
-| Shfletuesi | Instalimi |
+| Pajisja ose shfletuesi | Instalimi |
 | --- | --- |
 | Google Chrome 116 ose më i ri | [Chrome Web Store](https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi) |
 | Mozilla Firefox 130 ose më i ri | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
+| Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj) |
+| Telefon, tablet ose televizor Android: aplikacioni | Në testim në Google Play, shih [Aplikacioni për Android](#aplikacioni-për-android) |
 | Android: Firefox për Android 142 ose më i ri | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), shih [Në telefon ose tablet](#në-telefon-ose-tablet) |
 | iPhone (iOS): Orion | Lista e shtesave e vetë Orion-it, shih [Në telefon ose tablet](#në-telefon-ose-tablet) |
-| Telefon, tablet ose televizor Android: aplikacioni | Në testim në Google Play, shih [Aplikacioni për Android](#aplikacioni-për-android) |
 
 **[Shiko prezantimin katërminutësh në YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -22,18 +23,21 @@ pas hapi për çdo shfletues, telefon dhe lloj abonimi, në tridhjetë gjuhë.
 ## Veçoritë kryesore
 
 - **TV drejtpërdrejt** sipas vendit dhe temës, me atë që po jepet tani, një
-  udhëzues interaktiv programesh, catch-up dhe kërkim programesh
+  udhëzues interaktiv programesh, catch-up dhe kërkim programesh; një kanal që
+  e ruan në transmetim edhe atë që është dhënë tashmë mund ta kthesh prapa deri
+  ku arrin
 - **Filma dhe seriale** si kopertina ose si listë, të filtruar sipas
   kategorisë dhe kohëzgjatjes, me përmbledhjen, vlerësimin, regjisorin,
   aktorët, tituj të ngjashëm dhe formatin e skedarit, si edhe nëse luhet në
-  shfletuesin tënd; filmat e parë shënohen, luajtja vazhdon aty ku e le dhe
+  pajisjen tënde; filmat e parë shënohen, luajtja vazhdon aty ku e le dhe
   episodi pasues niset vetë
 - **Një faqe fillimi** me atë që ke lënë përgjysmë, me atë që po jepet tani
   dhe së shpejti në kanalet e tua, dhe me kanalet që ke parë së fundi
 - **MKV në shfletues**, me lëvizje nëpër skedar, me titra në madhësinë dhe
   stilin që zgjedh dhe me çdo pistë zëri, edhe AC-3, E-AC-3 dhe DTS
 - **Incizim** i kanalit që po shikon, ose i një programi të planifikuar nga
-  udhëzuesi, i mbajtur në shfletues dhe i ruajtur si skedar kur të duash
+  udhëzuesi, i mbajtur në luajtës dhe i ruajtur si skedar kur të duash, siç
+  transmetohet ose i ngjeshur në rreth gjysmën e madhësisë
 - **Dy kanale krah për krah**, kur abonimi lejon dy transmetime ose ke një
   llogari të dytë te i njëjti ofrues
 - **Të preferuarat** kudo, lista vetjake kanalesh dhe vetëm vendet e
@@ -42,12 +46,13 @@ pas hapi për çdo shfletues, telefon dhe lloj abonimi, në tridhjetë gjuhë.
   sinkronizimit të vetë shfletuesit, i fikur derisa ta ndezësh
 - **Chromecast**, figurë në figurë dhe kalim i transmetimit te VLC ose te një
   luajtës tjetër
-- **Bërë për tastierën**, në tridhjetë gjuhë, me pamje të errët ose të çelët
+- **Bërë për tastierën**, gishtin dhe telekomandën, në tridhjetë gjuhë, me
+  pamje të errët ose të çelët
 
 ## Si të fillosh
 
 1. Instalo Kepuli-TV nga dyqani i shfletuesit tënd dhe kliko ikonën e tij në
-   shiritin e veglave.
+   shiritin e veglave, ose hap aplikacionin për Android.
 2. Ngjit adresën M3U të ofruesit (ose zgjidh listën si skedar), ose shkruaj
    serverin Xtream Codes, emrin e përdoruesit dhe fjalëkalimin, ose një
    portal Stalker me adresën MAC të regjistruar për abonimin tënd.
@@ -158,8 +163,8 @@ Autori nuk shet, nuk ofron dhe nuk rekomandon abonime apo ofrues IPTV, dhe
 asnjë ofrues, dhe emri e logoja e tij nuk mund të përdoren për të reklamuar
 ose rekomanduar ndonjë prej tyre.
 
-Kredencialet e tua mbahen në hapësirën e ruajtjes së vetë shfletuesit në
-kompjuterin tënd, dhe mbërrijnë në kompjuterë të tjerë vetëm nëse ndez
+Kredencialet e tua mbahen në hapësirën e ruajtjes së vetë luajtësit në
+pajisjen tënde, dhe mbërrijnë në kompjuterë të tjerë vetëm nëse ndez
 sinkronizimin dhe përfshin fjalëkalimet. Shih
 [politikën e privatësisë](https://kepuli.tv/privacy/) dhe
 [kushtet e përdorimit](https://kepuli.tv/terms/).

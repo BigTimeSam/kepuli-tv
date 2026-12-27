@@ -1,16 +1,19 @@
 ---
 title: IPTV player για Android στον Firefox, δωρεάν | Kepuli-TV
-description: Δες τη δική σου συνδρομή IPTV σε κινητό ή tablet Android χωρίς ξεχωριστή εφαρμογή. Το Kepuli-TV εγκαθίσταται στον Firefox για Android ως πρόσθετο, δωρεάν και ανοιχτού κώδικα.
+description: Δες τη δική σου συνδρομή IPTV στον Firefox, σε κινητό ή tablet Android. Το Kepuli-TV εγκαθίσταται στον Firefox για Android ως πρόσθετο, δωρεάν και ανοιχτού κώδικα.
 alt: Το Kepuli-TV παίζει ένα ζωντανό κανάλι δίπλα στη λίστα καναλιών
 ---
 
 # IPTV player για Android, στον Firefox
 
-Σε κινητό ή tablet Android το Kepuli-TV τρέχει στον Firefox, που εγκαθιστά
-πρόσθετα εκεί όπως και στον υπολογιστή. Το Chrome για Android δεν εγκαθιστά
-επεκτάσεις, οπότε μένει ο Firefox. Έχεις το ίδιο πρόγραμμα αναπαραγωγής:
-ζωντανά κανάλια με οδηγό προγράμματος, ταινίες και σειρές από τη δική σου
-λίστα M3U, τον λογαριασμό Xtream Codes ή την πύλη Stalker.
+Το Kepuli-TV έχει [δική του εφαρμογή για Android](/iptv-app-android/), σε
+δοκιμή στο Google Play, για κινητό, tablet και τηλεόραση. Αυτή η σελίδα είναι
+για όσους το προτιμούν στον browser: σε κινητό ή tablet Android τρέχει στον
+Firefox, που εγκαθιστά πρόσθετα εκεί όπως και στον υπολογιστή. Το Chrome για
+Android δεν εγκαθιστά επεκτάσεις, οπότε μένει ο Firefox. Έχεις το ίδιο
+πρόγραμμα αναπαραγωγής: ζωντανά κανάλια με οδηγό προγράμματος, ταινίες και
+σειρές από τη δική σου λίστα M3U, τον λογαριασμό Xtream Codes ή την πύλη
+Stalker.
 
 ## Εγκατάσταση σε Android
 
@@ -44,8 +47,8 @@ alt: Το Kepuli-TV παίζει ένα ζωντανό κανάλι δίπλα �
 
 ## Καλό να ξέρεις
 
-- Σε Android TV ή αποκωδικοποιητή δεν έχει δοκιμαστεί: είναι για κινητά και
-  tablets με Firefox.
+- Για Android TV και Google TV υπάρχει [η εφαρμογή](/iptv-app-android/): αυτή
+  η σελίδα είναι για κινητά και tablet με Firefox.
 - Στο iPhone ο δρόμος είναι άλλος browser: δες
   [iPhone](/iptv-player-iphone/).
 - Όλα τα υπόλοιπα είναι στον [οδηγό χρήσης](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (στα αγγλικά).

@@ -513,7 +513,7 @@ interrupted channel-list load restores the previous list.
 ## Playback and cover images
 
 - A channel the browser cannot show is shown by the player itself, in
-  Chrome, Edge and Firefox on a computer. Chrome and Edge draw nothing of an
+  Chrome, Firefox and Edge on a computer. Chrome and Edge draw nothing of an
   interlaced channel sent as fields and refuse a channel whose only sound
   is AC-3, and no browser decodes MPEG-2. Such a channel's stream is
   decoded by the player's own decoder (FFmpeg's, `js/softplay.js`) and

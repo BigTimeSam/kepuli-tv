@@ -73,8 +73,8 @@ nebo portál Stalker, který už máš.
 ## Dobré vědět
 
 - Samotná Kepuli-TV nic neshromažďuje. Co posílá Googlu část aplikace pro
-  Chromecast, je v [zásadách ochrany soukromí](/privacy/) (anglicky).
+  Chromecast, je v [zásadách ochrany soukromí](/privacy/).
 - Licence kódu, na kterém aplikace stojí, jsou na [stránce
-  licencí](/licences/) (anglicky).
+  licencí](/licences/).
 - Dotazy a chyby: [hlášení projektu na
   GitHubu](https://github.com/BigTimeSam/kepuli-tv/issues).

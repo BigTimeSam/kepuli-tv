@@ -1,18 +1,18 @@
 ---
 title: Întrebări și răspunsuri | Kepuli-TV – Player IPTV
-description: Este Kepuli-TV gratuit? Vine cu canale? Merge pe Android și pe iPhone? Răspunsuri scurte despre extensia de player IPTV pentru Chrome și Firefox.
+description: Este Kepuli-TV gratuit? Vine cu canale? Merge pe Android și pe iPhone? Răspunsuri scurte despre playerul IPTV pentru Chrome, Firefox, Edge și Android.
 alt: Kepuli-TV redă un canal în direct lângă lista de canale
 ---
 
 # Întrebări și răspunsuri
 
-Răspunsuri scurte despre Kepuli-TV, extensia gratuită de player IPTV pentru
-Chrome și Firefox, cu un link către pagina care descrie pașii.
+Răspunsuri scurte despre Kepuli-TV, playerul IPTV gratuit pentru Chrome,
+Firefox, Edge și Android, cu un link către pagina care descrie pașii.
 
 ## Este Kepuli-TV gratuit?
 
 Da. Este gratuit și open source, sub licența MIT. Nu există cont la noi și
-nici versiune plătită, iar extensia nu ne trimite nimic.
+nici versiune plătită, iar playerul nu ne trimite nimic.
 
 ## Vine Kepuli-TV cu canale?
 
@@ -22,25 +22,35 @@ furnizor. Nu vindem, nu oferim și nu recomandăm abonamente IPTV.
 
 ## În ce browsere merge?
 
-Google Chrome 116 sau mai nou și Mozilla Firefox 130 sau mai nou pe
-calculator, Firefox pentru Android 142 sau mai nou și Orion pe iPhone. Vezi
-[Chrome](/iptv-player-chrome/), [Firefox](/iptv-player-firefox/),
+Google Chrome 116 sau mai nou, Mozilla Firefox 130 sau mai nou și Microsoft
+Edge pe calculator, Firefox pentru Android 142 sau mai nou și Orion pe iPhone.
+Vezi [Chrome](/iptv-player-chrome/), [Firefox](/iptv-player-firefox/),
 [Android](/iptv-player-android/) și [iPhone](/iptv-player-iphone/).
 
 ## Are Kepuli-TV vreo legătură cu vreun furnizor IPTV?
 
-Nu, și nici cu Google, Mozilla sau Kagi. Folosește-l doar pentru conținut
-pe care ai dreptul să-l vezi.
+Nu, și nici cu vreo altă companie: este un proiect independent. Folosește-l
+doar pentru conținut pe care ai dreptul să-l vezi.
 
 ## Merge pe Android?
 
-Da, în Firefox pentru Android. Chrome pentru Android nu instalează
-extensii. Pașii sunt pe [pagina despre Android](/iptv-player-android/).
+Da. Kepuli-TV este o aplicație de sine stătătoare pentru telefoane și tablete
+cu Android, în testare pe Google Play: te înscrii la testare în trei pași,
+descriși pe [pagina aplicației pentru Android](/iptv-app-android/). Merge și
+în [Firefox pentru Android](/iptv-player-android/). Chrome pentru Android nu
+instalează extensii.
+
+## Merge pe Android TV și Google TV?
+
+Da, ca aceeași [aplicație pentru Android](/iptv-app-android/), folosită cu
+telecomanda. Te înscrii la testare pe un telefon sau pe un calculator și
+instalezi aplicația din Magazin Play de pe televizor.
 
 ## Merge pe iPhone?
 
-Da, în browserul Orion, care instalează suplimente Firefox pe iOS. Safari
-nu o face. Pașii sunt pe [pagina despre iPhone](/iptv-player-iphone/).
+Da, în browserul Orion, care instalează suplimente Firefox pe iOS. Safari nu o
+face. Pașii sunt pe [pagina despre iPhone](/iptv-player-iphone/). O aplicație
+proprie pentru iPhone și iPad va apărea în curând.
 
 ## Cum adaug un playlist M3U?
 
@@ -70,8 +80,8 @@ de reluare, iar fișierele MKV se redau în filă. Vezi
 
 ## Am nevoie de un player media separat?
 
-Nu. Totul se redă în fila de browser. Pentru rarele fișiere pe care
-browserul nu le poate reda, meniul playerului predă fluxul către VLC.
+Nu. Totul se redă chiar în Kepuli-TV. Pentru rarele fișiere pe care nu le
+poate reda, meniul playerului predă fluxul către VLC.
 
 ## Pot înregistra?
 
@@ -81,7 +91,7 @@ sunt pentru uz personal.
 
 ## Unde sunt păstrate numele de utilizator și parola?
 
-În stocarea proprie a browserului, pe dispozitivul tău. Ajung pe celelalte
+În stocarea proprie a playerului, pe dispozitivul tău. Ajung pe celelalte
 calculatoare ale tale doar dacă pornești sincronizarea și incluzi parolele.
 Vezi [politica de confidențialitate](/privacy/).
 
@@ -91,6 +101,8 @@ Treizeci, pe care le schimbi din setări.
 
 ## Ceva nu merge. Unde întreb?
 
-[Ghidul utilizatorului](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (în engleză) trece prin cauzele obișnuite. Pentru
-o eroare, deschide o [sesizare pe GitHub](https://github.com/BigTimeSam/kepuli-tv/issues)
-cu browserul folosit și pașii, fără datele tale de autentificare.
+[Ghidul utilizatorului](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong)
+(în engleză) trece prin cauzele obișnuite. Pentru o eroare, deschide o
+[sesizare pe GitHub](https://github.com/BigTimeSam/kepuli-tv/issues) cu
+browserul sau dispozitivul folosit și pașii, fără datele tale de
+autentificare.

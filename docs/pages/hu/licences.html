@@ -1,0 +1,71 @@
+---
+title: Licencek | Kepuli-TV
+description: A nyílt forráskódú kód, amelyre a Kepuli-TV épül a böngészőbővítményben, valamint az iPhone-ra és iPadre készült alkalmazásban, minden licenccel és a forrás helyével.
+note: Ez fordítás. Ha eltér az angol szövegtől, az angol szöveg az irányadó:
+---
+
+<h1>Licencek</h1>
+<p class="meta">A kód, amelyre a Kepuli-TV épül a böngészőbővítményben, valamint az iPhone-ra és iPadre készült alkalmazásban. A Kepuli-TV 1.15.0 és a Google Cast SDK 4.8.6 verziójához.</p>
+
+<h2><span class="num">1.</span>Kepuli-TV</h2>
+<p>
+  A Kepuli-TV saját kódja nyílt forráskódú, MIT-licenc alatt. A forrás itt található:
+  <a href="https://github.com/BigTimeSam/kepuli-tv">github.com/BigTimeSam/kepuli-tv</a>.
+</p>
+<!-- notices -->
+<h2><span class="num">2.</span>hls.js és mpegts.js</h2>
+<p>
+  A <a href="https://github.com/video-dev/hls.js">hls.js</a> 1.7.4 a HLS-adatfolyamokat, az
+  <a href="https://github.com/xqq/mpegts.js">mpegts.js</a> 1.8.2 az MPEG-TS-adatfolyamokat
+  játssza le. Mindkettőt változtatás nélkül, az Apache License, Version 2.0 alatt használjuk; az
+  mpegts.js tartalmazza az es6-promise könyvtárat (MIT-licenc, © 2014 Yehuda Katz, Tom Dale,
+  Stefan Penner és közreműködők). A licenc szövege itt olvasható:
+  <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>,
+  teljes terjedelmében pedig a 4. szakasz közleményei között is.
+</p>
+
+<h2><span class="num">3.</span>Az FFmpeg hangdekóderei</h2>
+<p>
+  Az AC-3, E-AC-3 és DTS hangot az <a href="https://ffmpeg.org/">FFmpeg</a> egyes részeinek
+  WebAssembly-fordítása dekódolja, és kódolja AAC-ba (n7.1.5 címke, © 2000–2024 az FFmpeg
+  fejlesztői): az <code>ac3</code>, <code>eac3</code> és <code>dca</code> dekóder, az
+  <code>ac3</code> és <code>dca</code> elemző, valamint az <code>aac</code> kódoló. Az FFmpeg
+  licence a GNU Lesser General Public License 2.1-es vagy újabb verziója. A fordítás nem
+  tartalmaz GPL-licencű vagy nem szabad részt, és az FFmpeg forrása változatlanul, módosítás
+  nélkül van lefordítva.
+</p>
+<div class="note">
+  <p>
+    <strong>A forrás, és hogyan fordítható újra.</strong> A teljes fordítási parancsok a
+    Kepuli-TV tárolójának
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/build.sh"><code>dev/wasm/build.sh</code></a>
+    fájljában vannak, amely a fent megnevezett címkénél tölti le az FFmpeg forrását innen:
+    <a href="https://github.com/FFmpeg/FFmpeg">github.com/FFmpeg/FFmpeg</a>; az egyetlen, a
+    könyvtárhoz írt kód a
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffaudio.c"><code>dev/wasm/ffaudio.c</code></a>.
+    A szkript futtatása ugyanazt az <code>ffaudio.wasm</code> fájlt adja, egy másik
+    FFmpeg-verzió pedig ugyanazt a felületet abból a verzióból. A könyvtár önálló fájl
+    (<code>vendor/ffaudio/ffaudio.wasm</code>), amely akkor töltődik be, amikor szükség van rá,
+    és a Kepuli-TV egésze nyílt forráskódú, így a bővítmény és az alkalmazás a könyvtár
+    módosított változatával is elkészíthető.
+  </p>
+</div>
+<p>
+  Ugyanennek az FFmpeg-forrásnak egy második fordítása csak a H.264- és MPEG-2-dekódert
+  tartalmazza (<code>vendor/ffvideo/ffvideo.wasm</code>, a hozzá írt kód a
+  <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffvideo.c"><code>dev/wasm/ffvideo.c</code></a>).
+  Ez ott dekódolja a csatorna képét, ahol a böngésző saját dekódere nem olvassa, mindenekelőtt a
+  váltottsoros csatornákét a Chrome-ban. Ugyanaz a licenc, ugyanaz a szkript és ugyanazok a
+  feltételek vonatkoznak rá.
+</p>
+<!-- notices -->
+<h2><span class="num">4.</span>Google Cast SDK, az iPhone-ra és iPadre készült alkalmazásban</h2>
+<p>
+  Az alkalmazás az adatfolyam címét a Google iOS-re készült Cast SDK-jával (4.8.6) küldi el a
+  Chromecastnak; ez a Google saját szoftvere, amelyet a
+  <a href="https://developers.google.com/cast/docs/terms">Google Cast SDK Additional Developer
+  Terms of Service</a> szerint használunk. A böngészőbővítmény nem tartalmazza. Az SDK az alábbi
+  nyílt forráskódú könyvtárakra épül; ezek az ő közleményeik, ahogyan a Google az SDK-val együtt
+  közreadja őket.
+</p>
+<!-- notices -->

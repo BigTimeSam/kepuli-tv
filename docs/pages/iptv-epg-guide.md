@@ -3,7 +3,7 @@ title: IPTV player with a programme guide (EPG), catch-up and reminders | Kepuli
 description: Kepuli-TV shows your provider's programme guide as a grid in the browser: what is on now, five days ahead, catch-up from the archive, programme search, reminders and recording.
 shot: 02-guide
 alt: The programme guide grid of Kepuli-TV, the selected programme's details and the picture beside it
-stores: chrome,firefox
+stores: chrome, firefox, edge, android
 order: 8
 ---
 
@@ -58,7 +58,7 @@ archive, so how far back it goes depends on the service.
 
 On a narrow screen the guide gives nearly everything to the grid: swipe to
 move in time, and a tap on a programme opens its details as a sheet from
-the bottom. See [Android](/iptv-player-android/) and
+the bottom. See [Android](/iptv-app-android/) and
 [iPhone](/iptv-player-iphone/).
 
 The whole of it is in the [user guide](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide).

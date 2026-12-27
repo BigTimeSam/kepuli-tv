@@ -1,12 +1,15 @@
 ---
 title: IPTV plejer za Android u Firefoxu, besplatan | Kepuli-TV
-description: Gledaj svoju IPTV pretplatu na Android telefonu ili tabletu bez posebne aplikacije. Kepuli-TV se instalira u Firefox za Android kao dodatak, besplatan i otvorenog koda.
+description: Gledaj svoju IPTV pretplatu u Firefoxu na Android telefonu ili tabletu. Kepuli-TV se instalira u Firefox za Android kao dodatak, besplatan i otvorenog koda.
 alt: Kepuli-TV pušta kanal uživo pored liste kanala
 ---
 
 # IPTV plejer za Android, u Firefoxu
 
-Na Android telefonu ili tabletu Kepuli-TV radi u Firefoxu, koji tamo
+Kepuli-TV ima [sopstvenu aplikaciju za Android](/iptv-app-android/), na
+testiranju na Google Play-u, za telefon, tablet i televizor. Ova stranica je za
+one koji ga radije koriste u pregledaču: na Android telefonu ili tabletu radi u
+Firefoxu, koji tamo
 instalira dodatke kao i na računaru. Chrome za Android ne instalira
 proširenja, pa ostaje Firefox. Dobijaš isti plejer: kanale uživo sa vodičem
 kroz program, filmove i serije sa svoje M3U plejliste, Xtream Codes naloga
@@ -41,8 +44,8 @@ ili Stalker portala.
 
 ## Dobro je znati
 
-- Android TV i risiveri nisu isprobani: ovo je za telefone i tablete sa
-  Firefoxom.
+- Za Android TV i Google TV postoji [aplikacija](/iptv-app-android/): ovo je za
+  telefone i tablete sa Firefoxom.
 - Na iPhone-u put vodi kroz drugi pregledač: vidi
   [iPhone](/iptv-player-iphone/).
 - Sve ostalo je u [korisničkom uputstvu](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (na engleskom).

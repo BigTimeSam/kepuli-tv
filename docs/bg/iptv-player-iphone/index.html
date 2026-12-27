@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Затвори" data-previous="Предишна снимка" data-next="Следваща снимка" data-screenshot="Екранна снимка">
@@ -60,9 +60,11 @@
   <button type="button" class="site-menu" aria-label="Меню" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../../bg/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Начало</a>
+    <a href="../../bg/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Приложение за Android</a>
     <details class="current">
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Ръководства</summary>
       <ul>
+        <li><a href="../../bg/iptv-app-android/">IPTV плейър за Android</a></li>
         <li><a href="../../bg/iptv-player-chrome/">IPTV плейър за Chrome</a></li>
         <li><a href="../../bg/iptv-player-firefox/">IPTV плейър за Firefox</a></li>
         <li><a href="../../bg/iptv-player-android/">IPTV плейър за Android, във Firefox</a></li>
@@ -125,22 +127,28 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>IPTV плейър за iPhone, в Orion</h1>
 <p class="lead">Safari и останалите браузъри в iOS не инсталират разширения за браузър от
 този вид. Orion, браузър на Kagi, го прави: той инсталира добавки за
 Firefox на iPhone и Kepuli-TV е една от тях. Така собственият ти M3U
 плейлист, акаунт за Xtream Codes или Stalker портал върви в раздел на Orion.</p>
 <p class="stores">
-  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone" target="_blank" rel="noopener">Добавяне към Firefox</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Добавяне към Firefox</a>
 </p>
+</div>
 <figure class="shot">
   <a href="../../img/05-movie.png"><img src="../../img/05-movie.png" width="1280" height="800" alt="Kepuli-TV пуска филм с описанието му до каталога"></a>
   <figcaption>Всичко показано е измислено демонстрационно съдържание.</figcaption>
 </figure>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="инсталиране-на-iphone">Инсталиране на iPhone</h2>
 
-<ol>
+<ol class="steps">
   <li>Инсталирай <a href="https://apps.apple.com/app/orion-browser-by-kagi/id1484498200" target="_blank" rel="noopener">Orion Browser by Kagi</a>
 от App Store.</li>
   <li>В менюто на Orion избери <strong>Extensions</strong>, после <strong>+</strong> и <strong>Install Firefox
@@ -148,7 +156,8 @@ extension</strong>, потърси Kepuli-TV и го инсталирай.</li>
   <li>Избери <strong>Kepuli-TV</strong> в менюто на Orion. Плейърът се отваря в раздел.</li>
   <li>Постави адреса, който доставчикът ти е изпратил, и натисни <strong>Свържи</strong>.</li>
 </ol>
-
+</section>
+<section class="panel">
 <h2 id="как-върви-на-iphone">Как върви на iPhone</h2>
 
 <ul>
@@ -164,27 +173,32 @@ VLC. Без VLC се отваря страницата му в App Store.</li>
 него.</li>
   <li><strong>Планираният запис</strong> чака плейърът да е отворен в раздел.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="добре-е-да-знаеш">Добре е да знаеш</h2>
 
 <ul>
   <li>Kepuli-TV е изпробван и измерен на iPhone. Orion работи и на iPad, където
 още не е изпробван.</li>
-  <li>На Android пътят е Firefox: виж <a href="../../bg/iptv-player-android/">Android</a>.</li>
+  <li>Очаквай собствено приложение за iPhone и iPad. За Android вече има: виж
+<a href="../../bg/iptv-app-android/">приложението за Android</a>.</li>
   <li>Всичко останало е в <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md" target="_blank" rel="noopener">ръководството за потребителя</a> (на английски).</li>
 </ul>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Вземи Kepuli-TV</h2>
 <p>Безплатно и с отворен код. Не идва с канали: донеси си собствен абонамент и го ползвай само за съдържание, което имаш право да гледаш.</p>
 <p class="stores">
-  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone-end" target="_blank" rel="noopener">Добавяне към Firefox</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Добавяне към Firefox</a>
 </p>
 </section>
 
 <nav class="guides" aria-labelledby="guides">
 <h2 id="guides">Ръководства</h2>
 <ul>
+  <li><a href="../../bg/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV плейър за Android</strong></a></li>
   <li><a href="../../bg/iptv-player-chrome/"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV плейър за Chrome</strong></a></li>
   <li><a href="../../bg/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV плейър за Firefox</strong></a></li>
   <li><a href="../../bg/iptv-player-android/"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV плейър за Android, във Firefox</strong></a></li>
@@ -194,14 +208,13 @@ VLC. Без VLC се отваря страницата му в App Store.</li>
   <li><a href="../../bg/stalker-portal-player/"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Плейър за Stalker портал в браузъра</strong></a></li>
   <li><a href="../../bg/iptv-epg-guide/"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV плейър с телевизионна програма</strong></a></li>
   <li><a href="../../bg/mkv-player-browser/"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV в браузъра, със звук и субтитри</strong></a></li>
-  <li><a href="../../bg/faq/"><img src="../../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Въпроси и отговори</strong></a></li>
 </ul>
 </nav>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, Лиценз MIT. <a href="../../privacy/">Политика за поверителност</a>, <a href="../../terms/">Условия за ползване</a> (на английски)</p>
-  <p>Kepuli-TV е само плейър и не е свързан с нито един доставчик на IPTV, нито с Google, Mozilla или Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Лиценз MIT. <a href="../../bg/privacy/">Политика за поверителност</a>, <a href="../../bg/terms/">Условия за ползване</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Изходен код в GitHub</a>. Версия 1.19.1.</p>
+  <p>Kepuli-TV е само плейър и независим проект, който не е свързан с доставчици на IPTV, нито с други компании. Имената и логата на браузърите са търговски марки на своите притежатели.</p>
 </footer>
 
 </div>

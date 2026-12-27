@@ -55,7 +55,7 @@ langt tilbage det går, afhænger af tjenesten.
 
 På en smal skærm giver guiden næsten al pladsen til gitteret: stryg for at
 flytte dig i tiden, og et tryk på et program åbner dets detaljer som et ark
-fra bunden. Se [Android](/iptv-player-android/) og
+fra bunden. Se [Android](/iptv-app-android/) og
 [iPhone](/iptv-player-iphone/).
 
 Det hele står i [brugervejledningen](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (på engelsk).

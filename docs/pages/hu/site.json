@@ -1,11 +1,38 @@
 {
- "frontTitle": "Kepuli-TV – IPTV-lejátszó Chrome-hoz és Firefoxhoz, ingyenes és nyílt forráskódú",
- "meta": "A Kepuli-TV böngészőbővítmény README-je, {version} verzió.",
+ "frontTitle": "Kepuli-TV – IPTV-lejátszó Chrome-hoz, Firefoxhoz, Edge-hez és Androidra, ingyenes és nyílt forráskódú",
+ "version": "{version} verzió",
+ "heroTitle": "Az IPTV-előfizetésed számítógépen, telefonon és tévén",
  "source": "Forráskód a GitHubon",
- "lead": "A saját IPTV-előfizetésed egy böngészőlapon: élő tévé műsorfüzettel, filmek és sorozatok, felvétel, harminc nyelven. Ingyenes és nyílt forráskódú.",
+ "lead": "Élő tévé műsorfüzettel, filmek, sorozatok és felvétel: böngészőlapon, Androidon pedig önálló alkalmazásban. Ingyenes, nyílt forráskódú, és harminc nyelven beszél.",
  "addChrome": "Hozzáadás a Chrome-hoz",
  "addFirefox": "Hozzáadás a Firefoxhoz",
- "noteAndroid": "Androidon a Kepuli-TV a Firefoxba telepíthető:",
+ "addEdge": "Hozzáadás az Edge-hez",
+ "extension": "Böngészőbővítmény",
+ "app": "Alkalmazás",
+ "iosApp": "iPhone és iPad",
+ "soon": "Hamarosan",
+ "android": "Androidos alkalmazás",
+ "androidTitle": "Telefonon, táblagépen és tévén",
+ "androidText": "Az androidos alkalmazás ugyanaz a lejátszó, ujjra és távirányítóra szabva. Tesztelés alatt áll a Google Playen, és bárki csatlakozhat: három lépés, pár perc, ingyen.",
+ "stepTitles": [
+  "Csatlakozz a tesztelőkhöz",
+  "Legyél tesztelő",
+  "Telepítsd az alkalmazást"
+ ],
+ "stepTexts": [
+  "Nyisd meg a csoportot azzal a Google-fiókkal bejelentkezve, amelyet az eszközöd a Play Áruházban használ, és nyomd meg a „Csatlakozás a csoporthoz” gombot.",
+  "Nyisd meg ugyanazzal a fiókkal a tesztelési oldalt a Google Playen, és nyomd meg a „Legyen Ön is tesztelő” gombot.",
+  "Telepítsd a Kepuli-TV-t a Google Playről. Ha az oldal nem található, várj néhány percet, és próbáld újra."
+ ],
+ "stepButtons": [
+  "A csoport megnyitása",
+  "A tesztelési oldal megnyitása",
+  "A Google Play megnyitása"
+ ],
+ "androidTv": "Tévéhez az első két lépést telefonon vagy számítógépen végezd el, majd keresd meg a Kepuli-TV-t a tévé saját Play Áruházában.",
+ "androidMore": "Részletes útmutató minden eszközhöz",
+ "devicesAlt": "A Kepuli-TV tévén, táblagépen és telefonon",
+ "noteAndroid": "Inkább böngészőt használnál? Androidon a Kepuli-TV a Firefoxba is telepíthető:",
  "noteIos": "iPhone-on a Kepuli-TV az Orion böngészőbe telepíthető:",
  "howTo": "így állíthatod be",
  "videoAlt": "A Kepuli-TV élő csatornát játszik le a csatornalista mellett",
@@ -36,6 +63,5 @@
  "licence": "MIT-licenc",
  "privacy": "Adatvédelmi irányelvek",
  "terms": "Felhasználási feltételek",
- "inEnglish": "angolul",
- "affiliation": "A Kepuli-TV csupán lejátszó, és nem áll kapcsolatban egyetlen IPTV-szolgáltatóval, a Google-lel, a Mozillával vagy a Kagival sem."
+ "affiliation": "A Kepuli-TV csupán lejátszó: független projekt, amely nem áll kapcsolatban sem IPTV-szolgáltatóval, sem más céggel. A böngészők neve és logója a tulajdonosaik védjegye."
 }

@@ -1,0 +1,67 @@
+---
+title: Licencat | Kepuli-TV
+description: Kodi i hapur mbi të cilin është ndërtuar Kepuli-TV, në shtesën e shfletuesit dhe në aplikacionin për iPhone dhe iPad, me çdo licencë dhe vendin ku gjendet kodi burim.
+note: Ky është një përkthim. Nëse ndryshon nga teksti anglisht, zbatohet teksti anglisht:
+---
+
+<h1>Licencat</h1>
+<p class="meta">Kodi mbi të cilin është ndërtuar Kepuli-TV, në shtesën e shfletuesit dhe në aplikacionin për iPhone dhe iPad. Për Kepuli-TV 1.15.0 dhe Google Cast SDK 4.8.6.</p>
+
+<h2><span class="num">1.</span>Kepuli-TV</h2>
+<p>
+  Kodi i vetë Kepuli-TV është i hapur, nën licencën MIT. Kodi burim gjendet te
+  <a href="https://github.com/BigTimeSam/kepuli-tv">github.com/BigTimeSam/kepuli-tv</a>.
+</p>
+<!-- notices -->
+<h2><span class="num">2.</span>hls.js dhe mpegts.js</h2>
+<p>
+  <a href="https://github.com/video-dev/hls.js">hls.js</a> 1.7.4 luan transmetimet HLS dhe
+  <a href="https://github.com/xqq/mpegts.js">mpegts.js</a> 1.8.2 luan transmetimet MPEG-TS. Të dyja
+  përdoren të pandryshuara nën Apache License, versioni 2.0; mpegts.js përmban es6-promise (licenca
+  MIT, © 2014 Yehuda Katz, Tom Dale, Stefan Penner dhe kontribuesit). Teksti i licencës gjendet te
+  <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a> dhe, i
+  plotë, mes shënimeve të seksionit 4.
+</p>
+
+<h2><span class="num">3.</span>Dekoduesit e zërit të FFmpeg</h2>
+<p>
+  Zëri në AC-3, E-AC-3 dhe DTS dekodohet, dhe kodohet në AAC, nga një ndërtim WebAssembly i disa
+  pjesëve të <a href="https://ffmpeg.org/">FFmpeg</a> (etiketa n7.1.5, © 2000–2024 zhvilluesit e
+  FFmpeg): dekoduesit <code>ac3</code>, <code>eac3</code> dhe <code>dca</code>, analizuesit
+  <code>ac3</code> dhe <code>dca</code> dhe koduesi <code>aac</code>. FFmpeg licencohet nën GNU
+  Lesser General Public License, versioni 2.1 ose më i ri. Ndërtimi nuk përmban asnjë pjesë GPL ose
+  jo të lirë, dhe kodi burim i FFmpeg përpilohet siç është, pa ndryshime.
+</p>
+<div class="note">
+  <p>
+    <strong>Kodi burim dhe si të rindërtohet.</strong> Komandat e plota të ndërtimit gjenden te
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/build.sh"><code>dev/wasm/build.sh</code></a>
+    në depon e Kepuli-TV, që e merr kodin burim të FFmpeg, në etiketën e përmendur më sipër, nga
+    <a href="https://github.com/FFmpeg/FFmpeg">github.com/FFmpeg/FFmpeg</a>; i vetmi kod i shkruar
+    mbi bibliotekën është
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffaudio.c"><code>dev/wasm/ffaudio.c</code></a>.
+    Ekzekutimi i skriptit jep të njëjtin <code>ffaudio.wasm</code>, dhe një version tjetër i FFmpeg
+    jep të njëjtën ndërfaqe nga ai version. Biblioteka është një skedar më vete
+    (<code>vendor/ffaudio/ffaudio.wasm</code>), që ngarkohet kur nevojitet, dhe i gjithë Kepuli-TV
+    është me kod të hapur, ndaj shtesa dhe aplikacioni mund të ndërtohen me një version të ndryshuar
+    të saj.
+  </p>
+</div>
+<p>
+  Një ndërtim i dytë i të njëjtit kod burim të FFmpeg përmban vetëm dekoduesit e tij H.264 dhe
+  MPEG-2 (<code>vendor/ffvideo/ffvideo.wasm</code>, dhe kodi i shkruar mbi të
+  <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffvideo.c"><code>dev/wasm/ffvideo.c</code></a>).
+  Ai dekodon figurën e një kanali aty ku dekoduesi i vetë shfletuesit nuk e lexon, mbi të gjitha një
+  kanal të ndërthurur në Chrome. Për të vlejnë e njëjta licencë, i njëjti skript dhe të njëjtat
+  kushte.
+</p>
+<!-- notices -->
+<h2><span class="num">4.</span>Google Cast SDK, në aplikacionin për iPhone dhe iPad</h2>
+<p>
+  Aplikacioni ia dërgon adresën e një transmetimi një Chromecast-i me Cast SDK-në e Google-it për
+  iOS (4.8.6), që është softuer i vetë Google-it, i përdorur sipas
+  <a href="https://developers.google.com/cast/docs/terms">Google Cast SDK Additional Developer Terms
+  of Service</a>. Shtesa e shfletuesit nuk e përmban. SDK-ja është ndërtuar mbi bibliotekat me kod
+  të hapur më poshtë; këto janë shënimet e tyre ashtu siç i jep Google-i bashkë me SDK-në.
+</p>
+<!-- notices -->

@@ -43,9 +43,10 @@ acel server.
 
 ## Bine de știut
 
-- Chrome de pe Android și de pe iPhone nu instalează extensii. Pentru
-  telefon, vezi [Android](/iptv-player-android/) și
-  [iPhone](/iptv-player-iphone/).
+- Microsoft Edge are aceeași extensie în propriul magazin, Edge Add-ons.
+- Chrome de pe Android și de pe iPhone nu instalează extensii. Pentru telefon,
+  tabletă sau televizor, vezi [aplicația pentru Android](/iptv-app-android/),
+  iar pentru [iPhone](/iptv-player-iphone/), pagina lui.
 - Fișierele MKV se redau în filă, cu derulare și cu sunet AC-3, E-AC-3 și
   DTS: vezi [MKV în browser](/mkv-player-browser/).
 - Restul se află în [ghidul utilizatorului](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (în engleză).

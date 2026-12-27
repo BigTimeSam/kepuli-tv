@@ -1,13 +1,16 @@
 ---
 title: Android için IPTV oynatıcı, Firefox’ta ve ücretsiz | Kepuli-TV
-description: Kendi IPTV aboneliğini Android telefonda ya da tablette ayrı bir uygulama olmadan izle. Kepuli-TV, Android için Firefox’a eklenti olarak kurulur; ücretsiz ve açık kaynak.
+description: Kendi IPTV aboneliğini Android telefonda ya da tablette Firefox’ta izle. Kepuli-TV, Android için Firefox’a eklenti olarak kurulur; ücretsiz ve açık kaynak.
 alt: Kepuli-TV, kanal listesinin yanında canlı bir kanal oynatıyor
 ---
 
 # Android için IPTV oynatıcı, Firefox’ta
 
-Android telefonda ya da tablette Kepuli-TV, Firefox’ta çalışır; Firefox
-orada da bilgisayardaki gibi eklenti kurar. Android için Chrome eklenti
+Kepuli-TV’nin telefon, tablet ve televizyon için
+[kendi Android uygulaması](/iptv-app-android/) var ve Google Play’de test
+aşamasında. Bu sayfa, onu tarayıcıda kullanmayı yeğleyenler için: Android
+telefonda ya da tablette Kepuli-TV, Firefox’ta çalışır; Firefox orada da
+bilgisayardaki gibi eklenti kurar. Android için Chrome eklenti
 kurmaz, bu yüzden yol Firefox’tur. Aynı oynatıcıyı kullanırsın: kendi M3U
 oynatma listenden, Xtream Codes hesabından ya da Stalker portalından program
 rehberiyle canlı kanallar, filmler ve diziler.
@@ -43,8 +46,8 @@ rehberiyle canlı kanallar, filmler ve diziler.
 
 ## Bilmekte fayda var
 
-- Android TV ya da set üstü kutu denenmedi: bu, Firefox’lu telefonlar ve
-  tabletler içindir.
+- Android TV ve Google TV için [uygulama](/iptv-app-android/) var: bu sayfa,
+  Firefox’lu telefonlar ve tabletler içindir.
 - iPhone’da yol başka bir tarayıcıdan geçer: bkz.
   [iPhone](/iptv-player-iphone/).
 - Gerisi [kullanım kılavuzunda](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (İngilizce).

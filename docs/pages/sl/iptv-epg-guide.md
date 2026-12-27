@@ -53,7 +53,7 @@ storitve odvisno, kako daleč nazaj sega.
 
 Na ozkem zaslonu vodič skoraj ves prostor nameni mreži: s potegom se
 premikaš po času, tap na oddajo pa odpre njene podrobnosti na listu, ki se
-dvigne od spodaj. Glej [Android](/iptv-player-android/) in
+dvigne od spodaj. Glej [Android](/iptv-app-android/) in
 [iPhone](/iptv-player-iphone/).
 
 Vse skupaj je opisano v [uporabniškem priročniku](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (v angleščini).

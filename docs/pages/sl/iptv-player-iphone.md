@@ -37,5 +37,6 @@ Xtream Codes ali portal Stalker se nato predvaja v zavihku Oriona.
 
 - Kepuli-TV je bil preizkušen na iPhonu. Orion deluje tudi na iPadu, kjer
   še ni bil preizkušen.
-- V Androidu pot vodi prek Firefoxa: glej [Android](/iptv-player-android/).
+- Samostojna aplikacija za iPhone in iPad je v pripravi. Za Android že
+  obstaja: glej [aplikacijo za Android](/iptv-app-android/).
 - Vse drugo je v [uporabniškem priročniku](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (v angleščini).

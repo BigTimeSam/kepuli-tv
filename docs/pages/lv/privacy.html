@@ -1,0 +1,391 @@
+---
+title: Privātuma politika | Kepuli-TV
+description: Pārlūka paplašinājuma Kepuli-TV un Kepuli-TV lietotņu Android, iPhone un iPad ierīcēm privātuma politika: kādus datus tie apstrādā, kurp tos sūta un kā tos dzēš.
+note: Šis ir tulkojums. Ja tas atšķiras no angļu teksta, spēkā ir angļu teksts:
+---
+
+<h1>Privātuma politika</h1>
+<p class="meta">Attiecas uz pārlūka paplašinājumu Kepuli-TV pārlūkiem Chrome, Firefox un Edge un uz Kepuli-TV lietotnēm Android tālruņiem, planšetdatoriem un televizoriem, kā arī iPhone un iPad ierīcēm. Spēkā no 2026. gada 27. decembra, versija 1.9</p>
+
+<section class="summary">
+  <h2>Īsumā</h2>
+  <ul>
+    <li><strong>Izstrādātājam netiek sūtīti nekādi dati</strong>, izņemot atbildi, ko vari pēc izvēles sniegt viena jautājuma veidlapā, kura atveras, kad atinstalē paplašinājumu. Nav analītikas, nav izsekošanas, nav reklāmu, nav konta pie izstrādātāja.</li>
+    <li><strong>Iestatījumi un personiskie saraksti glabājas tavā ierīcē</strong> un, tikai ja ieslēdz sinhronizāciju, tava pārlūka sinhronizācijas krātuvē, no kuras pārlūks tos pārnes uz citiem taviem datoriem. Pieteikšanās dati tiek sūtīti tevis iestatītajam pakalpojumam, lai autentificētu pieprasījumus.</li>
+    <li><strong>Izstrādātājs nekad nesaņem, neredz un neglabā nekādus tavus datus.</strong> Paplašinājumam nav servera puses.</li>
+    <li><strong>Tīkla pieprasījumi tiek sūtīti uz adresēm, ko norādi tu</strong>, proti, uz tavu IPTV serveri vai atskaņošanas sarakstu un tajā norādīto programmas ceļvedi, bet kanālu logotipu dēļ arī uz GitHub failu serveri, kurā glabājas publiska logotipu kolekcija (skati 3. sadaļu).</li>
+    <li><strong>Paplašinājums neredz lapas, ko pārlūko.</strong> Tam nav satura skriptu, un instalēšanas laikā tas neprasa piekļuvi nevienai vietnei.</li>
+    <li><strong>Lietotnes Android, iPhone un iPad ierīcēm ir tas pats atskaņotājs.</strong> Lietotne ir paplašinājums, ko lietotnes iekšienē darbina pārlūka dzinējs, tāpēc viss šeit teiktais attiecas arī uz to. Kas lietotnē atšķiras (ko lūdz atļaut sistēmai, ko meklē pats dzinējs, ko Google Play paziņo izstrādātājam un ko Google programmatūra Cast sūta uzņēmumam Google, kad esi pārraidījis uz Chromecast), ir aprakstīts 6. sadaļā.</li>
+  </ul>
+</section>
+
+<h2><span class="num">1.</span>Kas ir Kepuli-TV</h2>
+<p>
+  Kepuli-TV ir pārlūka paplašinājums, kas pārlūka cilnē atskaņo <strong>paša lietotāja</strong>
+  Xtream Codes IPTV konta, M3U atskaņošanas saraksta vai Stalker portāla saturu. Tajā nav ne multivides, ne kanālu
+  saraksta, ne savu kontu: tas ir atskaņotājs, un tas neko neatskaņo, kamēr lietotājs nav pievienojis sava sniedzēja kontu vai atskaņošanas sarakstu.
+</p>
+<p>
+  Izstrādātājs un šīs politikas autors ir <strong>BigTimeSam</strong>, privātpersona.
+  Kepuli-TV ir personisks projekts, nevis uzņēmuma produkts.
+  Saziņa: <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>.
+</p>
+
+<h2><span class="num">2.</span>Kādus datus apstrādā paplašinājums</h2>
+<p>
+  Viss turpmāk minētais rodas no paša lietotāja darbībām paplašinājuma cilnē un tiek
+  glabāts <strong>tikai lokāli</strong>, pārlūka krātuvē, kas paredzēta šim paplašinājumam
+  (<code>chrome.storage.local</code> un <code>IndexedDB</code>), ierīcē, kurā to lieto.
+</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Dati</th><th>Kāpēc tos glabā</th><th>Kur tie atrodas</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Katra tevis pievienotā konta savienojuma iestatījumi: servera adrese, ports, lietotājvārds un parole, atskaņošanas saraksta adrese un programmas ceļveža adrese vai Stalker portāla adrese un sniedzēja reģistrētā MAC adrese, kā arī nosaukums, ko esi devis kontam</td>
+      <td>Lai savienotos ar tavu IPTV serveri, neievadot pieteikšanās datus katrā palaišanas reizē</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Atskaņotāja izvēles: subtitru valoda un izmērs, straumes režīms, pieaugušo kategoriju slēpšana, ārējā atskaņotāja veidne</td>
+      <td>Lai atcerētos saskarnes un atskaņošanas iestatījumus</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Izlase, skatīšanās vēsture, atsākšanas vietas un to raidījumu nosaukumi, kurus esi skatījies dažas minūtes (ieteikumiem tukšā atskaņotāja lapā)</td>
+      <td>Lai rādītu tavus sarakstus un turpinātu atskaņošanu no vietas, kur tā apstājās</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Tava izvēle, vai sinhronizēt, un pēdējās sinhronizācijas laiks</td>
+      <td>Lai sinhronizētu tikai tad, ja esi to lūdzis</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Tavi ieraksti un tevis ieplānotie ieraksti</td>
+      <td>Lai tos atskaņotu vai saglabātu kā failus, kad tu to izvēlies</td>
+      <td>Pārlūka privātā failu krātuve paplašinājumam (origin private file system) un <code>chrome.storage.local</code>; nekad netiek sinhronizēti</td>
+    </tr>
+    <tr>
+      <td>Kataloga kešatmiņa: kanālu, filmu un seriālu saraksti, kategorijas un programmas ceļveža dati</td>
+      <td>Lai katrā palaišanas reizē nebūtu no jauna jālejupielādē viss katalogs</td>
+      <td><code>IndexedDB</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  <strong>Sinhronizācija starp datoriem ir izslēgta, līdz to ieslēdz</strong> (<em>Iestatījumi → Konts un dati</em>).
+  Kad tā ir ieslēgta, tavi konti, iestatījumi, izlase, kanālu saraksti, atgādinājumi un jaunākā daļa
+  no skatīšanās vēstures un atsākšanas vietām tiek ierakstīti arī pārlūka sinhronizācijas krātuvē
+  (<code>chrome.storage.sync</code>), ko Chrome glabā tavā Google kontā, Firefox tavā
+  Firefox kontā un Edge tavā Microsoft kontā un ko tie pārnes uz datoriem, kuros esi pierakstījies tajā pašā kontā. Šī
+  krātuve pieder pārlūkam, un uz to attiecas Google, Mozilla vai Microsoft noteikumi; izstrādātājam tai
+  nav piekļuves. Paroles tur nonāk tikai tad, ja atzīmē arī <em>Iekļaut paroles</em>; bez tā
+  Xtream konts tiek pārnests bez paroles, programmas ceļveža adrese, kurā ir pieteikšanās dati,
+  tiek pārnesta tukša, izlases un vēstures straumju adreses paliek uz vietas (tajās bieži ir
+  tavs lietotājvārds un parole), bet atskaņošanas saraksts, kura adresē ir pieteikšanās dati, netiek pārnests
+  nemaz, tāpat kā tā saraksti. Bez tā netiek pārnests arī Stalker portāla konts, jo tā MAC
+  adrese darbojas kā parole. Sinhronizācijas krātuvē saraksti ir nosaukti ar kodu, kas veidots no konta,
+  nevis ar konta adresi. Izslēdzot sinhronizāciju, tā beidzas; kataloga kešatmiņa nekad netiek sinhronizēta.
+</p>
+<p>
+  Paplašinājums neprasa un neapstrādā vārdus, e-pasta adreses, atrašanās vietu, maksājumu
+  informāciju, veselības informāciju, kontaktpersonas, ziņojumus vai pārlūkošanas vēsturi.
+</p>
+
+<h2><span class="num">3.</span>Kurp dati tiek sūtīti</h2>
+<p>
+  Paplašinājumam nav sava servera vai mākoņpakalpojuma, un tas neko nesūta izstrādātājam.
+  Tīkla datplūsma notiek tikai šādos gadījumos:
+</p>
+<ul>
+  <li>
+    <strong>Tavs IPTV serveris.</strong> Paplašinājums iegūst katalogus, programmas datus un
+    multivides straumes no adreses, ko ievadi iestatījumos. Tā kā Xtream Codes API darbojas šādi,
+    lietotājvārds un parole tiek pārraidīti pieprasījuma URL. Šo datplūsmu redz tavs sniedzējs,
+    arī tavu IP adresi un to, ko skaties; uz to attiecas <strong>sniedzēja</strong> noteikumi un
+    privātuma politika, nevis šī.
+  </li>
+  <li>
+    <strong>Tavs atskaņošanas saraksts un tā programmas ceļvedis.</strong> M3U atskaņošanas saraksta kontam
+    paplašinājums lejupielādē atskaņošanas sarakstu no adreses, ko ievadi, un XMLTV programmas ceļvedi
+    no adreses, ko ievadi vai ko norāda atskaņošanas saraksts. Šie serveri redz pieprasījumu,
+    arī tavu IP adresi.
+  </li>
+  <li>
+    <strong>Tavs Stalker portāls.</strong> Stalker portāla kontam paplašinājums sazinās ar
+    portāla adresi, ko ievadi, tāpat kā to dara MAG televizora pierīce: tevis ievadītā MAC adrese tiek sūtīta
+    sīkfailā, un pieprasījuma User-Agent ir norādīta MAG pierīce. Ieraksts tiek veidots no tām pašām
+    straumēm, ko tu varētu skatīties, un paliek tavā ierīcē.
+  </li>
+  <li>
+    <strong>Tava pārlūka sinhronizācija, tikai ja to ieslēdz.</strong> Skati 2. sadaļu. Šos datus uz Google,
+    Mozilla vai Microsoft serveriem sūta pārlūks, nevis paplašinājums.
+  </li>
+  <li>
+    <strong>Kad atinstalē paplašinājumu.</strong> Pārlūks atver viena jautājuma Google
+    Forms lapu, kurā jautāts, kāpēc. Tās adresē ir paplašinājuma versija, pārlūka veids (Chrome vai
+    Firefox) un saskarnes valoda, kas jau ierakstītas veidlapā, un nekas cits: nekādas konta,
+    servera, atskaņošanas saraksta vai skatīšanās informācijas. Nekas netiek nosūtīts, ja vien neizvēlies atbildi un nenospied
+    “Iesniegt”; veidlapa neievāc tavu e-pasta adresi un neprasa pierakstīties. Atbildes nonāk pie
+    izstrādātāja caur Google Forms saskaņā ar Google privātuma politiku. Lapu vari vienkārši aizvērt.
+  </li>
+  <li>
+    <strong>Kanālu logotipi.</strong> Daudzu sniedzēju logotipu adreses nekur neved, tāpēc katra
+    kanāla logotipu paplašinājums vispirms meklē tv-logos, publiskā TV
+    kanālu logotipu kolekcijā vietnē GitHub, un atbilstošo ielādē no
+    <code>raw.githubusercontent.com</code>. Kolekcijas failu saraksts ir iekļauts pašā
+    paplašinājumā, tāpēc pati meklēšana neko nesūta; tiek ielādēts tikai attēls, tāpat kā jebkura tīmekļa lapa
+    ielādē attēlu. GitHub redz tavu IP adresi, pārlūka informāciju un to, kuri logotipu faili tiek
+    ielādēti, un tādējādi varētu noteikt, kādi kanāli ir sarakstos, ko atver. Pieprasījumā nav ne tava
+    konta, ne servera, ne pieteikšanās datu, ne identifikatora. Ja kolekcijā atbilstības nav,
+    logotips nāk no adreses, ko norādījis tavs sniedzējs.
+  </li>
+  <li>
+    <strong>Vāku attēli un tava sniedzēja logotipi.</strong> Šos attēlus pārlūks ielādē no
+    adresēm, ko tavs sniedzējs ievietojis sarakstā (faila lapas adrese vietnē github.com tiek lasīta
+    kā tas pats fails adresē <code>raw.githubusercontent.com</code>, no kurienes GitHub to pasniedz). Tās var norādīt uz trešās puses serveri, kas
+    tad redz tavu IP adresi un pārlūka informāciju, tieši tāpat kā tad, kad attēlu ielādē jebkura tīmekļa lapa.
+    Paplašinājums šīs adreses neizvēlas un nekādus identifikatorus tām nepievieno.
+  </li>
+  <li>
+    <strong>Nodošana ārējam atskaņotājam.</strong> Ja izmanto nodošanas funkciju (VLC, IINA, mpv),
+    paplašinājums izveido atskaņošanas saraksta failu vai URL un nodod to tavai operētājsistēmai.
+    Adresē ir tavi IPTV pieteikšanās dati, taču tā nepamet tavu ierīci: tā tiek lokāli
+    nodota tevis instalētajam atskaņotājam, kas atver straumi no tava servera.
+  </li>
+  <li>
+    <strong>Saites, uz kurām noklikšķini.</strong> Filmas vai seriāla IMDb lapa un treileris vietnē YouTube,
+    titros minētas personas meklēšana vietnē IMDb un “Palīdzība”, kas atver lietotāja rokasgrāmatu vietnē GitHub,
+    jaunā cilnē atveras tikai tad, kad uz tām noklikšķini; attiecīgā vietne tad redz apmeklējumu tāpat kā jebkuru
+    citu. IMDb meklēšana nosūta personas vārdu un neko par tavu kontu vai to, ko
+    skaties.
+  </li>
+  <li>
+    <strong>Kopēšana starpliktuvē un atskaņošanas sarakstu faili.</strong> Straumes URL tiek nokopēts tikai tad, kad
+    nepārprotami noklikšķini, lai to kopētu, un atskaņošanas saraksta fails (<code>.m3u</code>) tiek saglabāts tikai tad, kad
+    to izvēlies. Abos ir tavi pieteikšanās dati: rīkojies ar tiem kā ar savu paroli un uzmanies,
+    kur tos ielīmē vai ar ko kopīgo.
+  </li>
+</ul>
+
+<h2><span class="num">4.</span>Pieteikšanās datu glabāšana un drošība</h2>
+<div class="note">
+  <p>
+    Tavi IPTV pieteikšanās dati pārlūka paplašinājumu krātuvē glabājas <strong>nešifrēti</strong>,
+    kā tas parasti ir ar lokāliem paplašinājumu datiem. Tos var nolasīt ikviens, kam šajā ierīcē ir piekļuve tavam lietotāja kontam vai pārlūka
+    profilam. Ja tas tevi satrauc, nelieto paplašinājumu koplietotā vai neuzraudzītā
+    datorā.
+  </p>
+</div>
+<p>
+  Pieteikšanās dati uz tevis norādīto adresi tiek sūtīti tādi, kādi tie ir. Ja tavs serveris izmanto <code>http</code>,
+  šī datplūsma nav šifrēta arī tīklā, tāpēc lieto <code>https</code> adresi vienmēr, kad
+  sniedzējs tādu piedāvā.
+</p>
+
+<h2><span class="num">5.</span>Atļaujas un kāpēc tās prasa</h2>
+<ul>
+  <li><strong><code>storage</code></strong> – lai iestatījumus, pieteikšanās datus, izlasi, vēsturi un atsākšanas vietas glabātu ierīcē un, ja ieslēdz sinhronizāciju, pārlūka sinhronizācijas krātuvē.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – tikai Stalker portāla kontam: kārtula, kas ir spēkā pārlūka sesijas laikā, pievieno MAC adreses sīkfailu un MAG pierīces User-Agent pieprasījumiem <strong>tikai uz šī portāla adresi</strong>, ko lapa pati nespēj izdarīt. Tā iedarbojas tikai uz adresēm, kurām esi piešķīris piekļuvi, nemaina nevienu citu pieprasījumu un pazūd, kad pārlūku aizver.</li>
+  <li><strong><code>alarms</code></strong> – lai sekotu atgādinājuma vai ieplānota ieraksta laikam, kamēr atskaņotājs ir aizvērts, un ierakstīšana sāktos, bet atgādinājums tiktu parādīts. Nekas nepamet ierīci.</li>
+  <li><strong><code>notifications</code></strong> (izvēles) – instalēšanas laikā <em>netiek</em> prasīta. Pārlūks jautā, kad iestati pirmo atgādinājumu vai iestatījumos ieslēdz paziņojumus; pēc tam atgādinājums tiek rādīts kā paziņojums, kamēr atskaņotājs ir aizvērts vai nav redzams. Tajā ir raidījuma un tā kanāla nosaukums, un tas tiek rādīts tikai tavā ierīcē.</li>
+  <li><strong><code>unlimitedStorage</code></strong> – kataloga kešatmiņai un ierakstiem. Tipisks IPTV katalogs aizņem desmitiem megabaitu un pārsniedz pārlūka noklusējuma kvotu.</li>
+  <li>
+    <strong>Izvēles piekļuve serveriem</strong> (<code>http://*/*</code>, <code>https://*/*</code>) –
+    instalēšanas laikā <em>netiek</em> prasīta. Pārlūks prasa atļauju tikai tad, kad ievadi
+    sava servera adresi, un piešķir to <strong>tikai šai adresei</strong>. Tā ir vajadzīga, jo
+    tava servera adresi iepriekš zināt nav iespējams.
+    Ja sniedzējs savas straumes novirza uz citu serveri, pārlūks neatklāj, uz kuru;
+    tad atskaņotājs piedāvā <strong>Atļaut visas adreses</strong>, un piekļuve visām adresēm tiek
+    piešķirta tikai tad, ja uz tā noklikšķini un apstiprini pārlūka uzvedni. To izmanto vienīgi tava
+    sniedzēja straumju atskaņošanai.
+  </li>
+</ul>
+<p>
+  Paplašinājumam nav satura skriptu: tas nelasa, nemaina un nenovēro nevienu citu cilni vai
+  tīmekļa lapu. Tas darbojas tikai savā cilnē.
+</p>
+
+<h2><span class="num">6.</span>Lietotnes Android, iPhone un iPad ierīcēm</h2>
+<p>
+  Lietotne Android tālruņiem, planšetdatoriem un televizoriem (Google Play) un lietotne iPhone
+  un iPad ierīcēm (App Store), abas <code>io.github.bigtimesam.kepulitv</code>, ir tas pats
+  atskaņotājs: paša paplašinājuma faili, ko lietotnes iekšienē darbina pārlūka dzinējs. 1.–5. sadaļa
+  tās apraksta tāpat kā paplašinājumu, vārda “paplašinājums” vietā lasot
+  “lietotne”, ar šādām atšķirībām.
+</p>
+<ul>
+  <li>
+    <strong>Kur glabājas dati.</strong> Viss 2. sadaļā minētais tiek glabāts pašas lietotnes
+    privātajā krātuvē ierīcē, ko citas lietotnes nevar lasīt, un nekur citur. Aiz lietotnes
+    nav pārlūka konta, tāpēc nekas netiek sinhronizēts ar citu ierīci.
+  </li>
+  <li>
+    <strong>Nav jautājuma pēc atinstalēšanas.</strong> Noņemot lietotni, neatveras nekāda veidlapa un nekas netiek sūtīts.
+  </li>
+  <li>
+    <strong>Tava servera adrese.</strong> Nav pārlūka, kas jautātu lietotnes vārdā, tāpēc
+    lietotne neprasa nevienu no 5. sadaļā minētajām pārlūka atļaujām: tā pati sev atļauj
+    adreses, ko prasa atskaņotājs (tavu serveri un vietas, uz kurām sniedzējs sūta savas straumes),
+    bez uzvednes. Tā joprojām sazinās tikai ar 3. sadaļā minētajām adresēm.
+  </li>
+  <li>
+    <strong>Atgādinājumi.</strong> Sistēma jautā, vai Kepuli-TV drīkst rādīt
+    <strong>paziņojumus</strong>, kad iestati pirmo atgādinājumu vai iestatījumos ieslēdz
+    paziņojumus. Atgādinājums ir pašā ierīcē ieplānots paziņojums: tajā ir
+    raidījuma un tā kanāla nosaukums, un nekas par to nekur netiek sūtīts.
+  </li>
+  <li>
+    <strong>Pārraidīšana uz Chromecast.</strong> Tālruņa, planšetdatora, iPhone un
+    iPad lietotnēs ir Google programmatūra Cast; televizora lietotnē tās nav. Tā netiek
+    palaista, kamēr pirmoreiz neizvēlies pārraidīt: lietotne, kas nekad nepārraida, neko nesūta uzņēmumam Google un
+    nepārmeklē tīklu. Kopš tā brīža tā meklē Cast ierīces tavā lokālajā
+    tīklā. Kad pārraidi, straumes adrese, kurā ir tavi IPTV pieteikšanās dati, tiek
+    lokālajā tīklā nodota tevis izvēlētajai ierīcei, un ierīce pati iegūst
+    straumi no tava sniedzēja. Kad Google programmatūra ir palaista, tā sūta uzņēmumam Google savus
+    datus, kas turpmāk aprakstīti katrai lietotnei, saskaņā ar
+    <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google privātuma politiku</a>;
+    Kepuli-TV izstrādātājs tos nekad nesaņem un nevar redzēt.
+  </li>
+  <li>
+    <strong>Izstrādātājs joprojām neko nesaņem.</strong> Lietotnēm nav ne analītikas, ne reklāmu,
+    ne savu kontu, ne sava servera.
+  </li>
+</ul>
+
+<h3>Android ierīcēs</h3>
+<ul>
+  <li>
+    <strong>Dzinējs ne ar vienu nesazinās.</strong> Lietotnes dzinējs ir GeckoView, pārlūka
+    Firefox for Android dzinējs, kas ir lietotnes daļa. Ja pārlūka dzinējam ļauj darboties pašam, tas palaišanas brīdī šo to
+    jautā Mozilla un Google (vai piekļuvi tīklam neaizsedz pierakstīšanās lapa,
+    kurā valstī ierīce atrodas, kaitīgu vietņu sarakstus, paša dzinēja
+    iestatījumus). Lietotne to visu izslēdz: mērījumā ar tikko instalētu lietotni (versija
+    1.13.0.1, trīs minūtes bez pievienota konta) tā nevērsās ne pie vienas adreses. Android
+    pati pārbauda tīklu savā veidā, tāpat kā jebkurai lietotnei.
+  </li>
+  <li>
+    <strong>Ko Google Play paziņo izstrādātājam.</strong> Google Play instalē un atjaunina
+    lietotni un rāda izstrādātājam kopskaitļus: cik ierīcēs tā ir, kāda veida ierīcēs, kurās
+    valstīs un, ja esi piekritis kopīgot diagnostiku ar Google, avāriju pārskatus bez
+    tava konta vai skatīšanās datiem. To saskaņā ar Google privātuma politiku ievāc Google,
+    nevis lietotne, un nekas tajā nenosauc tevi, tavu sniedzēju vai to, ko skaties.
+  </li>
+  <li>
+    <strong>Ko lūdz atļaut sistēmai Android.</strong> Piekļuvi tīklam tava servera dēļ.
+    Tālrunī vai planšetdatorā arī: paziņojumus atgādinājumiem; darbību priekšplānā, kamēr
+    kaut kas tiek atskaņots, ar tās paziņojumu, lai skaņa turpinātos, kad ekrāns ir izslēgts vai
+    priekšā ir cita lietotne; ierīces turēšanu nomodā straumes dēļ šajā laikā; un palaišanu
+    pēc ierīces restartēšanas, tikai lai no jauna iestatītu atgādinājumu signālus. Lai atgādinājums
+    pienāktu, kad lietotne ir aizvērta, raidījuma nosaukums, tā kanāls un laiks tiek glabāti
+    lietotnes krātuvē, līdz raidījums ir beidzies. Nekas no tā nepamet ierīci.
+  </li>
+  <li>
+    <strong>Ko sūta Google programmatūra Cast.</strong> Kad tā reiz ir palaista, tā sāk darboties kopā ar lietotni
+    un sūta uzņēmumam Google savus lietojuma datus (ka meklētas ierīces, ka sesija
+    sākusies vai beigusies, tālruņa veidu un lietotnes nosaukumu un versiju), bez identifikatora,
+    pēc kura varētu izsekot tevi, pārsūtīšanas laikā šifrētus, kā Google to apraksta savā
+    <a href="https://developers.google.com/cast/docs/android_sender/data_disclosure" rel="noopener noreferrer">Cast programmatūras datu izpaušanas paziņojumā</a>.
+    Ne tu, ne izstrādātājs to nevar izslēgt citādi, kā vien nepārraidot.
+  </li>
+  <li>
+    <strong>Faili.</strong> Fails, ko saglabā no atskaņotāja (atskaņošanas saraksts citam atskaņotājam,
+    tavi iestatījumi, ieraksts), nonāk ierīces lejupielāžu mapē, kur to var lasīt citas lietotnes, kurām to
+    atļauj; atskaņošanas saraksta failā ir tavi pieteikšanās dati. Fails, ko izvēlies atskaņotājam, tiek
+    lasīšanai iekopēts pašas lietotnes krātuvē un aizstāts ar nākamo.
+  </li>
+  <li>
+    <strong>Saites un citi atskaņotāji.</strong> Saite atveras ierīces pārlūkā, bet
+    ārējam atskaņotājam nodotais atveras šī atskaņotāja lietotnē (3. sadaļa), nevis Kepuli-TV iekšienē.
+  </li>
+</ul>
+
+<h3>iPhone un iPad ierīcēs</h3>
+<ul>
+  <li>
+    <strong>Nav ierakstīšanas.</strong> Lietotnē ierakstīšanas nav, tāpēc 2. sadaļā teiktais par
+    ierakstiem uz to neattiecas.
+  </li>
+  <li>
+    <strong>Tavs lokālais tīkls.</strong> Sistēma jautā, vai Kepuli-TV drīkst piekļūt tavam
+    <strong>lokālajam tīklam</strong>, kad pārraidi pirmo reizi, vai agrāk, ja sniedzēja
+    adrese ir tavā tīklā.
+  </li>
+  <li>
+    <strong>Ko sūta Google programmatūra Cast.</strong> Kopā ar straumes adresi
+    Chromecast saņem nosaukumu un, ja tāda ir, vāka attēla adresi.
+    Saskaņā ar paša Google deklarāciju par tā Cast SDK tas var ievākt un sūtīt uzņēmumam Google
+    <strong>ierīces identifikatoru</strong>, ierīces <strong>aptuveno atrašanās vietu</strong>,
+    <strong>to, kā tiek lietoti Cast dialogi</strong>, un <strong>veiktspējas un citus
+    diagnostikas datus</strong> analītikai un SDK darbībai; nekas no tā netiek saistīts ar
+    tavu identitāti vai izmantots izsekošanai. Kepuli-TV izslēdz SDK analītikas reģistrēšanu.
+  </li>
+  <li>
+    <strong>Saites un citas lietotnes.</strong> Saite (IMDb, treileris, rokasgrāmata, šī politika)
+    atveras pašas sistēmas tīmekļa skatā virs atskaņotāja, un attiecīgā vietne redz apmeklējumu tāpat, kā
+    redz jebkuru citu. <em>Atvērt VLC</em> nodod straumes adresi ar taviem pieteikšanās datiem
+    lietotnei VLC tajā pašā ierīcē.
+  </li>
+</ul>
+
+<h2><span class="num">7.</span>Attālais kods</h2>
+<p>
+  Paplašinājums neielādē un neizpilda nekādu kodu, kas ir ārpus tā pakotnes. Viss izpildāmais
+  kods, arī multivides bibliotēkas un WebAssembly audio dekodētājs, ir iekļauts
+  paplašinājuma pakotnē. No tīkla tiek iegūti tikai multivides un kataloga dati, nekad kods.
+</p>
+
+<h2><span class="num">8.</span>Tavu datu dzēšana</h2>
+<ul>
+  <li><strong>Kešatmiņa:</strong> to jebkurā laikā var notīrīt paplašinājuma iestatījumos
+    (<em>Iestatījumi → Notīrīt kešatmiņu</em>).</li>
+  <li><strong>Viss, ko paplašinājums saglabājis:</strong> <em>Iestatījumi → Atiestatīt visu</em> (“atiestatīšana”) noņem pieteikšanās datus,
+    izvēles, izlasi, skatīšanās vēsturi, atsākšanas vietas un visu kešatmiņas datubāzi, kā arī to, ko paplašinājums ievietojis pārlūka sinhronizācijas krātuvē.</li>
+  <li><strong>Android ierīcēs:</strong> tie paši iestatījumi ir lietotnē, un pašas Android
+    <strong>Iestatījumi → Lietotnes → Kepuli-TV → Krātuve → Notīrīt krātuvi</strong> vai lietotnes noņemšana izdzēš
+    visu, ko lietotne saglabājusi. Lejupielāžu mapē saglabātie faili ir tavi un paliek, līdz tos izdzēs.</li>
+  <li><strong>iPhone un iPad ierīcēs:</strong> tie paši iestatījumi ir lietotnē, un lietotnes noņemšana izdzēš
+    visu, ko lietotne saglabājusi.</li>
+  <li><strong>Viss:</strong> paplašinājuma atinstalēšana noņem visus datus, ko tas saglabājis ierīcē. Izstrādātājam nav ko dzēst, jo izstrādātājam nekad nekas nav sūtīts, izņemot atbildi pēc atinstalēšanas, ko, iespējams, esi izvēlējies sniegt un kurā nav nekā, kas tevi identificētu.</li>
+</ul>
+
+<h2><span class="num">9.</span>Datu pārdošana un nodošana</h2>
+<p>
+  Lietotāju dati netiek pārdoti vai nodoti trešajām pusēm. Tie netiek izmantoti vai nodoti
+  nolūkiem, kas nav saistīti ar paplašinājuma vienīgo mērķi, ne arī kredītspējas noteikšanai vai
+  aizdošanas nolūkiem. To garantē tehniskais risinājums: izstrādātājs nesaņem nekādus datus,
+  izņemot anonīmo atbildi uz atinstalēšanas jautājumu, ja izvēlies to sniegt.
+</p>
+
+<h2><span class="num">10.</span>Bērni</h2>
+<p>
+  Paplašinājums nav paredzēts bērniem, kas jaunāki par 13 gadiem, un neievāc par viņiem nekādus datus, tāpat kā
+  neievāc tos ne par vienu.
+</p>
+
+<h2><span class="num">11.</span>Pārzinis un VDAR</h2>
+<p>
+  Tā kā izstrādātājs personas datus nesaņem, neapstrādā un neglabā,
+  paplašinājuma lietošana nerada nekādu izstrādātāja turētu personas datu reģistru. Dati tavā ierīcē
+  ir tavā pārziņā, un tos var dzēst, kā aprakstīts iepriekš. Datu subjekta pieprasījumi (piekļuve,
+  labošana, dzēšana, pārnesamība) praksē ir jāadresē tavam IPTV sniedzējam, kas ir
+  atsevišķs pārzinis.
+</p>
+
+<h2><span class="num">12.</span>Izmaiņas</h2>
+<p>
+  Ja šī politika mainās, atjauninātā versija tiek publicēta šajā adresē un datums
+  lapas augšā mainās. Būtiskas izmaiņas tiek norādītas paplašinājuma laidiena piezīmēs.
+</p>
+
+<h2><span class="num">13.</span>Saziņa</h2>
+<p>
+  BigTimeSam<br>
+  <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>
+</p>

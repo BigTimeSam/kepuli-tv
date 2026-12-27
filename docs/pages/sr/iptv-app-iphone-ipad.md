@@ -73,8 +73,8 @@ portal koji već imaš.
 ## Dobro je znati
 
 - Sam Kepuli-TV ne prikuplja ništa. Šta deo aplikacije za Chromecast šalje
-  Googleu, piše u [politici privatnosti](/privacy/) (na engleskom).
+  Googleu, piše u [politici privatnosti](/privacy/).
 - Licence koda na kojem se aplikacija zasniva nalaze se na [stranici sa
-  licencama](/licences/) (na engleskom).
+  licencama](/licences/).
 - Pitanja i kvarovi: [prijave projekta na
   GitHubu](https://github.com/BigTimeSam/kepuli-tv/issues).

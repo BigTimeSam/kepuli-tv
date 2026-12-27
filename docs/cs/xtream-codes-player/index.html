@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Zavřít" data-previous="Předchozí obrázek" data-next="Další obrázek" data-screenshot="Snímek obrazovky">
@@ -60,9 +60,11 @@
   <button type="button" class="site-menu" aria-label="Nabídka" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../../cs/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Úvod</a>
+    <a href="../../cs/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Aplikace pro Android</a>
     <details class="current">
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Návody</summary>
       <ul>
+        <li><a href="../../cs/iptv-app-android/">IPTV přehrávač pro Android</a></li>
         <li><a href="../../cs/iptv-player-chrome/">IPTV přehrávač pro Chrome</a></li>
         <li><a href="../../cs/iptv-player-firefox/">IPTV přehrávač pro Firefox</a></li>
         <li><a href="../../cs/iptv-player-android/">IPTV přehrávač pro Android, ve Firefoxu</a></li>
@@ -125,25 +127,44 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>Přehrávač Xtream Codes v prohlížeči</h1>
 <p class="lead">Pokud ti poskytovatel dal adresu serveru, uživatelské jméno a heslo, máš
 účet Xtream Codes. Kepuli-TV se k němu přihlásí z karty prohlížeče a ukáže,
 co na serveru je: živé kanály podle kategorií, filmy, seriály po řadách,
 programového průvodce a archiv kanálů.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Rozšíření prohlížeče</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=xtream-codes-player" target="_blank" rel="noopener">Přidat do Chromu</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=xtream-codes-player" target="_blank" rel="noopener">Přidat do Firefoxu</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=xtream-codes-player" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=xtream-codes-player" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=xtream-codes-player" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Na Androidu se Kepuli-TV instaluje do Firefoxu: <a href="../../cs/iptv-player-android/">jak na to</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Aplikace</p>
+<p class="stores">
+  <a data-store="android" href="../../cs/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone a iPad<small>Připravujeme</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Máš raději prohlížeč? Na Androidu se Kepuli-TV instaluje také do Firefoxu: <a href="../../cs/iptv-player-android/">jak na to</a>.</p>
 <p class="phone-note ios">Na iPhonu se Kepuli-TV instaluje do prohlížeče Orion: <a href="../../cs/iptv-player-iphone/">jak na to</a>.</p>
+</div>
 <figure class="shot">
   <a href="../../img/03-series.png"><img src="../../img/03-series.png" width="1280" height="800" alt="Seriál z účtu Xtream Codes v Kepuli-TV, s řadami a epizodami"></a>
   <figcaption>Vše, co je vidět, je fiktivní ukázkový obsah.</figcaption>
 </figure>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="připojení-účtu-xtream-codes">Připojení účtu Xtream Codes</h2>
 
-<ol>
+<ol class="steps">
   <li>Nainstaluj Kepuli-TV a klikni na jeho ikonu na liště nástrojů.</li>
   <li>Rychlá cesta: vlož celou adresu, kterou ti poslal poskytovatel
 (<code>get.php?username=…&amp;password=…</code>), do pole <strong>Adresa předplatného nebo
@@ -154,7 +175,8 @@ zadej ručně. Oko na konci pole s heslem ukáže, co je napsáno.</li>
   <li>Stiskni <strong>Připojit</strong>. Prohlížeč se zeptá, zda smí Kepuli-TV přistupovat
 k tomuto serveru: zvol <strong>Povolit</strong>, což se týká jen tohoto serveru.</li>
 </ol>
-
+</section>
+<section class="panel">
 <h2 id="co-ze-serveru-dostaneš">Co ze serveru dostaneš</h2>
 
 <ul>
@@ -169,7 +191,8 @@ i počet streamů, které účet povoluje současně.</li>
   <li><strong>Pokračování</strong>: film nebo epizoda pokračuje tam, kde jsi skončil, a
 další epizoda naváže sama.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="když-se-připojení-nezdaří">Když se připojení nezdaří</h2>
 
 <p>Zpráva pod nadpisem <strong>Připojení se nezdařilo</strong> říká, na čí straně chyba
@@ -177,34 +200,51 @@ nejspíš je a co zkusit: adresu a port, uživatelské jméno a heslo (raději
 zkopírované než opisované), výpadek serveru poskytovatele nebo to, že účet
 vypršel. Když jsou všechna připojení účtu obsazená, řekne místo toho právě
 to.</p>
-
+</section>
+<section class="panel wide">
 <h2 id="dobré-vědět">Dobré vědět</h2>
 
 <ul>
   <li>Několik účtů můžeš mít vedle sebe a přepínat mezi nimi, každý má vlastní
 oblíbené a historii.</li>
   <li>Tvoje přihlašovací údaje zůstávají ve vlastním úložišti prohlížeče na
-tvém zařízení. Viz <a href="../../privacy/">zásady ochrany soukromí</a>.</li>
+tvém zařízení. Viz <a href="../../cs/privacy/">zásady ochrany soukromí</a>.</li>
   <li>Kepuli-TV je pouze přehrávač: žádné předplatné neprodává ani
 nedoporučuje.</li>
   <li>Portál s adresou MAC místo hesla je
 <a href="../../cs/stalker-portal-player/">portál Stalker</a>.</li>
 </ul>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Získej Kepuli-TV</h2>
 <p>Zdarma a s otevřeným kódem. Žádné kanály v něm nejsou: přines si vlastní předplatné a používej ho jen pro obsah, který smíš sledovat.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Rozšíření prohlížeče</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=xtream-codes-player-end" target="_blank" rel="noopener">Přidat do Chromu</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=xtream-codes-player-end" target="_blank" rel="noopener">Přidat do Firefoxu</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=xtream-codes-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=xtream-codes-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=xtream-codes-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Na Androidu se Kepuli-TV instaluje do Firefoxu: <a href="../../cs/iptv-player-android/">jak na to</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Aplikace</p>
+<p class="stores">
+  <a data-store="android" href="../../cs/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone a iPad<small>Připravujeme</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Máš raději prohlížeč? Na Androidu se Kepuli-TV instaluje také do Firefoxu: <a href="../../cs/iptv-player-android/">jak na to</a>.</p>
 <p class="phone-note ios">Na iPhonu se Kepuli-TV instaluje do prohlížeče Orion: <a href="../../cs/iptv-player-iphone/">jak na to</a>.</p>
 </section>
 
 <nav class="guides" aria-labelledby="guides">
 <h2 id="guides">Návody</h2>
 <ul>
+  <li><a href="../../cs/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV přehrávač pro Android</strong></a></li>
   <li><a href="../../cs/iptv-player-chrome/"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV přehrávač pro Chrome</strong></a></li>
   <li><a href="../../cs/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV přehrávač pro Firefox</strong></a></li>
   <li><a href="../../cs/iptv-player-android/"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV přehrávač pro Android, ve Firefoxu</strong></a></li>
@@ -214,14 +254,13 @@ nedoporučuje.</li>
   <li><a href="../../cs/stalker-portal-player/"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Přehrávač portálů Stalker v prohlížeči</strong></a></li>
   <li><a href="../../cs/iptv-epg-guide/"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV přehrávač s programovým průvodcem</strong></a></li>
   <li><a href="../../cs/mkv-player-browser/"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV v prohlížeči, se zvukem a titulky</strong></a></li>
-  <li><a href="../../cs/faq/"><img src="../../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Otázky a odpovědi</strong></a></li>
 </ul>
 </nav>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, Licence MIT. <a href="../../privacy/">Zásady ochrany soukromí</a>, <a href="../../terms/">Podmínky použití</a> (anglicky)</p>
-  <p>Kepuli-TV je pouze přehrávač a není spojen s žádným poskytovatelem IPTV, s Googlem, Mozillou ani Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Licence MIT. <a href="../../cs/privacy/">Zásady ochrany soukromí</a>, <a href="../../cs/terms/">Podmínky použití</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Zdrojový kód na GitHubu</a>. Verze 1.19.1.</p>
+  <p>Kepuli-TV je pouze přehrávač: nezávislý projekt, který není spojen s žádným poskytovatelem IPTV ani s žádnou jinou společností. Názvy a loga prohlížečů jsou ochranné známky jejich vlastníků.</p>
 </footer>
 
 </div>

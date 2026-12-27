@@ -1,17 +1,19 @@
 # Kepuli-TV – IPTV Player
 
-Bezmaksas atvērtā pirmkoda IPTV atskaņotājs pārlūkiem Chrome un Firefox.
-Atnes savu Xtream Codes kontu, M3U atskaņošanas sarakstu vai Stalker portālu
-un skaties tiešraides, filmas un seriālus pārlūka cilnē. Nav jāinstalē
-lietotne un nav jāveido konts pie mums, un tavi dati paliek tavā pārlūkā.
+Bezmaksas atvērtā pirmkoda IPTV atskaņotājs pārlūkiem Chrome, Firefox un Edge
+un lietotne Android tālruņiem, planšetdatoriem un televizoriem. Atnes savu
+Xtream Codes kontu, M3U atskaņošanas sarakstu vai Stalker portālu un skaties
+tiešraides, filmas un seriālus. Konts pie mums nav jāveido, un tavi dati
+paliek tavā ierīcē.
 
-| Pārlūks | Instalēšana |
+| Ierīce vai pārlūks | Instalēšana |
 | --- | --- |
 | Google Chrome 116 vai jaunāks | [Chrome Web Store](https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi) |
 | Mozilla Firefox 130 vai jaunāks | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
+| Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj) |
+| Android tālrunis, planšetdators vai televizors: lietotne | Tiek testēta pakalpojumā Google Play, skati [Android lietotne](#android-lietotne) |
 | Android: Firefox for Android 142 vai jaunāks | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), skati [Telefonā vai planšetdatorā](#telefonā-vai-planšetdatorā) |
 | iPhone (iOS): Orion | Orion paša paplašinājumu saraksts, skati [Telefonā vai planšetdatorā](#telefonā-vai-planšetdatorā) |
-| Android tālrunis, planšetdators vai televizors: lietotne | Tiek testēta pakalpojumā Google Play, skati [Android lietotne](#android-lietotne) |
 
 **[Noskaties četru minūšu ieskatu vietnē YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -22,18 +24,20 @@ trīsdesmit valodās.
 ## Galvenās iespējas
 
 - **Tiešraides** pēc valsts un tēmas, ar to, kas tiek rādīts tagad,
-  interaktīvu programmas ceļvedi, catch-up un raidījumu meklēšanu
+  interaktīvu programmas ceļvedi, catch-up un raidījumu meklēšanu; kanālu,
+  kura straume sniedzas atpakaļ, var attīt tik tālu, cik tā sniedzas
 - **Filmas un seriāli** ar vākiem vai sarakstā, filtrēti pēc kategorijas un
-  garuma, ar sižetu, vērtējumu, režisoru, aktieriem, līdzīgiem nosaukumiem
-  un faila formātu, kā arī ziņu, vai tas atskaņojas tavā pārlūkā; redzētās
-  filmas ir atzīmētas, atskaņošana turpinās no vietas, kur apstājies, un
-  nākamā sērija sākas pati
+  garuma, ar sižetu, vērtējumu, režisoru, aktieriem, līdzīgiem nosaukumiem un
+  faila formātu, kā arī ziņu, vai tas atskaņojas tavā ierīcē; redzētās filmas
+  ir atzīmētas, atskaņošana turpinās no vietas, kur apstājies, un nākamā
+  sērija sākas pati
 - **Sākumlapa** ar to, kas palicis pusē, kas tavos kanālos tiek rādīts tagad
   un drīz, un ar nesen skatītajiem kanāliem
 - **MKV pārlūkā**, arī ar pārtīšanu, ar subtitriem tevis izvēlētā izmērā un
   stilā un ar visiem audio celiņiem, arī AC-3, E-AC-3 un DTS
 - **Ierakstīšana**: kanāls, ko skaties, vai ceļvedī ieplānots raidījums;
-  ieraksts glabājas pārlūkā, un to var saglabāt kā failu, kad vēlies
+  ieraksts glabājas atskaņotājā, un to var saglabāt kā failu, kad vēlies,
+  tādu, kāds tas pārraidīts, vai saspiestu aptuveni uz pusi
 - **Divi kanāli blakus**, ja abonements ļauj divas straumes vai tev ir otrs
   konts pie tā paša sniedzēja
 - **Izlase** visur, pašu veidoti kanālu saraksti un tikai tās valstis un
@@ -42,12 +46,13 @@ trīsdesmit valodās.
   sinhronizāciju, izslēgta, līdz to ieslēdz
 - **Chromecast**, attēls attēlā un straumes nodošana VLC vai citam
   atskaņotājam
-- **Radīts tastatūrai**, trīsdesmit valodās, tumšs vai gaišs
+- **Radīts tastatūrai**, pirkstam un tālvadības pultij, trīsdesmit valodās,
+  tumšs vai gaišs
 
 ## Kā sākt
 
 1. Instalē Kepuli-TV no sava pārlūka veikala un noklikšķini uz tā ikonas
-   rīkjoslā.
+   rīkjoslā vai atver Android lietotni.
 2. Ielīmē sniedzēja M3U adresi (vai izvēlies atskaņošanas sarakstu kā
    failu), vai ievadi Xtream Codes serveri, lietotājvārdu un paroli, vai
    Stalker portālu ar tavam abonementam reģistrēto MAC adresi.
@@ -159,7 +164,7 @@ GitHub pieteikumi, kuros tos lūdz, tiek slēgti. Kepuli-TV nav saistīts ne ar
 vienu pakalpojumu sniedzēju, un tā nosaukumu un logotipu nedrīkst izmantot,
 lai kādu no tiem reklamētu vai ieteiktu.
 
-Tavi pieteikšanās dati glabājas paša pārlūka krātuvē tavā datorā un citus
+Tavi pieteikšanās dati glabājas paša atskaņotāja krātuvē tavā ierīcē un citus
 datorus sasniedz tikai tad, ja ieslēdz sinhronizāciju un iekļauj paroles.
-Skati [privātuma politiku](https://kepuli.tv/privacy/)
-un [lietošanas noteikumus](https://kepuli.tv/terms/).
+Skati [privātuma politiku](https://kepuli.tv/privacy/) un [lietošanas
+noteikumus](https://kepuli.tv/terms/).

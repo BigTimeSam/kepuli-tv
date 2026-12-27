@@ -1,11 +1,38 @@
 {
- "frontTitle": "Kepuli-TV – IPTV prehrávač pre Chrome a Firefox, zadarmo a s otvoreným kódom",
- "meta": "README rozšírenia prehliadača Kepuli-TV, verzia {version}.",
+ "frontTitle": "Kepuli-TV – IPTV prehrávač pre Chrome, Firefox, Edge a Android, zadarmo a s otvoreným kódom",
+ "version": "Verzia {version}",
+ "heroTitle": "Tvoje predplatné IPTV na počítači, telefóne a televízore",
  "source": "Zdrojový kód na GitHube",
- "lead": "Tvoje vlastné predplatné IPTV na karte prehliadača: živé vysielanie s programovým sprievodcom, filmy a seriály, nahrávanie, v tridsiatich jazykoch. Zadarmo a s otvoreným kódom.",
+ "lead": "Živé vysielanie s programovým sprievodcom, filmy, seriály a nahrávanie: na karte prehliadača a na Androide v samostatnej aplikácii. Zadarmo, s otvoreným kódom a v tridsiatich jazykoch.",
  "addChrome": "Pridať do Chromu",
  "addFirefox": "Pridať do Firefoxu",
- "noteAndroid": "Na Androide sa Kepuli-TV inštaluje do Firefoxu:",
+ "addEdge": "Pridať do Edge",
+ "extension": "Rozšírenie prehliadača",
+ "app": "Aplikácia",
+ "iosApp": "iPhone a iPad",
+ "soon": "Pripravujeme",
+ "android": "Aplikácia pre Android",
+ "androidTitle": "Na telefóne, tablete a televízore",
+ "androidText": "Aplikácia pre Android je ten istý prehrávač, prispôsobený prstom a diaľkovému ovládaču. Testuje sa na Google Play a pridať sa môže ktokoľvek: tri kroky, pár minút a zadarmo.",
+ "stepTitles": [
+  "Pridaj sa k testerom",
+  "Staň sa testerom",
+  "Nainštaluj aplikáciu"
+ ],
+ "stepTexts": [
+  "Otvor skupinu s prihláseným účtom Google, ktorý tvoje zariadenie používa v Obchode Play, a stlač „Pripojiť sa k skupine“.",
+  "Otvor stránku testovania na Google Play s tým istým účtom a stlač „Stať sa testerom“.",
+  "Nainštaluj Kepuli-TV z Google Play. Ak sa stránka nenájde, počkaj pár minút a skús to znova."
+ ],
+ "stepButtons": [
+  "Otvoriť skupinu",
+  "Otvoriť stránku testovania",
+  "Otvoriť Google Play"
+ ],
+ "androidTv": "Pre televízor urob prvé dva kroky na telefóne alebo počítači a Kepuli-TV potom nájdi v Obchode Play priamo na televízore.",
+ "androidMore": "Úplný návod pre každé zariadenie",
+ "devicesAlt": "Kepuli-TV na televízore, tablete a telefóne",
+ "noteAndroid": "Máš radšej prehliadač? Na Androide sa Kepuli-TV inštaluje aj do Firefoxu:",
  "noteIos": "Na iPhone sa Kepuli-TV inštaluje do prehliadača Orion:",
  "howTo": "ako ho nastaviť",
  "videoAlt": "Kepuli-TV prehráva živý kanál vedľa zoznamu kanálov",
@@ -36,6 +63,5 @@
  "licence": "Licencia MIT",
  "privacy": "Zásady ochrany súkromia",
  "terms": "Podmienky používania",
- "inEnglish": "po anglicky",
- "affiliation": "Kepuli-TV je iba prehrávač a nie je spojený so žiadnym poskytovateľom IPTV ani so spoločnosťami Google, Mozilla či Kagi."
+ "affiliation": "Kepuli-TV je iba prehrávač: nezávislý projekt, ktorý nie je spojený so žiadnym poskytovateľom IPTV ani so žiadnou inou spoločnosťou. Názvy a logá prehliadačov sú ochranné známky ich vlastníkov."
 }

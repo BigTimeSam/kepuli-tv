@@ -73,8 +73,8 @@ Stalker portal koji već imaš.
 ## Dobro je znati
 
 - Sam Kepuli-TV ne prikuplja ništa. Što dio aplikacije za Chromecast šalje
-  Googleu, piše u [pravilima o privatnosti](/privacy/) (na engleskom).
+  Googleu, piše u [pravilima o privatnosti](/privacy/).
 - Licence koda na kojem se aplikacija temelji nalaze se na [stranici s
-  licencama](/licences/) (na engleskom).
+  licencama](/licences/).
 - Pitanja i kvarovi: [prijave projekta na
   GitHubu](https://github.com/BigTimeSam/kepuli-tv/issues).

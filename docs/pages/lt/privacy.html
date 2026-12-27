@@ -1,0 +1,391 @@
+---
+title: Privatumo politika | Kepuli-TV
+description: Naršyklės plėtinio Kepuli-TV ir Kepuli-TV programėlių, skirtų Android, iPhone ir iPad, privatumo politika: kokius duomenis jie tvarko, kur jie siunčiami ir kaip ištrinami.
+note: Tai vertimas. Jei jis skiriasi nuo angliško teksto, galioja angliškas tekstas:
+---
+
+<h1>Privatumo politika</h1>
+<p class="meta">Taikoma naršyklės plėtiniui Kepuli-TV, skirtam Chrome, Firefox ir Edge, ir Kepuli-TV programėlėms, skirtoms Android telefonams, planšetėms ir televizoriams bei iPhone ir iPad. Įsigalioja 2026 m. gruodžio 27 d., versija 1.9</p>
+
+<section class="summary">
+  <h2>Trumpai</h2>
+  <ul>
+    <li><strong>Kūrėjui nesiunčiami jokie duomenys</strong>, išskyrus atsakymą, kurį gali savo noru pateikti vieno klausimo formoje, atsidarančioje pašalinus plėtinį. Jokios analizės, jokio sekimo, jokių reklamų, jokios paskyros pas kūrėją.</li>
+    <li><strong>Nustatymai ir asmeniniai sąrašai saugomi tavo paties įrenginyje</strong> ir, tik jei įjungi sinchronizavimą, tavo naršyklės sinchronizavimo saugykloje, iš kurios naršyklė juos perkelia į kitus tavo kompiuterius. Prisijungimo duomenys siunčiami tavo nustatytai paslaugai, kad užklausos būtų patvirtintos.</li>
+    <li><strong>Kūrėjas niekada negauna, nemato ir nesaugo jokių tavo duomenų.</strong> Plėtinys neturi jokios serverinės dalies.</li>
+    <li><strong>Tinklo užklausos siunčiamos adresais, kuriuos nurodai tu</strong>, t. y. į tavo paties IPTV serverį ar grojaraštį ir jame nurodytą programų gidą, o dėl kanalų logotipų – į GitHub failų serverį, kuriame laikoma vieša logotipų kolekcija (žr. 3 skyrių).</li>
+    <li><strong>Plėtinys nemato puslapių, kuriuos naršai.</strong> Jis neturi turinio scenarijų ir diegiamas neprašo prieigos prie jokios svetainės.</li>
+    <li><strong>Programėlės, skirtos Android, iPhone ir iPad, yra tas pats grotuvas.</strong> Programėlė yra plėtinys, kurį programėlės viduje vykdo naršyklės variklis, todėl viskas, kas čia parašyta, galioja ir jai. Kuo programėlė skiriasi (ką prašoma leisti sistemos, ko ieško pats variklis, ką Google Play praneša kūrėjui ir ką Google programinė įranga Cast siunčia Google, kai transliuoji į Chromecast), aprašyta 6 skyriuje.</li>
+  </ul>
+</section>
+
+<h2><span class="num">1.</span>Kas yra Kepuli-TV</h2>
+<p>
+  Kepuli-TV yra naršyklės plėtinys, kuris naršyklės skirtuke atkuria <strong>paties naudotojo</strong>
+  Xtream Codes IPTV paskyros, M3U grojaraščio ar Stalker portalo turinį. Jame nėra nei medijos, nei kanalų
+  sąrašo, nei savų paskyrų: tai grotuvas, ir jis nieko negroja, kol naudotojas neprideda paskyros ar grojaraščio iš savo tiekėjo.
+</p>
+<p>
+  Kūrėjas ir šios politikos autorius yra <strong>BigTimeSam</strong>, privatus asmuo.
+  Kepuli-TV yra asmeninis projektas, o ne įmonės produktas.
+  Kontaktai: <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>.
+</p>
+
+<h2><span class="num">2.</span>Kokius duomenis tvarko plėtinys</h2>
+<p>
+  Viskas, kas išvardyta toliau, atsiranda iš paties naudotojo veiksmų plėtinio skirtuke ir
+  saugoma <strong>tik vietoje</strong>, naršyklės saugykloje, skirtoje šiam plėtiniui
+  (<code>chrome.storage.local</code> ir <code>IndexedDB</code>), tame įrenginyje, kuriame jis naudojamas.
+</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Duomenys</th><th>Kodėl jie laikomi</th><th>Kur jie yra</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Kiekvienos tavo pridėtos paskyros ryšio nustatymai: serverio adresas, prievadas, naudotojo vardas ir slaptažodis, grojaraščio adresas ir programų gido adresas arba Stalker portalo adresas ir tiekėjo užregistruotas MAC adresas, taip pat paskyrai tavo suteiktas pavadinimas</td>
+      <td>Kad būtų galima prisijungti prie tavo IPTV serverio nevedant prisijungimo duomenų kaskart paleidus</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Grotuvo parinktys: subtitrų kalba ir dydis, srauto režimas, suaugusiesiems skirtų kategorijų slėpimas, išorinio grotuvo šablonas</td>
+      <td>Kad būtų prisiminti sąsajos ir atkūrimo nustatymai</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Mėgstami, žiūrėjimo istorija, vietos, kur sustojai, ir laidų, kurias žiūrėjai kelias minutes, pavadinimai (pasiūlymams tuščio grotuvo puslapyje)</td>
+      <td>Kad būtų rodomi tavo sąrašai ir atkūrimas tęstųsi nuo ten, kur sustojo</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Tavo pasirinkimas, ar sinchronizuoti, ir paskutinio sinchronizavimo laikas</td>
+      <td>Kad būtų sinchronizuojama tik tada, kai to paprašei</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Tavo padaryti įrašai ir tavo suplanuoti įrašai</td>
+      <td>Kad galėtum juos paleisti arba, kai panorėsi, išsaugoti kaip failus</td>
+      <td>Privati naršyklės failų saugykla, skirta plėtiniui (origin private file system), ir <code>chrome.storage.local</code>; niekada nesinchronizuojama</td>
+    </tr>
+    <tr>
+      <td>Katalogo podėlis: kanalų, filmų ir serialų sąrašai, kategorijos ir programų gido duomenys</td>
+      <td>Kad viso katalogo nereikėtų iš naujo atsisiųsti kaskart paleidus</td>
+      <td><code>IndexedDB</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  <strong>Sinchronizavimas tarp kompiuterių išjungtas, kol jo neįjungi</strong> (<em>Nustatymai → Paskyra ir duomenys</em>).
+  Kai jis įjungtas, tavo paskyros, nustatymai, mėgstami, kanalų sąrašai, priminimai ir naujausia
+  žiūrėjimo istorijos bei vietų, kur sustojai, dalis taip pat įrašomi į naršyklės sinchronizavimo saugyklą
+  (<code>chrome.storage.sync</code>), kurią Chrome laiko tavo Google paskyroje, Firefox – tavo
+  Firefox paskyroje, o Edge – tavo Microsoft paskyroje, ir kurią jos perkelia į kompiuterius, prijungtus prie tos pačios paskyros. Ši
+  saugykla yra naršyklės, jai taikomos Google, Mozilla arba Microsoft sąlygos; kūrėjas prie jos
+  prieigos neturi. Slaptažodžiai ten patenka tik tada, jei pažymi ir <em>Įtraukti slaptažodžius</em>; to nepažymėjus,
+  Xtream paskyra perkeliama be slaptažodžio, programų gido adresas, kuriame yra prisijungimo duomenų,
+  perkeliamas tuščias, tavo mėgstamų ir istorijos srautų adresai lieka vietoje (juose dažnai būna
+  tavo naudotojo vardas ir slaptažodis), o grojaraštis, kurio adrese yra prisijungimo duomenų, neperkeliamas
+  visai, kaip ir jo sąrašai. To nepažymėjus, neperkeliama ir Stalker portalo paskyra, nes jos MAC
+  adresas veikia kaip slaptažodis. Sinchronizavimo saugykloje sąrašai vadinami iš paskyros sudarytu kodu,
+  o ne paskyros adresu. Išjungus sinchronizavimą, jis sustoja; katalogo podėlis niekada nesinchronizuojamas.
+</p>
+<p>
+  Plėtinys neprašo ir netvarko vardų, el. pašto adresų, buvimo vietos, mokėjimo
+  informacijos, sveikatos informacijos, kontaktų, žinučių ar naršymo istorijos.
+</p>
+
+<h2><span class="num">3.</span>Kur siunčiami duomenys</h2>
+<p>
+  Plėtinys neturi savo serverio ar debesijos paslaugos ir nieko nesiunčia kūrėjui.
+  Tinklo srautas vyksta tik šiais atvejais:
+</p>
+<ul>
+  <li>
+    <strong>Tavo paties IPTV serveris.</strong> Plėtinys gauna katalogus, programos duomenis ir
+    medijos srautus iš adreso, kurį įvedi nustatymuose. Taip veikia Xtream Codes API, kad
+    naudotojo vardas ir slaptažodis perduodami užklausos URL. Šį srautą mato tavo tiekėjas,
+    įskaitant tavo IP adresą ir tai, ką žiūri; tam taikomos <strong>jo</strong> sąlygos ir
+    privatumo politika, o ne ši.
+  </li>
+  <li>
+    <strong>Tavo grojaraštis ir jo programų gidas.</strong> M3U grojaraščio paskyrai
+    plėtinys atsisiunčia grojaraštį iš tavo įvesto adreso, o XMLTV programų gidą –
+    iš tavo įvesto arba grojaraštyje nurodyto adreso. Tie serveriai mato užklausą,
+    įskaitant tavo IP adresą.
+  </li>
+  <li>
+    <strong>Tavo Stalker portalas.</strong> Stalker portalo paskyrai plėtinys bendrauja su tavo
+    įvestu portalo adresu taip, kaip tai daro MAG priedėlis: tavo įvestas MAC adresas siunčiamas
+    slapuke, o užklausos User-Agent antraštėje nurodomas MAG priedėlis. Įrašas daromas iš tų pačių
+    srautų, kuriuos galėtum žiūrėti, ir lieka tavo įrenginyje.
+  </li>
+  <li>
+    <strong>Tavo naršyklės sinchronizavimas, tik jei jį įjungi.</strong> Žr. 2 skyrių. Šiuos duomenis į Google,
+    Mozilla arba Microsoft serverius siunčia naršyklė, o ne plėtinys.
+  </li>
+  <li>
+    <strong>Kai pašalini plėtinį.</strong> Naršyklė atidaro vieno klausimo Google
+    Forms puslapį, kuriame klausiama kodėl. Jo adrese yra plėtinio versija, naršyklės rūšis (Chrome ar
+    Firefox) ir sąsajos kalba, iš anksto įrašytos į formą, ir nieko daugiau: jokios paskyros,
+    serverio, grojaraščio ar žiūrėjimo informacijos. Niekas nesiunčiama, nebent pasirenki atsakymą ir paspaudi
+    „Pateikti“; forma nerenka tavo el. pašto adreso ir neprašo prisijungti. Atsakymai
+    kūrėją pasiekia per Google Forms, pagal Google privatumo politiką. Gali tiesiog užverti puslapį.
+  </li>
+  <li>
+    <strong>Kanalų logotipai.</strong> Daugelio tiekėjų logotipų adresai niekur neveda, todėl kiekvieno
+    kanalo logotipo plėtinys pirmiausia ieško tv-logos, viešoje TV
+    kanalų logotipų kolekcijoje GitHub, ir atitikmenį įkelia iš
+    <code>raw.githubusercontent.com</code>. Kolekcijos failų sąrašas yra pačiame
+    plėtinyje, todėl pati paieška nieko nesiunčia; įkeliamas tik paveikslėlis, kaip bet kuris tinklalapis
+    įkelia paveikslėlį. GitHub mato tavo IP adresą, naršyklės informaciją ir tai, kurie logotipų failai
+    įkeliami, todėl galėtų nustatyti, kokie kanalai yra tavo atveriamuose sąrašuose. Užklausoje nėra jokios tavo
+    paskyros, serverio, prisijungimo duomenų ar identifikatoriaus. Jei kolekcijoje atitikmens nėra,
+    logotipas imamas iš tavo tiekėjo nurodyto adreso.
+  </li>
+  <li>
+    <strong>Viršeliai ir tavo tiekėjo logotipai.</strong> Šiuos paveikslėlius naršyklė įkelia iš
+    adresų, kuriuos tavo tiekėjas įrašė į sąrašą (failo puslapio adresas svetainėje github.com skaitomas
+    kaip tas pats failas adresu <code>raw.githubusercontent.com</code>, iš kurio GitHub jį pateikia). Jie gali vesti į trečiosios šalies serverį, kuris
+    tada mato tavo IP adresą ir naršyklės informaciją, lygiai taip pat, kaip bet kuriam tinklalapiui įkeliant paveikslėlį.
+    Plėtinys šių adresų neparenka ir jokių identifikatorių prie jų neprideda.
+  </li>
+  <li>
+    <strong>Perdavimas išoriniam grotuvui.</strong> Jei naudojiesi perdavimo funkcija (VLC, IINA, mpv),
+    plėtinys sukuria grojaraščio failą arba URL ir atiduoda jį tavo operacinei sistemai.
+    Adrese yra tavo IPTV prisijungimo duomenys, tačiau jis neišeina iš tavo įrenginio: jis vietoje
+    perduodamas tavo įdiegtam grotuvui, kuris atveria srautą iš tavo paties serverio.
+  </li>
+  <li>
+    <strong>Nuorodos, kurias spusteli.</strong> Filmo ar serialo IMDb puslapis ir anonsas YouTube,
+    kūrėjų sąraše nurodyto asmens paieška IMDb ir „Pagalba“, atverianti naudotojo vadovą GitHub,
+    naujame skirtuke atsidaro tik tada, kai jas spusteli; ta svetainė apsilankymą mato taip, kaip mato bet kurį
+    kitą. IMDb paieška siunčia asmens vardą ir nieko apie tavo paskyrą ar tai, ką
+    žiūri.
+  </li>
+  <li>
+    <strong>Kopijavimas į iškarpinę ir grojaraščio failai.</strong> Srauto URL nukopijuojamas tik tada, kai
+    aiškiai spusteli jį kopijuoti, o grojaraščio failas (<code>.m3u</code>) išsaugomas tik tada, kai
+    tai pasirenki. Abiejuose yra tavo prisijungimo duomenys: elkis su jais kaip su slaptažodžiu ir žiūrėk,
+    kur juos įklijuoji ar kam duodi.
+  </li>
+</ul>
+
+<h2><span class="num">4.</span>Prisijungimo duomenų saugojimas ir sauga</h2>
+<div class="note">
+  <p>
+    Tavo IPTV prisijungimo duomenys naršyklės plėtinių saugykloje laikomi <strong>nešifruoti</strong>,
+    kaip paprastai ir visi vietiniai plėtinių duomenys. Juos gali perskaityti kiekvienas, turintis prieigą prie tavo naudotojo paskyros ar naršyklės
+    profilio tame įrenginyje. Jei tai tau kelia nerimą, nenaudok plėtinio bendrame ar be priežiūros paliktame
+    kompiuteryje.
+  </p>
+</div>
+<p>
+  Prisijungimo duomenys tavo nurodytu adresu siunčiami tokie, kokie yra. Jei tavo serveris naudoja <code>http</code>,
+  šis srautas nešifruotas ir tinkle, todėl naudok <code>https</code> adresą visada, kai
+  tiekėjas jį siūlo.
+</p>
+
+<h2><span class="num">5.</span>Leidimai ir kodėl jų prašoma</h2>
+<ul>
+  <li><strong><code>storage</code></strong> – kad nustatymai, prisijungimo duomenys, mėgstami, istorija ir vietos, kur sustojai, būtų laikomi įrenginyje, o jei įjungi sinchronizavimą, ir naršyklės sinchronizavimo saugykloje.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – tik Stalker portalo paskyrai: naršyklės seanso laiką galiojanti taisyklė prideda slapuką su MAC adresu ir MAG priedėlio User-Agent prie užklausų, siunčiamų <strong>tik to portalo adresu</strong>, nes pats puslapis to padaryti negali. Ji veikia tik tuos adresus, prie kurių suteikei prieigą, nekeičia jokių kitų užklausų ir išnyksta užvėrus naršyklę.</li>
+  <li><strong><code>alarms</code></strong> – kad priminimo ar suplanuoto įrašymo laikas būtų stebimas, kol grotuvas užvertas, ir įrašymas prasidėtų, o priminimas būtų parodytas. Niekas neišeina iš įrenginio.</li>
+  <li><strong><code>notifications</code></strong> (neprivalomas) – diegiant <em>neprašomas</em>. Naršyklė paklausia, kai nustatai pirmą priminimą arba nustatymuose įjungi pranešimus; tada priminimas rodomas kaip pranešimas, kol grotuvas užvertas ar nematomas. Jame nurodoma laida ir jos kanalas, ir jis rodomas tik tavo įrenginyje.</li>
+  <li><strong><code>unlimitedStorage</code></strong> – katalogo podėliui ir įrašams. Įprastas IPTV katalogas užima dešimtis megabaitų ir viršija numatytąją naršyklės kvotą.</li>
+  <li>
+    <strong>Neprivaloma prieiga prie serverių</strong> (<code>http://*/*</code>, <code>https://*/*</code>) –
+    diegiant <em>neprašoma</em>. Naršyklė leidimo prašo tik tada, kai įvedi
+    savo serverio adresą, ir suteikia jį <strong>tik tam adresui</strong>. Jis reikalingas, nes
+    tavo serverio adreso iš anksto žinoti neįmanoma.
+    Jei tiekėjas savo srautus nukreipia į kitą serverį, naršyklė neatskleidžia, į kurį;
+    tada grotuvas pasiūlo <strong>Leisti visus adresus</strong>, ir prieiga prie visų adresų
+    suteikiama tik tada, jei tai spusteli ir patvirtini naršyklės užklausą. Ji naudojama vien tavo
+    tiekėjo srautams atkurti.
+  </li>
+</ul>
+<p>
+  Plėtinys neturi turinio scenarijų: jis neskaito, nekeičia ir nestebi jokio kito skirtuko ar
+  tinklalapio. Jis veikia tik savo skirtuke.
+</p>
+
+<h2><span class="num">6.</span>Programėlės, skirtos Android, iPhone ir iPad</h2>
+<p>
+  Programėlė Android telefonams, planšetėms ir televizoriams (Google Play) ir programėlė iPhone
+  bei iPad (App Store), abi <code>io.github.bigtimesam.kepulitv</code>, yra tas pats
+  grotuvas: paties plėtinio failai, kuriuos programėlės viduje vykdo naršyklės variklis. 1–5 skyriai
+  jas aprašo taip pat, kaip ir plėtinį, vietoj „plėtinys“ skaitant
+  „programėlė“, su šiais skirtumais.
+</p>
+<ul>
+  <li>
+    <strong>Kur laikomi duomenys.</strong> Viskas, kas nurodyta 2 skyriuje, laikoma pačios programėlės
+    privačioje saugykloje įrenginyje, kurios kitos programėlės negali skaityti, ir niekur kitur. Už
+    programėlės nėra naršyklės paskyros, todėl niekas nesinchronizuojama į kitą įrenginį.
+  </li>
+  <li>
+    <strong>Jokio klausimo pašalinus.</strong> Pašalinus programėlę, jokia forma neatsidaro ir niekas nesiunčiama.
+  </li>
+  <li>
+    <strong>Tavo serverio adresas.</strong> Nėra naršyklės, kuri paklaustų programėlės vardu, todėl
+    programėlė neprašo nė vieno iš 5 skyriuje nurodytų naršyklės leidimų: ji pati sau leidžia
+    adresus, kurių prašo grotuvas (tavo serverio ir tų, į kuriuos tiekėjas siunčia savo srautus),
+    be užklausos. Ji vis tiek bendrauja tik su 3 skyriuje nurodytais adresais.
+  </li>
+  <li>
+    <strong>Priminimai.</strong> Sistema klausia, ar Kepuli-TV gali rodyti
+    <strong>pranešimus</strong>, kai nustatai pirmą priminimą arba nustatymuose įjungi
+    pranešimus. Priminimas yra pačiame įrenginyje suplanuotas pranešimas: jame nurodoma
+    laida ir jos kanalas, ir niekas apie jį niekur nesiunčiama.
+  </li>
+  <li>
+    <strong>Transliavimas į Chromecast.</strong> Telefonui, planšetei, iPhone ir
+    iPad skirtose programėlėse yra Google programinė įranga Cast; televizoriaus programėlėje jos nėra. Ji
+    nepaleidžiama, kol pirmą kartą nepasirenki transliuoti: niekada netransliuojanti programėlė nieko nesiunčia Google ir
+    neieško tinkle. Nuo to momento ji ieško Cast įrenginių tavo vietiniame
+    tinkle. Kai transliuoji, srauto adresas, kuriame yra tavo IPTV prisijungimo duomenys,
+    vietiniu tinklu perduodamas tavo pasirinktam įrenginiui, ir tas įrenginys pats gauna
+    srautą iš tavo tiekėjo. Paleista Google programinė įranga siunčia Google savo
+    duomenis, toliau aprašytus kiekvienai programėlei, pagal
+    <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google privatumo politiką</a>;
+    Kepuli-TV kūrėjas jų niekada negauna ir negali matyti.
+  </li>
+  <li>
+    <strong>Kūrėjas vis tiek nieko negauna.</strong> Programėlės neturi nei analizės, nei reklamų,
+    nei savo paskyrų, nei savo serverio.
+  </li>
+</ul>
+
+<h3>Android įrenginiuose</h3>
+<ul>
+  <li>
+    <strong>Variklis su niekuo nesusisiekia.</strong> Programėlės variklis yra GeckoView, naršyklės
+    Firefox for Android variklis, kuris yra programėlės dalis. Paliktas veikti savaip, naršyklės variklis paleidžiamas kai ko
+    klausia Mozilla ir Google (ar prieigos prie tinklo neužstoja prisijungimo puslapis,
+    kurioje šalyje yra įrenginys, kenksmingų svetainių sąrašų, paties variklio
+    nustatymų). Programėlė visa tai išjungia: išmatavus ką tik įdiegtą programėlę (versija
+    1.13.0.1, trys minutės nepridėjus paskyros), ji nesikreipė nė į vieną adresą. Pati
+    Android tinklą tikrina savaip, kaip ir kiekvienos programėlės atveju.
+  </li>
+  <li>
+    <strong>Ką Google Play praneša kūrėjui.</strong> Google Play įdiegia ir atnaujina
+    programėlę ir rodo kūrėjui suvestinius skaičius: kiek įrenginių ją turi, kokios rūšies, kuriose
+    šalyse, o jei sutikai dalytis diagnostikos duomenimis su Google, ir strigčių ataskaitas be
+    tavo paskyros ar žiūrėjimo duomenų. Tai pagal Google privatumo politiką renka Google,
+    o ne programėlė, ir niekas ten neįvardija tavęs, tavo tiekėjo ar to, ką žiūri.
+  </li>
+  <li>
+    <strong>Ką prašoma leisti Android.</strong> Prieigą prie tinklo, kad būtų pasiektas tavo serveris.
+    Telefone ar planšetėje dar ir: pranešimus, skirtus priminimams; veikimą pirmame plane, kol
+    kas nors groja, su atitinkamu pranešimu, kad garsas skambėtų toliau išjungus ekraną ar
+    atvėrus kitą programėlę; įrenginio budėjimą, kol gaunamas srautas; ir pasileidimą
+    iš naujo įjungus įrenginį, tik tam, kad vėl būtų nustatyti priminimų signalai. Kad priminimas
+    ateitų, kai programėlė užverta, laidos pavadinimas, jos kanalas ir laikas laikomi
+    programėlės saugykloje, kol laida baigiasi. Niekas iš to neišeina iš įrenginio.
+  </li>
+  <li>
+    <strong>Ką siunčia Google programinė įranga Cast.</strong> Kartą paleista, ji pasileidžia kartu su programėle
+    ir siunčia Google savo naudojimo duomenis (kad buvo ieškota įrenginių, kad seansas
+    prasidėjo ar baigėsi, telefono rūšį ir programėlės pavadinimą bei versiją), be identifikatoriaus,
+    pagal kurį būtų galima atsekti tave, perduodamus šifruotai, kaip Google aprašo savo
+    <a href="https://developers.google.com/cast/docs/android_sender/data_disclosure" rel="noopener noreferrer">Cast programinės įrangos duomenų atskleidimo pranešime</a>.
+    Nei tu, nei kūrėjas negali to išjungti kitaip, kaip tik netransliuodami.
+  </li>
+  <li>
+    <strong>Failai.</strong> Failas, kurį išsaugai iš grotuvo (grojaraštis kitam grotuvui,
+    tavo nustatymai, įrašas), patenka į įrenginio atsisiuntimų aplanką, kur jį gali skaityti kitos programėlės, kurioms
+    tai leidi; grojaraščio faile yra tavo prisijungimo duomenys. Grotuvui pasirinktas failas
+    nukopijuojamas į pačios programėlės saugyklą, kad būtų perskaitytas, ir pakeičiamas kitu pasirinktu.
+  </li>
+  <li>
+    <strong>Nuorodos ir kiti grotuvai.</strong> Nuoroda atsidaro įrenginio naršyklėje, o
+    išoriniam grotuvui perduotas srautas – to grotuvo programėlėje (3 skyrius), ne Kepuli-TV viduje.
+  </li>
+</ul>
+
+<h3>iPhone ir iPad įrenginiuose</h3>
+<ul>
+  <li>
+    <strong>Įrašymo nėra.</strong> Programėlėje įrašymo nėra, todėl tai, kas 2 skyriuje sakoma apie
+    įrašus, jai netaikoma.
+  </li>
+  <li>
+    <strong>Tavo vietinis tinklas.</strong> Sistema klausia, ar Kepuli-TV gali pasiekti tavo
+    <strong>vietinį tinklą</strong>, kai transliuoji pirmą kartą, arba anksčiau, jei tiekėjo
+    adresas yra tavo paties tinkle.
+  </li>
+  <li>
+    <strong>Ką siunčia Google programinė įranga Cast.</strong> Kartu su srauto adresu
+    Chromecast perduodamas pavadinimas ir, jei yra, viršelio paveikslėlio adresas.
+    Pagal pačios Google deklaraciją apie jos Cast SDK, jis gali rinkti ir siųsti Google
+    <strong>įrenginio identifikatorių</strong>, <strong>apytikslę įrenginio buvimo vietą</strong>,
+    <strong>kaip naudojamasi Cast dialogais</strong> ir <strong>našumo bei kitus
+    diagnostikos duomenis</strong> analizės tikslais ir tam, kad SDK veiktų; niekas iš to nesiejama su
+    tavo tapatybe ir nenaudojama sekimui. Kepuli-TV išjungia SDK analizės duomenų registravimą.
+  </li>
+  <li>
+    <strong>Nuorodos ir kitos programėlės.</strong> Nuoroda (IMDb, anonsas, vadovas, ši politika)
+    atsidaro pačios sistemos tinklalapio rodinyje virš grotuvo, ir ta svetainė apsilankymą mato taip, kaip
+    mato bet kurį kitą. <em>Atidaryti VLC</em> perduoda srauto adresą su tavo prisijungimo duomenimis
+    programėlei VLC tame pačiame įrenginyje.
+  </li>
+</ul>
+
+<h2><span class="num">7.</span>Nuotolinis kodas</h2>
+<p>
+  Plėtinys neįkelia ir nevykdo jokio kodo iš už savo paketo ribų. Visas vykdomasis
+  kodas, įskaitant medijos bibliotekas ir WebAssembly garso dekoderį, yra
+  plėtinio pakete. Iš tinklo gaunami tik medijos ir katalogo duomenys, niekada ne kodas.
+</p>
+
+<h2><span class="num">8.</span>Tavo duomenų ištrynimas</h2>
+<ul>
+  <li><strong>Podėlis:</strong> jį bet kada galima išvalyti plėtinio nustatymuose
+    (<em>Nustatymai → Valyti podėlį</em>).</li>
+  <li><strong>Viskas, ką išsaugojo plėtinys:</strong> <em>Nustatymai → Atkurti viską</em> („atkūrimas“) pašalina prisijungimo duomenis,
+    parinktis, mėgstamus, žiūrėjimo istoriją, vietas, kur sustojai, ir visą podėlio duomenų bazę, taip pat tai, ką plėtinys įrašė į naršyklės sinchronizavimo saugyklą.</li>
+  <li><strong>Android įrenginiuose:</strong> tie patys nustatymai yra programėlėje, o pačios Android
+    <strong>Nustatymai → Programos → Kepuli-TV → Saugykla → Išvalyti saugyklą</strong> arba programėlės pašalinimas ištrina
+    viską, ką programėlė išsaugojo. Į atsisiuntimų aplanką išsaugoti failai yra tavo ir lieka, kol juos ištrini.</li>
+  <li><strong>iPhone ir iPad įrenginiuose:</strong> tie patys nustatymai yra programėlėje, o programėlės pašalinimas ištrina
+    viską, ką programėlė išsaugojo.</li>
+  <li><strong>Viskas:</strong> pašalinus plėtinį, pašalinami visi duomenys, kuriuos jis išsaugojo įrenginyje. Kūrėjui nėra ko trinti, nes kūrėjui niekada nieko nebuvo siunčiama, išskyrus atsakymą pašalinus plėtinį, kurį galbūt pateikei savo noru ir kuriame nėra nieko, kas leistų nustatyti tavo tapatybę.</li>
+</ul>
+
+<h2><span class="num">9.</span>Duomenų pardavimas ir perdavimas</h2>
+<p>
+  Naudotojų duomenys neparduodami ir neperduodami trečiosioms šalims. Jie nenaudojami ir neperduodami
+  tikslais, nesusijusiais su vienintele plėtinio paskirtimi, taip pat kreditingumui nustatyti ar
+  skolinimo tikslais. Tai užtikrinta techniškai: kūrėjas negauna jokių duomenų,
+  išskyrus anoniminį atsakymą į klausimą pašalinus plėtinį, jei nusprendi jį pateikti.
+</p>
+
+<h2><span class="num">10.</span>Vaikai</h2>
+<p>
+  Plėtinys nėra skirtas vaikams iki 13 metų ir jokių jų duomenų nerenka, kaip
+  nerenka ir niekieno kito.
+</p>
+
+<h2><span class="num">11.</span>Duomenų valdytojas ir BDAR</h2>
+<p>
+  Kadangi kūrėjas asmens duomenų negauna, netvarko ir nesaugo, naudojantis
+  plėtiniu nesusidaro joks kūrėjo turimas asmens duomenų registras. Tavo įrenginyje esančius duomenis
+  valdai tu, ir juos galima ištrinti, kaip aprašyta pirmiau. Duomenų subjekto prašymai (susipažinti su duomenimis,
+  juos ištaisyti, ištrinti, perkelti) praktiškai teikiami tavo IPTV tiekėjui, kuris yra
+  atskiras duomenų valdytojas.
+</p>
+
+<h2><span class="num">12.</span>Pakeitimai</h2>
+<p>
+  Jei ši politika keičiasi, atnaujinta versija skelbiama šiuo adresu, o data
+  puslapio viršuje pasikeičia. Esminiai pakeitimai nurodomi plėtinio versijos pastabose.
+</p>
+
+<h2><span class="num">13.</span>Kontaktai</h2>
+<p>
+  BigTimeSam<br>
+  <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>
+</p>

@@ -1,0 +1,67 @@
+---
+title: Lisensi | Kepuli-TV
+description: Kode sumber terbuka yang menjadi dasar Kepuli-TV, di ekstensi browser dan di aplikasi untuk iPhone dan iPad, beserta setiap lisensi dan letak kode sumbernya.
+note: Ini adalah terjemahan. Jika berbeda dari teks bahasa Inggris, teks bahasa Inggris yang berlaku:
+---
+
+<h1>Lisensi</h1>
+<p class="meta">Kode yang menjadi dasar Kepuli-TV, di ekstensi browser dan di aplikasi untuk iPhone dan iPad. Untuk Kepuli-TV 1.15.0 dan Google Cast SDK 4.8.6.</p>
+
+<h2><span class="num">1.</span>Kepuli-TV</h2>
+<p>
+  Kode Kepuli-TV sendiri bersumber terbuka dengan lisensi MIT. Kode sumbernya ada di
+  <a href="https://github.com/BigTimeSam/kepuli-tv">github.com/BigTimeSam/kepuli-tv</a>.
+</p>
+<!-- notices -->
+<h2><span class="num">2.</span>hls.js dan mpegts.js</h2>
+<p>
+  <a href="https://github.com/video-dev/hls.js">hls.js</a> 1.7.4 memutar siaran HLS dan
+  <a href="https://github.com/xqq/mpegts.js">mpegts.js</a> 1.8.2 memutar siaran MPEG-TS. Keduanya
+  digunakan tanpa perubahan dengan Apache License, Version 2.0; mpegts.js memuat es6-promise
+  (lisensi MIT, © 2014 Yehuda Katz, Tom Dale, Stefan Penner, dan para kontributor). Teks
+  lisensinya ada di <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>
+  dan, secara lengkap, di antara pemberitahuan pada bagian 4.
+</p>
+
+<h2><span class="num">3.</span>Dekoder audio FFmpeg</h2>
+<p>
+  Suara dalam AC-3, E-AC-3, dan DTS didekode, dan dienkode ke AAC, oleh hasil build WebAssembly dari
+  sebagian <a href="https://ffmpeg.org/">FFmpeg</a> (tag n7.1.5, © 2000–2024 para pengembang
+  FFmpeg): dekoder <code>ac3</code>, <code>eac3</code>, dan <code>dca</code>,
+  parser <code>ac3</code> dan <code>dca</code>, serta enkoder <code>aac</code>. FFmpeg
+  dilisensikan dengan GNU Lesser General Public License, versi 2.1 atau yang lebih baru. Build ini
+  tidak memuat bagian GPL atau bagian tidak bebas, dan kode sumber FFmpeg dikompilasi apa adanya, tanpa perubahan.
+</p>
+<div class="note">
+  <p>
+    <strong>Kode sumber dan cara membangunnya kembali.</strong> Perintah build selengkapnya ada di
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/build.sh"><code>dev/wasm/build.sh</code></a>
+    dalam repositori Kepuli-TV, yang mengambil kode sumber FFmpeg pada tag yang disebut di atas dari
+    <a href="https://github.com/FFmpeg/FFmpeg">github.com/FFmpeg/FFmpeg</a>; satu-satunya kode
+    yang ditulis untuk pustaka itu adalah
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffaudio.c"><code>dev/wasm/ffaudio.c</code></a>.
+    Menjalankan skrip itu menghasilkan <code>ffaudio.wasm</code> yang sama, dan versi FFmpeg lain
+    menghasilkan antarmuka yang sama dari versi tersebut. Pustaka itu merupakan file tersendiri
+    (<code>vendor/ffaudio/ffaudio.wasm</code>), yang dimuat saat diperlukan, dan seluruh
+    Kepuli-TV bersumber terbuka, sehingga ekstensi dan aplikasi dapat dibangun dengan versi pustaka
+    yang dimodifikasi.
+  </p>
+</div>
+<p>
+  Build kedua dari kode sumber FFmpeg yang sama hanya memuat dekoder H.264 dan MPEG-2
+  (<code>vendor/ffvideo/ffvideo.wasm</code>, dengan kode yang ditulis untuknya
+  <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffvideo.c"><code>dev/wasm/ffvideo.c</code></a>).
+  Build ini mendekode gambar saluran ketika dekoder milik browser tidak dapat membacanya, terutama
+  saluran interlace di Chrome. Lisensi yang sama, skrip yang
+  sama, dan ketentuan yang sama berlaku untuknya.
+</p>
+<!-- notices -->
+<h2><span class="num">4.</span>Google Cast SDK, di aplikasi untuk iPhone dan iPad</h2>
+<p>
+  Aplikasi mengirim alamat siaran ke Chromecast dengan Cast SDK milik Google untuk iOS (4.8.6),
+  yang merupakan perangkat lunak Google sendiri dan digunakan berdasarkan
+  <a href="https://developers.google.com/cast/docs/terms">Google Cast SDK Additional Developer Terms of Service</a>.
+  Ekstensi browser tidak memuatnya. SDK ini dibangun di atas pustaka sumber terbuka
+  di bawah; inilah pemberitahuannya sebagaimana disertakan Google bersama SDK.
+</p>
+<!-- notices -->

@@ -1,17 +1,19 @@
 ---
 title: Lecteur IPTV pour Android dans Firefox, gratuit | Kepuli-TV
-description: Regardez votre propre abonnement IPTV sur un téléphone ou une tablette Android sans application à part. Kepuli-TV s’installe dans Firefox pour Android, gratuit et open source.
+description: Regardez votre propre abonnement IPTV dans Firefox sur un téléphone ou une tablette Android. Kepuli-TV s’installe dans Firefox pour Android, gratuit et open source.
 alt: Kepuli-TV lit une chaîne en direct à côté de la liste des chaînes
 ---
 
 # Lecteur IPTV pour Android, dans Firefox
 
-Sur un téléphone ou une tablette Android, Kepuli-TV fonctionne dans Firefox,
-qui y installe les modules complémentaires comme sur un ordinateur. Chrome
-pour Android n’installe pas d’extensions : ce sera donc Firefox. Vous
-retrouvez le même lecteur : les chaînes en direct avec un guide des
-programmes, les films et les séries de votre propre playlist M3U, compte
-Xtream Codes ou portail Stalker.
+Kepuli-TV a [sa propre application Android](/iptv-app-android/), en test sur
+Google Play, pour le téléphone, la tablette et le téléviseur. Cette page
+s’adresse à ceux qui le préfèrent dans le navigateur : sur un téléphone ou une
+tablette Android, il fonctionne dans Firefox, qui y installe les modules
+complémentaires comme sur un ordinateur. Chrome pour Android n’installe pas
+d’extensions : ce sera donc Firefox. Vous retrouvez le même lecteur : les
+chaînes en direct avec un guide des programmes, les films et les séries de
+votre propre playlist M3U, compte Xtream Codes ou portail Stalker.
 
 ## L’installer sur Android
 
@@ -45,8 +47,8 @@ Xtream Codes ou portail Stalker.
 
 ## À savoir
 
-- Android TV et les boîtiers n’ont pas été essayés : cette page concerne les
-  téléphones et les tablettes avec Firefox.
+- Pour Android TV et Google TV, il y a [l’application](/iptv-app-android/) :
+  cette page concerne les téléphones et les tablettes avec Firefox.
 - Sur iPhone, il faut passer par un autre navigateur : voir
   [iPhone](/iptv-player-iphone/).
 - Tout le reste est dans le [guide d’utilisation](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (en anglais).

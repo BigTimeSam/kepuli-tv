@@ -77,9 +77,7 @@ Xtream Codes hoặc cổng Stalker mà bạn đã có.
 ## Nên biết
 
 - Bản thân Kepuli-TV không thu thập gì. Phần Chromecast của ứng dụng gửi gì
-  cho Google được nêu trong [chính sách quyền riêng tư](/privacy/) (bằng
-  tiếng Anh).
-- Giấy phép của mã mà ứng dụng dựa trên nằm ở [trang giấy phép](/licences/)
-  (bằng tiếng Anh).
+  cho Google được nêu trong [chính sách quyền riêng tư](/privacy/).
+- Giấy phép của mã mà ứng dụng dựa trên nằm ở [trang giấy phép](/licences/).
 - Câu hỏi và lỗi: [các vấn đề của dự án trên
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).

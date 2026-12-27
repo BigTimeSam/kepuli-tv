@@ -1,11 +1,38 @@
 {
- "frontTitle": "Kepuli-TV – Lettore IPTV per Chrome e Firefox, gratuito e open source",
- "meta": "Il README dell'estensione per browser Kepuli-TV, versione {version}.",
+ "frontTitle": "Kepuli-TV – Lettore IPTV per Chrome, Firefox, Edge e Android, gratuito e open source",
+ "version": "Versione {version}",
+ "heroTitle": "Il tuo abbonamento IPTV su computer, telefono e televisore",
  "source": "Codice sorgente su GitHub",
- "lead": "Il tuo abbonamento IPTV in una scheda del browser: TV in diretta con guida programmi, film e serie, registrazione, in trenta lingue. Gratuito e open source.",
+ "lead": "TV in diretta con guida programmi, film, serie e registrazione: in una scheda del browser e, su Android, in un'app dedicata. Gratuito, open source e in trenta lingue.",
  "addChrome": "Aggiungi a Chrome",
  "addFirefox": "Aggiungi a Firefox",
- "noteAndroid": "Su Android, Kepuli-TV si installa in Firefox:",
+ "addEdge": "Aggiungi a Edge",
+ "extension": "Estensione per browser",
+ "app": "App",
+ "iosApp": "iPhone e iPad",
+ "soon": "In arrivo",
+ "android": "App Android",
+ "androidTitle": "Sul telefono, sul tablet e sul televisore",
+ "androidText": "L'app per Android è lo stesso lettore, pensato per le dita e per il telecomando. È in prova su Google Play e chiunque può partecipare: tre passaggi, un paio di minuti, gratis.",
+ "stepTitles": [
+  "Unisciti ai tester",
+  "Diventa un tester",
+  "Installa l'app"
+ ],
+ "stepTexts": [
+  "Apri il gruppo con l'account Google che il tuo dispositivo usa per il Play Store e premi Iscriviti al gruppo.",
+  "Apri la pagina di test su Google Play con lo stesso account e premi Diventa un tester.",
+  "Installa Kepuli-TV da Google Play. Se la pagina non viene trovata, aspetta qualche minuto e riprova."
+ ],
+ "stepButtons": [
+  "Apri il gruppo",
+  "Apri la pagina di test",
+  "Apri Google Play"
+ ],
+ "androidTv": "Per un televisore, esegui i primi due passaggi su un telefono o un computer, poi cerca Kepuli-TV nel Play Store del televisore.",
+ "androidMore": "Istruzioni complete per ogni dispositivo",
+ "devicesAlt": "Kepuli-TV su un televisore, un tablet e un telefono",
+ "noteAndroid": "Preferisci usare un browser? Su Android, Kepuli-TV si installa anche in Firefox:",
  "noteIos": "Su iPhone, Kepuli-TV si installa nel browser Orion:",
  "howTo": "come configurarlo",
  "videoAlt": "Kepuli-TV riproduce un canale in diretta accanto all'elenco dei canali",
@@ -36,6 +63,5 @@
  "licence": "Licenza MIT",
  "privacy": "Informativa sulla privacy",
  "terms": "Condizioni d'uso",
- "inEnglish": "in inglese",
- "affiliation": "Kepuli-TV è solo un lettore e non è affiliato ad alcun provider IPTV, né a Google, Mozilla o Kagi."
+ "affiliation": "Kepuli-TV è solo un lettore: un progetto indipendente, non affiliato ad alcun provider IPTV né ad altre aziende. I nomi e i loghi dei browser sono marchi dei rispettivi proprietari."
 }

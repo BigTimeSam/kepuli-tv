@@ -55,7 +55,7 @@ práve vysielanej **Od začiatku**. Je to archív poskytovateľa, takže to, ako
 
 Na úzkej obrazovke dá sprievodca takmer všetko miesto mriežke: potiahnutím
 sa posúvaš v čase a ťuknutie na reláciu otvorí jej podrobnosti ako panel
-zdola. Pozri [Android](/iptv-player-android/) a
+zdola. Pozri [Android](/iptv-app-android/) a
 [iPhone](/iptv-player-iphone/).
 
 Všetko ostatné je v [používateľskej príručke](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (po anglicky).

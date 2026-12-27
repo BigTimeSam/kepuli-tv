@@ -40,6 +40,6 @@ atskaņots Orion cilnē.
 
 - Kepuli-TV ir pārbaudīts iPhone tālrunī. Orion darbojas arī iPad
   planšetdatorā, kur tas vēl nav izmēģināts.
-- Android ierīcē ceļš ved caur Firefox: skati
-  [Android](/iptv-player-android/).
+- Drīzumā būs atsevišķa lietotne iPhone un iPad ierīcēm. Android ierīcēm tāda
+  jau ir: skati [Android lietotni](/iptv-app-android/).
 - Viss pārējais ir [lietotāja rokasgrāmatā](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (angliski).

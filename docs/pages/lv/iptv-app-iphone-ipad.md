@@ -74,8 +74,7 @@ vai Stalker portālu, kas tev jau ir.
 ## Der zināt
 
 - Pati Kepuli-TV neko nevāc. Ko lietotnes Chromecast daļa sūta uzņēmumam
-  Google, ir rakstīts [privātuma politikā](/privacy/) (angļu valodā).
-- Koda, uz kura balstās lietotne, licences ir [licenču lapā](/licences/)
-  (angļu valodā).
+  Google, ir rakstīts [privātuma politikā](/privacy/).
+- Koda, uz kura balstās lietotne, licences ir [licenču lapā](/licences/).
 - Jautājumi un kļūmes: [projekta pieteikumi vietnē
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).

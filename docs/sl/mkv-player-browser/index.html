@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Zapri" data-previous="Prejšnja slika" data-next="Naslednja slika" data-screenshot="Posnetek zaslona">
@@ -60,9 +60,11 @@
   <button type="button" class="site-menu" aria-label="Meni" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../../sl/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Domov</a>
+    <a href="../../sl/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Aplikacija za Android</a>
     <details class="current">
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Vodniki</summary>
       <ul>
+        <li><a href="../../sl/iptv-app-android/">Predvajalnik IPTV za Android</a></li>
         <li><a href="../../sl/iptv-player-chrome/">Predvajalnik IPTV za Chrome</a></li>
         <li><a href="../../sl/iptv-player-firefox/">Predvajalnik IPTV za Firefox</a></li>
         <li><a href="../../sl/iptv-player-android/">Predvajalnik IPTV za Android, v Firefoxu</a></li>
@@ -125,22 +127,41 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>MKV v brskalniku, z zvokom in podnapisi</h1>
 <p class="lead">Brskalniki datotek MKV ne predvajajo, večina ponudnikov IPTV pa filme in
 serije ponuja prav kot MKV. Kepuli-TV datoteko med prejemanjem sproti
 razpakira v obliko, ki jo brskalnik zna predvajati, zato se film začne v
 zavihku brez prenosa in brez zunanjega predvajalnika.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Razširitev za brskalnik</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=mkv-player-browser" target="_blank" rel="noopener">Dodaj v Chrome</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=mkv-player-browser" target="_blank" rel="noopener">Dodaj v Firefox</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=mkv-player-browser" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=mkv-player-browser" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=mkv-player-browser" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">V Androidu se Kepuli-TV namesti v Firefox: <a href="../../sl/iptv-player-android/">kako ga nastaviš</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Aplikacija</p>
+<p class="stores">
+  <a data-store="android" href="../../sl/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone in iPad<small>Kmalu</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Raje uporabljaš brskalnik? V Androidu se Kepuli-TV namesti tudi v Firefox: <a href="../../sl/iptv-player-android/">kako ga nastaviš</a>.</p>
 <p class="phone-note ios">Na iPhonu se Kepuli-TV namesti v brskalnik Orion: <a href="../../sl/iptv-player-iphone/">kako ga nastaviš</a>.</p>
+</div>
 <figure class="shot">
   <a href="../../img/04-subtitles.png"><img src="../../img/04-subtitles.png" width="1280" height="800" alt="Epizoda MKV se predvaja v Kepuli-TV s podnapisi, ob njej izbira njihovega jezika in velikosti"></a>
   <figcaption>Vse prikazano je izmišljena predstavitvena vsebina.</figcaption>
 </figure>
+</section>
 
+<div class="panels">
+<section class="panel">
 <h2 id="kaj-se-predvaja">Kaj se predvaja</h2>
 
 <ul>
@@ -152,7 +173,8 @@ predvajalnik ga dekodira sam. Za redke sledi, ki jih ne zmore, je na voljo
 <strong>Predvajaj brez zvoka</strong>.</li>
   <li><strong>Besedilni podnapisi</strong> iz datoteke, ki jih izriše predvajalnik.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="podnapisi-po-tvoje">Podnapisi po tvoje</h2>
 
 <p>Gumb <strong>Aa</strong> ob izbirniku podnapisov in <strong>Nastavitve</strong> določita videz: senca,
@@ -160,7 +182,8 @@ obroba, rumeni, okvir ali visok kontrast, v velikosti po tvoji izbiri. <code>+</
 in <code>−</code> spreminjata velikost med gledanjem. Jezik, ki si ga izbral, se
 prenese na naslednje epizode. Podnapisi, shranjeni kot slike in ne kot
 besedilo, se ne prikažejo.</p>
-
+</section>
+<section class="panel">
 <h2 id="preden-klikneš">Preden klikneš</h2>
 
 <p>Datoteka, ki je brskalnik ne zna predvajati, je na seznamu označena, še
@@ -170,7 +193,8 @@ podnapise, da vidiš, kaj datoteka vsebuje.</p>
 <p>Sliko samo dekodira brskalnik. Ali se določena oblika videa predvaja, je
 zato odvisno od tvojega brskalnika in naprave, oznaka na seznamu pa pove,
 katere datoteke se bodo.</p>
-
+</section>
+<section class="panel">
 <h2 id="ko-brskalnik-ne-zmore">Ko brskalnik ne zmore</h2>
 
 <p>Meni predvajalnika preda pretok programu VLC ali drugemu predvajalniku v
@@ -178,27 +202,44 @@ tvojem računalniku. Na telefonu se možnost imenuje <strong>Odpri v VLC</strong
 
 <aside class="note warning"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2 2.6 16.2h14.8z"/><path d="M10 8.2v3.6"/><circle cx="10" cy="14" r=".9" fill="currentColor" stroke="none"/></svg><p>Predani naslov vsebuje tvoje uporabniško ime in geslo, zato z njim ravnaj
 tako kot z geslom.</p></aside>
-
+</section>
+<section class="panel wide">
 <h2 id="kje-deluje">Kje deluje</h2>
 
 <p>V <a href="../../sl/iptv-player-chrome/">Chromu</a> in <a href="../../sl/iptv-player-firefox/">Firefoxu</a>, v
 <a href="../../sl/iptv-player-android/">Firefoxu za Android</a> in na
 <a href="../../sl/iptv-player-iphone/">iPhonu</a> v Orionu.</p>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Namesti Kepuli-TV</h2>
 <p>Brezplačno in odprtokodno. Kanalov ne vsebuje: prinesi svojo naročnino in jo uporabljaj le za vsebine, ki jih smeš gledati.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Razširitev za brskalnik</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=mkv-player-browser-end" target="_blank" rel="noopener">Dodaj v Chrome</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=mkv-player-browser-end" target="_blank" rel="noopener">Dodaj v Firefox</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=mkv-player-browser-end" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=mkv-player-browser-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=mkv-player-browser-end" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">V Androidu se Kepuli-TV namesti v Firefox: <a href="../../sl/iptv-player-android/">kako ga nastaviš</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Aplikacija</p>
+<p class="stores">
+  <a data-store="android" href="../../sl/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone in iPad<small>Kmalu</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Raje uporabljaš brskalnik? V Androidu se Kepuli-TV namesti tudi v Firefox: <a href="../../sl/iptv-player-android/">kako ga nastaviš</a>.</p>
 <p class="phone-note ios">Na iPhonu se Kepuli-TV namesti v brskalnik Orion: <a href="../../sl/iptv-player-iphone/">kako ga nastaviš</a>.</p>
 </section>
 
 <nav class="guides" aria-labelledby="guides">
 <h2 id="guides">Vodniki</h2>
 <ul>
+  <li><a href="../../sl/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Predvajalnik IPTV za Android</strong></a></li>
   <li><a href="../../sl/iptv-player-chrome/"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>Predvajalnik IPTV za Chrome</strong></a></li>
   <li><a href="../../sl/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>Predvajalnik IPTV za Firefox</strong></a></li>
   <li><a href="../../sl/iptv-player-android/"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Predvajalnik IPTV za Android, v Firefoxu</strong></a></li>
@@ -208,14 +249,13 @@ tako kot z geslom.</p></aside>
   <li><a href="../../sl/stalker-portal-player/"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Predvajalnik portalov Stalker v brskalniku</strong></a></li>
   <li><a href="../../sl/iptv-epg-guide/"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>Predvajalnik IPTV s programskim vodičem</strong></a></li>
   <li><a href="../../sl/mkv-player-browser/" aria-current="page"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV v brskalniku, z zvokom in podnapisi</strong></a></li>
-  <li><a href="../../sl/faq/"><img src="../../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Vprašanja in odgovori</strong></a></li>
 </ul>
 </nav>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, licenca MIT. <a href="../../privacy/">Pravilnik o zasebnosti</a>, <a href="../../terms/">Pogoji uporabe</a> (v angleščini)</p>
-  <p>Kepuli-TV je samo predvajalnik in ni povezan z nobenim ponudnikom IPTV, Googlom, Mozillo ali Kagijem.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, licenca MIT. <a href="../../sl/privacy/">Pravilnik o zasebnosti</a>, <a href="../../sl/terms/">Pogoji uporabe</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Izvorna koda na GitHubu</a>. Različica 1.19.1.</p>
+  <p>Kepuli-TV je samo predvajalnik: neodvisen projekt, ki ni povezan z nobenim ponudnikom IPTV niti z nobenim drugim podjetjem. Imena in logotipi brskalnikov so blagovne znamke njihovih lastnikov.</p>
 </footer>
 
 </div>

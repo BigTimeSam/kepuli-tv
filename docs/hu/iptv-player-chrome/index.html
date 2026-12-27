@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Bezárás" data-previous="Előző kép" data-next="Következő kép" data-screenshot="Képernyőkép">
@@ -60,9 +60,11 @@
   <button type="button" class="site-menu" aria-label="Menü" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../../hu/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Kezdőlap</a>
+    <a href="../../hu/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Androidos alkalmazás</a>
     <details class="current">
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Útmutatók</summary>
       <ul>
+        <li><a href="../../hu/iptv-app-android/">IPTV-lejátszó Androidra</a></li>
         <li><a href="../../hu/iptv-player-chrome/" aria-current="page">IPTV-lejátszó Chrome-hoz</a></li>
         <li><a href="../../hu/iptv-player-firefox/">IPTV-lejátszó Firefoxhoz</a></li>
         <li><a href="../../hu/iptv-player-android/">IPTV-lejátszó Androidra, a Firefoxban</a></li>
@@ -125,25 +127,44 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>IPTV-lejátszó Chrome-hoz</h1>
 <p class="lead">A Kepuli-TV a Google Chrome 116-os vagy újabb verziójához készült bővítmény,
 amely egy lapon játssza le a saját IPTV-előfizetésedet: élő csatornák
 műsorfüzettel, filmek és sorozatok. Ingyenes és nyílt forráskódú, nálunk nem
 kell fiókot nyitni, és saját csatornák nem járnak hozzá.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Böngészőbővítmény</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-chrome" target="_blank" rel="noopener">Hozzáadás a Chrome-hoz</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-chrome" target="_blank" rel="noopener">Hozzáadás a Firefoxhoz</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-chrome" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-chrome" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-chrome" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Androidon a Kepuli-TV a Firefoxba telepíthető: <a href="../../hu/iptv-player-android/">így állíthatod be</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Alkalmazás</p>
+<p class="stores">
+  <a data-store="android" href="../../hu/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone és iPad<small>Hamarosan</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Inkább böngészőt használnál? Androidon a Kepuli-TV a Firefoxba is telepíthető: <a href="../../hu/iptv-player-android/">így állíthatod be</a>.</p>
 <p class="phone-note ios">iPhone-on a Kepuli-TV az Orion böngészőbe telepíthető: <a href="../../hu/iptv-player-iphone/">így állíthatod be</a>.</p>
+</div>
 <figure class="shot">
   <a href="../../img/01-channels.png"><img src="../../img/01-channels.png" width="1280" height="800" alt="A Kepuli-TV egy böngészőlapon, élő csatorna megy a csatornalista mellett"></a>
   <figcaption>Minden, ami látható, kitalált bemutató tartalom.</figcaption>
 </figure>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="telepítés-a-chrome-ba">Telepítés a Chrome-ba</h2>
 
-<ol>
+<ol class="steps">
   <li>Nyisd meg a Kepuli-TV-t a Chrome Webáruházban a fenti gombbal, és válaszd
 a <strong>Hozzáadás a Chrome-hoz</strong> gombot.</li>
   <li>Kattints a kirakódarabra a Chrome eszköztárán, és tűzd ki a Kepuli-TV-t,
@@ -151,7 +172,8 @@ hogy az ikonja szem előtt maradjon.</li>
   <li>Kattints az ikonra. A lejátszó saját lapon nyílik meg, és a szolgáltatód
 adatait kéri.</li>
 </ol>
-
+</section>
+<section class="panel">
 <h2 id="az-előfizetésed-csatlakoztatása">Az előfizetésed csatlakoztatása</h2>
 
 <p>Illeszd be a szolgáltatódtól kapott címet. Az űrlap kitalálja, melyik
@@ -160,7 +182,8 @@ fajta: <a href="../../hu/m3u-playlist-player/">M3U lejátszási lista</a>,
 <a href="../../hu/stalker-portal-player/">Stalker portál</a>. A Chrome ezután megkérdezi,
 elérheti-e a Kepuli-TV azt a szervert: válaszd az <strong>Engedélyezés</strong> gombot,
 amely csak arra a szerverre vonatkozik.</p>
-
+</section>
+<section class="panel">
 <h2 id="amit-a-chrome-hozzátesz">Amit a Chrome hozzátesz</h2>
 
 <ul>
@@ -174,32 +197,51 @@ adatfolyamot enged, vagy van egy második fiókod ugyanannál a szolgáltatóná
   <li><strong>Szinkronizálás a számítógépek között</strong> a Chrome saját szinkronizálásával,
 amely kikapcsolva marad, amíg be nem kapcsolod.</li>
 </ul>
-
+</section>
+<section class="panel wide">
 <h2 id="jó-tudni">Jó tudni</h2>
 
 <ul>
-  <li>Az androidos és az iPhone-os Chrome nem telepít bővítményeket. Telefonhoz
-lásd: <a href="../../hu/iptv-player-android/">Android</a> és
-<a href="../../hu/iptv-player-iphone/">iPhone</a>.</li>
+  <li>A Microsoft Edge-hez ugyanez a bővítmény a saját áruházában, az
+Edge-bővítmények között érhető el.</li>
+  <li>Az androidos és az iPhone-os Chrome nem telepít bővítményeket. Telefonhoz,
+táblagéphez vagy tévéhez lásd <a href="../../hu/iptv-app-android/">az androidos alkalmazást</a>,
+az <a href="../../hu/iptv-player-iphone/">iPhone-hoz</a> pedig a saját oldalát.</li>
   <li>Az MKV-fájlok a lapon játszhatók le, tekeréssel együtt, AC-3, E-AC-3 és
 DTS hanggal: lásd <a href="../../hu/mkv-player-browser/">MKV a böngészőben</a>.</li>
   <li>Minden más a <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md" target="_blank" rel="noopener">felhasználói útmutatóban</a> (angolul) van.</li>
 </ul>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Szerezd meg a Kepuli-TV-t</h2>
 <p>Ingyenes és nyílt forráskódú. Csatornák nem járnak hozzá: hozd a saját előfizetésedet, és csak olyan tartalomhoz használd, amelyet jogod van nézni.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Böngészőbővítmény</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-chrome-end" target="_blank" rel="noopener">Hozzáadás a Chrome-hoz</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-chrome-end" target="_blank" rel="noopener">Hozzáadás a Firefoxhoz</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-chrome-end" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-chrome-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-chrome-end" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Androidon a Kepuli-TV a Firefoxba telepíthető: <a href="../../hu/iptv-player-android/">így állíthatod be</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Alkalmazás</p>
+<p class="stores">
+  <a data-store="android" href="../../hu/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone és iPad<small>Hamarosan</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Inkább böngészőt használnál? Androidon a Kepuli-TV a Firefoxba is telepíthető: <a href="../../hu/iptv-player-android/">így állíthatod be</a>.</p>
 <p class="phone-note ios">iPhone-on a Kepuli-TV az Orion böngészőbe telepíthető: <a href="../../hu/iptv-player-iphone/">így állíthatod be</a>.</p>
 </section>
 
 <nav class="guides" aria-labelledby="guides">
 <h2 id="guides">Útmutatók</h2>
 <ul>
+  <li><a href="../../hu/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-lejátszó Androidra</strong></a></li>
   <li><a href="../../hu/iptv-player-chrome/" aria-current="page"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-lejátszó Chrome-hoz</strong></a></li>
   <li><a href="../../hu/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-lejátszó Firefoxhoz</strong></a></li>
   <li><a href="../../hu/iptv-player-android/"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-lejátszó Androidra, a Firefoxban</strong></a></li>
@@ -209,14 +251,13 @@ DTS hanggal: lásd <a href="../../hu/mkv-player-browser/">MKV a böngészőben</
   <li><a href="../../hu/stalker-portal-player/"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Stalker portál a böngészőben</strong></a></li>
   <li><a href="../../hu/iptv-epg-guide/"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-lejátszó műsorfüzettel</strong></a></li>
   <li><a href="../../hu/mkv-player-browser/"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV a böngészőben, hanggal és felirattal</strong></a></li>
-  <li><a href="../../hu/faq/"><img src="../../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Kérdések és válaszok</strong></a></li>
 </ul>
 </nav>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, MIT-licenc. <a href="../../privacy/">Adatvédelmi irányelvek</a>, <a href="../../terms/">Felhasználási feltételek</a> (angolul)</p>
-  <p>A Kepuli-TV csupán lejátszó, és nem áll kapcsolatban egyetlen IPTV-szolgáltatóval, a Google-lel, a Mozillával vagy a Kagival sem.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, MIT-licenc. <a href="../../hu/privacy/">Adatvédelmi irányelvek</a>, <a href="../../hu/terms/">Felhasználási feltételek</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Forráskód a GitHubon</a>. 1.19.1 verzió.</p>
+  <p>A Kepuli-TV csupán lejátszó: független projekt, amely nem áll kapcsolatban sem IPTV-szolgáltatóval, sem más céggel. A böngészők neve és logója a tulajdonosaik védjegye.</p>
 </footer>
 
 </div>

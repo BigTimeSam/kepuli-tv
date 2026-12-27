@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // The GitHub Pages site: README.md rendered as docs/index.html, and each
 // guide in docs/pages/<name>.md as docs/<name>/index.html, in the same style
-// as the privacy policy, the terms of use and the licences, which are
-// hand-written HTML in docs/privacy/, docs/terms/ and docs/licences/.
+// as the privacy policy, the terms of use and the licences, whose texts are
+// the HTML in docs/pages/{privacy,terms,licences}.html.
 // docs/sitemap.xml lists them all.
 //
 // A guide answers one search ("IPTV player for Firefox", "play an M3U
@@ -44,7 +44,7 @@
 //   node dev/site.mjs --mark <lang…|all>   records those languages as translated from the present text
 
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadLanguage, setLanguage, t } from '../js/i18n.js';
@@ -74,15 +74,17 @@ const out = (h) => (/^https?:/i.test(h) && !h.startsWith('https://kepuli.tv/') ?
 let base = '';
 let langDir = '';
 
-/** A page of the site in the language being rendered. The policy pages are
- *  legal text and exist in English alone. */
+/** A page of the site in the language being rendered. */
 const POLICIES = ['privacy/', 'terms/', 'licences/'];
 const policy = (path) => POLICIES.some((p) => path.startsWith(p));
-const local = (path) => (policy(path) ? base + path : base + langDir + path) || './';
+// In a language that lacks one of them it is the English page.
+const hasPolicy = (code, path) => code === 'en' || existsSync(join(PAGES, code, `${path.split('/')[0]}.html`));
+const local = (path) => (policy(path) && !hasPolicy(lang, path) ? base + path : base + langDir + path) || './';
 
 /** A link starting with "/" stays within the site; any other relative one
  *  points into the repository on GitHub, as docs/ holds no copy of it. */
 const href = (h) => (h.startsWith('/') ? local(h.slice(1))
+  : h.startsWith(SITE) && policy(h.slice(SITE.length)) ? local(h.slice(SITE.length))
   : /^([a-z][a-z0-9+.-]*:|#)/i.test(h) ? h : `${REPO}/blob/main/${h}`);
 
 // Code spans are lifted out before the other inline rules run, so that
@@ -290,7 +292,18 @@ const VIDEO = 'https://youtu.be/Wr4FcXlTbOM';
 const STORES = {
   chrome: 'https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi',
   firefox: 'https://addons.mozilla.org/firefox/addon/kepuli-tv/',
+  edge: 'https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj',
 };
+// The Android app's three steps while Google Play has it in closed testing:
+// the group that is the list of testers, the page that makes a member of it
+// a tester, and the app's own page. In this order alone: Play says of the
+// app that it is not found to anyone who has not done the first two.
+const PLAY_STEPS = [
+  'https://groups.google.com/g/kepuli-tv-testers',
+  'https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv',
+  'https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv',
+];
+const ANDROID_PAGE = 'iptv-app-android';
 
 // The languages, in the order and by the names of the player's own menu
 // (LANGUAGES in js/i18n.js), with the tag a search engine knows each by.
@@ -319,13 +332,32 @@ for (const code of Object.keys(LANGUAGES)) {
 // The words of the page around the texts, in English. Another language's
 // site.json has the same keys. {version}, {n} and {total} are filled in.
 const EN = {
-  frontTitle: 'Kepuli-TV – IPTV Player for Chrome and Firefox, free and open source',
-  meta: 'The README of the Kepuli-TV browser extension, version {version}.',
+  frontTitle: 'Kepuli-TV – IPTV Player for Chrome, Firefox, Edge and Android, free and open source',
+  version: 'Version {version}',
+  heroTitle: 'Your IPTV subscription on the computer, the phone and the television',
   source: 'Source on GitHub',
-  lead: 'Your own IPTV subscription, played in a browser tab: live TV with a programme guide, films and series, recording, in thirty languages. Free and open source.',
+  lead: 'Live TV with a programme guide, films, series and recording: in a browser tab, and in an app of its own on Android. Free, open source, and in thirty languages.',
   addChrome: 'Add to Chrome',
   addFirefox: 'Add to Firefox',
-  noteAndroid: 'On Android, Kepuli-TV installs in Firefox:',
+  addEdge: 'Add to Edge',
+  extension: 'Browser extension',
+  app: 'App',
+  iosApp: 'iPhone and iPad',
+  soon: 'Coming',
+  android: 'Android app',
+  androidTitle: 'On your phone, your tablet and your television',
+  androidText: 'The Android app is the same player, made for the finger and the remote control. It is in testing on Google Play, and anyone may join: three steps, a couple of minutes, free of charge.',
+  stepTitles: ['Join the testers', 'Become a tester', 'Install the app'],
+  stepTexts: [
+    'Open the group signed in with the Google account your device uses for the Play Store, and press Join group.',
+    'Open the testing page on Google Play with the same account, and press Become a tester.',
+    'Install Kepuli-TV from Google Play. If the page is not found, wait a few minutes and try again.',
+  ],
+  stepButtons: ['Open the group', 'Open the testing page', 'Open Google Play'],
+  androidTv: 'For a television, do the first two steps on a phone or a computer, and find Kepuli-TV in the television\'s own Play Store.',
+  androidMore: 'Full instructions for every device',
+  devicesAlt: 'Kepuli-TV on a television, a tablet and a phone',
+  noteAndroid: 'Would you rather use a browser? On Android, Kepuli-TV also installs in Firefox:',
   noteIos: 'On an iPhone, Kepuli-TV installs in the Orion browser:',
   howTo: 'how to set it up',
   videoAlt: 'Kepuli-TV playing a live channel beside the channel list',
@@ -356,8 +388,7 @@ const EN = {
   licence: 'MIT licence',
   privacy: 'Privacy Policy',
   terms: 'Terms of Use',
-  inEnglish: '',
-  affiliation: 'Kepuli-TV is a player only and is not affiliated with any IPTV provider, Google, Mozilla or Kagi.',
+  affiliation: 'Kepuli-TV is a player only: an independent project, not affiliated with any IPTV provider or any other company. The browsers\' names and logos are trademarks of their owners.',
 };
 let S = EN;
 let lang = 'en';
@@ -374,20 +405,44 @@ function copyShots() {
   for (const icon of ICONS) copyFileSync(join(ROOT, 'icons', icon), join(dir, icon));
 }
 
-// The store buttons, the first one the prominent one. Both stores count the
+// The store buttons, the first one the prominent one. The stores count the
 // visits a link's utm parameters name (the Chrome dashboard and AMO's
 // statistics), which tells which page brings installs without a script or a
-// cookie on this site. With both stores on offer, a visitor on a phone is
-// told which browser installs it there: Chrome's button is of no use to them.
-function stores(campaign, which = ['chrome', 'firefox']) {
+// cookie on this site. The Android button leads to the page with the steps,
+// and on that page to the first of them. A visitor's own browser or device
+// gets its button first (BROWSER, STYLE).
+// Where both kinds are on offer, the extension's buttons and the apps' stand
+// in a group each, under its name; the iPhone's and the iPad's app is named
+// there as coming until it is in the App Store.
+function stores(campaign, which = ['chrome', 'firefox', 'edge', 'android']) {
   if (!which.length) return '';
-  const link = (s) => `${STORES[s]}?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=${campaign}`;
+  const both = which.length > 1 && which.includes('android');
+  // Under a group's name a button needs to say the browser alone.
+  const label = both ? { chrome: 'Chrome', firefox: 'Firefox', edge: 'Edge' } : { chrome: S.addChrome, firefox: S.addFirefox, edge: S.addEdge };
+  // Each browser's own logo as it is, unaltered, naming whose store the
+  // button leads to; the Android app has the mark of its tab in the bar, as
+  // Google wants uses of the Android robot approved.
+  const mark = (s) => (s === 'android' ? MARK.android : `<img src="${base}img/browsers/${s}.png" width="20" height="20" alt="">`);
+  const button = (s) => {
+    if (s !== 'android') return `data-store="${s}" href="${STORES[s]}?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=${campaign}" target="_blank" rel="noopener">${mark(s)}${esc(label[s])}`;
+    return which.length > 1 ? `data-store="android" href="${local(`${ANDROID_PAGE}/`)}">${mark(s)}Android`
+      : `data-store="android" href="${PLAY_STEPS[0]}" target="_blank" rel="noopener">${esc(S.stepTitles[0])}`;
+  };
   const notes = which.length < 2 ? '' : `
 <p class="phone-note android">${esc(S.noteAndroid)} <a href="${local('iptv-player-android/')}">${esc(S.howTo)}</a>.</p>
 <p class="phone-note ios">${esc(S.noteIos)} <a href="${local('iptv-player-iphone/')}">${esc(S.howTo)}</a>.</p>`;
-  return `<p class="stores">
-${which.map((s, n) => `  <a${n ? ' class="alt"' : ''} data-store="${s}" href="${link(s)}" target="_blank" rel="noopener">${esc(s === 'chrome' ? S.addChrome : S.addFirefox)}</a>`).join('\n')}
-</p>${notes}`;
+  const buttons = (list) => list.map((s) => `  <a ${button(s)}</a>`).join('\n');
+  if (!both) return `<p class="stores">\n${buttons(which)}\n</p>${notes}`;
+  const group = (name, kind, html) => `<div class="store-group ${kind}">
+<p class="store-kind">${esc(name)}</p>
+<p class="stores">
+${html}
+</p>
+</div>`;
+  return `<div class="store-groups">
+${group(S.extension, 'extension', buttons(which.filter((s) => s !== 'android')))}
+${group(S.app, 'app', `${buttons(['android'])}\n  <span class="soon">${MARK.android}${esc(S.iosApp)}<small>${esc(S.soon)}</small></span>`)}
+</div>${notes}`;
 }
 
 // A guide's illustration, docs/img/guides/<name>.webp (brand/guides/ holds
@@ -403,7 +458,8 @@ const listed = (guides) => guides.filter((g) => g.listed !== 'no');
  *  with what each is about, under a guide by their names alone, as the
  *  reader is on the way out. */
 function guideList(all, current) {
-  const guides = listed(all);
+  // The questions have their tab in the bar; the rest make whole rows.
+  const guides = listed(all).filter((g) => g.name !== 'faq');
   return `<nav class="guides" aria-labelledby="guides">
 <h2 id="guides">${esc(S.guides)}</h2>
 <ul>
@@ -418,15 +474,70 @@ const closing = (campaign, which) => `<section class="cta" aria-labelledby="get"
 ${stores(campaign, which)}
 </section>`;
 
+/** The Android pictures (dev/site-screenshots.mjs) in the frames of the
+ *  devices they are of. The frames are the stylesheet's. */
+const DEVICES = { tv: ['tv-channels', 1920, 1080], tablet: ['tablet-guide', 1920, 1200], phone: ['phone-channels', 800, 1688], player: ['phone-player', 800, 1688] };
+const device = (kind, alt = '', lazy = true) => {
+  const [name, width, height] = DEVICES[kind];
+  return `<span class="device ${kind === 'player' ? 'phone' : kind}"><img src="${base}img/android/${name}.webp" width="${width}" height="${height}"${lazy ? ' loading="lazy"' : ''} alt="${attr(alt)}"></span>`;
+};
+const devices = () => `<div class="devices">
+  ${device('tv', S.devicesAlt)}
+  ${device('tablet')}
+  ${device('phone')}
+</div>`;
+
+/** What stands beside a guide's opening words. The questions have their
+ *  illustration, which is lower than a screenshot: the first question stays
+ *  in sight. The page without stores has nothing to show. */
+function picture(g, which) {
+  if (!which.length) return '';
+  if (g.name === ANDROID_PAGE) return `\n${devices()}`;
+  if (g.layout === 'questions') return `\n<div class="hero-art">${art(g).replace(' loading="lazy"', '')}</div>`;
+  return `
+<figure class="shot">
+  <a href="${base}img/${g.shot}.png"><img src="${base}img/${g.shot}.png" width="1280" height="800" alt="${attr(g.alt)}"></a>
+  <figcaption>${esc(S.demo)}</figcaption>
+</figure>`;
+}
+
 function hero() {
-  return `<section class="hero" aria-label="${attr(S.getTitle)}">
+  return `<section class="hero">
+<div class="hero-words">
+<h1>${esc(S.heroTitle)}</h1>
 <p class="lead">${esc(S.lead)}</p>
 ${stores('home')}
+</div>
+<div class="hero-picture">
 <a class="video" href="${VIDEO}" target="_blank" rel="noopener">
   <img src="${base}img/01-channels.png" width="1280" height="800" alt="${attr(S.videoAlt)}">
   <span class="play"><span>▶ ${esc(S.tour)}</span></span>
 </a>
+${device('player', '', false)}
 <p class="video-note">${esc(S.videoNote)}</p>
+</div>
+</section>`;
+}
+
+/** The Android app's section of the front page: what it is, on what, and the
+ *  way in. Its id is the one of the README's section on the same. */
+function androidSection(id) {
+  return `<section class="android" aria-labelledby="${id}">
+<div class="android-top">
+<div>
+<h2 id="${id}">${esc(S.androidTitle)}</h2>
+<p>${esc(S.androidText)}</p>
+</div>
+${devices()}
+</div>
+<ol class="steps">
+${PLAY_STEPS.map((to, n) => `  <li><h3>${esc(S.stepTitles[n])}</h3><p>${esc(S.stepTexts[n])}</p><a class="button${n ? ' alt' : ''}" href="${to}" target="_blank" rel="noopener">${esc(S.stepButtons[n])}</a></li>`).join('\n')}
+</ol>
+<p class="android-more">${esc(S.androidTv)} <a href="${local(`${ANDROID_PAGE}/`)}">${esc(S.androidMore)}</a></p>
+</section>`;
+}
+
+const gallery = () => `<section class="gallery" aria-label="${attr(S.screenshots)}">
 <div class="side-scroll">
 <button type="button" class="side-scroll-arrow prev" aria-label="${attr(S.previous)}" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg></button>
 <div class="shots" tabindex="0" aria-label="${attr(S.screenshots)}">
@@ -438,6 +549,60 @@ ${SHOTS.map((_, n) => `  <button type="button" aria-label="${attr(S.pictureOf.re
 </div>
 </div>
 </section>`;
+
+// The marks of the README's key features, in their order there: the
+// player's own where it has one for the thing.
+const FEATURES = [
+  '<rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/>',
+  '<rect x="3" y="3.5" width="14" height="13" rx="1.6"/><path d="M6.5 3.5v13M13.5 3.5v13M3 10h14M3 6.8h3.5M3 13.2h3.5M13.5 6.8H17M13.5 13.2H17"/>',
+  '<path d="M3 9.2 10 3.4l7 5.8M5 8v8.5h10V8M8.3 16.5v-4.6h3.4v4.6"/>',
+  '<rect x="2.5" y="4.5" width="15" height="11" rx="1.8"/><path d="M5.5 12.3h4M11.5 12.3h3M5.5 9.5h2"/>',
+  '<circle cx="10" cy="10" r="7.2"/><circle cx="10" cy="10" r="2.8" fill="currentColor" stroke="none"/>',
+  '<rect x="2.5" y="4.5" width="15" height="11" rx="1.8"/><path d="M10 4.5v11"/>',
+  '<path d="m10 2.8 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.1l5-.7z"/>',
+  '<path d="M4 8.2a6.4 6.4 0 0 1 11.6-1.6M16 11.8a6.4 6.4 0 0 1-11.6 1.6M15.9 3.2v3.6h-3.6M4.1 16.8v-3.6h3.6"/>',
+  '<path d="M2.5 7V5.8c0-.7.6-1.3 1.3-1.3h12.4c.7 0 1.3.6 1.3 1.3v8.4c0 .7-.6 1.3-1.3 1.3H12M2.5 9.5a6 6 0 0 1 6 6M2.5 12.5a3 3 0 0 1 3 3"/>',
+  '<rect x="2" y="5" width="16" height="10" rx="1.8"/><path d="M5 8h.01M8 8h.01M11 8h.01M14.5 8h.01M6.5 12h7"/>',
+];
+
+/** A guide's text over the page's whole width, as the front page is laid:
+ *  every section a panel, two beside each other, and one with numbered steps
+ *  across the page with its steps as cards. A panel left without a
+ *  neighbour takes the whole row. */
+function panels(parts) {
+  const before = [];
+  const sections = [];
+  for (const part of parts) {
+    if (part.startsWith('<h2 ')) sections.push([part]); else (sections.at(-1) ?? before).push(part);
+  }
+  const steps = (section) => section.some((part) => part.startsWith('<ol'));
+  let run = 0;
+  const html = sections.map((section, n) => {
+    const alone = !steps(section) && ++run % 2 === 1 && (n === sections.length - 1 || steps(sections[n + 1]));
+    if (steps(section)) run = 0;
+    return `<section class="panel${steps(section) || alone ? ' wide' : ''}">\n${section.join('\n\n').replace('<ol>', '<ol class="steps">')}\n</section>`;
+  });
+  return [...before, ...(html.length ? [`<div class="panels">\n${html.join('\n')}\n</div>`] : [])];
+}
+
+/** The README on the front page: its key features as cards, how to begin,
+ *  the user guide and the intended use. What comes before the first heading
+ *  (the hero says it), the Android app (its section says it), the phone's
+ *  browsers (they have pages) and all from Development on are left to
+ *  GitHub. The sections are told by their order, the same in every language. */
+function frontSections(main) {
+  const sections = [];
+  for (const part of main.split('\n\n')) {
+    if (part.startsWith('<h2 ')) sections.push([part]); else sections.at(-1)?.push(part);
+  }
+  const [features, start, android, , guide, use] = sections;
+  let n = 0;
+  const cards = features.join('\n\n').replace('<ul>', '<ul class="features">').replace(/<li>/g, () => {
+    if (n >= FEATURES.length) throw new Error('README.md has more key features than FEATURES has marks');
+    return `<li><svg viewBox="0 0 20 20" aria-hidden="true">${FEATURES[n++]}</svg>`;
+  });
+  const section = (parts, name = '') => `<section${name ? ` class="${name}"` : ''}>\n${parts.join('\n\n')}\n</section>`;
+  return { android: /id="([^"]+)"/.exec(android[0])[1], features: section([cards]), start: section(start.map((part) => part.replace('<ol>', '<ol class="steps">'))), rest: `<div class="pair">\n${section(guide)}\n${section(use)}\n</div>` };
 }
 
 /** What a search engine may say of the extension: only what the manifests,
@@ -451,16 +616,15 @@ const software = (description, version) => JSON.stringify({
   url: SITE + langDir,
   inLanguage: tag(lang),
   applicationCategory: 'MultimediaApplication',
-  applicationSubCategory: 'Browser extension',
-  operatingSystem: 'Chrome 116 or newer, Firefox 130 or newer, Firefox for Android 142 or newer, Orion on iOS',
+    operatingSystem: 'Chrome 116 or newer, Firefox 130 or newer, Microsoft Edge, Android 8.0 or newer (phone, tablet, Android TV), Firefox for Android 142 or newer, Orion on iOS',
   softwareVersion: version,
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
   license: 'https://opensource.org/license/mit',
-  installUrl: [STORES.chrome, STORES.firefox],
-  screenshot: SHOTS.map((s) => `${SITE}img/${s}.png`),
-  author: { '@type': 'Person', name: 'Samuli Vainio' },
-  sameAs: [REPO, STORES.chrome, STORES.firefox, VIDEO],
+  installUrl: Object.values(STORES),
+  screenshot: [...SHOTS.map((s) => `${SITE}img/${s}.png`), ...Object.values(DEVICES).map(([name]) => `${SITE}img/android/${name}.webp`)],
+  author: { '@type': 'Person', name: 'BigTimeSam' },
+  sameAs: [REPO, ...Object.values(STORES), VIDEO],
 }, null, 1).replace(/</g, '\\u003c');
 
 // Before the first paint, so the buttons do not swap in sight. The same
@@ -469,7 +633,7 @@ const software = (description, version) => JSON.stringify({
 // English comes before it in the list or they have chosen a language from
 // the menu before (the choice is kept in this browser, see siteNav). A
 // page in another language stays as it was asked for.
-const BROWSER = `(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();`;
+const BROWSER = `(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\\//.test(u))c.add('prefers-firefox');else if(/Edg\\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();`;
 
 // The bar at the top of every page, the policy pages included, built as the
 // player's own top bar is (css/topbar.css): the television and the name on
@@ -480,15 +644,45 @@ const BROWSER = `(function(){var u=navigator.userAgent,h=document.documentElemen
 // phone it folds behind a menu button. The policy pages
 // are written by hand, so the bar and its style are stamped into them
 // between "site:nav" markers.
-const NAV_STYLE = `  .site {
+// The colours are the player's, read from its stylesheet as the site is
+// written, so that the two cannot drift apart: the dark ones, and under a
+// system set to light the light theme's.
+const TOKENS = (() => {
+  const css = readFileSync(join(ROOT, 'css', 'player.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const names = ['bg', 'panel-solid', 'panel', 'glow-1', 'glow-2', 'panel-2', 'row-hover', 'border', 'border-strong', 'text', 'muted', 'dim', 'accent', 'accent-ink', 'accent-2', 'accent-soft', 'accent-soft-hover', 'warn', 'gold'];
+  const read = (selector, all) => {
+    const body = css.slice(css.indexOf(selector)).match(/\{([^}]*)\}/)[1];
+    return names.map((name) => {
+      const value = new RegExp(`--${name}:\\s*([^;]+);`).exec(body)?.[1];
+      if (!value && all) throw new Error(`css/player.css: ${selector} has no --${name}`);
+      return value ? ` --${name}: ${value};` : '';
+    }).join('');
+  };
+  return `  :root {${read(':root {', true)} color-scheme: dark; }
+  @media (prefers-color-scheme: light) { :root {${read(':root[data-theme="light"]', false)} color-scheme: light; } }`;
+})();
+
+const NAV_STYLE = `${TOKENS}
+
+  /* The page glows as the player's does (css/player.css, body), from behind
+     and standing still while the text scrolls over it. */
+  html { background: var(--bg); }
+  html body { background: none; }
+  /* Every page is as wide as the bar, the policy pages too. */
+  html body .wrap { max-width: 1120px; }
+  html::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 75% 70% at 0% 0%, var(--glow-1), transparent 72%), radial-gradient(ellipse 65% 60% at 100% 100%, var(--glow-2), transparent 72%);
+  }
+
+  .site {
     position: sticky; top: 0; z-index: 10;
-    background: var(--panel); border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--panel-solid) 88%, transparent); border-bottom: 1px solid var(--border);
     font-size: 14px; line-height: 1.4;
     --hover: color-mix(in srgb, var(--text) 8%, transparent);
   }
-  /* The bar's contents keep to the column of the page under them. */
   .site-bar {
-    max-width: 760px; margin: 0 auto; min-height: 52px; padding: 6px 22px;
+    max-width: 1120px; margin: 0 auto; min-height: 52px; padding: 6px 22px;
     display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px;
   }
   html { scroll-padding-top: 68px; }
@@ -508,7 +702,7 @@ const NAV_STYLE = `  .site {
   }
   .tabs svg, .site-end svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .tabs a:hover, .tabs summary:hover, .tabs details[open] > summary { color: var(--text); }
-  .tabs [aria-current], .tabs details.current > summary, .tabs details.current[open] > summary { background: #6d4ff0; color: #fff; }
+  .tabs [aria-current], .tabs details.current > summary, .tabs details.current[open] > summary { background: var(--accent); color: #fff; }
   .tabs details { position: relative; }
   .tabs summary { list-style: none; }
   .tabs summary::-webkit-details-marker { display: none; }
@@ -517,7 +711,7 @@ const NAV_STYLE = `  .site {
   .tabs ul {
     position: absolute; top: calc(100% + 9px); left: -3px; min-width: 250px;
     list-style: none; margin: 0; padding: 6px;
-    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    background: var(--panel-solid); border: 1px solid var(--border); border-radius: 10px;
     box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
   }
   .tabs li { margin: 0; }
@@ -540,7 +734,7 @@ const NAV_STYLE = `  .site {
   .lang-pop {
     position: absolute; top: calc(100% + 12px); right: 0; z-index: 2; width: 230px; max-width: calc(100vw - 28px); max-height: min(360px, calc(100vh - 90px));
     display: flex; flex-direction: column; gap: 4px; padding: 4px; overflow: hidden;
-    background: var(--panel); border: 1px solid var(--border); border-radius: 9px;
+    background: var(--panel-solid); border: 1px solid var(--border); border-radius: 9px;
     box-shadow: 0 14px 34px rgba(0, 0, 0, .45); font-size: 13px;
   }
   .lang-field { position: relative; display: flex; flex: none; }
@@ -565,7 +759,7 @@ const NAV_STYLE = `  .site {
      turns the lines into a cross. Only where the script has run (nav-js):
      without it the links stay in sight, wrapped onto rows of their own. */
   .site-menu { display: none; }
-  @media (max-width: 640px) {
+  @media (max-width: 820px) {
     .nav-js .site-menu {
       display: inline-flex; align-items: center; justify-content: center; margin-left: auto; width: 36px; height: 34px; padding: 0;
       border: 1px solid var(--border); border-radius: 8px; background: none; color: var(--muted); cursor: pointer;
@@ -598,10 +792,9 @@ const NAV_STYLE = `  .site {
      accent as ink, underlined only under the pointer, and one that leaves
      the site followed by the player's own arrow out of a box. The store
      buttons and the video picture name where they go themselves. */
-  :root { --link: #a48cff; --out: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 3h6v6M17 3l-8 8M8 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4'/%3E%3C/svg%3E"); }
-  @media (prefers-color-scheme: light) { :root { --link: #5537d6; } }
+  :root { --link: var(--accent-ink); --out: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 3h6v6M17 3l-8 8M8 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4'/%3E%3C/svg%3E"); }
   .site a:hover, .stores a:hover, .guides a:hover, .video:hover, .shots a:hover, .shot a:hover { text-decoration: none; }
-  a[href^="http"]:not([href^="https://kepuli.tv/"]):not([data-store]):not(.video)::after {
+  a[href^="http"]:not([href^="https://kepuli.tv/"]):not([data-store]):not(.video):not(.button)::after {
     content: ""; display: inline-block; width: 12px; height: 12px; margin-left: 5px; vertical-align: -1px;
     background: currentColor;
     -webkit-mask: var(--out) center / contain no-repeat; mask: var(--out) center / contain no-repeat;
@@ -613,6 +806,7 @@ const NAV_STYLE = `  .site {
 // three lines of its menu, the question mark of its Help.
 const MARK = {
   home: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>',
+  android: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>',
   guides: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>',
   faq: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M7.9 7.8a2.2 2.2 0 1 1 3 2.1c-.6.3-.9.8-.9 1.4v.4"/><circle cx="10" cy="14.4" r=".9" fill="currentColor" stroke="none"/></svg>',
 };
@@ -627,15 +821,15 @@ const GLOBE = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="1
 function siteNav(guides, current, languages, { alone = false } = {}) {
   const here = (path) => (path === current ? ' aria-current="page"' : '');
   const menu = listed(guides).filter((g) => g.name !== 'faq');
-  const inGuides = menu.some((g) => `${g.name}/` === current);
-  const same = policy(current) ? '' : current;
-  const other = (code) => `${base}${code === 'en' ? '' : `${code}/`}${same}` || './';
+  const inGuides = current !== `${ANDROID_PAGE}/` && menu.some((g) => `${g.name}/` === current);
+  const other = (code) => `${base}${code === 'en' ? '' : `${code}/`}${policy(current) && !hasPolicy(code, current) ? '' : current}` || './';
   return `<header class="site">
 <div class="site-bar">
   <a class="brand" href="${local('')}"><img class="brand-mark" src="${base}img/icon48.png" width="18" height="18" alt="">Kepuli-TV</a>
   <button type="button" class="site-menu" aria-label="${attr(S.menu)}" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
 ${alone ? '' : `  <nav class="tabs" aria-label="Kepuli-TV">
     <a href="${local('')}"${here('')}>${MARK.home}${esc(S.home)}</a>
+    <a href="${local(`${ANDROID_PAGE}/`)}"${here(`${ANDROID_PAGE}/`)}>${MARK.android}${esc(S.android)}</a>
     <details${inGuides ? ' class="current"' : ''}>
       <summary>${MARK.guides}${esc(S.guides)}</summary>
       <ul>
@@ -678,48 +872,143 @@ const SLIDER = `document.querySelectorAll('.side-scroll').forEach(function(box){
 // in the dialog instead.
 const LIGHTBOX = `(function(){var links=[].slice.call(document.querySelectorAll('.shots a, .shot a'));if(!links.length||!window.HTMLDialogElement)return;var d=document.createElement('dialog');d.className='lightbox';d.setAttribute('aria-label',document.body.dataset.screenshot);function button(cls,label,path){var b=document.createElement('button');b.type='button';b.className='side-scroll-arrow '+cls;b.setAttribute('aria-label',label);var NS='http://www.w3.org/2000/svg',v=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');v.setAttribute('viewBox','0 0 20 20');v.setAttribute('aria-hidden','true');p.setAttribute('d',path);v.appendChild(p);b.appendChild(v);return b;}var say=document.body.dataset,close=button('lightbox-close',say.close,'M5 5l10 10M15 5 5 15'),prev=button('prev',say.previous,'m12 4-6 6 6 6'),next=button('next',say.next,'m8 4 6 6-6 6'),img=document.createElement('img'),cap=document.createElement('p'),at=0;d.append(close,img,cap,prev,next);document.body.appendChild(d);function show(i){at=i;var a=links[i],note=a.parentNode.querySelector('figcaption');img.src=a.href;img.alt=a.querySelector('img').alt;cap.textContent=note?note.textContent:'';prev.hidden=i<=0;next.hidden=i>=links.length-1;}links.forEach(function(a,i){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();show(i);d.showModal();});});close.onclick=function(){d.close();};prev.onclick=function(){show(at-1);};next.onclick=function(){show(at+1);};d.addEventListener('click',function(e){if(e.target===d)d.close();});d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'&&at>0)show(at-1);if(e.key==='ArrowRight'&&at<links.length-1)show(at+1);});})();`;
 
-const STYLE = `  :root {
-    --bg: #0a0c11;
-    --panel: #11141c;
-    --panel-2: #161a24;
-    --border: #232838;
-    --text: #e7eaf2;
-    --muted: #9aa2b6;
-    --dim: #6d7488;
-    --accent: #8f74ff;
-    --accent-2: #22d3ee;
-    --warn: #e0a458;
+// A link to a licence's text opens it: it is folded.
+const NOTICE_OPEN = `(function(){function open(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS'){t.open=true;t.scrollIntoView();}}addEventListener('hashchange',open);open();})();`;
+
+const STYLE = `  * { box-sizing: border-box; }
+
+  /* The front page: what it is and where to get it beside the picture. */
+  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; margin: 36px 0 72px; }
+  .hero h1 { font-size: clamp(32px, 4vw, 46px); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 18px; text-wrap: balance; }
+  .hero .stores { margin-bottom: 0; }
+  .hero .phone-note { margin: 16px 0 0; }
+  .hero > :only-child { grid-column: 1 / -1; }
+  .hero-art img { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; }
+  main > .questions { margin-bottom: 72px; }
+  .hero-picture { position: relative; padding: 0 0 26px 34px; }
+  .hero-picture .device { position: absolute; left: 0; bottom: 30px; width: 23%; }
+  .hero-picture .video-note { padding-left: 24%; text-wrap: balance; }
+  .lead { font-size: 18px; color: var(--muted); margin: 0 0 24px; }
+
+  /* The buttons as the player draws them: the accent on the one to press,
+     the quiet ones on a panel. */
+  .stores { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 30px; }
+  .stores a, .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 10px 17px; border-radius: 9px; border: 1px solid transparent; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+  .stores a ~ a, .button.alt,
+  :is(.prefers-firefox, .prefers-edge, .prefers-android) .stores a:not(:only-child) { background: var(--panel-2); border-color: var(--border-strong); color: var(--text); }
+  /* A visitor's own browser, or the Android device in their hand, gets its
+     button first; the others stay on the page. */
+  .prefers-firefox .stores a[data-store="firefox"]:not(:only-child),
+  .prefers-edge .stores a[data-store="edge"]:not(:only-child),
+  .prefers-android .stores a[data-store="android"]:not(:only-child) { background: var(--accent); border-color: transparent; color: #fff; order: -1; }
+  html:not(.prefers-android) .stores a[data-store="android"]:not(:only-child) { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+  /* The extension and the apps, a group each. */
+  .store-groups { display: flex; flex-direction: column; gap: 18px; margin: 0 0 30px; }
+  .hero .store-groups { margin-bottom: 0; }
+  .prefers-android .store-group.app { order: -1; }
+  .store-kind { margin: 0 0 8px; color: var(--muted); font-size: 14px; font-weight: 600; }
+  .store-group .stores { margin: 0; }
+  .cta .store-groups { flex-direction: row; flex-wrap: wrap; gap: 18px 44px; margin: 18px 0 0; }
+  .soon { display: inline-flex; align-items: center; gap: 9px; padding: 10px 14px 10px 17px; border: 1px dashed var(--border-strong); border-radius: 9px; color: var(--muted); font-weight: 600; }
+  .soon small { padding: 2px 8px; border-radius: 999px; background: var(--panel-2); font-size: 12px; line-height: 1.4; }
+  .stores img { flex: none; width: 20px; height: 20px; }
+  .stores svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .stores a:hover, .button:hover { filter: brightness(1.1); text-decoration: none; }
+
+  /* The Android pictures stand in the frames of their devices. */
+  .device { display: block; overflow: hidden; background: #05060a; border: 1px solid var(--border-strong); box-shadow: 0 18px 40px rgba(0, 0, 0, .4); }
+  .device img { display: block; width: 100%; height: auto; }
+  .device.phone { padding: 5px; border-radius: 20px; }
+  .device.phone img { border-radius: 15px; }
+  .device.tablet { padding: 9px; border-radius: 16px; }
+  .device.tablet img { border-radius: 8px; }
+  .device.tv { padding: 6px 6px 9px; border-radius: 8px; }
+  .device.tv img { border-radius: 3px; }
+  .devices { position: relative; aspect-ratio: 16 / 11; }
+  .devices .device { position: absolute; }
+  .devices .tv { left: 6%; top: 0; width: 88%; }
+  .devices .tablet { left: 0; bottom: 0; width: 46%; }
+  .devices .phone { right: 0; bottom: 0; width: 18.5%; }
+
+  .android { margin: 0 0 72px; padding: 36px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; }
+  .android-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 44px; align-items: center; }
+  .android h2 { margin: 0 0 14px; padding: 0; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+  .android-top p { font-size: 17px; margin: 0; }
+  .android-more { margin: 22px 0 0; color: var(--muted); }
+  .android-more a { display: block; width: fit-content; margin-top: 4px; }
+  main .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 34px 0 0; }
+  main .steps > li { margin: 0; font-size: 15px; padding: 18px 18px 18px 60px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; }
+  main .steps > li::before { left: 18px; top: 17px; background: var(--accent-soft); color: var(--accent-ink); }
+  /* The front page's cards end in a button, on one line across the three. */
+  .android .steps > li { display: flex; flex-direction: column; align-items: flex-start; }
+  .steps h3 { margin: 0 0 6px; font-size: 16.5px; }
+  .steps p { margin: 0 0 16px; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+  .steps .button { margin-top: auto; padding: 8px 14px; font-size: 14.5px; }
+
+  main section > h2, .guides h2 { font-size: 26px; letter-spacing: -0.02em; margin: 0 0 20px; padding: 0; }
+  main > section, main > .pair, main > .guides, main > .panels { margin-top: 0; margin-bottom: 72px; }
+  main > :last-child { margin-bottom: 0; }
+  @media (min-width: 1040px) {
+    main .guides ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    /* Ten cards in threes: the last one closes the grid. */
+    .features li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
   }
+  main > .cta { padding: 30px 36px 34px; }
+  main .cta h2 { margin-bottom: 8px; }
 
-  * { box-sizing: border-box; }
+  .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .panel { padding: 26px 30px 28px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; }
+  .panel.wide { grid-column: 1 / -1; }
+  main .panel > h2 { font-size: 21px; margin-bottom: 14px; }
+  .panel > :last-child { margin-bottom: 0; }
+  .panel .note { background: var(--panel-2); }
+  main :is(.panel, section:not(.android)) > .steps { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin: 0 0 18px; }
+  main .panel > .steps:last-child { margin-bottom: 0; }
+  .shot { margin: 0; }
+  /* The policy, the terms and the licences: the same panels, one to a row. */
+  .meta { color: var(--muted); font-size: 14.5px; margin: 0 0 6px; }
+  .legal .num { color: var(--accent-ink); font-variant-numeric: tabular-nums; margin-right: 8px; }
+  .legal .summary { grid-column: 1 / -1; padding: 26px 30px 20px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 14px; }
+  .legal .summary h2 { font-size: 21px; margin-bottom: 14px; }
+  .legal .note { display: block; }
+  .legal .note p + p { margin-top: 10px; }
+  .legal details { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; margin: 0 0 8px; scroll-margin-top: 68px; }
+  .legal summary { padding: 11px 16px; cursor: pointer; color: var(--text); font-weight: 560; }
+  .legal details pre { margin: 0 16px 16px; max-height: 420px; overflow: auto; white-space: pre-wrap; background: none; border: 0; padding: 0; color: var(--muted); }
+  .features { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .features li { margin: 0; padding: 18px 20px; font-size: 14.5px; line-height: 1.6; color: var(--muted); background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+  .features svg { display: block; width: 24px; height: 24px; margin-bottom: 10px; fill: none; stroke: var(--accent-ink); color: var(--accent-ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .features strong { font-size: 15.5px; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; }
 
-  /* The landing part above the README: store buttons, the video, the
-     screenshots. The README below stays the reference. */
-  .hero { margin: 0 0 40px; }
-  .lead { font-size: 18px; color: var(--muted); margin: 0 0 22px; }
-  .stores { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 30px; }
-  .stores a { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px; border: 1px solid transparent; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
-  .stores a.alt, .prefers-firefox .stores a[data-store="chrome"] { background: var(--panel-2); border-color: var(--border); color: var(--text); }
-  /* A visitor in Firefox, or on a phone, where Firefox's store is the way
-     in, gets that button first; both stay on the page. */
-  .prefers-firefox .stores a[data-store="firefox"] { background: var(--accent); border-color: transparent; color: #fff; order: -1; }
-  .phone-note { display: none; margin: -18px 0 30px; padding: 10px 14px; border-radius: 10px; background: var(--panel); border: 1px solid var(--border); font-size: 14.5px; }
+  @media (max-width: 900px) {
+    .hero, .android-top, .pair { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .hero { margin: 18px 0 48px; }
+    main .steps { grid-template-columns: minmax(0, 1fr); }
+    main > section, main > .pair, main > .guides, main > .panels { margin-bottom: 48px; }
+    .panels { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .android, .panel, main > .cta { padding: 22px 18px; }
+    .features { grid-template-columns: minmax(0, 1fr); }
+    .hero .video .play { padding-left: 16%; }
+    .hero .video .play span { padding: 9px 14px; font-size: 14px; }
+    .stores a { flex: 1 1 auto; padding-left: 12px; padding-right: 12px; }
+    .store-groups { width: 100%; }
+    .soon { flex: 1 1 auto; justify-content: center; padding-left: 12px; padding-right: 10px; }
+  }
+  .phone-note { display: none; margin: -14px 0 30px; padding: 10px 14px; border-radius: 10px; background: var(--panel); border: 1px solid var(--border); font-size: 14.5px; }
   .on-android .phone-note.android, .on-ios .phone-note.ios { display: block; }
-  .shot { margin: 0 0 8px; }
-  .shot + h2 { margin-top: 32px; }
   .shot a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 18px 40px rgba(0, 0, 0, .28); }
   .shot img { display: block; width: 100%; height: auto; }
   .shot figcaption { color: var(--dim); font-size: 13px; margin-top: 8px; }
-  .guides { margin: 36px 0 28px; }
-  .guides h2 { margin-top: 0; }
-  .guides ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .guides ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
   .guides li { margin: 0; }
   .guides a { display: block; height: 100%; padding: 14px 16px; border-radius: 10px; background: var(--panel); border: 1px solid var(--border); text-decoration: none; overflow: hidden; }
-  .guides img { display: block; width: calc(100% + 32px); max-width: none; height: auto; aspect-ratio: 3 / 2; object-fit: contain; margin: -14px -16px 12px; background: var(--panel-2); border-bottom: 1px solid var(--border); transition: transform .2s; }
+  .guides img { display: block; width: calc(100% + 32px); max-width: none; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin: -14px -16px 12px; background: var(--panel-2); border-bottom: 1px solid var(--border); transition: transform .2s; }
   .guides a:hover img { transform: scale(1.03); }
   @media (prefers-reduced-motion: reduce) { .guides img { transition: none; } }
-  .guides a:hover, .guides a:focus-visible { border-color: var(--accent); }
-  .guides a[aria-current] { border-color: var(--accent); }
+  .guides a:hover, .guides a:focus-visible, .guides a[aria-current] { border-color: var(--accent); }
   .guides strong { display: block; }
   .guides strong + span { margin-top: 4px; }
   .guides span { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
@@ -732,11 +1021,9 @@ const STYLE = `  :root {
   li + .note, ol + .note, ul + .note { margin-top: 18px; }
 
   /* The closing invitation is a panel of its own, as a dialog in the player is. */
-  .cta { margin: 48px 0 0; padding: 22px 24px 24px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; }
-  .cta h2 { margin: 0 0 8px; padding: 0; }
+  .cta { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; }
   .cta .stores { margin: 18px 0 0; }
   .cta .phone-note { margin: 12px 0 0; background: var(--panel-2); }
-  .cta + .guides { margin-top: 48px; }
 
   /* Steps carry their number in a disc, so that "step 3" is found at a
      glance from the phone the page is followed on. */
@@ -768,12 +1055,11 @@ const STYLE = `  :root {
   .qa > :not(summary) { margin-left: 18px; margin-right: 18px; }
   .qa > :last-child:not(summary) { margin-bottom: 16px; }
   @media (prefers-reduced-motion: reduce) { .qa summary::after { transition: none; } }
-  .stores a:hover { filter: brightness(1.1); }
   .video { position: relative; display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin: 0 0 12px; }
   .video img { display: block; width: 100%; height: auto; }
   .video .play { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(8, 9, 14, .35); }
   .video .play span { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; background: rgba(12, 12, 22, .85); border: 1px solid rgba(155, 135, 255, .45); color: #fff; font-weight: 600; }
-  .video-note { color: var(--dim); font-size: 13px; margin: 0 0 30px; }
+  .video-note { color: var(--dim); font-size: 13px; margin: 0; text-align: right; }
   /* The five store pictures one at a time in a row that scrolls sideways,
      with the player's own round arrows over its ends (css/playback.css,
      js/sidescroll.js). A swipe or the keyboard moves the row without them. */
@@ -787,7 +1073,7 @@ const STYLE = `  :root {
   .side-scroll-arrow {
     position: absolute; top: var(--side-mid, 40%); z-index: 1; width: 34px; height: 34px; padding: 0; transform: translateY(-50%);
     display: grid; place-items: center; border-radius: 999px; cursor: pointer;
-    border: 1px solid color-mix(in srgb, var(--text) 24%, var(--border)); background: var(--panel); color: var(--text);
+    border: 1px solid color-mix(in srgb, var(--text) 24%, var(--border)); background: var(--panel-solid); color: var(--text);
     box-shadow: 0 2px 10px rgba(0, 0, 0, .45);
   }
   .side-scroll-arrow[hidden], .dots[hidden] { display: none; }
@@ -810,7 +1096,7 @@ const STYLE = `  :root {
      of leaving for a bare image file: Esc, the cross or a press outside
      closes it, and the arrows walk the front page's five. */
   html:has(.lightbox[open]) { overflow: hidden; }
-  .lightbox { padding: 0; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); color: var(--text); max-width: min(1280px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow: hidden; box-shadow: 0 24px 80px rgba(0, 0, 0, .6); }
+  .lightbox { padding: 0; border: 1px solid var(--border); border-radius: 14px; background: var(--panel-solid); color: var(--text); max-width: min(1280px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow: hidden; box-shadow: 0 24px 80px rgba(0, 0, 0, .6); }
   .lightbox::backdrop { background: rgba(5, 6, 10, .8); }
   .lightbox img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 110px); }
   .lightbox p { margin: 0; padding: 10px 16px 12px; color: var(--muted); font-size: 14px; text-align: center; }
@@ -827,21 +1113,18 @@ const STYLE = `  :root {
 
   body {
     margin: 0;
-    background: var(--bg);
     color: var(--text);
     font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
     font-synthesis-weight: none;
   }
 
-  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 22px 96px; }
+  .wrap { margin: 0 auto; padding: 28px 22px 72px; }
 
 /* site:nav */
 ${NAV_STYLE}
 /* /site:nav */
 
   h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; margin: 22px 0 10px; }
-
-  .meta { color: var(--dim); font-size: 13.5px; margin: 0 0 28px; }
 
   /* --------------------------------------------------------- contents */
 
@@ -863,7 +1146,7 @@ ${NAV_STYLE}
 
   h3 { font-size: 15.5px; margin: 26px 0 8px; color: var(--text); scroll-margin-top: 16px; }
 
-  p, li { color: #cfd5e4; }
+  p, li { color: color-mix(in srgb, var(--text) 86%, var(--muted)); }
   p { margin: 0 0 14px; }
 
   ul, ol { margin: 0 0 14px; padding-left: 22px; }
@@ -879,14 +1162,14 @@ ${NAV_STYLE}
   code {
     font: 500 13.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     background: var(--panel-2); border: 1px solid var(--border);
-    border-radius: 5px; padding: 1px 5px; color: #d7ccff;
+    border-radius: 5px; padding: 1px 5px; color: var(--accent-ink);
   }
   h1 code, h2 code, h3 code { font-size: 0.85em; }
 
   pre {
     background: var(--panel); border: 1px solid var(--border);
     border-radius: 10px; padding: 14px 18px; margin: 0 0 18px;
-    overflow-x: auto; color: #cfd5e4;
+    overflow-x: auto; color: var(--text);
     font: 500 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   pre code { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
@@ -909,21 +1192,10 @@ ${NAV_STYLE}
   }
   footer p { color: var(--dim); margin: 0 0 6px; }
 
-  /* ------------------------------------------------------------ light */
-
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg: #ffffff; --panel: #f6f7fa; --panel-2: #f0f2f7; --border: #dfe3ec;
-      --text: #14171f; --muted: #5b6377; --dim: #767e91; --accent: #5b3fd6; --accent-2: #0f7c8c; --warn: #8f5a0b;
-    }
-    p, li, pre { color: #333a49; }
-    code { color: #4a32b8; }
-  }
-
   @media print {
     body { background: #fff; color: #000; font-size: 11pt; }
     .wrap { max-width: none; padding: 0; }
-    .site, .toc, .guides, .cta { display: none; }
+    .site, .toc, .guides, .cta, html::before { display: none; }
     .qa > :not(summary) { display: block; }
     p, li, pre, footer p { color: #000; }
     a { color: #000; }
@@ -932,7 +1204,7 @@ ${NAV_STYLE}
   }
 `;
 
-function page({ path, title, description, image, source: from, heading, intro, main, jsonld, nav, alternates, robots = 'index,follow' }) {
+function page({ path, title, description, image, source: from, intro, main, jsonld, nav, alternates, robots = 'index,follow' }) {
   return `<!doctype html>
 <!-- Generated from ${from} by dev/site.mjs. Edit that file, not this one. -->
 <html lang="${tag(lang)}" data-root="${base}" data-path="${path}">
@@ -964,14 +1236,13 @@ ${nav}
 <div class="wrap">
 
 <main>
-<h1>${esc(heading)}</h1>
 ${intro}
 
 ${main}
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, ${esc(S.licence)}. <a href="${base}privacy/">${esc(S.privacy)}</a>, <a href="${base}terms/">${esc(S.terms)}</a>${S.inEnglish ? ` (${esc(S.inEnglish)})` : ''}</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, ${esc(S.licence)}. <a href="${local('privacy/')}">${esc(S.privacy)}</a>, <a href="${local('terms/')}">${esc(S.terms)}</a>, <a href="${REPO}" target="_blank" rel="noopener">${esc(S.source)}</a>. ${esc(S.version.replace('{version}', version))}.</p>
   <p>${esc(S.affiliation)}</p>
 </footer>
 
@@ -1048,7 +1319,12 @@ const translated = readdirSync(PAGES).filter((d) => statSync(join(PAGES, d)).isD
 for (const code of translated) if (!Object.hasOwn(LANGUAGES, code) || code === 'en') throw new Error(`docs/pages/${code}/: not a language of the player`);
 // --try <lang> renders English and that language alone and writes nothing:
 // a translation under way is checked without the others, finished or not.
-const trying = process.argv.includes('--try') ? process.argv[process.argv.indexOf('--try') + 1] : '';
+// --preview <dir> <lang> writes the same two languages as a whole site into
+// a directory outside the repository, to be looked at before the other
+// languages are translated.
+const after = (flag) => (process.argv.includes(flag) ? process.argv.slice(process.argv.indexOf(flag) + 1) : []);
+const [preview = '', previewed = 'fi'] = after('--preview');
+const trying = after('--try')[0] ?? (preview ? previewed : '');
 if (trying && !translated.includes(trying)) throw new Error(`--try ${trying}: no docs/pages/${trying}/`);
 const NAMES = ['site.json', 'index.md', ...readdirSync(PAGES).filter((f) => f.endsWith('.md'))];
 const complete = (code) => NAMES.every((name) => existsSync(join(PAGES, code, name)));
@@ -1068,7 +1344,7 @@ for (const code of languages) {
   const file = `docs/pages/${code}/site.json`;
   const own = JSON.parse(readFileSync(join(ROOT, file), 'utf8'));
   for (const key of Object.keys(EN)) if (typeof own[key] !== typeof EN[key] || (!own[key] && EN[key])) throw new Error(`${file}: "${key}" is missing`);
-  if (own.captions.length !== EN.captions.length) throw new Error(`${file}: ${EN.captions.length} captions are needed`);
+  for (const key of Object.keys(EN)) if (Array.isArray(EN[key]) && own[key].length !== EN[key].length) throw new Error(`${file}: "${key}" needs ${EN[key].length} texts`);
   words[code] = own;
 }
 
@@ -1076,7 +1352,7 @@ for (const code of languages) {
 S = EN;
 enter('en', 0);
 source = 'README.md';
-const frontShape = shape(render(parse(readmeForUsers)));
+const frontShape = shape(render(parse(readmeForUsers), { contents: false }));
 enter('en', 1);
 const guideShape = Object.fromEntries(english.map((g) => { source = `docs/pages/${g.name}.md`; return [g.name, shape(render(parse(g.md), { contents: false }))]; }));
 
@@ -1091,14 +1367,13 @@ for (const code of languages) {
 
   enter(code, 0);
   source = code === 'en' ? 'README.md' : `${dir}/index.md`;
-  const front = render(parse(code === 'en' ? readme : readFileSync(join(PAGES, code, 'index.md'), 'utf8')));
+  const front = render(parse(code === 'en' ? readme : readFileSync(join(PAGES, code, 'index.md'), 'utf8')), { contents: false });
+  const parts = frontSections(front.main);
   if (code !== 'en' && shape(front) !== frontShape) warn(0, 'not the shape of README.md up to Development (headings, lists, notices or links differ)');
   const frontHtml = page({
     path: '', title: S.frontTitle, description: front.description, image: SHOTS[0], source,
-    heading: front.title,
-    intro: `<p class="meta">${esc(S.meta.replace('{version}', version))} <a href="${REPO}" target="_blank" rel="noopener">${esc(S.source)}</a></p>\n\n${hero()}`,
-    // The guides come after the introduction, above the contents.
-    main: `${front.main.replace('<nav class="toc"', () => `${guideList(guides)}\n\n<nav class="toc"`)}\n\n${closing('home-end')}`,
+    intro: hero(),
+    main: [androidSection(parts.android), gallery(), parts.features, parts.start, guideList(guides), parts.rest, closing('home-end')].join('\n\n'),
     jsonld: software(front.description, version),
     nav: siteNav(guides, '', languages),
     alternates: alternates(''),
@@ -1120,16 +1395,14 @@ for (const code of languages) {
     if (!opening.startsWith('<p>')) throw new Error(`${source}: the page must open with a paragraph`);
     const html = page({
       path: `${g.name}/`, title: g.title, description: g.description, image: g.shot, source,
-      heading: g.heading,
-      // The questions come straight after the buttons: a picture between
-      // them pushed the first question below the fold.
-      intro: `${opening.replace('<p>', '<p class="lead">')}
-${stores(g.name, which)}${g.layout === 'questions' || !which.length ? '' : `
-<figure class="shot">
-  <a href="${base}img/${g.shot}.png"><img src="${base}img/${g.shot}.png" width="1280" height="800" alt="${attr(g.alt)}"></a>
-  <figcaption>${esc(S.demo)}</figcaption>
-</figure>`}`,
-      main: [...(g.layout === 'questions' ? folded(rest, Number(g.open) || 0) : rest), ...(which.length ? [closing(`${g.name}-end`, which), guideList(guides, g)] : [])].join('\n\n'),
+      intro: `<section class="hero">
+<div class="hero-words">
+<h1>${esc(g.heading)}</h1>
+${opening.replace('<p>', '<p class="lead">')}
+${stores(g.name, which)}
+</div>${picture(g, which)}
+</section>`,
+      main: [...(g.layout === 'questions' ? [`<div class="questions">\n${folded(rest, Number(g.open) || 0).join('\n\n')}\n</div>`] : panels(rest)), ...(which.length ? [closing(`${g.name}-end`, which), guideList(guides, g)] : [])].join('\n\n'),
       ...(g.listed === 'no' ? { robots: 'noindex,follow' } : {}),
       nav: siteNav(guides, `${g.name}/`, languages, { alone: !which.length }),
       alternates: alternates(`${g.name}/`),
@@ -1139,28 +1412,79 @@ ${stores(g.name, which)}${g.layout === 'questions' || !which.length ? '' : `
   }
 }
 
-// The policy pages keep their hand-written text; only the bar and its style
-// between the markers are this script's.
-function stamp(text, [open, close], content, file) {
-  const a = text.indexOf(open); const b = text.indexOf(close);
-  if (a < 0 || b < a) throw new Error(`docs/${file}: no ${open} … ${close}`);
-  return `${text.slice(0, a + open.length)}\n${content}\n${text.slice(b)}`;
+// The privacy policy, the terms and the licences: docs/pages/<name>.html,
+// the page's title and description between two "---" lines and then its text
+// as HTML, laid out by the headings as every other page is. The English is
+// the one that binds. A translation, docs/pages/<lang>/<name>.html, says so
+// in the "note" of its front matter, over a link to the English page.
+function readPolicy(file, translation) {
+  const text = readFileSync(join(PAGES, file), 'utf8');
+  const m = /^---\n([\s\S]*?)\n---\n/.exec(text);
+  if (!m) throw new Error(`docs/pages/${file}: no front matter`);
+  const meta = Object.fromEntries(m[1].split('\n').map((l) => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()]));
+  for (const key of ['title', 'description', ...(translation ? ['note'] : [])]) if (!meta[key]) throw new Error(`docs/pages/${file}: front matter lacks "${key}"`);
+  return { ...meta, html: text.slice(m[0].length).trim() };
 }
-S = EN;
-enter('en', 1);
+
+// A licence is its own words and is translated nowhere: a translated page has
+// "<!-- notices -->" where the English has a run of <details>, and gets there
+// the names of the texts, each a link to it on the English page.
+const RUN = /(?:<details>[\s\S]*?<\/details>\s*)+/g;
+const NOTICES = '<!-- notices -->';
+/** What must be the same in a translation: the elements in their order, the
+ *  addresses and the code. */
+const skeleton = (html) => [...html.replace(/<!--(?! notices)[\s\S]*?-->/g, '').matchAll(/<!-- notices -->|<\/?[a-z0-9]+|href="[^"]*"|<code>[^<]*/g)].map((m) => m[0]).join(' ');
+
 for (const path of POLICIES) {
-  const file = `${path}index.html`;
-  let text = readFileSync(join(DOCS, file), 'utf8');
-  text = stamp(text, ['/* site:nav */', '/* /site:nav */'], NAV_STYLE, file);
-  text = stamp(text, ['<!-- site:nav -->', '<!-- /site:nav -->'], siteNav(english, path, languages), file);
-  outputs.set(file, text);
+  const name = path.slice(0, -1);
+  const own = readPolicy(`${name}.html`);
+  let n = 0;
+  const numbered = own.html.replace(/<details>/g, () => `<details id="notice-${++n}">`);
+  const runs = [...numbered.matchAll(/(?:<details id[\s\S]*?<\/details>\s*)+/g)]
+    .map((m) => [...m[0].matchAll(/<details id="([^"]+)">\s*<summary>([\s\S]*?)<\/summary>/g)]);
+  const wanted = skeleton(own.html.replace(RUN, `${NOTICES}\n`));
+  sources[name] = hash(own.html.replace(RUN, NOTICES) + own.title + own.description);
+  const having = languages.filter((code) => hasPolicy(code, path));
+  for (const code of having) {
+    S = words[code];
+    enter(code, 1);
+    source = `docs/pages/${code === 'en' ? '' : `${code}/`}${name}.html`;
+    const doc = code === 'en' ? { ...own, html: numbered } : readPolicy(`${code}/${name}.html`, true);
+    if (code !== 'en') {
+      if (skeleton(doc.html) !== wanted) {
+        const [a, b] = [skeleton(doc.html).split(' '), wanted.split(' ')];
+        const at = b.findIndex((part, k) => part !== a[k]);
+        warn(0, `not the shape of docs/pages/${name}.html: "${b.slice(at, at + 4).join(' ')}" is wanted where it has "${a.slice(at, at + 4).join(' ')}"`);
+      }
+      let run = 0;
+      doc.html = doc.html.replaceAll(NOTICES, () => `<ul class="notices">\n${(runs[run++] ?? []).map(([, id, title]) => `  <li><a href="${base}${path}#${id}" lang="en">${title}</a></li>`).join('\n')}\n</ul>`);
+    }
+    const html = doc.html.replace(/<!--[\s\S]*?-->\s*/g, '').replace(/<a href="(https?:[^"]+)"[^>]*>/g, (_, to) => `<a href="${to}"${out(to)}>`);
+    const [head, ...sections] = html.split(/\n(?=<h2)/);
+    const [, heading, meta, lead] = /^<h1>([\s\S]*?)<\/h1>\s*<p class="meta">([\s\S]*?)<\/p>([\s\S]*)$/.exec(head) ?? [];
+    if (!heading) throw new Error(`${source}: the page must open with <h1> and <p class="meta">`);
+    const alternates = [...having.map((other) => `<link rel="alternate" hreflang="${tag(other)}" href="${SITE}${other === 'en' ? '' : `${other}/`}${path}">`),
+      `<link rel="alternate" hreflang="x-default" href="${SITE}${path}">`].join('\n');
+    outputs.set(`${langDir}${path}index.html`, page({
+      path, title: doc.title, description: doc.description, image: SHOTS[0], source,
+      intro: `<section class="hero">
+<div class="hero-words">
+<h1>${heading}</h1>
+<p class="meta">${meta}</p>${code === 'en' ? '' : `\n<p class="meta">${esc(doc.note)} <a href="${base}${path}" lang="en">${LANGUAGES.en}</a></p>`}
+</div>
+</section>`,
+      main: `<div class="panels legal">\n${[lead.trim(), ...sections.map((x) => `<section class="panel wide">\n${x.trim()}\n</section>`)].filter(Boolean).join('\n')}\n</div>`,
+      nav: siteNav(words[code] === EN ? english : english.map((g) => ({ ...g, ...readGuide(`${code}/${g.name}.md`, true) })), path, languages),
+      alternates,
+    }));
+  }
 }
 
 // One stylesheet and one script for every page, so that a page is its own
 // text and little more: with them inside, three hundred pages carried the
 // same 25 kB each.
 outputs.set('site.css', `/* Written by dev/site.mjs. Edit it there, not here. */\n${NAV_STYLE}\n\n${STYLE}`);
-outputs.set('site.js', `// Written by dev/site.mjs. Edit it there, not here.\n${SLIDER}\n${LIGHTBOX}\n`);
+outputs.set('site.js', `// Written by dev/site.mjs. Edit it there, not here.\n${SLIDER}\n${LIGHTBOX}\n${NOTICE_OPEN}\n`);
 
 // The site is at the root of its own domain, so its robots.txt is read: it
 // closes nothing and names the sitemap to every search engine, also those
@@ -1169,7 +1493,7 @@ outputs.set('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xm
 const paths = ['', ...listed(english).map((g) => `${g.name}/`)];
 outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[...languages.flatMap((code) => paths.map((p) => `${code === 'en' ? '' : `${code}/`}${p}`)), ...POLICIES].map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}
+${languages.flatMap((code) => [...paths, ...POLICIES.filter((p) => hasPolicy(code, p))].map((p) => `${code === 'en' ? '' : `${code}/`}${p}`)).map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}
 </urlset>
 `);
 
@@ -1177,7 +1501,14 @@ ${[...languages.flatMap((code) => paths.map((p) => `${code === 'en' ? '' : `${co
 const behind = languages.filter((code) => code !== 'en')
   .flatMap((code) => Object.keys(sources).filter((name) => record[code]?.[name] !== sources[name]).map((name) => `${code}/${name}`));
 
-if (trying) {
+if (preview) {
+  cpSync(join(DOCS, 'img'), join(resolve(preview), 'img'), { recursive: true });
+  for (const [file, text] of outputs) {
+    mkdirSync(dirname(join(resolve(preview), file)), { recursive: true });
+    writeFileSync(join(resolve(preview), file), text);
+  }
+  console.log(`${resolve(preview)}: English and ${LANGUAGES[trying]}, ${outputs.size} files${warnings ? `, ${warnings} warnings` : ''}`);
+} else if (trying) {
   console.log(warnings ? `docs/pages/${trying}/: ${warnings} problems, listed above` : `docs/pages/${trying}/ is complete and shaped as the English`);
 } else if (process.argv.includes('--mark')) {
   const asked = process.argv.slice(process.argv.indexOf('--mark') + 1);

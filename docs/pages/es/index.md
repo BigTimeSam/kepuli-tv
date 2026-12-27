@@ -1,18 +1,19 @@
 # Kepuli-TV – IPTV Player
 
-Un reproductor IPTV gratuito y de código abierto para Chrome y Firefox. Trae
-tu propia cuenta Xtream Codes, tu lista M3U o tu portal Stalker y ve
-televisión en directo, películas y series en una pestaña del navegador. No
-hay ninguna app que instalar ni cuenta que abrir con nosotros, y tus datos se
-quedan en tu navegador.
+Un reproductor IPTV gratuito y de código abierto para Chrome, Firefox y Edge,
+y una aplicación para móviles, tabletas y televisores Android. Trae tu propia
+cuenta Xtream Codes, tu lista M3U o tu portal Stalker y ve televisión en
+directo, películas y series. No hay ninguna cuenta que abrir con nosotros, y
+tus datos se quedan en tu dispositivo.
 
-| Navegador | Instalación |
+| Dispositivo o navegador | Instalación |
 | --- | --- |
 | Google Chrome 116 o posterior | [Chrome Web Store](https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi) |
 | Mozilla Firefox 130 o posterior | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
+| Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj) |
+| Móvil, tableta o televisor Android: la aplicación | En pruebas en Google Play, consulta [La aplicación para Android](#la-aplicación-para-android) |
 | Android: Firefox para Android 142 o posterior | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), consulta [En un móvil o una tableta](#en-un-móvil-o-una-tableta) |
 | iPhone (iOS): Orion | La lista de extensiones del propio Orion, consulta [En un móvil o una tableta](#en-un-móvil-o-una-tableta) |
-| Móvil, tableta o televisor Android: la aplicación | En pruebas en Google Play, consulta [La aplicación para Android](#la-aplicación-para-android) |
 
 **[Mira el recorrido de cuatro minutos en YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -23,19 +24,21 @@ en treinta idiomas.
 ## Funciones principales
 
 - **Televisión en directo** por país y tema, con lo que se emite ahora, una
-  guía de programación interactiva, catch-up y búsqueda de programas
+  guía de programación interactiva, catch-up y búsqueda de programas; si la
+  emisión de un canal conserva lo anterior, puedes retroceder hasta donde
+  llegue
 - **Películas y series** como carátulas o en lista, filtradas por categoría y
   duración, con la sinopsis, la valoración, el director, el reparto, títulos
-  parecidos y el formato del archivo, y si se reproduce en tu navegador; las
-  películas vistas quedan marcadas, la reproducción se retoma donde la
-  dejaste y el siguiente episodio empieza solo
+  parecidos y el formato del archivo, y si se reproduce en tu dispositivo; las
+  películas vistas quedan marcadas, la reproducción se retoma donde la dejaste
+  y el siguiente episodio empieza solo
 - **Una página de inicio** con lo que dejaste a medias, lo que hay ahora y
   dentro de poco en tus canales, y los canales que has visto últimamente
 - **MKV en el navegador**, también con saltos, con subtítulos del tamaño y el
   estilo que elijas y todas las pistas de audio, incluidas AC-3, E-AC-3 y DTS
 - **Grabación** del canal que estás viendo o de un programa planificado desde
-  la guía, que se conserva en el navegador y se guarda como archivo cuando
-  quieras
+  la guía, que se conserva en el reproductor y se guarda como archivo cuando
+  quieras, tal como se emite o comprimida a más o menos la mitad de tamaño
 - **Dos canales lado a lado**, si tu suscripción permite dos transmisiones o
   tienes una segunda cuenta con el mismo proveedor
 - **Favoritos** en todas partes, listas de canales personales, y solo los
@@ -44,12 +47,13 @@ en treinta idiomas.
   sincronización del propio navegador, desactivada hasta que la actives
 - **Chromecast**, imagen en imagen, y el paso de la emisión a VLC o a otro
   reproductor
-- **Pensado para el teclado**, en treinta idiomas, con aspecto oscuro o claro
+- **Pensado para el teclado**, el dedo y el mando a distancia, en treinta
+  idiomas, con aspecto oscuro o claro
 
 ## Primeros pasos
 
-1. Instala Kepuli-TV desde la tienda de tu navegador y haz clic en su icono
-   de la barra de herramientas.
+1. Instala Kepuli-TV desde la tienda de tu navegador y haz clic en su icono de
+   la barra de herramientas, o abre la aplicación para Android.
 2. Pega la dirección M3U de tu proveedor (o elige la lista como archivo), o
    introduce el servidor, el usuario y la contraseña de Xtream Codes, o un
    portal Stalker con la dirección MAC registrada en tu suscripción.
@@ -161,8 +165,8 @@ y las incidencias de GitHub que los piden se cierran. Kepuli-TV no tiene
 vínculo con ningún proveedor, y su nombre y su logotipo no pueden usarse para
 anunciar o recomendar ninguno.
 
-Tus credenciales se guardan en el almacenamiento del propio navegador, en tu
-ordenador, y solo llegan a otros ordenadores si activas la sincronización e
-incluyes las contraseñas. Consulta la
-[política de privacidad](https://kepuli.tv/privacy/) y las
-[condiciones de uso](https://kepuli.tv/terms/).
+Tus credenciales se guardan en el almacenamiento del propio reproductor, en tu
+dispositivo, y solo llegan a otros ordenadores si activas la sincronización e
+incluyes las contraseñas. Consulta la [política de
+privacidad](https://kepuli.tv/privacy/) y las [condiciones de
+uso](https://kepuli.tv/terms/).

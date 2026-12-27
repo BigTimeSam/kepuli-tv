@@ -4,13 +4,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kepuli-TV – odtwarzacz IPTV do Chrome i Firefoksa, darmowy i open source</title>
-<meta name="description" content="Darmowy odtwarzacz IPTV z otwartym kodem źródłowym do Chrome i Firefoksa. Przynieś własne konto Xtream Codes, playlistę M3U lub portal Stalker i oglądaj telewizję na żywo, filmy i seriale w karcie przeglądarki. Nie trzeba instalować aplikacji ani zakładać u nas konta, a Twoje dane zostają w przeglądarce.">
+<title>Kepuli-TV – odtwarzacz IPTV do Chrome, Firefoksa, Edge i na Androida, darmowy i open source</title>
+<meta name="description" content="Darmowy odtwarzacz IPTV z otwartym kodem źródłowym do Chrome, Firefoksa i Edge oraz aplikacja na telefony, tablety i telewizory z Androidem. Przynieś własne konto Xtream Codes, playlistę M3U lub portal Stalker i oglądaj telewizję na żywo, filmy i seriale. Nie trzeba zakładać u nas konta, a Twoje dane zostają na Twoim urządzeniu.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kepuli-TV">
-<meta property="og:title" content="Kepuli-TV – odtwarzacz IPTV do Chrome i Firefoksa, darmowy i open source">
-<meta property="og:description" content="Darmowy odtwarzacz IPTV z otwartym kodem źródłowym do Chrome i Firefoksa. Przynieś własne konto Xtream Codes, playlistę M3U lub portal Stalker i oglądaj telewizję na żywo, filmy i seriale w karcie przeglądarki. Nie trzeba instalować aplikacji ani zakładać u nas konta, a Twoje dane zostają w przeglądarce.">
+<meta property="og:title" content="Kepuli-TV – odtwarzacz IPTV do Chrome, Firefoksa, Edge i na Androida, darmowy i open source">
+<meta property="og:description" content="Darmowy odtwarzacz IPTV z otwartym kodem źródłowym do Chrome, Firefoksa i Edge oraz aplikacja na telefony, tablety i telewizory z Androidem. Przynieś własne konto Xtream Codes, playlistę M3U lub portal Stalker i oglądaj telewizję na żywo, filmy i seriale. Nie trzeba zakładać u nas konta, a Twoje dane zostają na Twoim urządzeniu.">
 <meta property="og:url" content="https://kepuli.tv/pl/">
 <meta property="og:image" content="https://kepuli.tv/img/01-channels.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../img/icon128.png">
 <link rel="stylesheet" href="../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../site.js"></script>
 <script type="application/ld+json">
 {
@@ -57,12 +57,11 @@
  "@type": "SoftwareApplication",
  "name": "Kepuli-TV",
  "alternateName": "Kepuli-TV – IPTV Player",
- "description": "Darmowy odtwarzacz IPTV z otwartym kodem źródłowym do Chrome i Firefoksa. Przynieś własne konto Xtream Codes, playlistę M3U lub portal Stalker i oglądaj telewizję na żywo, filmy i seriale w karcie przeglądarki. Nie trzeba instalować aplikacji ani zakładać u nas konta, a Twoje dane zostają w przeglądarce.",
+ "description": "Darmowy odtwarzacz IPTV z otwartym kodem źródłowym do Chrome, Firefoksa i Edge oraz aplikacja na telefony, tablety i telewizory z Androidem. Przynieś własne konto Xtream Codes, playlistę M3U lub portal Stalker i oglądaj telewizję na żywo, filmy i seriale. Nie trzeba zakładać u nas konta, a Twoje dane zostają na Twoim urządzeniu.",
  "url": "https://kepuli.tv/pl/",
  "inLanguage": "pl",
  "applicationCategory": "MultimediaApplication",
- "applicationSubCategory": "Browser extension",
- "operatingSystem": "Chrome 116 or newer, Firefox 130 or newer, Firefox for Android 142 or newer, Orion on iOS",
+ "operatingSystem": "Chrome 116 or newer, Firefox 130 or newer, Microsoft Edge, Android 8.0 or newer (phone, tablet, Android TV), Firefox for Android 142 or newer, Orion on iOS",
  "softwareVersion": "1.19.1",
  "isAccessibleForFree": true,
  "offers": {
@@ -73,23 +72,29 @@
  "license": "https://opensource.org/license/mit",
  "installUrl": [
   "https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi",
-  "https://addons.mozilla.org/firefox/addon/kepuli-tv/"
+  "https://addons.mozilla.org/firefox/addon/kepuli-tv/",
+  "https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj"
  ],
  "screenshot": [
   "https://kepuli.tv/img/01-channels.png",
   "https://kepuli.tv/img/02-guide.png",
   "https://kepuli.tv/img/03-series.png",
   "https://kepuli.tv/img/04-subtitles.png",
-  "https://kepuli.tv/img/05-movie.png"
+  "https://kepuli.tv/img/05-movie.png",
+  "https://kepuli.tv/img/android/tv-channels.webp",
+  "https://kepuli.tv/img/android/tablet-guide.webp",
+  "https://kepuli.tv/img/android/phone-channels.webp",
+  "https://kepuli.tv/img/android/phone-player.webp"
  ],
  "author": {
   "@type": "Person",
-  "name": "Samuli Vainio"
+  "name": "BigTimeSam"
  },
  "sameAs": [
   "https://github.com/BigTimeSam/kepuli-tv",
   "https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi",
   "https://addons.mozilla.org/firefox/addon/kepuli-tv/",
+  "https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj",
   "https://youtu.be/Wr4FcXlTbOM"
  ]
 }
@@ -103,9 +108,11 @@
   <button type="button" class="site-menu" aria-label="Menu" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../pl/" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Strona główna</a>
+    <a href="../pl/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Aplikacja na Androida</a>
     <details>
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Poradniki</summary>
       <ul>
+        <li><a href="../pl/iptv-app-android/">Odtwarzacz IPTV na Androida</a></li>
         <li><a href="../pl/iptv-player-chrome/">Odtwarzacz IPTV do Chrome</a></li>
         <li><a href="../pl/iptv-player-firefox/">Odtwarzacz IPTV do Firefoksa</a></li>
         <li><a href="../pl/iptv-player-android/">Odtwarzacz IPTV na Androida, w Firefoksie</a></li>
@@ -168,22 +175,61 @@
 <div class="wrap">
 
 <main>
-<h1>Kepuli-TV – IPTV Player</h1>
-<p class="meta">README rozszerzenia przeglądarki Kepuli-TV, wersja 1.19.1. <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Kod źródłowy na GitHubie</a></p>
-
-<section class="hero" aria-label="Pobierz Kepuli-TV">
-<p class="lead">Twoja własna subskrypcja IPTV w karcie przeglądarki: telewizja na żywo z przewodnikiem po programach, filmy i seriale, nagrywanie, w trzydziestu językach. Za darmo i z otwartym kodem źródłowym.</p>
+<section class="hero">
+<div class="hero-words">
+<h1>Twoja subskrypcja IPTV na komputerze, telefonie i telewizorze</h1>
+<p class="lead">Telewizja na żywo z przewodnikiem po programach, filmy, seriale i nagrywanie: w karcie przeglądarki, a na Androidzie w osobnej aplikacji. Za darmo, z otwartym kodem źródłowym i w trzydziestu językach.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Rozszerzenie przeglądarki</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener">Dodaj do Chrome</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener">Dodaj do Firefoksa</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener"><img src="../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener"><img src="../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener"><img src="../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Na Androidzie Kepuli-TV instaluje się w Firefoksie: <a href="../pl/iptv-player-android/">jak to zrobić</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Aplikacja</p>
+<p class="stores">
+  <a data-store="android" href="../pl/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone i iPad<small>Wkrótce</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Wolisz przeglądarkę? Na Androidzie Kepuli-TV instaluje się także w Firefoksie: <a href="../pl/iptv-player-android/">jak to zrobić</a>.</p>
 <p class="phone-note ios">Na iPhonie Kepuli-TV instaluje się w przeglądarce Orion: <a href="../pl/iptv-player-iphone/">jak to zrobić</a>.</p>
+</div>
+<div class="hero-picture">
 <a class="video" href="https://youtu.be/Wr4FcXlTbOM" target="_blank" rel="noopener">
   <img src="../img/01-channels.png" width="1280" height="800" alt="Kepuli-TV odtwarza kanał na żywo obok listy kanałów">
   <span class="play"><span>▶ Obejrzyj czterominutową prezentację</span></span>
 </a>
+<span class="device phone"><img src="../img/android/phone-player.webp" width="800" height="1688" alt=""></span>
 <p class="video-note">Otwiera się w YouTube. Wszystko, co widać, to fikcyjne treści demonstracyjne.</p>
+</div>
+</section>
+
+<section class="android" aria-labelledby="aplikacja-na-androida">
+<div class="android-top">
+<div>
+<h2 id="aplikacja-na-androida">Na telefonie, tablecie i telewizorze</h2>
+<p>Aplikacja na Androida to ten sam odtwarzacz, dostosowany do obsługi palcem i pilotem. Jest w testach w Google Play i każdy może do nich dołączyć: trzy kroki, kilka minut, bez żadnych opłat.</p>
+</div>
+<div class="devices">
+  <span class="device tv"><img src="../img/android/tv-channels.webp" width="1920" height="1080" loading="lazy" alt="Kepuli-TV na telewizorze, tablecie i telefonie"></span>
+  <span class="device tablet"><img src="../img/android/tablet-guide.webp" width="1920" height="1200" loading="lazy" alt=""></span>
+  <span class="device phone"><img src="../img/android/phone-channels.webp" width="800" height="1688" loading="lazy" alt=""></span>
+</div>
+</div>
+<ol class="steps">
+  <li><h3>Dołącz do testerów</h3><p>Otwórz grupę po zalogowaniu na konto Google, którego Twoje urządzenie używa w Sklepie Play, i naciśnij „Dołącz do grupy”.</p><a class="button" href="https://groups.google.com/g/kepuli-tv-testers" target="_blank" rel="noopener">Otwórz grupę</a></li>
+  <li><h3>Zostań testerem</h3><p>Otwórz stronę testów w Google Play na tym samym koncie i naciśnij „Zostań testerem”.</p><a class="button alt" href="https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv" target="_blank" rel="noopener">Otwórz stronę testów</a></li>
+  <li><h3>Zainstaluj aplikację</h3><p>Zainstaluj Kepuli-TV z Google Play. Jeśli strony nie znaleziono, odczekaj kilka minut i spróbuj ponownie.</p><a class="button alt" href="https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv" target="_blank" rel="noopener">Otwórz Google Play</a></li>
+</ol>
+<p class="android-more">W przypadku telewizora wykonaj dwa pierwsze kroki na telefonie lub komputerze, a potem znajdź Kepuli-TV w Sklepie Play na telewizorze. <a href="../pl/iptv-app-android/">Pełna instrukcja dla każdego urządzenia</a></p>
+</section>
+
+<section class="gallery" aria-label="Zrzuty ekranu">
 <div class="side-scroll">
 <button type="button" class="side-scroll-arrow prev" aria-label="Poprzedni obraz" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg></button>
 <div class="shots" tabindex="0" aria-label="Zrzuty ekranu">
@@ -204,93 +250,46 @@
 </div>
 </section>
 
-<p>Darmowy odtwarzacz IPTV z otwartym kodem źródłowym do Chrome i Firefoksa.
-Przynieś własne konto Xtream Codes, playlistę M3U lub portal Stalker i
-oglądaj telewizję na żywo, filmy i seriale w karcie przeglądarki. Nie trzeba
-instalować aplikacji ani zakładać u nas konta, a Twoje dane zostają w
-przeglądarce.</p>
-
-<div class="table-scroll">
-<table>
-  <thead><tr><th>Przeglądarka</th><th>Instalacja</th></tr></thead>
-  <tbody>
-    <tr><td>Google Chrome 116 lub nowszy</td><td><a href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi" target="_blank" rel="noopener">Chrome Web Store</a></td></tr>
-    <tr><td>Mozilla Firefox 130 lub nowszy</td><td><a href="https://addons.mozilla.org/firefox/addon/kepuli-tv/" target="_blank" rel="noopener">Firefox Add-ons</a></td></tr>
-    <tr><td>Android: Firefox na Androida 142 lub nowszy</td><td><a href="https://addons.mozilla.org/firefox/addon/kepuli-tv/" target="_blank" rel="noopener">Firefox Add-ons</a>, zobacz <a href="#na-telefonie-lub-tablecie">Na telefonie lub tablecie</a></td></tr>
-    <tr><td>iPhone (iOS): Orion</td><td>Lista rozszerzeń samego Oriona, zobacz <a href="#na-telefonie-lub-tablecie">Na telefonie lub tablecie</a></td></tr>
-    <tr><td>Telefon, tablet lub telewizor z Androidem: aplikacja</td><td>W testach w Google Play, zobacz <a href="#aplikacja-na-androida">Aplikacja na Androida</a></td></tr>
-  </tbody>
-</table>
-</div>
-
-<p><strong><a href="https://youtu.be/Wr4FcXlTbOM" target="_blank" rel="noopener">Obejrzyj czterominutową prezentację w YouTube</a></strong></p>
-
-<p>Na <a href="https://kepuli.tv/">stronie Kepuli-TV</a> są poradniki
-krok po kroku dla każdej przeglądarki, telefonu i rodzaju subskrypcji, w
-trzydziestu językach.</p>
-
-<nav class="guides" aria-labelledby="guides">
-<h2 id="guides">Poradniki</h2>
-<ul>
-  <li><a href="../pl/iptv-player-chrome/"><img src="../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz IPTV do Chrome</strong><span>Kepuli-TV to darmowe rozszerzenie open source z odtwarzaczem IPTV do Google Chrome. Dodaj własną playlistę M3U, konto Xtream Codes lub portal Stalker i oglądaj w karcie.</span></a></li>
-  <li><a href="../pl/iptv-player-firefox/"><img src="../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz IPTV do Firefoksa</strong><span>Kepuli-TV to darmowy dodatek IPTV open source do Mozilla Firefox. Odtwarzaj własną playlistę M3U, konto Xtream Codes lub portal Stalker w karcie, z przewodnikiem po programach.</span></a></li>
-  <li><a href="../pl/iptv-player-android/"><img src="../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz IPTV na Androida, w Firefoksie</strong><span>Oglądaj własną subskrypcję IPTV na telefonie lub tablecie z Androidem bez osobnej aplikacji. Kepuli-TV instaluje się w Firefoksie na Androida jako dodatek, darmowy i open source.</span></a></li>
-  <li><a href="../pl/iptv-player-iphone/"><img src="../img/guides/iptv-player-iphone.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz IPTV na iPhone'a, w Orionie</strong><span>Kepuli-TV odtwarza własną subskrypcję IPTV na iPhonie w przeglądarce Orion, która instaluje dodatki do Firefoksa na iOS. Darmowy, open source, bez osobnej aplikacji IPTV.</span></a></li>
-  <li><a href="../pl/m3u-playlist-player/"><img src="../img/guides/m3u-playlist-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz playlist M3U w przeglądarce</strong><span>Odtwarzaj playlistę M3U lub M3U8 w Chrome albo Firefoksie z Kepuli-TV. Wklej adres playlisty lub wybierz plik: grupy, logo, przewodnik po programach XMLTV i catch-up.</span></a></li>
-  <li><a href="../pl/xtream-codes-player/"><img src="../img/guides/xtream-codes-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz Xtream Codes w przeglądarce</strong><span>Korzystaj z konta Xtream Codes w przeglądarce. Kepuli-TV potrzebuje serwera, nazwy użytkownika i hasła, a pokazuje telewizję na żywo, filmy, seriale, przewodnik po programach i catch-up.</span></a></li>
-  <li><a href="../pl/stalker-portal-player/"><img src="../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz portali Stalker w przeglądarce</strong><span>Oglądaj portal Stalker (MAG) w Chrome lub Firefoksie bez dekodera. Kepuli-TV potrzebuje adresu portalu i adresu MAC zarejestrowanego dla Twojej subskrypcji.</span></a></li>
-  <li><a href="../pl/iptv-epg-guide/"><img src="../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz IPTV z przewodnikiem po programach</strong><span>Kepuli-TV pokazuje przewodnik po programach Twojego dostawcy jako siatkę w przeglądarce: co leci teraz, pięć dni naprzód, catch-up z archiwum, wyszukiwanie, przypomnienia i nagrywanie.</span></a></li>
-  <li><a href="../pl/mkv-player-browser/"><img src="../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV w przeglądarce, z dźwiękiem i napisami</strong><span>Kepuli-TV odtwarza filmy i odcinki MKV z Twojej subskrypcji IPTV w karcie przeglądarki: przewijanie, każda ścieżka dźwiękowa, dźwięk AC-3, E-AC-3 i DTS oraz napisy w wybranym stylu.</span></a></li>
-  <li><a href="../pl/faq/"><img src="../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Pytania i odpowiedzi</strong><span>Czy Kepuli-TV jest darmowy? Czy zawiera kanały? Czy działa na Androidzie i iPhonie? Krótkie odpowiedzi o rozszerzeniu z odtwarzaczem IPTV do Chrome i Firefoksa.</span></a></li>
-</ul>
-</nav>
-
-<nav class="toc" aria-label="Spis treści">
-<ul>
-  <li><a href="#najważniejsze-funkcje">Najważniejsze funkcje</a></li>
-  <li><a href="#pierwsze-kroki">Pierwsze kroki</a></li>
-  <li><a href="#aplikacja-na-androida">Aplikacja na Androida</a></li>
-  <li><a href="#na-telefonie-lub-tablecie">Na telefonie lub tablecie</a></li>
-  <li><a href="#instrukcja-obsługi">Instrukcja obsługi</a></li>
-  <li><a href="#przeznaczenie">Przeznaczenie</a></li>
-</ul>
-</nav>
-
+<section>
 <h2 id="najważniejsze-funkcje">Najważniejsze funkcje</h2>
 
-<ul>
-  <li><strong>Telewizja na żywo</strong> według kraju i tematu, z tym, co leci teraz,
+<ul class="features">
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg><strong>Telewizja na żywo</strong> według kraju i tematu, z tym, co leci teraz,
 interaktywnym przewodnikiem po programach, catch-up i wyszukiwaniem
-programów</li>
-  <li><strong>Filmy i seriale</strong> jako okładki lub lista, filtrowane według kategorii i
+programów; kanał, którego strumień sięga wstecz, przewiniesz do tyłu tak
+daleko, jak to możliwe</li>
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3.5" width="14" height="13" rx="1.6"/><path d="M6.5 3.5v13M13.5 3.5v13M3 10h14M3 6.8h3.5M3 13.2h3.5M13.5 6.8H17M13.5 13.2H17"/></svg><strong>Filmy i seriale</strong> jako okładki lub lista, filtrowane według kategorii i
 długości, z opisem fabuły, oceną, reżyserem, obsadą, podobnymi tytułami i
-formatem pliku oraz informacją, czy odtworzy się w Twojej przeglądarce;
+formatem pliku oraz informacją, czy odtworzy się na Twoim urządzeniu;
 filmy oznaczane jako obejrzane, odtwarzanie wznawiane tam, gdzie je
 przerwano, a następny odcinek włącza się sam</li>
-  <li><strong>Strona startowa</strong> z tym, co zostało przerwane w połowie, co leci na
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.2 10 3.4l7 5.8M5 8v8.5h10V8M8.3 16.5v-4.6h3.4v4.6"/></svg><strong>Strona startowa</strong> z tym, co zostało przerwane w połowie, co leci na
 Twoich kanałach teraz i wkrótce, oraz z ostatnio oglądanymi kanałami</li>
-  <li><strong>MKV w przeglądarce</strong>, także z przewijaniem, z napisami w wybranym
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.8"/><path d="M5.5 12.3h4M11.5 12.3h3M5.5 9.5h2"/></svg><strong>MKV w przeglądarce</strong>, także z przewijaniem, z napisami w wybranym
 rozmiarze i stylu oraz każdą ścieżką dźwiękową, również AC-3, E-AC-3 i DTS</li>
-  <li><strong>Nagrywanie</strong> oglądanego kanału albo programu zaplanowanego w
-przewodniku; nagranie zostaje w przeglądarce i zapisujesz je jako plik,
-kiedy chcesz</li>
-  <li><strong>Dwa kanały obok siebie</strong>, gdy subskrypcja pozwala na dwa strumienie lub
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><circle cx="10" cy="10" r="2.8" fill="currentColor" stroke="none"/></svg><strong>Nagrywanie</strong> oglądanego kanału albo programu zaplanowanego w
+przewodniku; nagranie zostaje w odtwarzaczu i zapisujesz je jako plik,
+kiedy chcesz, w nadawanej postaci albo skompresowane do mniej więcej połowy
+rozmiaru</li>
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.8"/><path d="M10 4.5v11"/></svg><strong>Dwa kanały obok siebie</strong>, gdy subskrypcja pozwala na dwa strumienie lub
 masz drugie konto u tego samego dostawcy</li>
-  <li><strong>Ulubione</strong> wszędzie, własne listy kanałów i tylko te kraje i kategorie,
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2.8 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.1l5-.7z"/></svg><strong>Ulubione</strong> wszędzie, własne listy kanałów i tylko te kraje i kategorie,
 które wybierzesz</li>
-  <li><strong>Kilka kont</strong> obok siebie i synchronizacja między komputerami przez
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8.2a6.4 6.4 0 0 1 11.6-1.6M16 11.8a6.4 6.4 0 0 1-11.6 1.6M15.9 3.2v3.6h-3.6M4.1 16.8v-3.6h3.6"/></svg><strong>Kilka kont</strong> obok siebie i synchronizacja między komputerami przez
 synchronizację samej przeglądarki, wyłączona, dopóki jej nie włączysz</li>
-  <li><strong>Chromecast</strong>, obraz w obrazie i przekazanie strumienia do VLC lub innego
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 7V5.8c0-.7.6-1.3 1.3-1.3h12.4c.7 0 1.3.6 1.3 1.3v8.4c0 .7-.6 1.3-1.3 1.3H12M2.5 9.5a6 6 0 0 1 6 6M2.5 12.5a3 3 0 0 1 3 3"/></svg><strong>Chromecast</strong>, obraz w obrazie i przekazanie strumienia do VLC lub innego
 odtwarzacza</li>
-  <li><strong>Stworzony do obsługi klawiaturą</strong>, w trzydziestu językach, ciemny lub
-jasny</li>
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="5" width="16" height="10" rx="1.8"/><path d="M5 8h.01M8 8h.01M11 8h.01M14.5 8h.01M6.5 12h7"/></svg><strong>Stworzony do obsługi klawiaturą</strong>, palcem i pilotem, w trzydziestu
+językach, ciemny lub jasny</li>
 </ul>
+</section>
 
+<section>
 <h2 id="pierwsze-kroki">Pierwsze kroki</h2>
 
-<ol>
+<ol class="steps">
   <li>Zainstaluj Kepuli-TV ze sklepu swojej przeglądarki i kliknij jego ikonę
-na pasku narzędzi.</li>
+na pasku narzędzi albo otwórz aplikację na Androida.</li>
   <li>Wklej adres M3U od dostawcy (albo wybierz playlistę jako plik) lub wpisz
 serwer Xtream Codes, nazwę użytkownika i hasło albo portal Stalker z
 adresem MAC zarejestrowanym dla Twojej subskrypcji.</li>
@@ -299,89 +298,26 @@ adresem MAC zarejestrowanym dla Twojej subskrypcji.</li>
 
 <aside class="note important"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.6"/><circle cx="10" cy="6.3" r=".9" fill="currentColor" stroke="none"/></svg><p>Kepuli-TV nie zawiera kanałów ani treści: potrzebna jest własna
 subskrypcja.</p></aside>
+</section>
 
-<h2 id="aplikacja-na-androida">Aplikacja na Androida</h2>
-
-<p>Kepuli-TV to także osobna aplikacja na telefony i tablety z Androidem oraz na
-Android TV (Google TV), z odtwarzaczem, który przesyła obraz na Chromecasta, a
-na telewizorze jest obsługiwany pilotem. Jest w testach zamkniętych w Google
-Play: Google otwiera sklep dla wszystkich dopiero wtedy, gdy wystarczająco
-wiele osób testowało aplikację przez dwa tygodnie, więc każdy tester przybliża
-ten dzień. Dołączenie zajmuje minutę i nic nie kosztuje:</p>
-
-<ol>
-  <li>Dołącz do
-<a href="https://groups.google.com/g/kepuli-tv-testers" target="_blank" rel="noopener">grupy testerów Kepuli-TV</a>
-kontem Google, którego Twój telefon lub telewizor używa w Sklepie Play:
-otwórz stronę po zalogowaniu i naciśnij <strong>Dołącz do grupy</strong>.</li>
-  <li>Otwórz
-<a href="https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv" target="_blank" rel="noopener">stronę testów w Google Play</a>
-tym samym kontem i naciśnij <strong>Zostań testerem</strong>.</li>
-  <li>Zainstaluj
-<a href="https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv" target="_blank" rel="noopener">Kepuli-TV z Google Play</a>.
-Strona może przez kilka minut informować, że nie znaleziono aplikacji; mija
-to, gdy Google odnotuje Cię jako testera.</li>
-</ol>
-
-<p><strong>Na telewizorze</strong> wykonaj kroki 1 i 2 na telefonie lub komputerze, po
-zalogowaniu na konto, którego używa telewizor. Następnie otwórz tam stronę
-Play z kroku 3, naciśnij <strong>Zainstaluj</strong> i wybierz telewizor jako urządzenie
-albo wyszukaj Kepuli-TV w Sklepie Play na telewizorze.</p>
-
-<p>Aplikacja to ten sam odtwarzacz co w przeglądarkach i dostaje te same wersje,
-a konto dodajesz w niej tak jak w części <a href="#pierwsze-kroki">Pierwsze kroki</a>.
-Grupa to tylko lista testerów, której wymaga Google Play: po dołączeniu adres
-Twojego konta Google widzi właściciel grupy i nikt inny, nie jest on do
-niczego używany, a grupę i testy możesz opuścić w każdej chwili. Napisz, co
-nie działa, w
-<a href="https://github.com/BigTimeSam/kepuli-tv/issues" target="_blank" rel="noopener">zgłoszeniach na GitHubie</a>.</p>
-
-<h2 id="na-telefonie-lub-tablecie">Na telefonie lub tablecie</h2>
-
-<p>Kepuli-TV działa także na Androidzie i na iPhonie, w przeglądarce, która
-przyjmuje dodatki do Firefoksa. Chrome na Androida i Safari nie instalują
-rozszerzeń, więc zostaje jedna z tych dwóch:</p>
-
-<p><strong>Android: Firefox</strong></p>
-
-<ol>
-  <li>Zainstaluj <a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox" target="_blank" rel="noopener">Firefoksa</a>
-(142 lub nowszego) ze sklepu Play Store.</li>
-  <li>Otwórz w nim <a href="https://addons.mozilla.org/firefox/addon/kepuli-tv/" target="_blank" rel="noopener">Kepuli-TV w Firefox Add-ons</a>
-i dotknij <strong>Dodaj do Firefoksa</strong> albo wybierz <strong>Rozszerzenia</strong> w menu
-Firefoksa i wyszukaj tam Kepuli-TV.</li>
-  <li>Otwórz menu Firefoksa, wybierz <strong>Rozszerzenia</strong>, a potem <strong>Kepuli-TV</strong>:
-odtwarzacz otworzy się w karcie.</li>
-</ol>
-
-<p><strong>iPhone (iOS): Orion</strong></p>
-
-<ol>
-  <li>Zainstaluj <a href="https://apps.apple.com/app/orion-browser-by-kagi/id1484498200" target="_blank" rel="noopener">Orion Browser by Kagi</a>
-z App Store. Instaluje on dodatki do Firefoksa, czego Safari i inne
-przeglądarki na iOS nie potrafią.</li>
-  <li>W menu Oriona wybierz <strong>Extensions</strong>, potem <strong>+</strong> i <strong>Install Firefox
-extension</strong>, wyszukaj Kepuli-TV i zainstaluj je.</li>
-  <li>Wybierz <strong>Kepuli-TV</strong> w menu Oriona, aby otworzyć odtwarzacz.</li>
-</ol>
-
-<p>Dalej jest tak jak na komputerze: dodaj konto tak, jak opisano w części
-<a href="#pierwsze-kroki">Pierwsze kroki</a>, a listy, przewodnik po programach i
-odtwarzacz same dopasują się do ekranu. Czym różni się telefon:</p>
-
+<nav class="guides" aria-labelledby="guides">
+<h2 id="guides">Poradniki</h2>
 <ul>
-  <li><strong>Pełny ekran</strong> to na Androidzie przycisk w nagłówku, a na iPhonie własny
-odtwarzacz wideo iPhone'a.</li>
-  <li><strong>Otwórz w VLC</strong> w menu odtwarzacza przekazuje strumień do aplikacji VLC;
-jeśli VLC nie jest zainstalowany, otwiera się jego strona w sklepie.</li>
-  <li><strong>Chromecast</strong> nie jest dostępny na iPhonie, gdzie żadna przeglądarka nie
-ma do niego dostępu; AirPlay znajdziesz wśród elementów sterujących
-własnego odtwarzacza iPhone'a na pełnym ekranie. Na Androidzie VLC może
-przesłać strumień dalej na Chromecasta.</li>
-  <li><strong>Na iPhonie</strong> kanał na żywo może czekać na dotknięcie <strong>Odtwórz</strong>, zanim
-ruszy, bo iOS pozwala na dźwięk dopiero po dotknięciu ekranu.</li>
+  <li><a href="../pl/iptv-app-android/"><img src="../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz IPTV na Androida</strong><span>Kepuli-TV to darmowa aplikacja IPTV na telefony i tablety z Androidem oraz na Android TV, w testach w Google Play. Dołącz do testerów w trzech krokach i zainstaluj ją.</span></a></li>
+  <li><a href="../pl/iptv-player-chrome/"><img src="../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz IPTV do Chrome</strong><span>Kepuli-TV to darmowe rozszerzenie open source z odtwarzaczem IPTV do Google Chrome. Dodaj własną playlistę M3U, konto Xtream Codes lub portal Stalker i oglądaj w karcie.</span></a></li>
+  <li><a href="../pl/iptv-player-firefox/"><img src="../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz IPTV do Firefoksa</strong><span>Kepuli-TV to darmowy dodatek IPTV open source do Mozilla Firefox. Odtwarzaj własną playlistę M3U, konto Xtream Codes lub portal Stalker w karcie, z przewodnikiem po programach.</span></a></li>
+  <li><a href="../pl/iptv-player-android/"><img src="../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz IPTV na Androida, w Firefoksie</strong><span>Oglądaj własną subskrypcję IPTV w Firefoksie na telefonie lub tablecie z Androidem. Kepuli-TV instaluje się w Firefoksie na Androida jako dodatek, darmowy i open source.</span></a></li>
+  <li><a href="../pl/iptv-player-iphone/"><img src="../img/guides/iptv-player-iphone.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz IPTV na iPhone'a, w Orionie</strong><span>Kepuli-TV odtwarza własną subskrypcję IPTV na iPhonie w przeglądarce Orion, która instaluje dodatki do Firefoksa na iOS. Darmowy, open source, bez osobnej aplikacji IPTV.</span></a></li>
+  <li><a href="../pl/m3u-playlist-player/"><img src="../img/guides/m3u-playlist-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz playlist M3U w przeglądarce</strong><span>Odtwarzaj playlistę M3U lub M3U8 w Chrome albo Firefoksie z Kepuli-TV. Wklej adres playlisty lub wybierz plik: grupy, logo, przewodnik po programach XMLTV i catch-up.</span></a></li>
+  <li><a href="../pl/xtream-codes-player/"><img src="../img/guides/xtream-codes-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz Xtream Codes w przeglądarce</strong><span>Korzystaj z konta Xtream Codes w przeglądarce. Kepuli-TV potrzebuje serwera, nazwy użytkownika i hasła, a pokazuje telewizję na żywo, filmy, seriale, przewodnik po programach i catch-up.</span></a></li>
+  <li><a href="../pl/stalker-portal-player/"><img src="../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz portali Stalker w przeglądarce</strong><span>Oglądaj portal Stalker (MAG) w Chrome lub Firefoksie bez dekodera. Kepuli-TV potrzebuje adresu portalu i adresu MAC zarejestrowanego dla Twojej subskrypcji.</span></a></li>
+  <li><a href="../pl/iptv-epg-guide/"><img src="../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz IPTV z przewodnikiem po programach</strong><span>Kepuli-TV pokazuje przewodnik po programach Twojego dostawcy jako siatkę w przeglądarce: co leci teraz, pięć dni naprzód, catch-up z archiwum, wyszukiwanie, przypomnienia i nagrywanie.</span></a></li>
+  <li><a href="../pl/mkv-player-browser/"><img src="../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV w przeglądarce, z dźwiękiem i napisami</strong><span>Kepuli-TV odtwarza filmy i odcinki MKV z Twojej subskrypcji IPTV w karcie przeglądarki: przewijanie, każda ścieżka dźwiękowa, dźwięk AC-3, E-AC-3 i DTS oraz napisy w wybranym stylu.</span></a></li>
 </ul>
+</nav>
 
+<div class="pair">
+<section>
 <h2 id="instrukcja-obsługi">Instrukcja obsługi</h2>
 
 <p><a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md" target="_blank" rel="noopener">Instrukcja obsługi</a>
@@ -394,7 +330,8 @@ i podaj przeglądarkę oraz kroki, które do niego prowadzą.</p>
 
 <aside class="note warning"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2 2.6 16.2h14.8z"/><path d="M10 8.2v3.6"/><circle cx="10" cy="14" r=".9" fill="currentColor" stroke="none"/></svg><p>Nie podawaj w zgłoszeniu danych logowania ani adresu strumienia, który je
 zawiera: zgłoszenie jest publiczne.</p></aside>
-
+</section>
+<section>
 <h2 id="przeznaczenie">Przeznaczenie</h2>
 
 <p>Kepuli-TV to wyłącznie odtwarzacz. Nie ma w nim kanałów, playlist ani
@@ -409,27 +346,42 @@ dostawców, a zgłoszenia na GitHubie z prośbą o nie są zamykane. Kepuli-TV n
 jest powiązany z żadnym dostawcą, a jego nazwy i logo nie wolno używać do
 reklamowania ani polecania żadnego z nich.</p>
 
-<p>Twoje dane logowania są przechowywane w pamięci samej przeglądarki na Twoim
-komputerze i trafiają na inne komputery tylko wtedy, gdy włączysz
+<p>Twoje dane logowania są przechowywane w pamięci samego odtwarzacza na Twoim
+urządzeniu i trafiają na inne komputery tylko wtedy, gdy włączysz
 synchronizację i dołączysz hasła. Zobacz
-<a href="https://kepuli.tv/privacy/">politykę prywatności</a> i
-<a href="https://kepuli.tv/terms/">warunki korzystania</a>.</p>
+<a href="../pl/privacy/">politykę prywatności</a> i
+<a href="../pl/terms/">warunki korzystania</a>.</p>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Pobierz Kepuli-TV</h2>
 <p>Za darmo i z otwartym kodem źródłowym. Bez żadnych kanałów: przynieś własną subskrypcję i korzystaj z niej tylko do oglądania treści, do których masz prawo.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Rozszerzenie przeglądarki</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener">Dodaj do Chrome</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener">Dodaj do Firefoksa</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener"><img src="../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener"><img src="../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener"><img src="../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Na Androidzie Kepuli-TV instaluje się w Firefoksie: <a href="../pl/iptv-player-android/">jak to zrobić</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Aplikacja</p>
+<p class="stores">
+  <a data-store="android" href="../pl/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone i iPad<small>Wkrótce</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Wolisz przeglądarkę? Na Androidzie Kepuli-TV instaluje się także w Firefoksie: <a href="../pl/iptv-player-android/">jak to zrobić</a>.</p>
 <p class="phone-note ios">Na iPhonie Kepuli-TV instaluje się w przeglądarce Orion: <a href="../pl/iptv-player-iphone/">jak to zrobić</a>.</p>
 </section>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, Licencja MIT. <a href="../privacy/">Polityka prywatności</a>, <a href="../terms/">Warunki korzystania</a> (po angielsku)</p>
-  <p>Kepuli-TV to wyłącznie odtwarzacz, niepowiązany z żadnym dostawcą IPTV ani z firmami Google, Mozilla czy Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Licencja MIT. <a href="../pl/privacy/">Polityka prywatności</a>, <a href="../pl/terms/">Warunki korzystania</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Kod źródłowy na GitHubie</a>. Wersja 1.19.1.</p>
+  <p>Kepuli-TV to wyłącznie odtwarzacz: niezależny projekt, niepowiązany z żadnym dostawcą IPTV ani z żadną inną firmą. Nazwy i logo przeglądarek są znakami towarowymi ich właścicieli.</p>
 </footer>
 
 </div>

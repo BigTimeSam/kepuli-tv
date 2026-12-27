@@ -7,8 +7,10 @@ they are (a file or directory whose name begins with a dot is left out).
 
 | File | What | Edited by |
 | --- | --- | --- |
-| `index.html` | the front page: a landing part (store buttons, the video, the five screenshots with the AMO captions) above README.md rendered | `node dev/site.mjs` only; never by hand |
+| `index.html` | the front page: the hero, the Android app's section with the three steps to its test on Google Play, the five screenshots, and the README's key features, Getting started, User guide and Intended use (told by their order, `frontSections`). `node dev/site.mjs --preview <dir> [lang]` writes English and one other language elsewhere, to be looked at before the rest are translated | `node dev/site.mjs` only; never by hand |
 | `img/` | the five store screenshots, copied from `brand/screenshots/`, and the extension's icon from `icons/` (the bar's mark and the tab's), by `dev/site.mjs` | `dev/site.mjs` only |
+| `img/browsers/` | the browsers' own logos for the store buttons, taken from the installed browsers and unaltered; the owners' trademarks (the footer says so), never recoloured or redrawn | hand |
+| `img/android/` | the player as the Android apps show it on a phone, a tablet and a television, from the mock catalogue | `node dev/site-screenshots.mjs` |
 | `img/guides/<name>.webp` | a guide's illustration on its card in the list of guides, 720 × 480 with a transparent background; made as `brand/guide-art-prompt.txt` says, and a guide without one simply has no picture | hand / agent |
 | `pages/*.md` | the guides' sources, one per search a visitor arrives with (a browser, a phone, a provider kind, the guide, MKV, questions): front matter (`title`, `description`, `shot`, `alt`, `stores`, `order`, `stores: none` for a guide that shows no store buttons, `listed: no` for one kept out of the lists of guides, the sitemap and the search engines, as the app's guide is until the app is in the App Store, and `layout: questions` where each heading folds its answer, with `open: 3` for how many start unfolded), then Markdown that opens with a paragraph | hand / agent |
 | `pages/<lang>/` | the site in each of the player's other languages: `index.md` (the README up to Development, translated), a file per guide (front matter `title`, `description`, `alt` alone; the rest is the English guide's) and `site.json` (the words of the page around them: the keys of `EN` in `dev/site.mjs`) | hand / agent |
@@ -17,9 +19,8 @@ they are (a file or directory whose name begins with a dot is left out).
 | `<name>/index.html` for each of them, `sitemap.xml`, `robots.txt` | the guides rendered, and every page's address for the search engines | `dev/site.mjs` only |
 | `google185b2341cb1c0ab0.html` | Google Search Console's proof that the site is the owner's; it must stay at this address for as long as the site is registered there | the owner |
 | `BingSiteAuth.xml` | Bing Webmaster Tools' proof that the site is the owner's; it stays at this address likewise | the owner |
-| `privacy/index.html` | the privacy policy, linked from both stores | hand; the bar at the top and its style, between the `site:nav` markers, by `dev/site.mjs` |
-| `terms/index.html` | the terms of use (version and effective date at the top) | hand; the bar likewise |
-| `licences/index.html` | the licences of the code the player and the iPhone and iPad app are built on, linked from the app's Help; the Cast SDK's notices in it are the SDK's own and are replaced when `ios/vendor.mjs` pins another version (the comment at its top says how they were made) | hand; the bar likewise |
+| `pages/privacy.html`, `pages/terms.html`, `pages/licences.html` | the texts of the privacy policy (linked from the stores), the terms of use (both with the version and the effective date at the top) and the licences of the code the player and the iPhone and iPad app are built on (linked from the app's Help); the Cast SDK's notices in the last are the SDK's own and are replaced when `ios/vendor.mjs` pins another version (the comment at its top says how they were made). `pages/<lang>/` has each of them translated, with a `note` in the front matter that the English applies, and `<!-- notices -->` where the English has licence texts, which are translated nowhere | hand / agent |
+| `privacy/`, `terms/`, `licences/` | those texts as pages of the site | `dev/site.mjs` only |
 | `user-guide.md` | everything a user can do, in detail; the player's Help links here | hand / agent |
 | `development.md` | running from the source, structure, languages, graphics, publishing | hand / agent |
 | `internals.md` | data, categories, playback routes, connection modes, security notes | hand / agent |
@@ -53,7 +54,8 @@ they are (a file or directory whose name begins with a dot is left out).
   still build from the older translations; `--stale` lists what is behind,
   and `--mark` records a language once it is brought up to date. A
   language whose directory lacks a file is left out of the site until it
-  is whole. The policy pages are legal text and stay in English alone.
+  is whole. The policy pages are translated too: a change to one is made in
+  every language in the same commit, and the English is the one that binds.
 - **A visitor's language.** An English page sends a visitor on to the same
   page in the first language of their browser's list that the site has,
   unless English comes first or they have picked a language from the bar's
@@ -67,6 +69,8 @@ they are (a file or directory whose name begins with a dot is left out).
   page's carousel of screenshots (by itself every five seconds, never for
   a visitor who asked for less motion), and open a screenshot in a
   dialog over the page.
+- **Chrome, Firefox, Edge**, in that order wherever the three are named or
+  offered, in every language: the order of their use.
 - **One bar on every page.** `siteNav` in `dev/site.mjs` writes the same
   links, with the page being read marked, into the front page, the guides
   and the policy pages (`privacy/`, `terms/`, `licences/`), so a visitor never lands on a page without the
@@ -90,7 +94,7 @@ they are (a file or directory whose name begins with a dot is left out).
   without leaving the old target in place.
 - **A user-facing change updates `user-guide.md`** in the same commit; a new
   key feature also gets a line in the README's feature list.
-- **Policy pages are legal text.** Change `privacy/` or `terms/` only when the
+- **Policy pages are legal text.** Change `pages/privacy.html` or `pages/terms.html` only when the
   owner asks or a feature makes them wrong (a new permission, a new kind of
   data); bump the version and the effective date, and mention it in the
   release notes. The stores link to these exact addresses, and the iPhone

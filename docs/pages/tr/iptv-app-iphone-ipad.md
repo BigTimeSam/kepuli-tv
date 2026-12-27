@@ -75,9 +75,8 @@ hesabını ya da Stalker portalını sen getirirsin.
 ## Bilmekte fayda var
 
 - Kepuli-TV’nin kendisi hiçbir şey toplamaz. Uygulamanın Chromecast
-  bölümünün Google’a ne gönderdiği [gizlilik politikasında](/privacy/) yazar
-  (İngilizce).
+  bölümünün Google’a ne gönderdiği [gizlilik politikasında](/privacy/) yazar.
 - Uygulamanın dayandığı kodun lisansları [lisanslar
-  sayfasındadır](/licences/) (İngilizce).
+  sayfasındadır](/licences/).
 - Sorular ve hatalar: [projenin GitHub’daki sorun
   kayıtları](https://github.com/BigTimeSam/kepuli-tv/issues).

@@ -185,8 +185,9 @@ that way (`KEPULI_LOAD_EXTENSION=1`, see `dev/screenshot.mjs`).
 
 `docs/` is the GitHub Pages site at
 [kepuli.tv](https://kepuli.tv/). The
-privacy policy, the terms of use and the licences are hand-written HTML in
-`docs/privacy/`, `docs/terms/` and `docs/licences/` (the last holds the
+privacy policy, the terms of use and the licences are written as HTML in
+`docs/pages/{privacy,terms,licences}.html`, with translations beside each
+language's guides (the last holds the
 notices of `vendor/` and, for the iPhone and iPad app, those of Google's
 Cast SDK as its download ships them; they are replaced when `ios/vendor.mjs`
 pins another version). The front page is the repository's README.md, rendered into

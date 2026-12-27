@@ -1,18 +1,18 @@
 ---
 title: Pyetje dhe përgjigje | Kepuli-TV – Luajtës IPTV
-description: A është Kepuli-TV falas? A vjen me kanale? A punon në Android dhe në iPhone? Përgjigje të shkurtra për shtesën e luajtësit IPTV për Chrome dhe Firefox.
+description: A është Kepuli-TV falas? A vjen me kanale? A punon në Android dhe në iPhone? Përgjigje të shkurtra për luajtësin IPTV për Chrome, Firefox, Edge dhe Android.
 alt: Kepuli-TV duke luajtur një kanal drejtpërdrejt pranë listës së kanaleve
 ---
 
 # Pyetje dhe përgjigje
 
-Përgjigje të shkurtra për Kepuli-TV, shtesën falas të luajtësit IPTV për
-Chrome dhe Firefox, me një lidhje te faqja ku gjenden hapat.
+Përgjigje të shkurtra për Kepuli-TV, luajtësin IPTV falas për Chrome, Firefox,
+Edge dhe Android, me një lidhje te faqja ku gjenden hapat.
 
 ## A është Kepuli-TV falas?
 
-Po. Është falas dhe me kod të hapur, nën licencën MIT. Nuk ka llogari te
-ne, nuk ka version me pagesë, dhe shtesa nuk na dërgon asgjë.
+Po. Është falas dhe me kod të hapur, nën licencën MIT. Nuk ka llogari te ne,
+nuk ka version me pagesë, dhe luajtësi nuk na dërgon asgjë.
 
 ## A vjen Kepuli-TV me kanale?
 
@@ -22,25 +22,36 @@ Ne nuk shesim, nuk ofrojmë dhe nuk rekomandojmë abonime IPTV.
 
 ## Në cilët shfletues punon?
 
-Në Google Chrome 116 ose më të ri dhe Mozilla Firefox 130 ose më të ri në
-kompjuter, në Firefox për Android 142 ose më të ri, dhe në Orion në iPhone.
-Shih [Chrome](/iptv-player-chrome/), [Firefox](/iptv-player-firefox/),
-[Android](/iptv-player-android/) dhe [iPhone](/iptv-player-iphone/).
+Në Google Chrome 116 ose më të ri, Mozilla Firefox 130 ose më të ri dhe
+Microsoft Edge në kompjuter, në Firefox për Android 142 ose më të ri, dhe në
+Orion në iPhone. Shih [Chrome](/iptv-player-chrome/),
+[Firefox](/iptv-player-firefox/), [Android](/iptv-player-android/) dhe
+[iPhone](/iptv-player-iphone/).
 
 ## A ka Kepuli-TV lidhje me ndonjë ofrues IPTV?
 
-Jo, dhe as me Google, Mozilla apo Kagi. Përdore vetëm për përmbajtje që ke
-të drejtë ta shikosh.
+Jo, dhe as me ndonjë kompani tjetër: është një projekt i pavarur. Përdore
+vetëm për përmbajtje që ke të drejtë ta shikosh.
 
 ## A punon në Android?
 
-Po, në Firefox për Android. Chrome për Android nuk instalon shtesa. Hapat
-janë te [faqja për Android](/iptv-player-android/).
+Po. Kepuli-TV është aplikacion më vete për telefona dhe tabletë Android, në
+testim në Google Play: për t'u bashkuar me testimin duhen tre hapa, që gjenden
+te [faqja e aplikacionit për Android](/iptv-app-android/). Punon edhe në
+[Firefox për Android](/iptv-player-android/). Chrome për Android nuk instalon
+shtesa.
+
+## A punon në Android TV dhe Google TV?
+
+Po, si i njëjti [aplikacion për Android](/iptv-app-android/), i përdorur me
+telekomandë. Me testimin bashkohesh në një telefon ose kompjuter, dhe
+aplikacionin e instalon nga Play Store i vetë televizorit.
 
 ## A punon në iPhone?
 
-Po, në shfletuesin Orion, i cili instalon shtesat e Firefox-it në iOS.
-Safari nuk e bën këtë. Hapat janë te [faqja për iPhone](/iptv-player-iphone/).
+Po, në shfletuesin Orion, i cili instalon shtesat e Firefox-it në iOS. Safari
+nuk e bën këtë. Hapat janë te [faqja për iPhone](/iptv-player-iphone/). Së
+shpejti vjen edhe një aplikacion më vete për iPhone dhe iPad.
 
 ## Si ta shtoj një listë M3U?
 
@@ -70,8 +81,8 @@ pika vazhdimi, dhe skedarët MKV luhen në skedën e shfletuesit. Shih
 
 ## A më duhet një luajtës tjetër?
 
-Jo. Gjithçka luhet në skedën e shfletuesit. Për atë skedar të rrallë që
-shfletuesi nuk e luan dot, menyja e luajtësit ia kalon transmetimin VLC-së.
+Jo. Gjithçka luhet në vetë Kepuli-TV. Për atë skedar të rrallë që nuk e luan
+dot, menyja e luajtësit ia kalon transmetimin VLC-së.
 
 ## A mund të incizoj?
 
@@ -81,9 +92,9 @@ për përdorimin tënd.
 
 ## Ku mbahen emri i përdoruesit dhe fjalëkalimi im?
 
-Në hapësirën e ruajtjes së vetë shfletuesit, në pajisjen tënde. Në
-kompjuterët e tu të tjerë mbërrijnë vetëm nëse ndez sinkronizimin dhe
-përfshin fjalëkalimet. Shih [politikën e privatësisë](/privacy/).
+Në hapësirën e ruajtjes së vetë luajtësit, në pajisjen tënde. Në kompjuterët e
+tu të tjerë mbërrijnë vetëm nëse ndez sinkronizimin dhe përfshin fjalëkalimet.
+Shih [politikën e privatësisë](/privacy/).
 
 ## Cilat gjuhë flet?
 
@@ -91,6 +102,7 @@ Tridhjetë, që ndërrohen te cilësimet.
 
 ## Diçka nuk punon. Ku të pyes?
 
-[Udhëzuesi i përdorimit](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (në anglisht) shpjegon shkaqet e zakonshme. Për
-një gabim, hap një [çështje në GitHub](https://github.com/BigTimeSam/kepuli-tv/issues)
-me shfletuesin tënd dhe hapat, pa kredencialet e tua.
+[Udhëzuesi i përdorimit](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong)
+(në anglisht) shpjegon shkaqet e zakonshme. Për një gabim, hap një
+[çështje në GitHub](https://github.com/BigTimeSam/kepuli-tv/issues) me
+shfletuesin ose pajisjen tënde dhe hapat, pa kredencialet e tua.

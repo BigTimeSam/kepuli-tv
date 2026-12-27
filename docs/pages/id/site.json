@@ -1,11 +1,38 @@
 {
- "frontTitle": "Kepuli-TV – Pemutar IPTV untuk Chrome dan Firefox, gratis dan sumber terbuka",
- "meta": "README ekstensi browser Kepuli-TV, versi {version}.",
+ "frontTitle": "Kepuli-TV – Pemutar IPTV untuk Chrome, Firefox, Edge, dan Android, gratis dan sumber terbuka",
+ "version": "Versi {version}",
+ "heroTitle": "Langganan IPTV-mu di komputer, ponsel, dan televisi",
  "source": "Kode sumber di GitHub",
- "lead": "Langganan IPTV milikmu sendiri, diputar di tab browser: TV langsung dengan panduan acara, film dan serial, perekaman, dalam tiga puluh bahasa. Gratis dan sumber terbuka.",
+ "lead": "TV langsung dengan panduan acara, film, serial, dan perekaman: di tab browser, dan di Android lewat aplikasi tersendiri. Gratis, sumber terbuka, dan dalam tiga puluh bahasa.",
  "addChrome": "Tambahkan ke Chrome",
  "addFirefox": "Tambahkan ke Firefox",
- "noteAndroid": "Di Android, Kepuli-TV dipasang di Firefox:",
+ "addEdge": "Tambahkan ke Edge",
+ "extension": "Ekstensi browser",
+ "app": "Aplikasi",
+ "iosApp": "iPhone dan iPad",
+ "soon": "Segera hadir",
+ "android": "Aplikasi Android",
+ "androidTitle": "Di ponsel, tablet, dan televisimu",
+ "androidText": "Aplikasi Android adalah pemutar yang sama, disesuaikan untuk jari dan remote. Aplikasi ini sedang diuji di Google Play, dan siapa pun boleh bergabung: tiga langkah, beberapa menit, tanpa biaya.",
+ "stepTitles": [
+  "Gabung dengan para penguji",
+  "Jadilah penguji",
+  "Instal aplikasinya"
+ ],
+ "stepTexts": [
+  "Buka grupnya dengan login ke akun Google yang dipakai perangkatmu di Play Store, lalu tekan Gabung ke grup.",
+  "Buka halaman pengujian di Google Play dengan akun yang sama, lalu tekan Jadilah penguji.",
+  "Instal Kepuli-TV dari Google Play. Jika halamannya tidak ditemukan, tunggu beberapa menit lalu coba lagi."
+ ],
+ "stepButtons": [
+  "Buka grup",
+  "Buka halaman pengujian",
+  "Buka Google Play"
+ ],
+ "androidTv": "Untuk televisi, lakukan dua langkah pertama di ponsel atau komputer, lalu cari Kepuli-TV di Play Store televisi itu sendiri.",
+ "androidMore": "Petunjuk lengkap untuk setiap perangkat",
+ "devicesAlt": "Kepuli-TV di televisi, tablet, dan ponsel",
+ "noteAndroid": "Lebih suka memakai browser? Di Android, Kepuli-TV juga bisa dipasang di Firefox:",
  "noteIos": "Di iPhone, Kepuli-TV dipasang di browser Orion:",
  "howTo": "cara menyiapkannya",
  "videoAlt": "Kepuli-TV memutar saluran langsung di samping daftar saluran",
@@ -36,6 +63,5 @@
  "licence": "Lisensi MIT",
  "privacy": "Kebijakan Privasi",
  "terms": "Ketentuan Penggunaan",
- "inEnglish": "dalam bahasa Inggris",
- "affiliation": "Kepuli-TV hanyalah pemutar dan tidak berafiliasi dengan penyedia IPTV mana pun, Google, Mozilla, maupun Kagi."
+ "affiliation": "Kepuli-TV hanyalah pemutar: proyek independen yang tidak berafiliasi dengan penyedia IPTV atau perusahaan lain mana pun. Nama dan logo browser adalah merek dagang pemiliknya masing-masing."
 }

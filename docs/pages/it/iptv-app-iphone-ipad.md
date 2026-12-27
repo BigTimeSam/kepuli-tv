@@ -79,9 +79,8 @@ Stalker che hai già.
 ## Buono a sapersi
 
 - Kepuli-TV di per sé non raccoglie nulla. Ciò che la parte Chromecast
-  dell'app invia a Google è nell'[informativa sulla privacy](/privacy/) (in
-  inglese).
+  dell'app invia a Google è nell'[informativa sulla privacy](/privacy/).
 - Le licenze del codice su cui si basa l'app sono nella [pagina delle
-  licenze](/licences/) (in inglese).
+  licenze](/licences/).
 - Domande e problemi: [le issue del progetto su
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).

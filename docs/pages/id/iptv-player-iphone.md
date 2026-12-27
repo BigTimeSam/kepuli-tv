@@ -38,5 +38,6 @@ Stalker milikmu lalu diputar di tab Orion.
 
 - Kepuli-TV sudah diuji di iPhone. Orion juga berjalan di iPad, tetapi di
   sana belum dicoba.
-- Di Android jalannya lewat Firefox: lihat [Android](/iptv-player-android/).
+- Aplikasi tersendiri untuk iPhone dan iPad akan segera hadir. Untuk Android
+  sudah ada: lihat [aplikasi Android](/iptv-app-android/).
 - Selebihnya ada di [panduan pengguna](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (dalam bahasa Inggris).

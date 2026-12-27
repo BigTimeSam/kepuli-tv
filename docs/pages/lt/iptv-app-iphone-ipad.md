@@ -75,8 +75,8 @@ arba Stalker portalą, kurį jau turi.
 ## Verta žinoti
 
 - Pati Kepuli-TV nieko nerenka. Ką programėlės Chromecast dalis siunčia
-  Google, parašyta [privatumo politikoje](/privacy/) (anglų kalba).
+  Google, parašyta [privatumo politikoje](/privacy/).
 - Kodo, kuriuo remiasi programėlė, licencijos yra [licencijų
-  puslapyje](/licences/) (anglų kalba).
+  puslapyje](/licences/).
 - Klausimai ir gedimai: [projekto užklausos
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).

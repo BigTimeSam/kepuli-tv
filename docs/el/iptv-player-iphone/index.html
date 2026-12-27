@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Κλείσιμο" data-previous="Προηγούμενη εικόνα" data-next="Επόμενη εικόνα" data-screenshot="Στιγμιότυπο οθόνης">
@@ -60,9 +60,11 @@
   <button type="button" class="site-menu" aria-label="Μενού" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../../el/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Αρχική</a>
+    <a href="../../el/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Εφαρμογή Android</a>
     <details class="current">
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Οδηγίες</summary>
       <ul>
+        <li><a href="../../el/iptv-app-android/">IPTV player για Android</a></li>
         <li><a href="../../el/iptv-player-chrome/">IPTV player για Chrome</a></li>
         <li><a href="../../el/iptv-player-firefox/">IPTV player για Firefox</a></li>
         <li><a href="../../el/iptv-player-android/">IPTV player για Android, στον Firefox</a></li>
@@ -125,6 +127,8 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>IPTV player για iPhone, στο Orion</h1>
 <p class="lead">Το Safari και οι άλλοι browsers στο iOS δεν εγκαθιστούν επεκτάσεις τέτοιου
 είδους. Το Orion, ένας browser της Kagi, το κάνει: εγκαθιστά πρόσθετα του
@@ -132,16 +136,20 @@ Firefox στο iPhone, και το Kepuli-TV είναι ένα από αυτά. 
 M3U, ο λογαριασμός Xtream Codes ή η πύλη Stalker παίζει τότε σε καρτέλα του
 Orion.</p>
 <p class="stores">
-  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone" target="_blank" rel="noopener">Προσθήκη στο Firefox</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Προσθήκη στο Firefox</a>
 </p>
+</div>
 <figure class="shot">
   <a href="../../img/05-movie.png"><img src="../../img/05-movie.png" width="1280" height="800" alt="Το Kepuli-TV παίζει μια ταινία με την περιγραφή της δίπλα στον κατάλογο"></a>
   <figcaption>Ό,τι φαίνεται είναι φανταστικό περιεχόμενο επίδειξης.</figcaption>
 </figure>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="εγκατάσταση-στο-iphone">Εγκατάσταση στο iPhone</h2>
 
-<ol>
+<ol class="steps">
   <li>Εγκατάστησε το <a href="https://apps.apple.com/app/orion-browser-by-kagi/id1484498200" target="_blank" rel="noopener">Orion Browser by Kagi</a>
 από το App Store.</li>
   <li>Στο μενού του Orion διάλεξε <strong>Extensions</strong>, μετά <strong>+</strong> και <strong>Install
@@ -150,7 +158,8 @@ Firefox extension</strong>, αναζήτησε το Kepuli-TV και εγκατ�
 ανοίγει σε καρτέλα.</li>
   <li>Επικόλλησε τη διεύθυνση που σου έστειλε ο πάροχος και πάτησε <strong>Σύνδεση</strong>.</li>
 </ol>
-
+</section>
+<section class="panel">
 <h2 id="πώς-παίζει-στο-iphone">Πώς παίζει στο iPhone</h2>
 
 <ul>
@@ -168,27 +177,32 @@ iPhone, με υπότιτλους, και το <strong>AirPlay</strong> είνα
   <li><strong>Μια προγραμματισμένη εγγραφή</strong> περιμένει να είναι το πρόγραμμα
 αναπαραγωγής ανοιχτό σε καρτέλα.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="καλό-να-ξέρεις">Καλό να ξέρεις</h2>
 
 <ul>
   <li>Το Kepuli-TV έχει δοκιμαστεί και μετρηθεί στο iPhone. Το Orion τρέχει και
 στο iPad, όπου δεν έχει δοκιμαστεί ακόμα.</li>
-  <li>Στο Android ο δρόμος είναι ο Firefox: δες <a href="../../el/iptv-player-android/">Android</a>.</li>
+  <li>Έρχεται αυτόνομη εφαρμογή για iPhone και iPad. Για Android υπάρχει ήδη: δες
+<a href="../../el/iptv-app-android/">την εφαρμογή για Android</a>.</li>
   <li>Όλα τα υπόλοιπα είναι στον <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md" target="_blank" rel="noopener">οδηγό χρήσης</a> (στα αγγλικά).</li>
 </ul>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Απόκτησε το Kepuli-TV</h2>
 <p>Δωρεάν και ανοιχτού κώδικα. Δεν περιέχει κανάλια: φέρε τη δική σου συνδρομή και χρησιμοποίησέ το μόνο για περιεχόμενο που έχεις δικαίωμα να βλέπεις.</p>
 <p class="stores">
-  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone-end" target="_blank" rel="noopener">Προσθήκη στο Firefox</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Προσθήκη στο Firefox</a>
 </p>
 </section>
 
 <nav class="guides" aria-labelledby="guides">
 <h2 id="guides">Οδηγίες</h2>
 <ul>
+  <li><a href="../../el/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV player για Android</strong></a></li>
   <li><a href="../../el/iptv-player-chrome/"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV player για Chrome</strong></a></li>
   <li><a href="../../el/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV player για Firefox</strong></a></li>
   <li><a href="../../el/iptv-player-android/"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV player για Android, στον Firefox</strong></a></li>
@@ -198,14 +212,13 @@ iPhone, με υπότιτλους, και το <strong>AirPlay</strong> είνα
   <li><a href="../../el/stalker-portal-player/"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Πύλη Stalker στον browser</strong></a></li>
   <li><a href="../../el/iptv-epg-guide/"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV player με οδηγό προγράμματος</strong></a></li>
   <li><a href="../../el/mkv-player-browser/"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV στον browser, με ήχο και υπότιτλους</strong></a></li>
-  <li><a href="../../el/faq/"><img src="../../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Ερωτήσεις και απαντήσεις</strong></a></li>
 </ul>
 </nav>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, Άδεια MIT. <a href="../../privacy/">Πολιτική απορρήτου</a>, <a href="../../terms/">Όροι χρήσης</a> (στα αγγλικά)</p>
-  <p>Το Kepuli-TV είναι μόνο πρόγραμμα αναπαραγωγής και δεν συνδέεται με κανέναν πάροχο IPTV ούτε με την Google, τη Mozilla ή την Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Άδεια MIT. <a href="../../el/privacy/">Πολιτική απορρήτου</a>, <a href="../../el/terms/">Όροι χρήσης</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Ο κώδικας στο GitHub</a>. Έκδοση 1.19.1.</p>
+  <p>Το Kepuli-TV είναι μόνο πρόγραμμα αναπαραγωγής: ένα ανεξάρτητο έργο που δεν συνδέεται με κανέναν πάροχο IPTV ούτε με άλλη εταιρεία. Τα ονόματα και τα λογότυπα των browsers είναι εμπορικά σήματα των κατόχων τους.</p>
 </footer>
 
 </div>

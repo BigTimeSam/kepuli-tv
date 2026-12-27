@@ -1,12 +1,15 @@
 ---
 title: IPTV-soitin Androidiin Firefoxissa, ilmainen | Kepuli-TV
-description: Katso omaa IPTV-tilaustasi Android-puhelimella tai -tabletilla ilman erillistä sovellusta. Kepuli-TV asennetaan Androidin Firefoxiin lisäosana, ilmainen ja avointa lähdekoodia.
+description: Katso omaa IPTV-tilaustasi Firefoxissa Android-puhelimella tai -tabletilla. Kepuli-TV asennetaan Androidin Firefoxiin lisäosana, ilmainen ja avointa lähdekoodia.
 alt: Kepuli-TV toistaa suoraa kanavaa kanavalistan vieressä
 ---
 
 # IPTV-soitin Androidiin, Firefoxissa
 
-Android-puhelimessa ja -tabletissa Kepuli-TV toimii Firefoxissa, johon voi
+Kepuli-TV:llä on [oma Android-sovellus](/iptv-app-android/) puhelimeen,
+tablettiin ja televisioon, ja se on testattavana Google Playssa. Tämä sivu on
+niille, jotka käyttävät soitinta mieluummin selaimessa: Android-puhelimessa
+ja -tabletissa Kepuli-TV toimii Firefoxissa, johon voi
 asentaa lisäosia samaan tapaan kuin tietokoneella. Androidin Chromeen ei voi
 asentaa laajennuksia, joten selain on Firefox. Soitin on sama: suorat
 kanavat ohjelmaoppaineen sekä elokuvat ja sarjat omasta
@@ -42,8 +45,8 @@ M3U-soittolistastasi, Xtream Codes -tililtäsi tai Stalker-portaalistasi.
 
 ## Hyvä tietää
 
-- Android TV:tä ja digibokseja ei ole kokeiltu: tämä on puhelimille ja
-  tableteille, joissa on Firefox.
+- Android TV:lle ja Google TV:lle on [sovellus](/iptv-app-android/): tämä on
+  puhelimille ja tableteille, joissa on Firefox.
 - iPhonessa käytetään toista selainta: katso
   [iPhone](/iptv-player-iphone/).
 - Kaikki muu on [käyttöoppaassa](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (englanniksi).

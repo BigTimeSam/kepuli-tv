@@ -1,17 +1,18 @@
 # Kepuli-TV – IPTV Player
 
-En gratis IPTV-afspiller med åben kildekode til Chrome og Firefox. Medbring
-din egen Xtream Codes-konto, M3U-afspilningsliste eller Stalker-portal, og se
-live-tv, film og serier i en browserfane. Der er ingen app at installere og
-ingen konto hos os, og dine oplysninger bliver i din browser.
+En gratis IPTV-afspiller med åben kildekode til Chrome, Firefox og Edge og en
+app til Android-telefoner, tablets og tv. Medbring din egen Xtream
+Codes-konto, M3U-afspilningsliste eller Stalker-portal, og se live-tv, film og
+serier. Der er ingen konto hos os, og dine oplysninger bliver på din enhed.
 
-| Browser | Installation |
+| Enhed eller browser | Installation |
 | --- | --- |
 | Google Chrome 116 eller nyere | [Chrome Web Store](https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi) |
 | Mozilla Firefox 130 eller nyere | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
+| Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj) |
+| Android-telefon, tablet eller tv: appen | Testes på Google Play, se [Android-appen](#android-appen) |
 | Android: Firefox til Android 142 eller nyere | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), se [På telefon eller tablet](#på-telefon-eller-tablet) |
 | iPhone (iOS): Orion | Orions egen liste over udvidelser, se [På telefon eller tablet](#på-telefon-eller-tablet) |
-| Android-telefon, tablet eller tv: appen | Testes på Google Play, se [Android-appen](#android-appen) |
 
 **[Se rundturen på fire minutter på YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -22,17 +23,19 @@ tredive sprog.
 ## De vigtigste funktioner
 
 - **Live-tv** efter land og emne, med det, der sendes nu, en interaktiv
-  programguide, genafspilning og programsøgning
+  programguide, genafspilning og programsøgning; en kanal, hvis stream rækker
+  bagud, kan spoles så langt tilbage, som den går
 - **Film og serier** som covers eller liste, filtreret efter kategori og
   længde, med handling, bedømmelse, instruktør, medvirkende, lignende titler
-  og filens format, og om den kan afspilles i din browser; film markeres som
+  og filens format, og om den kan afspilles på din enhed; film markeres som
   set, afspilningen fortsætter, hvor du slap, og næste afsnit følger
 - **En startside** med det, du lod ligge halvvejs, det, der sendes på dine
   kanaler nu og snart, og de kanaler, du har set for nylig
 - **MKV i browseren**, også med spoling, med undertekster i den størrelse og
   stil, du vælger, og alle lydspor, også AC-3, E-AC-3 og DTS
 - **Optagelse** af den kanal, du ser, eller af et program planlagt fra
-  guiden, gemt i browseren og som fil, når du vil
+  guiden, gemt i afspilleren og som fil, når du vil, som udsendt eller
+  komprimeret til omkring den halve størrelse
 - **To kanaler side om side**, når dit abonnement tillader to streams, eller
   du har en konto mere hos samme udbyder
 - **Favoritter** overalt, personlige kanallister, og kun de lande og
@@ -41,12 +44,13 @@ tredive sprog.
   browserens egen synkronisering, slået fra, indtil du slår den til
 - **Chromecast**, billede i billede og overdragelse til VLC eller en anden
   afspiller
-- **Lavet til tastaturet**, på tredive sprog, mørk eller lys
+- **Lavet til tastaturet**, fingeren og fjernbetjeningen, på tredive sprog, mørk
+  eller lys
 
 ## Kom i gang
 
 1. Installér Kepuli-TV fra din browsers butik, og klik på ikonet på
-   værktøjslinjen.
+   værktøjslinjen, eller åbn Android-appen.
 2. Indsæt din udbyders M3U-adresse (eller vælg afspilningslisten som fil),
    eller indtast Xtream Codes-serveren, brugernavn og adgangskode, eller en
    Stalker-portal med den MAC-adresse, der er registreret på dit abonnement.
@@ -158,7 +162,7 @@ Udvikleren sælger, leverer eller anbefaler ikke IPTV-abonnementer eller
 ingen tilknytning til nogen udbyder, og dets navn og logo må ikke bruges til
 at markedsføre eller anbefale en.
 
-Dine loginoplysninger opbevares i browserens eget lager på din computer og
+Dine loginoplysninger opbevares i afspillerens eget lager på din enhed og
 når kun andre computere, hvis du slår synkronisering til og medtager
 adgangskoder. Se [privatlivspolitikken](https://kepuli.tv/privacy/)
 og [vilkårene for brug](https://kepuli.tv/terms/).

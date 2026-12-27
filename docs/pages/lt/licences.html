@@ -1,0 +1,67 @@
+---
+title: Licencijos | Kepuli-TV
+description: Atvirasis kodas, kuriuo remiasi Kepuli-TV naršyklės plėtinyje ir iPhone bei iPad programėlėje, su kiekviena licencija ir išeitinio kodo vieta.
+note: Tai vertimas. Jei jis skiriasi nuo angliško teksto, galioja angliškas tekstas:
+---
+
+<h1>Licencijos</h1>
+<p class="meta">Kodas, kuriuo remiasi Kepuli-TV naršyklės plėtinyje ir iPhone bei iPad programėlėje. Skirta Kepuli-TV 1.15.0 ir Google Cast SDK 4.8.6.</p>
+
+<h2><span class="num">1.</span>Kepuli-TV</h2>
+<p>
+  Paties Kepuli-TV kodas yra atvirasis, platinamas pagal MIT licenciją. Išeitinis kodas yra
+  <a href="https://github.com/BigTimeSam/kepuli-tv">github.com/BigTimeSam/kepuli-tv</a>.
+</p>
+<!-- notices -->
+<h2><span class="num">2.</span>hls.js ir mpegts.js</h2>
+<p>
+  <a href="https://github.com/video-dev/hls.js">hls.js</a> 1.7.4 atkuria HLS srautus, o
+  <a href="https://github.com/xqq/mpegts.js">mpegts.js</a> 1.8.2 atkuria MPEG-TS srautus. Abi
+  bibliotekos naudojamos nepakeistos pagal Apache License, Version 2.0; mpegts.js sudėtyje yra es6-promise
+  (MIT licencija, © 2014 Yehuda Katz, Tom Dale, Stefan Penner ir bendraautoriai). Licencijos
+  tekstas yra <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>
+  ir visas pateiktas tarp 4 skyriaus pranešimų.
+</p>
+
+<h2><span class="num">3.</span>FFmpeg garso dekoderiai</h2>
+<p>
+  AC-3, E-AC-3 ir DTS garsą dekoduoja ir į AAC koduoja WebAssembly komponentas, sukompiliuotas iš
+  <a href="https://ffmpeg.org/">FFmpeg</a> dalių (žyma n7.1.5, © 2000–2024 FFmpeg
+  kūrėjai): dekoderių <code>ac3</code>, <code>eac3</code> ir <code>dca</code>,
+  analizatorių <code>ac3</code> ir <code>dca</code> ir koduotuvo <code>aac</code>. FFmpeg
+  licencijuojama pagal GNU Lesser General Public License, 2.1 arba vėlesnę versiją. Šiame
+  komponente nėra jokios GPL ar nelaisvos dalies, o FFmpeg išeitinis kodas kompiliuojamas toks, koks yra, be pakeitimų.
+</p>
+<div class="note">
+  <p>
+    <strong>Išeitinis kodas ir kaip komponentą sukompiliuoti iš naujo.</strong> Visos kompiliavimo komandos yra
+    Kepuli-TV saugyklos faile <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/build.sh"><code>dev/wasm/build.sh</code></a>,
+    kuris atsisiunčia pirmiau nurodyta žyma pažymėtą FFmpeg išeitinį kodą iš
+    <a href="https://github.com/FFmpeg/FFmpeg">github.com/FFmpeg/FFmpeg</a>; vienintelis šiai
+    bibliotekai parašytas kodas yra
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffaudio.c"><code>dev/wasm/ffaudio.c</code></a>.
+    Paleidus scenarijų gaunamas tas pats <code>ffaudio.wasm</code>, o su kita FFmpeg versija
+    gaunama ta pati sąsaja iš tos versijos. Biblioteka yra atskiras failas
+    (<code>vendor/ffaudio/ffaudio.wasm</code>), įkeliamas, kai jo prireikia, o visas
+    Kepuli-TV yra atvirojo kodo, todėl plėtinį ir programėlę galima sukompiliuoti su pakeista
+    jos versija.
+  </p>
+</div>
+<p>
+  Antrame to paties FFmpeg išeitinio kodo komponente yra vien H.264 ir MPEG-2 dekoderiai
+  (<code>vendor/ffvideo/ffvideo.wasm</code>, jam parašytas kodas –
+  <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffvideo.c"><code>dev/wasm/ffvideo.c</code></a>).
+  Jis dekoduoja kanalo vaizdą ten, kur jo neperskaito pačios naršyklės dekoderis, pirmiausia
+  kanalus su pakaitine skleistine naršyklėje Chrome. Jam galioja ta pati licencija, tas pats
+  scenarijus ir tos pačios sąlygos.
+</p>
+<!-- notices -->
+<h2><span class="num">4.</span>Google Cast SDK iPhone ir iPad programėlėje</h2>
+<p>
+  Srauto adresą į Chromecast programėlė siunčia naudodama Google Cast SDK, skirtą iOS (4.8.6);
+  tai pačios Google programinė įranga, naudojama pagal
+  <a href="https://developers.google.com/cast/docs/terms">Google Cast SDK Additional Developer Terms of Service</a>.
+  Naršyklės plėtinyje jo nėra. SDK remiasi toliau nurodytomis atvirojo kodo
+  bibliotekomis; tai jų pranešimai tokie, kokius Google pateikia kartu su SDK.
+</p>
+<!-- notices -->

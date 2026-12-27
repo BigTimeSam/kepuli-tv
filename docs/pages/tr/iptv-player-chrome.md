@@ -43,9 +43,11 @@ sunucuyu kapsar.
 
 ## Bilmekte fayda var
 
-- Android’deki ve iPhone’daki Chrome eklenti kurmaz. Telefon için bkz.
-  [Android](/iptv-player-android/) ve
-  [iPhone](/iptv-player-iphone/).
+- Microsoft Edge’de aynı eklenti, tarayıcının kendi mağazası Edge
+  Eklentileri’nde bulunur.
+- Android’deki ve iPhone’daki Chrome eklenti kurmaz. Telefon, tablet ya da
+  televizyon için bkz. [Android uygulaması](/iptv-app-android/);
+  [iPhone](/iptv-player-iphone/) için kendi sayfasına bak.
 - MKV dosyaları sekmede oynar, ileri geri sarma dahil; AC-3, E-AC-3 ve DTS
   sesiyle: bkz. [Tarayıcıda MKV](/mkv-player-browser/).
 - Gerisi [kullanım kılavuzunda](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (İngilizce).

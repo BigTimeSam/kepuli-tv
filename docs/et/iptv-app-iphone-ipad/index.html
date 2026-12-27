@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Sulge" data-previous="Eelmine pilt" data-next="Järgmine pilt" data-screenshot="Ekraanipilt">
@@ -107,22 +107,29 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>Kepuli-TV iPhone’is ja iPadis</h1>
 <p class="lead">Rakendus Kepuli-TV mängib sinu oma IPTV-tellimust iPhone’is või iPadis:
 otsekanalid koos saatekavaga, filmid ja sarjad. Sellega ei tule kaasa
 kanaleid ega pakkujat. Sina tood M3U-esitusloendi, Xtream Codesi konto või
 Stalkeri portaali, mis sul juba on.</p>
 
+</div>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="ühenda-oma-tellimus">Ühenda oma tellimus</h2>
 
-<ol>
+<ol class="steps">
   <li>Ava Kepuli-TV. Esimesel korral küsib see, kuidas sinu pakkujani jõuda.</li>
   <li>Kleebi pakkuja saadetud aadress. Link, mis sisaldab sinu kasutajanime ja
 parooli, täidab ülejäänud väljad ise.</li>
   <li>Vajuta <strong>Ühenda</strong>. Ilmuvad sinu kanalid, filmid ja sarjad.</li>
 </ol>
-
+</section>
+<section class="panel">
 <h2 id="kolm-tellimuse-liiki">Kolm tellimuse liiki</h2>
 
 <ul>
@@ -133,7 +140,8 @@ XMLTV-aadressilt, mille esitusloend nimetab või mille sisestad ise.</li>
   <li><strong>Stalkeri portaal</strong>: portaali aadress ja MAC-aadress, mille pakkuja on
 sinu seadmele registreerinud.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="edasta-chromecastile">Edasta Chromecastile</h2>
 
 <ul>
@@ -150,7 +158,8 @@ seansi, misjärel pilt jätkub siin.</li>
 siis, kui pakkuja server lubab teisel seadmel seda lugeda. Kõike muud,
 näiteks MKV-filmi, mängitakse siin, ja Kepuli-TV ütleb seda.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="meeldetuletused">Meeldetuletused</h2>
 
 <ul>
@@ -159,7 +168,8 @@ näiteks MKV-filmi, mängitakse siin, ja Kepuli-TV ütleb seda.</li>
 teavitustena</strong>, tuleb meeldetuletus teavitusena minut enne saate algust,
 ka siis, kui Kepuli-TV on suletud. Puuduta seda ja kanal käivitub.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="kuidas-rakendus-käitub">Kuidas rakendus käitub</h2>
 
 <ul>
@@ -181,22 +191,25 @@ seepärast on nupp <strong>Salvesta</strong>, <strong>Salvestised</strong> ja pl
 iPhone’is ja iPadis välja jäetud. Kanali arhiivi (järelvaatamist)
 mängitakse nagu tavaliselt ja Kepuli-TV arvuti brauseris salvestab.</li>
 </ul>
-
+</section>
+<section class="panel wide">
 <h2 id="hea-teada">Hea teada</h2>
 
 <ul>
   <li>Kepuli-TV ise ei kogu midagi. Mida rakenduse Chromecasti osa Google’ile
-saadab, on kirjas <a href="../../privacy/">privaatsuspoliitikas</a> (inglise keeles).</li>
-  <li>Koodi litsentsid, millele rakendus tugineb, on <a href="../../licences/">litsentside
-lehel</a> (inglise keeles).</li>
+saadab, on kirjas <a href="../../et/privacy/">privaatsuspoliitikas</a>.</li>
+  <li>Koodi litsentsid, millele rakendus tugineb, on <a href="../../et/licences/">litsentside
+lehel</a>.</li>
   <li>Küsimused ja vead: <a href="https://github.com/BigTimeSam/kepuli-tv/issues" target="_blank" rel="noopener">projekti probleemid
 GitHubis</a>.</li>
 </ul>
+</section>
+</div>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, MIT-litsents. <a href="../../privacy/">Privaatsuspoliitika</a>, <a href="../../terms/">Kasutustingimused</a> (inglise keeles)</p>
-  <p>Kepuli-TV on ainult mängija ega ole seotud ühegi IPTV-teenusepakkuja, Google'i, Mozilla ega Kagiga.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, MIT-litsents. <a href="../../et/privacy/">Privaatsuspoliitika</a>, <a href="../../et/terms/">Kasutustingimused</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Lähtekood GitHubis</a>. Versioon 1.19.1.</p>
+  <p>Kepuli-TV on ainult mängija: sõltumatu projekt, mis ei ole seotud ühegi IPTV-teenusepakkuja ega muu ettevõttega. Brauserite nimed ja logod on nende omanike kaubamärgid.</p>
 </footer>
 
 </div>

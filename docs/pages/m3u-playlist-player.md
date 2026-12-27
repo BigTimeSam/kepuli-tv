@@ -3,7 +3,7 @@ title: M3U playlist player in the browser, by address or file | Kepuli-TV
 description: Play an M3U or M3U8 playlist in Chrome or Firefox with Kepuli-TV. Paste the playlist's address or choose the file, and get groups, logos, an XMLTV programme guide and catch-up.
 shot: 01-channels
 alt: Channels of a playlist grouped by country in Kepuli-TV, one of them playing
-stores: chrome,firefox
+stores: chrome, firefox, edge, android
 order: 5
 ---
 

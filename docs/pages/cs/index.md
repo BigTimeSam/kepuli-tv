@@ -1,17 +1,19 @@
 # Kepuli-TV – IPTV Player
 
-Bezplatný IPTV přehrávač s otevřeným kódem pro Chrome a Firefox. Přines si
-vlastní účet Xtream Codes, playlist M3U nebo portál Stalker a sleduj živé
-vysílání, filmy a seriály v kartě prohlížeče. Neinstaluješ žádnou aplikaci,
-u nás si nezakládáš žádný účet a tvoje údaje zůstávají v tvém prohlížeči.
+Bezplatný IPTV přehrávač s otevřeným kódem pro Chrome, Firefox a Edge
+a aplikace pro telefony, tablety a televize s Androidem. Přines si vlastní
+účet Xtream Codes, playlist M3U nebo portál Stalker a sleduj živé vysílání,
+filmy a seriály. U nás si nezakládáš žádný účet a tvoje údaje zůstávají v tvém
+zařízení.
 
-| Prohlížeč | Instalace |
+| Zařízení nebo prohlížeč | Instalace |
 | --- | --- |
 | Google Chrome 116 nebo novější | [Chrome Web Store](https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi) |
 | Mozilla Firefox 130 nebo novější | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
+| Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj) |
+| Telefon, tablet nebo televize s Androidem: aplikace | V testování na Google Play, viz [Aplikace pro Android](#aplikace-pro-android) |
 | Android: Firefox pro Android 142 nebo novější | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), viz [Na telefonu nebo tabletu](#na-telefonu-nebo-tabletu) |
 | iPhone (iOS): Orion | Vlastní seznam rozšíření v Orionu, viz [Na telefonu nebo tabletu](#na-telefonu-nebo-tabletu) |
-| Telefon, tablet nebo televize s Androidem: aplikace | V testování na Google Play, viz [Aplikace pro Android](#aplikace-pro-android) |
 
 **[Podívej se na čtyřminutovou prohlídku na YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -22,10 +24,11 @@ jazycích.
 ## Hlavní funkce
 
 - **Živé vysílání** podle země a tématu, s tím, co právě běží, s interaktivním
-  programovým průvodcem, catch-upem a hledáním pořadů
+  programovým průvodcem, catch-upem a hledáním pořadů; kanál, jehož stream
+  sahá do minulosti, přetočíš zpět až tam, kam sahá
 - **Filmy a seriály** jako obaly nebo seznam, filtrované podle kategorie a
   délky, s dějem, hodnocením, režisérem, obsazením, podobnými tituly a
-  formátem souboru, i s tím, jestli se ve tvém prohlížeči přehraje; zhlédnuté
+  formátem souboru, i s tím, jestli se na tvém zařízení přehraje; zhlédnuté
   filmy jsou označené, přehrávání pokračuje tam, kde jsi skončil, a další
   epizoda naváže sama
 - **Úvodní stránka** s tím, co jsi nechal v půlce, co na tvých kanálech běží
@@ -33,7 +36,8 @@ jazycích.
 - **MKV v prohlížeči**, včetně přetáčení, s titulky ve velikosti a stylu,
   které si vybereš, a se všemi zvukovými stopami, i AC-3, E-AC-3 a DTS
 - **Nahrávání** kanálu, který sleduješ, nebo pořadu naplánovaného z průvodce;
-  nahrávka zůstává v prohlížeči a jako soubor ji uložíš, kdy chceš
+  nahrávka zůstává v přehrávači a jako soubor ji uložíš, kdy chceš, buď tak,
+  jak se vysílala, nebo zkomprimovanou zhruba na polovinu
 - **Dva kanály vedle sebe**, pokud předplatné povoluje dva streamy nebo máš
   druhý účet u stejného poskytovatele
 - **Oblíbené** všude, vlastní seznamy kanálů a jen ty země a kategorie, které
@@ -41,12 +45,13 @@ jazycích.
 - **Několik účtů** vedle sebe a synchronizace mezi počítači přes vlastní
   synchronizaci prohlížeče, vypnutá, dokud ji nezapneš
 - **Chromecast**, obraz v obraze a předání do VLC nebo jiného přehrávače
-- **Stavěno pro klávesnici**, ve třiceti jazycích, tmavé nebo světlé
+- **Stavěno pro klávesnici**, prst i dálkový ovladač, ve třiceti jazycích,
+  tmavé nebo světlé
 
 ## Začínáme
 
 1. Nainstaluj Kepuli-TV z obchodu svého prohlížeče a klikni na jeho ikonu na
-   liště nástrojů.
+   liště nástrojů, nebo otevři aplikaci pro Android.
 2. Vlož adresu M3U od poskytovatele (nebo vyber playlist jako soubor), nebo
    zadej server Xtream Codes, uživatelské jméno a heslo, nebo portál Stalker
    s adresou MAC registrovanou k tvému předplatnému.
@@ -64,28 +69,28 @@ Play: Google otevře obchod všem až poté, co aplikaci dva týdny testovalo do
 lidí, takže každý tester ten den přibližuje. Připojení zabere minutu a je
 zdarma:
 
-1. Připojte se ke
+1. Připoj se ke
    [skupině testerů Kepuli-TV](https://groups.google.com/g/kepuli-tv-testers)
-   účtem Google, který váš telefon nebo televize používá v Obchodě Play:
-   otevřete stránku přihlášeni a stiskněte **Připojit se ke skupině**.
-2. Otevřete
+   účtem Google, který tvůj telefon nebo televize používá v Obchodě Play:
+   otevři stránku přihlášený a stiskni **Připojit se ke skupině**.
+2. Otevři
    [stránku testování na Google Play](https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv)
-   stejným účtem a stiskněte **Stát se testerem**.
-3. Nainstalujte
+   stejným účtem a stiskni **Stát se testerem**.
+3. Nainstaluj
    [Kepuli-TV z Google Play](https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv).
    Stránka může několik minut hlásit, že aplikace nebyla nalezena; přejde to,
-   jakmile si vás Google zapíše jako testera.
+   jakmile si tě Google zapíše jako testera.
 
-**Na televizi** proveďte kroky 1 a 2 na telefonu nebo počítači, přihlášeni k
-účtu, který televize používá. Potom tam otevřete stránku Play z kroku 3,
-stiskněte **Instalovat** a jako zařízení vyberte televizi, nebo vyhledejte
+**Na televizi** proveď kroky 1 a 2 na telefonu nebo počítači, přihlášený k
+účtu, který televize používá. Potom tam otevři stránku Play z kroku 3,
+stiskni **Instalovat** a jako zařízení vyber televizi, nebo vyhledej
 Kepuli-TV v Obchodě Play přímo na televizi.
 
 Aplikace je stejný přehrávač jako v prohlížečích a dostává stejné verze a účet
-do ní přidáte jako v části [Začínáme](#začínáme). Skupina je jen seznam
-testerů, který vyžaduje Google Play: po připojení vidí adresu vašeho účtu
+do ní přidáš jako v části [Začínáme](#začínáme). Skupina je jen seznam
+testerů, který vyžaduje Google Play: po připojení vidí adresu tvého účtu
 Google vlastník skupiny a nikdo jiný, k ničemu se nepoužívá a skupinu i
-testování můžete kdykoli opustit. Co nefunguje, napište do
+testování můžeš kdykoli opustit. Co nefunguje, napiš do
 [hlášení na GitHubu](https://github.com/BigTimeSam/kepuli-tv/issues).
 
 ## Na telefonu nebo tabletu
@@ -156,8 +161,8 @@ poskytovatele a hlášení na GitHubu, která o ně žádají, se zavírají. Ke
 není spojen s žádným poskytovatelem a jeho název ani logo se nesmí používat k
 propagaci nebo doporučování žádného z nich.
 
-Tvoje přihlašovací údaje jsou uložené ve vlastním úložišti prohlížeče na
-tvém počítači a do jiných počítačů se dostanou jen tehdy, když zapneš
+Tvoje přihlašovací údaje jsou uložené ve vlastním úložišti přehrávače na
+tvém zařízení a do jiných počítačů se dostanou jen tehdy, když zapneš
 synchronizaci a zahrneš hesla. Viz
 [zásady ochrany soukromí](https://kepuli.tv/privacy/) a
 [podmínky použití](https://kepuli.tv/terms/).

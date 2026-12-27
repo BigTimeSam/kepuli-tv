@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Zatvori" data-previous="Prethodna slika" data-next="Sledeća slika" data-screenshot="Snimak ekrana">
@@ -107,22 +107,29 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>Kepuli-TV na iPhoneu i iPadu</h1>
 <p class="lead">Aplikacija Kepuli-TV pušta tvoju sopstvenu IPTV pretplatu na iPhoneu ili
 iPadu: kanale uživo sa vodičem kroz program, filmove i serije. Ne sadrži
 kanale ni provajdera. Donosiš M3U plejlistu, Xtream Codes nalog ili Stalker
 portal koji već imaš.</p>
 
+</div>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="poveži-svoju-pretplatu">Poveži svoju pretplatu</h2>
 
-<ol>
+<ol class="steps">
   <li>Otvori Kepuli-TV. Prvi put pita kako da dođe do tvog provajdera.</li>
   <li>Nalepi adresu koju ti je poslao provajder. Link koji sadrži tvoje
 korisničko ime i lozinku sam popunjava ostala polja.</li>
   <li>Pritisni <strong>Poveži</strong>. Pojaviće se tvoji kanali, filmovi i serije.</li>
 </ol>
-
+</section>
+<section class="panel">
 <h2 id="tri-vrste-pretplate">Tri vrste pretplate</h2>
 
 <ul>
@@ -133,7 +140,8 @@ dolazi sa XMLTV adrese koju navodi plejlista ili koju uneseš.</li>
   <li><strong>Stalker portal</strong>: adresa portala i MAC adresa koju je provajder
 registrovao za tvoj uređaj.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="prebaci-na-chromecast">Prebaci na Chromecast</h2>
 
 <ul>
@@ -150,7 +158,8 @@ prebacivanje</strong> završava sesiju, posle čega se slika nastavlja ovde.</li
 kanal samo kad server provajdera dozvoli da ga čita drugi uređaj. Sve
 ostalo, na primer MKV film, pušta se ovde, i Kepuli-TV to kaže.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="podsetnici">Podsetnici</h2>
 
 <ul>
@@ -160,7 +169,8 @@ ostalo, na primer MKV film, pušta se ovde, i Kepuli-TV to kaže.</li>
 <strong>Podešavanja</strong>, podsetnik stiže kao obaveštenje minut pre početka
 emisije, i kad je Kepuli-TV zatvoren. Dodirni ga i kanal se pokreće.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="kako-se-aplikacija-ponaša">Kako se aplikacija ponaša</h2>
 
 <ul>
@@ -182,22 +192,25 @@ su dugme <strong>Snimi</strong>, <strong>Snimci</strong> i planirana snimanja iz
 iPhoneu i iPadu. Arhiva kanala (catch-up) pušta se kao i obično, a
 Kepuli-TV u pregledaču na računaru snima.</li>
 </ul>
-
+</section>
+<section class="panel wide">
 <h2 id="dobro-je-znati">Dobro je znati</h2>
 
 <ul>
   <li>Sam Kepuli-TV ne prikuplja ništa. Šta deo aplikacije za Chromecast šalje
-Googleu, piše u <a href="../../privacy/">politici privatnosti</a> (na engleskom).</li>
-  <li>Licence koda na kojem se aplikacija zasniva nalaze se na <a href="../../licences/">stranici sa
-licencama</a> (na engleskom).</li>
+Googleu, piše u <a href="../../sr/privacy/">politici privatnosti</a>.</li>
+  <li>Licence koda na kojem se aplikacija zasniva nalaze se na <a href="../../sr/licences/">stranici sa
+licencama</a>.</li>
   <li>Pitanja i kvarovi: <a href="https://github.com/BigTimeSam/kepuli-tv/issues" target="_blank" rel="noopener">prijave projekta na
 GitHubu</a>.</li>
 </ul>
+</section>
+</div>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, Licenca MIT. <a href="../../privacy/">Politika privatnosti</a>, <a href="../../terms/">Uslovi korišćenja</a> (na engleskom)</p>
-  <p>Kepuli-TV je samo plejer i nije povezan ni sa jednim IPTV provajderom, kao ni sa kompanijama Google, Mozilla i Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Licenca MIT. <a href="../../sr/privacy/">Politika privatnosti</a>, <a href="../../sr/terms/">Uslovi korišćenja</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Izvorni kod na GitHubu</a>. Verzija 1.19.1.</p>
+  <p>Kepuli-TV je samo plejer i nezavisan projekat, koji nije povezan ni sa IPTV provajderima ni sa bilo kojom drugom kompanijom. Imena i logotipi pregledača su žigovi svojih vlasnika.</p>
 </footer>
 
 </div>

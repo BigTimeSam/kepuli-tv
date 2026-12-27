@@ -54,7 +54,7 @@ nên lùi được bao xa tùy vào dịch vụ.
 
 Trên màn hình hẹp, lịch dành gần như toàn bộ chỗ cho lưới: vuốt để di chuyển
 theo thời gian, và chạm vào một chương trình để mở thông tin của nó trong
-bảng trượt lên từ dưới. Xem [Android](/iptv-player-android/) và
+bảng trượt lên từ dưới. Xem [Android](/iptv-app-android/) và
 [iPhone](/iptv-player-iphone/).
 
 Toàn bộ chi tiết có trong [hướng dẫn sử dụng](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (bằng tiếng Anh).

@@ -1,15 +1,17 @@
 ---
 title: IPTV-spelare för Android i Firefox, gratis | Kepuli-TV
-description: Se ditt eget IPTV-abonnemang på en Android-telefon eller surfplatta utan en separat app. Kepuli-TV installeras i Firefox för Android som ett tillägg, gratis och med öppen källkod.
+description: Se ditt eget IPTV-abonnemang i Firefox på en Android-telefon eller surfplatta. Kepuli-TV installeras i Firefox för Android som ett tillägg, gratis och med öppen källkod.
 alt: Kepuli-TV spelar en direktsänd kanal bredvid kanallistan
 ---
 
 # IPTV-spelare för Android, i Firefox
 
-På en Android-telefon eller surfplatta körs Kepuli-TV i Firefox, som
-installerar tillägg där precis som på en dator. Chrome för Android
-installerar inga tillägg, så det får bli Firefox. Du får samma spelare:
-direktsända kanaler med programguide, filmer och serier från din egen
+Kepuli-TV har [en egen Android-app](/iptv-app-android/), som testas på Google
+Play, för telefonen, surfplattan och tv:n. Den här sidan är för dig som hellre
+har spelaren i webbläsaren: på en Android-telefon eller surfplatta körs den i
+Firefox, som installerar tillägg där precis som på en dator. Chrome för
+Android installerar inga tillägg, så det får bli Firefox. Du får samma
+spelare: direktsända kanaler med programguide, filmer och serier från din egen
 M3U-spellista, ditt Xtream Codes-konto eller din Stalker-portal.
 
 ## Installera på Android
@@ -42,8 +44,8 @@ M3U-spellista, ditt Xtream Codes-konto eller din Stalker-portal.
 
 ## Bra att veta
 
-- Android TV och digitalboxar har inte provats: det här gäller telefoner
-  och surfplattor med Firefox.
+- För Android TV och Google TV finns [appen](/iptv-app-android/): det här
+  gäller telefoner och surfplattor med Firefox.
 - På en iPhone går vägen genom en annan webbläsare: se
   [iPhone](/iptv-player-iphone/).
 - Allt annat finns i [användarhandboken](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (på engelska).

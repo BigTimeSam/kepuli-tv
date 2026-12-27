@@ -1,0 +1,391 @@
+---
+title: Kebijakan Privasi | Kepuli-TV
+description: Kebijakan privasi ekstensi browser Kepuli-TV dan aplikasi Kepuli-TV untuk Android, iPhone, dan iPad: data apa yang ditanganinya, ke mana data dikirim, dan cara menghapusnya.
+note: Ini adalah terjemahan. Jika berbeda dari teks bahasa Inggris, teks bahasa Inggris yang berlaku:
+---
+
+<h1>Kebijakan Privasi</h1>
+<p class="meta">Berlaku untuk ekstensi browser Kepuli-TV untuk Chrome, Firefox, dan Edge serta untuk aplikasi Kepuli-TV untuk ponsel, tablet, dan televisi Android serta untuk iPhone dan iPad. Berlaku sejak 27 Desember 2026, versi 1.9</p>
+
+<section class="summary">
+  <h2>Ringkasnya</h2>
+  <ul>
+    <li><strong>Tidak ada data yang dikirim ke pengembang</strong>, kecuali jawaban yang boleh kamu berikan dalam formulir satu pertanyaan yang terbuka saat kamu mencopot ekstensi. Tidak ada analitik, tidak ada pelacakan, tidak ada iklan, tidak ada akun pada pengembang.</li>
+    <li><strong>Pengaturan dan daftar pribadi disimpan di perangkatmu sendiri</strong> dan, hanya jika kamu menyalakan sinkronisasi, di penyimpanan sinkronisasi milik browsermu, yang dibawa browser ke komputermu yang lain. Data login dikirim ke layanan yang kamu atur untuk mengautentikasi permintaan.</li>
+    <li><strong>Pengembang tidak pernah menerima, melihat, atau menyimpan data apa pun milikmu.</strong> Ekstensi ini tidak memiliki backend.</li>
+    <li><strong>Permintaan jaringan menuju alamat yang kamu tentukan</strong>, yaitu server IPTV atau daftar putar milikmu sendiri dan panduan acara yang disebut di dalamnya, dan, untuk logo saluran, ke server file GitHub, yang menampung koleksi logo publik (lihat bagian 3).</li>
+    <li><strong>Ekstensi tidak dapat melihat halaman yang kamu jelajahi.</strong> Ekstensi tidak memiliki skrip konten dan tidak meminta akses ke situs web mana pun saat dipasang.</li>
+    <li><strong>Aplikasi untuk Android, iPhone, dan iPad adalah pemutar yang sama.</strong> Aplikasi adalah ekstensi itu sendiri, yang dijalankan oleh mesin browser di dalam aplikasi, sehingga semua yang tertulis di sini juga berlaku untuknya. Hal yang berbeda pada aplikasi (apa yang diminta untuk diizinkan sistem, apa yang dicari oleh mesin itu sendiri, apa yang disampaikan Google Play kepada pengembang, dan apa yang dikirim perangkat lunak Cast milik Google kepada Google setelah kamu mengirim ke Chromecast) ada di bagian 6.</li>
+  </ul>
+</section>
+
+<h2><span class="num">1.</span>Apa itu Kepuli-TV</h2>
+<p>
+  Kepuli-TV adalah ekstensi browser yang memutar konten dari akun IPTV Xtream Codes, daftar putar M3U,
+  atau portal Stalker <strong>milik pengguna sendiri</strong> di sebuah tab browser. Tidak ada media, daftar saluran,
+  atau akun yang disertakan: ini adalah pemutar, dan tidak memutar apa pun sampai pengguna menambahkan akun atau daftar putar dari penyedianya sendiri.
+</p>
+<p>
+  Pengembang dan penulis kebijakan ini adalah <strong>BigTimeSam</strong>, seorang individu.
+  Kepuli-TV adalah proyek pribadi, bukan produk perusahaan.
+  Kontak: <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>.
+</p>
+
+<h2><span class="num">2.</span>Data apa yang ditangani ekstensi</h2>
+<p>
+  Semua yang tercantum di bawah ini dibuat oleh tindakan pengguna sendiri di dalam tab ekstensi dan
+  disimpan <strong>hanya secara lokal</strong>, di penyimpanan browser khusus untuk ekstensi ini
+  (<code>chrome.storage.local</code> dan <code>IndexedDB</code>) pada perangkat tempat ekstensi digunakan.
+</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Data</th><th>Mengapa disimpan</th><th>Di mana letaknya</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Pengaturan koneksi setiap akun yang kamu tambahkan: alamat server, port, nama pengguna dan kata sandi, alamat daftar putar dan alamat panduan acara, atau alamat portal Stalker dan alamat MAC yang didaftarkan penyediamu, serta nama yang kamu berikan untuk akun itu</td>
+      <td>Untuk terhubung ke server IPTV milikmu tanpa mengetik ulang data login setiap kali dibuka</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Preferensi pemutar: bahasa dan ukuran subtitel, mode siaran, penyembunyian kategori dewasa, templat pemutar eksternal</td>
+      <td>Untuk mengingat pengaturan antarmuka dan pemutaran</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Favorit, riwayat tontonan, titik lanjut, dan judul acara yang kamu tonton selama beberapa menit (untuk pilihan di halaman pemutar yang kosong)</td>
+      <td>Untuk menampilkan daftar milikmu dan melanjutkan pemutaran dari tempat berhentinya</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Pilihanmu untuk menyinkronkan atau tidak, dan kapan sinkronisasi terakhir berlangsung</td>
+      <td>Untuk menyinkronkan hanya jika kamu memintanya</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Rekaman yang kamu buat, dan rekaman yang kamu jadwalkan</td>
+      <td>Untuk memutarnya atau menyimpannya sebagai file saat kamu memilihnya</td>
+      <td>Penyimpanan file pribadi browser untuk ekstensi (origin private file system) dan <code>chrome.storage.local</code>; tidak pernah disinkronkan</td>
+    </tr>
+    <tr>
+      <td>Cache katalog: daftar saluran, film, dan serial, kategori, dan data panduan acara</td>
+      <td>Agar seluruh katalog tidak perlu diunduh ulang setiap kali dibuka</td>
+      <td><code>IndexedDB</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  <strong>Sinkronisasi antarkomputer mati kecuali kamu menyalakannya</strong> (<em>Pengaturan → Akun dan data</em>).
+  Saat menyala, akun, pengaturan, favorit, daftar saluran, pengingat, dan bagian terbaru dari
+  riwayat tontonan serta titik lanjutmu juga ditulis ke penyimpanan sinkronisasi browser
+  (<code>chrome.storage.sync</code>), yang disimpan Chrome di akun Google-mu, Firefox di akun
+  Firefox-mu, dan Edge di akun Microsoft-mu, dan yang dibawa ke komputer yang login ke akun yang sama.
+  Penyimpanan itu milik browser dan tunduk pada ketentuan Google, Mozilla, atau Microsoft; pengembang tidak memiliki akses
+  ke sana. Kata sandi masuk ke sana hanya jika kamu juga mencentang <em>Sertakan kata sandi</em>; tanpa itu,
+  akun Xtream dibawa tanpa kata sandinya, alamat panduan acara yang memuat data login
+  dibawa dalam keadaan kosong, alamat siaran dari favorit dan riwayatmu tidak ikut dibawa (alamat itu sering memuat
+  nama pengguna dan kata sandimu), dan daftar putar yang alamatnya memuat data login tidak dibawa sama
+  sekali, begitu pula daftar-daftarnya. Tanpa itu, akun portal Stalker juga tidak dibawa, karena alamat
+  MAC-nya berfungsi sebagai kata sandi. Daftar-daftar itu dinamai di penyimpanan sinkronisasi dengan kode yang dibuat dari akun,
+  bukan dengan alamat akun. Mematikan sinkronisasi akan menghentikannya; cache katalog tidak pernah disinkronkan.
+</p>
+<p>
+  Ekstensi tidak meminta atau menangani nama, alamat email, lokasi, informasi
+  pembayaran, informasi kesehatan, kontak, pesan, atau riwayat penjelajahan.
+</p>
+
+<h2><span class="num">3.</span>Ke mana data dikirim</h2>
+<p>
+  Ekstensi tidak memiliki server atau layanan cloud sendiri dan tidak mengirim apa pun kepada pengembang.
+  Lalu lintas jaringan hanya terjadi sebagai berikut:
+</p>
+<ul>
+  <li>
+    <strong>Server IPTV milikmu sendiri.</strong> Ekstensi mengambil katalog, data acara, dan
+    siaran media dari alamat yang kamu masukkan di pengaturan. Sesuai cara kerja API Xtream Codes,
+    nama pengguna dan kata sandi dikirim di dalam URL permintaan. Penyediamu melihat lalu lintas ini,
+    termasuk alamat IP-mu dan apa yang kamu tonton; hal itu diatur oleh ketentuan dan kebijakan privasi <strong>mereka</strong>,
+    bukan oleh kebijakan ini.
+  </li>
+  <li>
+    <strong>Daftar putarmu dan panduan acaranya.</strong> Untuk akun daftar putar M3U,
+    ekstensi mengunduh daftar putar dari alamat yang kamu masukkan, dan panduan acara XMLTV
+    dari alamat yang kamu masukkan atau yang disebut daftar putar. Server-server itu melihat permintaannya,
+    termasuk alamat IP-mu.
+  </li>
+  <li>
+    <strong>Portal Stalker milikmu.</strong> Untuk akun portal Stalker, ekstensi berkomunikasi dengan
+    alamat portal yang kamu masukkan seperti yang dilakukan set-top box MAG: alamat MAC yang kamu masukkan dikirim dalam
+    cookie, dan permintaan menyebut perangkat MAG di User-Agent-nya. Rekaman dibuat dari
+    siaran yang sama dengan yang bisa kamu tonton, dan tetap berada di perangkatmu.
+  </li>
+  <li>
+    <strong>Sinkronisasi browsermu, hanya jika kamu menyalakannya.</strong> Lihat bagian 2. Browser, bukan
+    ekstensi, yang mengirim data itu ke server Google, Mozilla, atau Microsoft.
+  </li>
+  <li>
+    <strong>Saat kamu mencopot ekstensi.</strong> Browser membuka halaman Google
+    Forms dengan satu pertanyaan tentang alasannya. Alamatnya memuat versi ekstensi, jenis browser (Chrome atau
+    Firefox), dan bahasa antarmuka, yang sudah terisi di formulir, dan tidak ada yang lain: tidak ada informasi akun,
+    server, daftar putar, atau tontonan. Tidak ada yang dikirim kecuali kamu memilih jawaban dan menekan
+    Kirim; formulir tidak mengumpulkan alamat emailmu atau memintamu login. Jawaban sampai kepada
+    pengembang melalui Google Forms, berdasarkan kebijakan privasi Google. Kamu bisa langsung menutup halaman itu.
+  </li>
+  <li>
+    <strong>Logo saluran.</strong> Banyak alamat logo dari penyedia tidak mengarah ke mana pun, sehingga untuk setiap
+    saluran ekstensi lebih dahulu mencari logonya di tv-logos, koleksi publik logo saluran
+    TV di GitHub, dan memuat yang cocok dari
+    <code>raw.githubusercontent.com</code>. Daftar file koleksi itu disertakan di dalam
+    ekstensi, sehingga pencarian itu sendiri tidak mengirim apa pun; hanya gambarnya yang dimuat, seperti halaman web mana pun
+    memuat gambar. GitHub melihat alamat IP-mu, detail browsermu, dan file logo mana yang
+    dimuat, sehingga dapat mengetahui saluran apa saja yang ada di daftar yang kamu buka. Permintaan itu tidak memuat
+    akun, server, data login, atau pengenal milikmu. Jika koleksi tidak memiliki yang cocok,
+    logo diambil dari alamat yang diberikan penyediamu.
+  </li>
+  <li>
+    <strong>Gambar sampul dan logo dari penyediamu.</strong> Browser memuat gambar-gambar ini dari
+    alamat yang dicantumkan penyediamu dalam daftar (alamat ke halaman file di github.com dibaca
+    sebagai file yang sama di <code>raw.githubusercontent.com</code>, tempat GitHub menyajikannya). Alamat itu mungkin mengarah ke server pihak ketiga, yang
+    kemudian melihat alamat IP dan detail browsermu, persis seperti saat halaman web mana pun memuat gambar.
+    Ekstensi tidak memilih alamat-alamat ini dan tidak menambahkan pengenal apa pun padanya.
+  </li>
+  <li>
+    <strong>Penyerahan ke pemutar eksternal.</strong> Jika kamu memakai fitur penyerahan (VLC, IINA, mpv),
+    ekstensi membuat file daftar putar atau URL dan memberikannya kepada sistem operasimu.
+    Alamat itu memuat data login IPTV-mu, tetapi tidak keluar dari perangkatmu: alamat diserahkan
+    secara lokal ke pemutar yang kamu pasang, yang membuka siaran dari servermu sendiri.
+  </li>
+  <li>
+    <strong>Tautan yang kamu klik.</strong> Halaman IMDb dan cuplikan di YouTube untuk sebuah film atau serial,
+    pencarian di IMDb untuk seseorang dalam daftar pemeran dan krunya, dan Bantuan, yang membuka panduan pengguna di GitHub,
+    terbuka di tab baru hanya saat kamu mengekliknya; situs itu kemudian melihat kunjungan tersebut seperti kunjungan
+    lainnya. Pencarian IMDb mengirim nama orang itu, dan tidak mengirim apa pun tentang akunmu atau apa yang kamu
+    tonton.
+  </li>
+  <li>
+    <strong>Menyalin ke papan klip dan file daftar putar.</strong> URL siaran disalin hanya saat kamu
+    secara jelas mengeklik untuk menyalinnya, dan file daftar putar (<code>.m3u</code>) disimpan hanya saat kamu
+    memilihnya. Keduanya memuat data loginmu: perlakukan seperti kata sandimu, dan berhati-hatilah di mana
+    kamu menempelkan atau membagikannya.
+  </li>
+</ul>
+
+<h2><span class="num">4.</span>Penyimpanan dan keamanan data login</h2>
+<div class="note">
+  <p>
+    Data login IPTV-mu disimpan <strong>tanpa enkripsi</strong> di penyimpanan ekstensi browser,
+    sebagaimana umumnya data lokal ekstensi. Siapa pun yang memiliki akses ke akun pengguna atau profil
+    browsermu di perangkat itu dapat membacanya. Jangan gunakan ekstensi di komputer bersama atau yang
+    tidak diawasi jika hal itu menjadi masalah bagimu.
+  </p>
+</div>
+<p>
+  Data login dikirim apa adanya ke alamat yang kamu berikan. Jika servermu menggunakan <code>http</code>,
+  lalu lintas itu juga tidak terenkripsi di jaringan, jadi gunakan alamat <code>https</code> setiap kali
+  penyediamu menawarkannya.
+</p>
+
+<h2><span class="num">5.</span>Izin dan alasan memintanya</h2>
+<ul>
+  <li><strong><code>storage</code></strong> – untuk menyimpan pengaturan, data login, favorit, riwayat, dan titik lanjut di perangkat, dan, jika kamu menyalakan sinkronisasi, di penyimpanan sinkronisasi browser.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – hanya untuk akun portal Stalker: sebuah aturan yang berlaku selama sesi browser menambahkan cookie alamat MAC dan User-Agent perangkat MAG pada permintaan ke <strong>alamat portal itu saja</strong>, yang tidak bisa dilakukan sendiri oleh sebuah halaman. Aturan ini hanya bekerja pada alamat yang telah kamu beri akses, tidak mengubah permintaan lain, dan hilang saat browser ditutup.</li>
+  <li><strong><code>alarms</code></strong> – untuk memantau waktu pengingat atau rekaman terjadwal selagi pemutar ditutup, agar rekaman dimulai dan pengingat disampaikan. Tidak ada yang keluar dari perangkat.</li>
+  <li><strong><code>notifications</code></strong> (opsional) – <em>tidak</em> diminta saat pemasangan. Browser bertanya saat kamu membuat pengingat pertama, atau saat kamu menyalakan notifikasi di pengaturan; setelah itu pengingat ditampilkan sebagai notifikasi selagi pemutar ditutup atau tidak terlihat. Notifikasi menyebut acara dan salurannya dan hanya ditampilkan di perangkatmu.</li>
+  <li><strong><code>unlimitedStorage</code></strong> – untuk cache katalog dan rekaman. Katalog IPTV pada umumnya berukuran puluhan megabita dan melebihi kuota bawaan browser.</li>
+  <li>
+    <strong>Akses host opsional</strong> (<code>http://*/*</code>, <code>https://*/*</code>) –
+    <em>tidak</em> diminta saat pemasangan. Browser meminta izin hanya saat kamu memasukkan
+    alamat servermu sendiri, dan memberikannya <strong>untuk alamat itu saja</strong>. Izin ini diperlukan karena
+    alamat servermu tidak dapat diketahui sebelumnya.
+    Jika penyediamu mengalihkan siarannya ke server lain, browser tidak mengungkapkan server yang mana;
+    pemutar lalu menawarkan <strong>Izinkan semua alamat</strong>, dan akses ke setiap alamat
+    diberikan hanya jika kamu mengekliknya dan menyetujui permintaan browser. Akses ini digunakan semata-mata untuk memutar
+    siaran penyediamu.
+  </li>
+</ul>
+<p>
+  Ekstensi tidak memiliki skrip konten: ekstensi tidak membaca, mengubah, atau mengamati tab atau
+  halaman web lain mana pun. Ekstensi bekerja semata-mata di dalam tabnya sendiri.
+</p>
+
+<h2><span class="num">6.</span>Aplikasi untuk Android, iPhone, dan iPad</h2>
+<p>
+  Aplikasi untuk ponsel, tablet, dan televisi Android (Google Play) dan aplikasi untuk iPhone
+  dan iPad (App Store), keduanya <code>io.github.bigtimesam.kepulitv</code>, adalah
+  pemutar yang sama: file ekstensi itu sendiri, yang dijalankan di dalam aplikasi oleh mesin browser. Bagian 1 sampai 5
+  menjelaskan keduanya sebagaimana menjelaskan ekstensi, dengan membaca “aplikasi” sebagai ganti
+  “ekstensi”, dengan perbedaan berikut.
+</p>
+<ul>
+  <li>
+    <strong>Di mana data berada.</strong> Semua yang ada di bagian 2 disimpan di penyimpanan
+    pribadi aplikasi itu sendiri di perangkat, yang tidak dapat dibaca aplikasi lain, dan tidak di tempat lain. Tidak ada
+    akun browser di balik aplikasi, sehingga tidak ada yang disinkronkan ke perangkat lain.
+  </li>
+  <li>
+    <strong>Tidak ada pertanyaan saat dicopot.</strong> Menghapus aplikasi tidak membuka formulir apa pun dan tidak mengirim apa pun.
+  </li>
+  <li>
+    <strong>Alamat servermu.</strong> Tidak ada browser yang bertanya atas nama aplikasi, sehingga
+    aplikasi tidak meminta satu pun izin browser dari bagian 5: aplikasi mengizinkan sendiri
+    alamat yang diminta pemutar (servermu, dan tempat penyediamu mengirimkan siarannya)
+    tanpa meminta persetujuan. Aplikasi tetap hanya berkomunikasi dengan alamat yang ada di bagian 3.
+  </li>
+  <li>
+    <strong>Pengingat.</strong> Sistem bertanya apakah Kepuli-TV boleh menampilkan
+    <strong>notifikasi</strong> saat kamu membuat pengingat pertama atau menyalakan notifikasi
+    di pengaturan. Pengingat adalah notifikasi yang dijadwalkan di perangkat itu sendiri: notifikasi menyebut
+    acara dan salurannya, dan tidak ada apa pun tentangnya yang dikirim ke mana pun.
+  </li>
+  <li>
+    <strong>Mengirim ke Chromecast.</strong> Aplikasi untuk ponsel, tablet, iPhone, dan
+    iPad memuat perangkat lunak Cast milik Google; aplikasi televisi tidak memuatnya. Perangkat lunak itu tidak
+    dijalankan sampai kamu pertama kali memilih mengirim ke Chromecast: aplikasi yang tidak pernah mengirim ke Chromecast tidak mengirim apa pun kepada Google dan
+    tidak mencari di jaringan. Sejak saat itu, perangkat lunak tersebut mencari perangkat Cast di jaringan
+    lokalmu. Saat kamu mengirim ke Chromecast, alamat siaran, yang memuat data login IPTV-mu,
+    diserahkan ke perangkat yang kamu pilih lewat jaringan lokalmu, dan perangkat itu mengambil sendiri
+    siaran dari penyediamu. Setelah dijalankan, perangkat lunak Google mengirim kepada Google data
+    miliknya sendiri, yang dijelaskan untuk tiap aplikasi di bawah, berdasarkan
+    <a href="https://policies.google.com/privacy" rel="noopener noreferrer">kebijakan privasi Google</a>;
+    pengembang Kepuli-TV tidak pernah menerimanya dan tidak dapat melihatnya.
+  </li>
+  <li>
+    <strong>Pengembang tetap tidak menerima apa pun.</strong> Aplikasi tidak memiliki analitik, iklan,
+    akun, atau server sendiri.
+  </li>
+</ul>
+
+<h3>Di Android</h3>
+<ul>
+  <li>
+    <strong>Mesinnya tidak menghubungi siapa pun.</strong> Mesin aplikasi ini adalah GeckoView, mesin
+    Firefox untuk Android, yang merupakan bagian dari aplikasi. Jika dibiarkan, mesin browser menanyakan beberapa
+    hal kepada Mozilla dan Google saat dijalankan (apakah ada halaman login yang menghalangi
+    jaringan, di negara mana perangkat berada, daftar situs berbahaya, pengaturan mesin itu
+    sendiri). Aplikasi mematikan semuanya: diukur pada aplikasi yang baru dipasang (versi
+    1.13.0.1, tiga menit tanpa akun yang ditambahkan), aplikasi tidak menghubungi satu alamat pun. Android
+    sendiri memeriksa jaringan dengan caranya sendiri, seperti yang dilakukannya untuk setiap aplikasi.
+  </li>
+  <li>
+    <strong>Apa yang disampaikan Google Play kepada pengembang.</strong> Google Play memasang dan memperbarui
+    aplikasi dan menampilkan angka total kepada pengembang: berapa banyak perangkat yang memilikinya, jenisnya, di
+    negara mana, dan, jika kamu telah setuju membagikan diagnostik dengan Google, laporan kerusakan tanpa
+    data akun atau tontonanmu. Data itu dikumpulkan oleh Google berdasarkan kebijakan privasi Google,
+    bukan oleh aplikasi, dan tidak ada di dalamnya yang menyebut namamu, penyediamu, atau apa yang kamu tonton.
+  </li>
+  <li>
+    <strong>Apa yang diminta untuk diizinkan Android.</strong> Akses jaringan, untuk servermu. Di
+    ponsel atau tablet juga: notifikasi, untuk pengingat; berjalan di latar depan selagi
+    sesuatu diputar, dengan notifikasinya, agar suara berlanjut saat layar mati atau
+    aplikasi lain berada di depan; menjaga perangkat tetap aktif untuk siaran selama itu; dan berjalan
+    setelah perangkat dimulai ulang, hanya untuk memasang kembali alarm pengingat. Agar pengingat
+    muncul saat aplikasi ditutup, nama acara, salurannya, dan waktunya disimpan di
+    penyimpanan aplikasi sampai acara itu selesai. Tidak satu pun dari ini keluar dari perangkat.
+  </li>
+  <li>
+    <strong>Apa yang dikirim perangkat lunak Cast milik Google.</strong> Setelah pernah dijalankan, perangkat lunak itu berjalan bersama aplikasi
+    dan mengirim kepada Google data penggunaannya sendiri (bahwa perangkat dicari, bahwa sebuah sesi
+    dimulai atau berakhir, jenis ponsel serta nama dan versi aplikasi), tanpa pengenal
+    yang dapat dilacak kepadamu, terenkripsi selama pengiriman, seperti yang dijelaskan Google dalam
+    <a href="https://developers.google.com/cast/docs/android_sender/data_disclosure" rel="noopener noreferrer">pengungkapan data untuk perangkat lunak Cast</a>.
+    Baik kamu maupun pengembang tidak dapat mematikannya selain dengan tidak mengirim ke Chromecast.
+  </li>
+  <li>
+    <strong>File.</strong> File yang kamu simpan dari pemutar (daftar putar untuk pemutar lain,
+    pengaturanmu, rekaman) masuk ke folder Download perangkat, tempat aplikasi lain yang kamu izinkan dapat
+    membacanya; file daftar putar memuat data loginmu. File yang kamu pilih untuk pemutar
+    disalin ke penyimpanan aplikasi itu sendiri untuk dibaca dan digantikan oleh file berikutnya.
+  </li>
+  <li>
+    <strong>Tautan dan pemutar lain.</strong> Tautan terbuka di browser perangkat, dan
+    penyerahan ke pemutar eksternal terbuka di aplikasi pemutar itu (bagian 3), bukan di dalam Kepuli-TV.
+  </li>
+</ul>
+
+<h3>Di iPhone dan iPad</h3>
+<ul>
+  <li>
+    <strong>Tidak ada perekaman.</strong> Aplikasi ini tidak memiliki perekaman, sehingga apa yang dikatakan bagian 2 tentang
+    rekaman tidak berlaku untuknya.
+  </li>
+  <li>
+    <strong>Jaringan lokalmu.</strong> Sistem bertanya apakah Kepuli-TV boleh menjangkau
+    <strong>jaringan lokal</strong> milikmu saat pertama kali kamu mengirim ke Chromecast, atau lebih awal jika alamat
+    penyediamu berada di jaringanmu sendiri.
+  </li>
+  <li>
+    <strong>Apa yang dikirim perangkat lunak Cast milik Google.</strong> Bersama alamat siaran,
+    Chromecast menerima judul dan, jika ada, alamat gambar sampulnya.
+    Menurut pernyataan Google sendiri untuk Cast SDK miliknya, SDK itu mungkin mengumpulkan dan mengirim kepada Google
+    <strong>pengenal perangkat</strong>, <strong>perkiraan lokasi</strong> perangkat,
+    <strong>cara dialog Cast digunakan</strong>, dan <strong>data performa serta data
+    diagnostik lainnya</strong>, untuk analitik dan agar SDK berfungsi; tidak satu pun dikaitkan dengan
+    identitasmu atau digunakan untuk pelacakan. Kepuli-TV mematikan pencatatan analitik SDK itu.
+  </li>
+  <li>
+    <strong>Tautan dan aplikasi lain.</strong> Tautan (IMDb, cuplikan, panduan, kebijakan ini)
+    terbuka di tampilan web milik sistem di atas pemutar, dan situs itu melihat kunjungan tersebut seperti
+    kunjungan lainnya. <em>Buka di VLC</em> menyerahkan alamat siaran, beserta data loginmu,
+    ke aplikasi VLC di perangkat yang sama.
+  </li>
+</ul>
+
+<h2><span class="num">7.</span>Kode jarak jauh</h2>
+<p>
+  Ekstensi tidak memuat maupun menjalankan kode apa pun dari luar paketnya. Semua kode yang dapat
+  dijalankan, termasuk pustaka media dan dekoder audio WebAssembly, disertakan di dalam
+  paket ekstensi. Hanya data media dan katalog yang diambil dari jaringan; tidak pernah kode.
+</p>
+
+<h2><span class="num">8.</span>Menghapus datamu</h2>
+<ul>
+  <li><strong>Cache:</strong> dapat dikosongkan kapan saja dari pengaturan ekstensi
+    (<em>Pengaturan → Kosongkan cache</em>).</li>
+  <li><strong>Semua yang disimpan ekstensi:</strong> <em>Pengaturan → Atur ulang semuanya</em> (“atur ulang”) menghapus data login,
+    preferensi, favorit, riwayat tontonan, titik lanjut, dan seluruh basis data cache, serta apa yang ditaruh ekstensi di penyimpanan sinkronisasi browser.</li>
+  <li><strong>Di Android:</strong> pengaturan yang sama ada di aplikasi, dan
+    <strong>Setelan → Aplikasi → Kepuli-TV → Penyimpanan → Hapus penyimpanan</strong> milik Android sendiri, atau menghapus aplikasi, akan menghapus
+    semua yang disimpan aplikasi. File yang kamu simpan ke folder Download adalah milikmu dan tetap ada sampai kamu menghapusnya.</li>
+  <li><strong>Di iPhone dan iPad:</strong> pengaturan yang sama ada di aplikasi, dan menghapus aplikasi akan menghapus
+    semua yang disimpan aplikasi.</li>
+  <li><strong>Semuanya:</strong> mencopot ekstensi menghapus semua data yang disimpannya di perangkat. Tidak ada yang perlu dihapus oleh pengembang, karena tidak pernah ada yang dikirim kepada pengembang, selain jawaban saat pencopotan yang mungkin telah kamu pilih untuk berikan, yang tidak memuat apa pun yang mengidentifikasi dirimu.</li>
+</ul>
+
+<h2><span class="num">9.</span>Penjualan dan pengalihan data</h2>
+<p>
+  Data pengguna tidak dijual atau dialihkan kepada pihak ketiga. Data tidak digunakan atau dialihkan untuk
+  tujuan yang tidak terkait dengan tujuan tunggal ekstensi, juga tidak untuk menentukan kelayakan kredit atau
+  untuk tujuan pemberian pinjaman. Hal ini dijamin secara teknis: pengembang tidak menerima data sama sekali,
+  selain jawaban anonim atas pertanyaan saat pencopotan, jika kamu memilih untuk memberikannya.
+</p>
+
+<h2><span class="num">10.</span>Anak-anak</h2>
+<p>
+  Ekstensi ini tidak ditujukan untuk anak-anak di bawah 13 tahun dan tidak mengumpulkan data apa pun dari mereka, sebagaimana
+  ekstensi ini tidak mengumpulkannya dari siapa pun.
+</p>
+
+<h2><span class="num">11.</span>Pengendali data dan GDPR</h2>
+<p>
+  Karena pengembang tidak menerima, memproses, maupun menyimpan data pribadi, penggunaan
+  ekstensi tidak menimbulkan daftar data pribadi yang dipegang pengembang. Data di perangkatmu
+  berada di bawah kendalimu dan dapat dihapus seperti dijelaskan di atas. Permintaan subjek data (akses,
+  perbaikan, penghapusan, portabilitas) pada praktiknya ditujukan kepada penyedia IPTV-mu, yang merupakan
+  pengendali data tersendiri.
+</p>
+
+<h2><span class="num">12.</span>Perubahan</h2>
+<p>
+  Jika kebijakan ini berubah, versi terbaru diterbitkan di alamat ini dan tanggal di
+  bagian atas halaman berubah. Perubahan penting dicantumkan dalam catatan rilis ekstensi.
+</p>
+
+<h2><span class="num">13.</span>Kontak</h2>
+<p>
+  BigTimeSam<br>
+  <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>
+</p>

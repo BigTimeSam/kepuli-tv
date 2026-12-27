@@ -1,0 +1,391 @@
+---
+title: Integritetspolicy | Kepuli-TV
+description: Integritetspolicyn för webbläsartillägget Kepuli-TV och för Kepuli-TV-apparna för Android, iPhone och iPad: vilka uppgifter de hanterar, vart de skickas och hur de raderas.
+note: Detta är en översättning. Om den avviker från den engelska texten gäller den engelska texten:
+---
+
+<h1>Integritetspolicy</h1>
+<p class="meta">Gäller webbläsartillägget Kepuli-TV för Chrome, Firefox och Edge samt Kepuli-TV-apparna för Android-telefoner, surfplattor och tv-apparater och för iPhone och iPad. Gäller från och med den 27 december 2026, version 1.9</p>
+
+<section class="summary">
+  <h2>I korthet</h2>
+  <ul>
+    <li><strong>Inga uppgifter skickas till utvecklaren</strong> – utom det svar du kan välja att ge i formuläret med en enda fråga som öppnas när du avinstallerar tillägget. Ingen analys, ingen spårning, inga annonser, inget konto hos utvecklaren.</li>
+    <li><strong>Inställningar och personliga listor lagras på din egen enhet</strong> – och, bara om du slår på synkronisering, i din webbläsares egen synkroniseringslagring, som webbläsaren för över till dina andra datorer. Inloggningsuppgifter skickas till den tjänst du ställer in, för att autentisera förfrågningar.</li>
+    <li><strong>Utvecklaren tar aldrig emot, ser eller lagrar några av dina uppgifter.</strong> Tillägget har ingen bakomliggande server.</li>
+    <li><strong>Nätverksförfrågningar går till de adresser du anger</strong> – din egen IPTV-server eller spellista och den programguide som den anger – och, för kanallogotyper, till GitHubs filserver, där en offentlig samling logotyper finns (se avsnitt 3).</li>
+    <li><strong>Tillägget kan inte se de sidor du besöker.</strong> Det har inga innehållsskript och begär inte åtkomst till någon webbplats vid installationen.</li>
+    <li><strong>Apparna för Android, iPhone och iPad är samma spelare.</strong> En app är tillägget, kört av en webbläsarmotor inuti appen, så allt här gäller även för den. Det som skiljer sig i en app (vad systemet ombeds tillåta, vad motorn själv slår upp, vad Google Play berättar för utvecklaren och vad Googles Cast-programvara skickar till Google när du väl castar till en Chromecast) står i avsnitt 6.</li>
+  </ul>
+</section>
+
+<h2><span class="num">1.</span>Vad Kepuli-TV är</h2>
+<p>
+  Kepuli-TV är ett webbläsartillägg som i en webbläsarflik spelar upp innehållet i <strong>användarens eget</strong>
+  Xtream Codes-konto för IPTV, M3U-spellista eller Stalker-portal. Det levereras utan media, utan kanallista
+  och utan egna konton: det är en spelare och spelar ingenting förrän användaren lägger till ett konto eller en spellista från sin egen leverantör.
+</p>
+<p>
+  Utvecklaren och författaren till denna policy är <strong>BigTimeSam</strong>, en privatperson.
+  Kepuli-TV är ett personligt projekt, inte ett företags produkt.
+  Kontakt: <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>.
+</p>
+
+<h2><span class="num">2.</span>Vilka uppgifter tillägget hanterar</h2>
+<p>
+  Allt nedan skapas av användarens egna handlingar i tilläggets egen flik och
+  lagras <strong>endast lokalt</strong>, i webbläsarens lagring för det enskilda tillägget
+  (<code>chrome.storage.local</code> och <code>IndexedDB</code>) på den enhet där det används.
+</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Uppgifter</th><th>Varför de sparas</th><th>Var de finns</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Anslutningsinställningar för varje konto du lägger till: serveradress, port, användarnamn och lösenord, en spellistas adress och en programguides adress, eller en Stalker-portals adress och den MAC-adress som din leverantör har registrerat, samt namnet du ger kontot</td>
+      <td>För att ansluta till din egen IPTV-server utan att inloggningsuppgifterna måste skrivas in vid varje start</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Spelarens inställningar: undertexternas språk och storlek, strömningsläge, döljande av vuxenkategorier, mall för extern spelare</td>
+      <td>För att komma ihåg inställningar för gränssnitt och uppspelning</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Favoriter, tittarhistorik, positioner att fortsätta från och titlarna på de program du har tittat på i några minuter (för förslagen på den tomma spelarens sida)</td>
+      <td>För att visa dina egna listor och fortsätta uppspelningen där den slutade</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Ditt val om du vill synkronisera, och när det senast synkroniserades</td>
+      <td>För att synkronisera bara när du har bett om det</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Inspelningar du gör och de inspelningar du har planerat</td>
+      <td>För att spela upp dem eller spara dem som filer när du väljer det</td>
+      <td>Webbläsarens privata fillagring för tillägget (origin private file system) och <code>chrome.storage.local</code>; synkroniseras aldrig</td>
+    </tr>
+    <tr>
+      <td>Katalogens cache: listor över kanaler, filmer och serier, kategorier och programguidens data</td>
+      <td>För att slippa ladda ned hela katalogen på nytt vid varje start</td>
+      <td><code>IndexedDB</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  <strong>Synkronisering mellan datorer är avstängd om du inte slår på den</strong> (<em>Inställningar → Konto och data</em>).
+  När den är på skrivs även dina konton, inställningar, favoriter, kanallistor, påminnelser och det senaste av
+  din tittarhistorik och dina positioner att fortsätta från till webbläsarens synkroniseringslagring
+  (<code>chrome.storage.sync</code>), som Chrome förvarar i ditt Google-konto, Firefox i ditt
+  Firefox-konto och Edge i ditt Microsoft-konto, och som de för över till de datorer som är inloggade på samma konto. Den
+  lagringen är webbläsarens och omfattas av Googles, Mozillas eller Microsofts villkor; utvecklaren har ingen åtkomst
+  till den. Lösenord hamnar där bara om du också kryssar i <em>Ta med lösenord</em>; utan det förs ett
+  Xtream-konto över utan sitt lösenord, en programguideadress som innehåller inloggningsuppgifter
+  förs över tom, strömadresserna i dina favoriter och din historik stannar kvar (de innehåller ofta
+  ditt användarnamn och lösenord), och en spellista vars adress innehåller inloggningsuppgifter förs inte över
+  alls, och inte heller dess listor. Utan det förs inte heller ett Stalker-portalkonto över, eftersom dess
+  MAC-adress fungerar som ett lösenord. Listorna namnges i synkroniseringslagringen med en kod som skapas av kontot,
+  inte med kontots adress. Om du stänger av synkroniseringen upphör den; katalogens cache synkroniseras aldrig.
+</p>
+<p>
+  Tillägget ber inte om och hanterar inte namn, e-postadresser, plats, betalningsuppgifter,
+  hälsouppgifter, kontakter, meddelanden eller webbhistorik.
+</p>
+
+<h2><span class="num">3.</span>Vart uppgifter skickas</h2>
+<p>
+  Tillägget har ingen egen server eller molntjänst och skickar ingenting till utvecklaren.
+  Nätverkstrafik förekommer endast på följande sätt:
+</p>
+<ul>
+  <li>
+    <strong>Din egen IPTV-server.</strong> Tillägget hämtar kataloger, programdata och
+    medieströmmar från den adress du anger i inställningarna. Så som Xtream Codes API fungerar
+    följer användarnamnet och lösenordet med i förfrågans URL. Din leverantör ser denna trafik,
+    inklusive din IP-adress och vad du tittar på – detta omfattas av <strong>leverantörens</strong> villkor och
+    integritetspolicy, inte av denna.
+  </li>
+  <li>
+    <strong>Din spellista och dess programguide.</strong> För ett konto med M3U-spellista laddar
+    tillägget ned spellistan från den adress du anger, och XMLTV-programguiden
+    från den adress du anger eller den som spellistan anger. De servrarna ser förfrågan,
+    inklusive din IP-adress.
+  </li>
+  <li>
+    <strong>Din Stalker-portal.</strong> För ett Stalker-portalkonto kommunicerar tillägget med den
+    portaladress du anger på samma sätt som en MAG-digitalbox: MAC-adressen du anger skickas i en
+    cookie, och förfrågan uppger en MAG-box i sin User-Agent. En inspelning görs från samma
+    strömmar som du skulle kunna titta på, och stannar på din enhet.
+  </li>
+  <li>
+    <strong>Din webbläsares synkronisering, bara om du slår på den.</strong> Se avsnitt 2. Det är webbläsaren, inte
+    tillägget, som skickar dessa uppgifter till Googles, Mozillas eller Microsofts servrar.
+  </li>
+  <li>
+    <strong>När du avinstallerar tillägget.</strong> Webbläsaren öppnar en sida i Google
+    Forms med en enda fråga: varför. Dess adress innehåller tilläggets version, webbläsarens sort (Chrome eller
+    Firefox) och gränssnittets språk, ifyllda i formuläret på förhand, och inget annat: inga uppgifter om konto,
+    server, spellista eller tittande. Ingenting skickas om du inte väljer ett svar och trycker på
+    Skicka; formuläret samlar inte in din e-postadress och ber dig inte logga in. Svaren går till
+    utvecklaren via Google Forms, enligt Googles integritetspolicy. Du kan helt enkelt stänga sidan.
+  </li>
+  <li>
+    <strong>Kanallogotyper.</strong> Många leverantörers logotypadresser leder ingenstans, så för varje
+    kanal letar tillägget först efter logotypen i tv-logos, en offentlig samling av
+    tv-kanalers logotyper på GitHub, och laddar en träff från
+    <code>raw.githubusercontent.com</code>. Listan över samlingens filer levereras i
+    tillägget, så själva sökningen skickar ingenting; bara bilden laddas, på samma sätt som vilken webbsida
+    som helst laddar en bild. GitHub ser din IP-adress, dina webbläsaruppgifter och vilka logotypfiler som
+    laddas, och skulle därmed kunna se vilka kanaler som finns i de listor du öppnar. Förfrågan innehåller inget
+    konto, ingen server, inga inloggningsuppgifter och ingen identifierare som hör till dig. Om samlingen saknar en träff kommer
+    logotypen från den adress som din leverantör har angett.
+  </li>
+  <li>
+    <strong>Omslagsbilder och din leverantörs logotyper.</strong> Webbläsaren laddar dessa bilder från de
+    adresser som din leverantör har angett i listan (en adress till en filsida på github.com läses
+    som samma fil på <code>raw.githubusercontent.com</code>, som är där GitHub tillhandahåller den). De kan peka på en tredje parts server, som
+    då ser din IP-adress och dina webbläsaruppgifter, precis som när vilken webbsida som helst laddar en bild.
+    Tillägget väljer inte dessa adresser och lägger inte till några identifierare i dem.
+  </li>
+  <li>
+    <strong>Överlämning till en extern spelare.</strong> Om du använder överlämningsfunktionen (VLC, IINA, mpv)
+    skapar tillägget en spellistefil eller en URL och ger den till ditt operativsystem.
+    Adressen innehåller dina inloggningsuppgifter för IPTV, men den lämnar inte din enhet: den överlämnas
+    lokalt till den spelare du har installerat, som öppnar strömmen från din egen server.
+  </li>
+  <li>
+    <strong>Länkar du klickar på.</strong> En films eller series sida på IMDb och trailer på YouTube, en
+    sökning på IMDb efter en person bland de medverkande, och Hjälp, som öppnar användarhandboken på GitHub,
+    öppnas i en ny flik bara när du klickar på dem; den webbplatsen ser då besöket så som den ser alla
+    andra. IMDb-sökningen skickar personens namn, och ingenting om ditt konto eller vad du
+    tittar på.
+  </li>
+  <li>
+    <strong>Kopiering till urklipp och spellistefiler.</strong> En ströms URL kopieras bara när du
+    uttryckligen klickar för att kopiera den, och en spellistefil (<code>.m3u</code>) sparas bara när du
+    väljer det. Båda innehåller dina inloggningsuppgifter: behandla dem som ditt lösenord och var försiktig med var
+    du klistrar in eller delar dem.
+  </li>
+</ul>
+
+<h2><span class="num">4.</span>Lagring av inloggningsuppgifter och säkerhet</h2>
+<div class="note">
+  <p>
+    Dina inloggningsuppgifter för IPTV lagras <strong>okrypterade</strong> i webbläsarens tilläggslagring,
+    så som lokala tilläggsdata i allmänhet gör. Alla som har åtkomst till ditt användarkonto eller din webbläsarprofil
+    på den enheten kan läsa dem. Använd inte tillägget på en delad eller obevakad
+    dator om detta är ett problem för dig.
+  </p>
+</div>
+<p>
+  Inloggningsuppgifter skickas som de är till den adress du anger. Om din server använder <code>http</code>
+  är även den trafiken okrypterad i nätverket – använd en <code>https</code>-adress närhelst
+  din leverantör erbjuder en.
+</p>
+
+<h2><span class="num">5.</span>Behörigheter och varför de begärs</h2>
+<ul>
+  <li><strong><code>storage</code></strong> – för att spara inställningar, inloggningsuppgifter, favoriter, historik och positioner att fortsätta från på enheten och, om du slår på synkronisering, i webbläsarens synkroniseringslagring.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – endast för ett Stalker-portalkonto: en regel som gäller under webbläsarsessionen lägger cookien med MAC-adressen och en MAG-box User-Agent på förfrågningarna till <strong>enbart den portalens adress</strong>, vilket en sida inte själv kan göra. Den verkar bara på adresser som du har gett åtkomst till, ändrar ingen annan förfrågan och är borta när webbläsaren stängs.</li>
+  <li><strong><code>alarms</code></strong> – för att hålla reda på tiden för en påminnelse eller en planerad inspelning medan spelaren är stängd, så att inspelningen startar och påminnelsen ges. Ingenting lämnar enheten.</li>
+  <li><strong><code>notifications</code></strong> (valfri) – begärs <em>inte</em> vid installationen. Webbläsaren frågar när du ställer in din första påminnelse, eller när du slår på aviseringarna i inställningarna; en påminnelse visas då som en avisering medan spelaren är stängd eller utom synhåll. Den anger programmet och dess kanal och visas bara på din enhet.</li>
+  <li><strong><code>unlimitedStorage</code></strong> – för katalogens cache och inspelningar. En vanlig IPTV-katalog är på tiotals megabyte och överskrider webbläsarens standardkvot.</li>
+  <li>
+    <strong>Valfri värdåtkomst</strong> (<code>http://*/*</code>, <code>https://*/*</code>) –
+    begärs <em>inte</em> vid installationen. Webbläsaren ber om tillstånd först när du anger
+    din egen serveradress, och beviljar det <strong>enbart för den adressen</strong>. Det behövs eftersom
+    din servers adress inte kan vara känd i förväg.
+    Om din leverantör omdirigerar sina strömmar till en annan server avslöjar webbläsaren inte vilken;
+    spelaren erbjuder då <strong>Tillåt alla adresser</strong>, och åtkomst till alla adresser
+    beviljas bara om du klickar på det och godkänner webbläsarens fråga. Den används uteslutande för att spela din
+    leverantörs strömmar.
+  </li>
+</ul>
+<p>
+  Tillägget har inga innehållsskript: det varken läser, ändrar eller observerar någon annan flik eller
+  webbsida. Det verkar uteslutande i sin egen flik.
+</p>
+
+<h2><span class="num">6.</span>Apparna för Android, iPhone och iPad</h2>
+<p>
+  Appen för Android-telefoner, surfplattor och tv-apparater (Google Play) och appen för iPhone
+  och iPad (App Store), båda <code>io.github.bigtimesam.kepulitv</code>, är samma
+  spelare: tilläggets egna filer, körda inuti appen av en webbläsarmotor. Avsnitt 1 till 5
+  beskriver dem så som de beskriver tillägget, läst med &rdquo;appen&rdquo; i stället för
+  &rdquo;tillägget&rdquo;, med dessa skillnader.
+</p>
+<ul>
+  <li>
+    <strong>Var uppgifterna finns.</strong> Allt i avsnitt 2 sparas i appens egen
+    privata lagring på enheten, som andra appar inte kan läsa, och ingen annanstans. Det finns
+    inget webbläsarkonto bakom en app, så ingenting synkroniseras till en annan enhet.
+  </li>
+  <li>
+    <strong>Ingen fråga vid avinstallation.</strong> Att ta bort appen öppnar inget formulär och skickar ingenting.
+  </li>
+  <li>
+    <strong>Din servers adress.</strong> Det finns ingen webbläsare som kan fråga för appens räkning, så
+    en app ber inte om någon av webbläsarbehörigheterna i avsnitt 5: den tillåter sig själv de
+    adresser som spelaren ber om (din server och dit din leverantör skickar sina strömmar)
+    utan att fråga. Den kommunicerar fortfarande bara med adresserna i avsnitt 3.
+  </li>
+  <li>
+    <strong>Påminnelser.</strong> Systemet frågar om Kepuli-TV får visa
+    <strong>aviseringar</strong> när du ställer in din första påminnelse eller slår på aviseringarna
+    i inställningarna. En påminnelse är en avisering som schemaläggs på själva enheten: den anger
+    programmet och dess kanal, och ingenting om den skickas någonstans.
+  </li>
+  <li>
+    <strong>Casta till en Chromecast.</strong> Apparna för telefon, surfplatta, iPhone och
+    iPad innehåller Googles Cast-programvara; tv-appen innehåller ingen. Den startas
+    inte förrän du första gången väljer att casta: en app som aldrig castar skickar ingenting till Google och
+    söker inte i nätverket. Därefter letar den efter Cast-enheter i ditt lokala
+    nätverk. När du castar överlämnas strömmens adress, som innehåller dina inloggningsuppgifter för IPTV,
+    till den enhet du valt via ditt lokala nätverk, och enheten hämtar
+    strömmen från din leverantör på egen hand. När Googles programvara väl har startats skickar den egna uppgifter
+    till Google, vilka beskrivs för varje app nedan, enligt
+    <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Googles integritetspolicy</a>;
+    utvecklaren av Kepuli-TV tar aldrig emot dem och kan inte se dem.
+  </li>
+  <li>
+    <strong>Utvecklaren tar fortfarande inte emot något.</strong> Apparna har ingen egen analys, inga egna annonser,
+    inget eget konto och ingen egen server.
+  </li>
+</ul>
+
+<h3>På Android</h3>
+<ul>
+  <li>
+    <strong>Motorn håller sig för sig själv.</strong> Appens motor är GeckoView, motorn i
+    Firefox för Android, som är en del av appen. En webbläsarmotor som lämnas i fred frågar Mozilla och Google
+    om några saker när den startar (om en inloggningssida står i vägen för
+    nätverket, vilket land enheten är i, listor över skadliga webbplatser, motorns egna
+    inställningar). Appen stänger av allt detta: vid mätning på en nyinstallerad app (version
+    1.13.0.1, tre minuter utan tillagt konto) slog den inte upp någon adress alls. Android
+    självt kontrollerar nätverket på sitt eget sätt, som det gör för varje app.
+  </li>
+  <li>
+    <strong>Vad Google Play berättar för utvecklaren.</strong> Google Play installerar och uppdaterar
+    appen och visar utvecklaren totalsiffror: hur många enheter som har den, av vilket slag, i vilka
+    länder och, om du har gått med på att dela diagnostik med Google, kraschrapporter utan
+    ditt konto eller uppgifter om ditt tittande. Detta samlas in av Google enligt Googles integritetspolicy,
+    inte av appen, och ingenting i det anger dig, din leverantör eller vad du tittar på.
+  </li>
+  <li>
+    <strong>Vad Android ombeds tillåta.</strong> Nätverksåtkomst, för din server. På en
+    telefon eller surfplatta även: aviseringar, för påminnelser; körning i förgrunden medan
+    något spelas, med tillhörande avisering, så att ljudet fortsätter med skärmen släckt eller
+    en annan app framför; att hålla enheten vaken för strömmen under tiden; och att starta
+    efter en omstart av enheten, endast för att ställa in påminnelsernas alarm igen. För att en påminnelse ska
+    komma medan appen är stängd sparas programmets namn, dess kanal och dess tid i
+    appens lagring tills programmet är slut. Inget av detta lämnar enheten.
+  </li>
+  <li>
+    <strong>Vad Googles Cast-programvara skickar.</strong> När den väl har startats en gång startar den med appen,
+    och den skickar egna användningsuppgifter till Google (att enheter har sökts, att en session
+    har börjat eller avslutats, telefonens typ samt appens namn och version), utan en identifierare
+    som kan spåras till dig, krypterat på vägen, så som Google beskriver i sin
+    <a href="https://developers.google.com/cast/docs/android_sender/data_disclosure" rel="noopener noreferrer">redovisning av uppgifter för Cast-programvaran</a>.
+    Varken du eller utvecklaren kan stänga av det på annat sätt än genom att inte casta.
+  </li>
+  <li>
+    <strong>Filer.</strong> En fil som du sparar från spelaren (en spellista för en annan spelare,
+    dina inställningar, en inspelning) hamnar i enhetens Nedladdningar, där andra appar som du tillåter kan
+    läsa den; en spellistefil innehåller dina inloggningsuppgifter. En fil som du väljer till spelaren
+    kopieras till appens egen lagring för att läsas och ersätts av nästa.
+  </li>
+  <li>
+    <strong>Länkar och andra spelare.</strong> En länk öppnas i enhetens webbläsare, och en
+    överlämning till en extern spelare i den spelarens app (avsnitt 3), inte inuti Kepuli-TV.
+  </li>
+</ul>
+
+<h3>På iPhone och iPad</h3>
+<ul>
+  <li>
+    <strong>Ingen inspelning.</strong> Appen har ingen inspelning, så det som avsnitt 2 säger om
+    inspelningar gäller inte den.
+  </li>
+  <li>
+    <strong>Ditt lokala nätverk.</strong> Systemet frågar om Kepuli-TV får nå ditt
+    <strong>lokala nätverk</strong> första gången du castar, eller tidigare om din leverantörs
+    adress finns i ditt eget nätverk.
+  </li>
+  <li>
+    <strong>Vad Googles Cast-programvara skickar.</strong> Tillsammans med strömmens adress får
+    Chromecasten titeln och, om det finns en, adressen till omslagsbilden.
+    Enligt Googles egen deklaration för dess Cast SDK kan den samla in och skicka till Google
+    en <strong>enhetsidentifierare</strong>, enhetens <strong>ungefärliga plats</strong>,
+    <strong>hur Cast-dialogrutorna används</strong> och <strong>prestandadata och andra
+    diagnostikdata</strong>, för analys och för att SDK:n ska fungera; inget av detta kopplas till
+    din identitet eller används för spårning. Kepuli-TV stänger av SDK:ns analysloggning.
+  </li>
+  <li>
+    <strong>Länkar och andra appar.</strong> En länk (IMDb, en trailer, handboken, denna policy)
+    öppnas i systemets egen webbvy ovanpå spelaren, och den webbplatsen ser besöket så som den
+    ser alla andra. <em>Öppna i VLC</em> överlämnar strömmens adress, med dina inloggningsuppgifter,
+    till VLC-appen på samma enhet.
+  </li>
+</ul>
+
+<h2><span class="num">7.</span>Fjärrkod</h2>
+<p>
+  Tillägget varken laddar eller kör någon kod från utanför sitt paket. All körbar
+  kod – inklusive mediebiblioteken och ljudavkodaren i WebAssembly – levereras i
+  tilläggets paket. Endast media och katalogdata hämtas från nätverket; aldrig kod.
+</p>
+
+<h2><span class="num">8.</span>Radera dina uppgifter</h2>
+<ul>
+  <li><strong>Cache:</strong> kan när som helst rensas från tilläggets inställningar
+    (<em>Inställningar → Rensa cache</em>).</li>
+  <li><strong>Allt som tillägget har lagrat:</strong> <em>Inställningar → Återställ allt</em> (&rdquo;återställning&rdquo;) tar bort inloggningsuppgifterna,
+    inställningarna, favoriterna, tittarhistoriken, positionerna att fortsätta från och hela cachedatabasen, samt det som tillägget har lagt i webbläsarens synkroniseringslagring.</li>
+  <li><strong>På Android:</strong> samma inställningar finns i appen, och Androids egen väg
+    <strong>Inställningar → Appar → Kepuli-TV → Lagring → Rensa lagringsutrymme</strong>, eller att ta bort appen, raderar
+    allt som appen har lagrat. Filer som du har sparat i Nedladdningar är dina och finns kvar tills du raderar dem.</li>
+  <li><strong>På iPhone och iPad:</strong> samma inställningar finns i appen, och att ta bort appen raderar
+    allt som appen har lagrat.</li>
+  <li><strong>Allt:</strong> att avinstallera tillägget tar bort alla uppgifter det har lagrat på enheten. Det finns ingenting för utvecklaren att radera, eftersom ingenting någonsin har skickats till utvecklaren – förutom ett avinstallationssvar som du kan ha valt att ge, vilket inte innehåller något som identifierar dig.</li>
+</ul>
+
+<h2><span class="num">9.</span>Försäljning och överföring av uppgifter</h2>
+<p>
+  Användaruppgifter säljs inte och överförs inte till tredje part. De används eller överförs inte för
+  ändamål som saknar samband med tilläggets enda syfte, och inte heller för att bedöma kreditvärdighet eller
+  för utlåningsändamål. Detta garanteras tekniskt: utvecklaren tar inte emot några uppgifter alls,
+  förutom det anonyma svaret på avinstallationsfrågan, om du väljer att ge ett.
+</p>
+
+<h2><span class="num">10.</span>Barn</h2>
+<p>
+  Tillägget riktar sig inte till barn under 13 år och samlar inte in några uppgifter från dem – liksom det
+  inte samlar in några från någon annan.
+</p>
+
+<h2><span class="num">11.</span>Personuppgiftsansvarig och GDPR</h2>
+<p>
+  Eftersom utvecklaren varken tar emot, behandlar eller lagrar personuppgifter ger användningen av
+  tillägget inte upphov till något personregister hos utvecklaren. Uppgifterna på din enhet
+  står under din kontroll och kan raderas så som beskrivs ovan. Begäranden från registrerade (tillgång,
+  rättelse, radering, dataportabilitet) riktas i praktiken till din IPTV-leverantör, som är
+  självständigt personuppgiftsansvarig.
+</p>
+
+<h2><span class="num">12.</span>Ändringar</h2>
+<p>
+  Om denna policy ändras publiceras den uppdaterade versionen på denna adress och datumet högst
+  upp på sidan ändras. Väsentliga ändringar anges i tilläggets versionsinformation.
+</p>
+
+<h2><span class="num">13.</span>Kontakt</h2>
+<p>
+  BigTimeSam<br>
+  <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>
+</p>

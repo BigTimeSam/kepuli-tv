@@ -1,11 +1,38 @@
 {
- "frontTitle": "Kepuli-TV – IPTV-spelare för Chrome och Firefox, gratis och med öppen källkod",
- "meta": "README för webbläsartillägget Kepuli-TV, version {version}.",
+ "frontTitle": "Kepuli-TV – IPTV-spelare för Chrome, Firefox, Edge och Android, gratis och med öppen källkod",
+ "version": "Version {version}",
+ "heroTitle": "Ditt IPTV-abonnemang på datorn, telefonen och tv:n",
  "source": "Källkoden på GitHub",
- "lead": "Ditt eget IPTV-abonnemang i en webbläsarflik: live-tv med programguide, filmer och serier, inspelning, på trettio språk. Gratis och med öppen källkod.",
+ "lead": "Live-tv med programguide, filmer, serier och inspelning: i en webbläsarflik, och i en egen app på Android. Gratis, med öppen källkod och på trettio språk.",
  "addChrome": "Lägg till i Chrome",
  "addFirefox": "Lägg till i Firefox",
- "noteAndroid": "På Android installeras Kepuli-TV i Firefox:",
+ "addEdge": "Lägg till i Edge",
+ "extension": "Webbläsartillägg",
+ "app": "App",
+ "iosApp": "iPhone och iPad",
+ "soon": "Kommer snart",
+ "android": "Android-app",
+ "androidTitle": "På telefonen, surfplattan och tv:n",
+ "androidText": "Android-appen är samma spelare, anpassad för fingret och fjärrkontrollen. Den testas på Google Play och alla får vara med: tre steg, ett par minuter, helt gratis.",
+ "stepTitles": [
+  "Gå med bland testarna",
+  "Bli testare",
+  "Installera appen"
+ ],
+ "stepTexts": [
+  "Öppna gruppen, inloggad med det Google-konto som din enhet använder i Play Butik, och tryck på Gå med i gruppen.",
+  "Öppna testsidan på Google Play med samma konto och tryck på Bli testare.",
+  "Installera Kepuli-TV från Google Play. Om sidan inte hittas väntar du några minuter och försöker igen."
+ ],
+ "stepButtons": [
+  "Öppna gruppen",
+  "Öppna testsidan",
+  "Öppna Google Play"
+ ],
+ "androidTv": "För en tv gör du de två första stegen på en telefon eller dator och söker sedan upp Kepuli-TV i tv:ns egen Play Butik.",
+ "androidMore": "Fullständiga anvisningar för alla enheter",
+ "devicesAlt": "Kepuli-TV på en tv, en surfplatta och en telefon",
+ "noteAndroid": "Använder du hellre en webbläsare? På Android går Kepuli-TV också att installera i Firefox:",
  "noteIos": "På en iPhone installeras Kepuli-TV i webbläsaren Orion:",
  "howTo": "så kommer du igång",
  "videoAlt": "Kepuli-TV spelar en direktsänd kanal bredvid kanallistan",
@@ -36,6 +63,5 @@
  "licence": "MIT-licens",
  "privacy": "Integritetspolicy",
  "terms": "Användarvillkor",
- "inEnglish": "på engelska",
- "affiliation": "Kepuli-TV är enbart en spelare och har ingen koppling till någon IPTV-leverantör, Google, Mozilla eller Kagi."
+ "affiliation": "Kepuli-TV är enbart en spelare: ett oberoende projekt utan koppling till någon IPTV-leverantör eller något annat företag. Webbläsarnas namn och logotyper är varumärken som tillhör sina ägare."
 }

@@ -1,18 +1,18 @@
 ---
 title: Sorular ve yanıtlar | Kepuli-TV – IPTV Oynatıcı
-description: Kepuli-TV ücretsiz mi? Yanında kanal geliyor mu? Android’de ve iPhone’da çalışıyor mu? Chrome ve Firefox için IPTV oynatıcı eklentisi hakkında kısa yanıtlar.
+description: Kepuli-TV ücretsiz mi? Yanında kanal geliyor mu? Android’de ve iPhone’da çalışıyor mu? Chrome, Firefox, Edge ve Android için IPTV oynatıcı hakkında kısa yanıtlar.
 alt: Kepuli-TV, kanal listesinin yanında canlı bir kanal oynatıyor
 ---
 
 # Sorular ve yanıtlar
 
-Chrome ve Firefox için ücretsiz IPTV oynatıcı eklentisi Kepuli-TV hakkında
-kısa yanıtlar ve adımların anlatıldığı sayfanın bağlantısı.
+Chrome, Firefox, Edge ve Android için ücretsiz IPTV oynatıcı Kepuli-TV
+hakkında kısa yanıtlar ve adımların anlatıldığı sayfanın bağlantısı.
 
 ## Kepuli-TV ücretsiz mi?
 
 Evet. Ücretsizdir ve MIT lisansıyla açık kaynaktır. Bizde açılacak bir hesap
-ya da ücretli bir sürüm yoktur, eklenti de bize hiçbir şey göndermez.
+ya da ücretli bir sürüm yoktur, oynatıcı da bize hiçbir şey göndermez.
 
 ## Kepuli-TV’nin yanında kanal geliyor mu?
 
@@ -22,25 +22,36 @@ kadar hiçbir şey oynatmaz. IPTV aboneliği satmıyor, sunmuyor ve önermiyoruz
 
 ## Hangi tarayıcılarda çalışır?
 
-Bilgisayarda Google Chrome 116 veya üzeri ile Mozilla Firefox 130 veya
-üzeri, Android için Firefox 142 veya üzeri ve iPhone’da Orion. Bkz.
+Bilgisayarda Google Chrome 116 veya üzeri, Mozilla Firefox 130 veya üzeri ve
+Microsoft Edge; ayrıca Android için Firefox 142 veya üzeri ve iPhone’da Orion.
+Bkz.
 [Chrome](/iptv-player-chrome/), [Firefox](/iptv-player-firefox/),
 [Android](/iptv-player-android/) ve [iPhone](/iptv-player-iphone/).
 
 ## Kepuli-TV’nin bir IPTV sağlayıcısıyla bağlantısı var mı?
 
-Hayır; Google, Mozilla ya da Kagi ile de yok. Onu yalnızca izleme hakkın
-olan içerikler için kullan.
+Hayır, başka bir şirketle de yok: bağımsız bir projedir. Onu yalnızca izleme
+hakkın olan içerikler için kullan.
 
 ## Android’de çalışır mı?
 
-Evet, Android için Firefox’ta. Android için Chrome eklenti kurmaz. Adımlar
-[Android sayfasında](/iptv-player-android/).
+Evet. Kepuli-TV’nin Android telefonlar ve tabletler için kendi uygulaması var
+ve Google Play’de test aşamasında: teste üç adımda katılırsın, adımlar
+[Android uygulamasının sayfasında](/iptv-app-android/). Kepuli-TV,
+[Android için Firefox’ta](/iptv-player-android/) da çalışır. Android için
+Chrome eklenti kurmaz.
+
+## Android TV ve Google TV’de çalışır mı?
+
+Evet, aynı [Android uygulaması](/iptv-app-android/) olarak, uzaktan
+kumandayla. Teste telefonda ya da bilgisayarda katılır, uygulamayı
+televizyonun kendi Play Store’undan yüklersin.
 
 ## iPhone’da çalışır mı?
 
 Evet, iOS’te Firefox eklentilerini kuran Orion tarayıcısında. Safari kurmaz.
-Adımlar [iPhone sayfasında](/iptv-player-iphone/).
+Adımlar [iPhone sayfasında](/iptv-player-iphone/). iPhone ve iPad için ayrı
+bir uygulama da yolda.
 
 ## M3U oynatma listesini nasıl eklerim?
 
@@ -70,8 +81,8 @@ kaldığın yerden devam noktalarıyla. MKV dosyaları da sekmede oynar. Bkz.
 
 ## Ayrı bir medya oynatıcıya ihtiyacım var mı?
 
-Hayır. Her şey tarayıcı sekmesinde oynar. Tarayıcının oynatamadığı ender
-dosyalarda oynatıcının menüsü yayını VLC’ye devreder.
+Hayır. Her şey Kepuli-TV’nin kendisinde oynar. Oynatamadığı ender dosyalarda
+oynatıcının menüsü yayını VLC’ye devreder.
 
 ## Kayıt yapabilir miyim?
 
@@ -80,7 +91,7 @@ ayarlardan açana kadar kapalıdır ve kayıtlar kendi kullanımın içindir.
 
 ## Kullanıcı adım ve parolam nerede tutulur?
 
-Cihazında, tarayıcının kendi depolama alanında. Diğer bilgisayarlarına ancak
+Cihazında, oynatıcının kendi depolama alanında. Diğer bilgisayarlarına ancak
 eşitlemeyi açıp parolaları dahil edersen ulaşır. Bkz.
 [gizlilik politikası](/privacy/).
 
@@ -91,6 +102,6 @@ Otuz dil; ayarlardan değiştirilir.
 ## Bir şey çalışmıyor. Nereye sorarım?
 
 [Kullanım kılavuzu](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (İngilizce) sık rastlanan nedenleri anlatır. Bir
-hata için tarayıcını ve adımları yazarak bir
+hata için tarayıcını ya da cihazını ve adımları yazarak bir
 [GitHub kaydı](https://github.com/BigTimeSam/kepuli-tv/issues) aç; giriş
 bilgilerini yazma.

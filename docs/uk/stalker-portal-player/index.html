@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Закрити" data-previous="Попереднє зображення" data-next="Наступне зображення" data-screenshot="Знімок екрана">
@@ -60,9 +60,11 @@
   <button type="button" class="site-menu" aria-label="Меню" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../../uk/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Головна</a>
+    <a href="../../uk/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Застосунок для Android</a>
     <details class="current">
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Інструкції</summary>
       <ul>
+        <li><a href="../../uk/iptv-app-android/">IPTV-плеєр для Android</a></li>
         <li><a href="../../uk/iptv-player-chrome/">IPTV-плеєр для Chrome</a></li>
         <li><a href="../../uk/iptv-player-firefox/">IPTV-плеєр для Firefox</a></li>
         <li><a href="../../uk/iptv-player-android/">IPTV-плеєр для Android, у Firefox</a></li>
@@ -125,25 +127,44 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>Плеєр порталів Stalker у браузері</h1>
 <p class="lead">Провайдер, який продає свій сервіс для приставок MAG, дає адресу порталу,
 що часто закінчується на <code>/c/</code>, і реєструє MAC-адресу приставки. Імені
 користувача й пароля немає. Kepuli-TV спілкується з таким порталом із
 вкладки браузера, тож підписку можна дивитися без приставки.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Розширення для браузера</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener">Додати в Chrome</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener">Додати до Firefox</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">На Android Kepuli-TV встановлюється у Firefox: <a href="../../uk/iptv-player-android/">як це налаштувати</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Застосунок</p>
+<p class="stores">
+  <a data-store="android" href="../../uk/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone та iPad<small>Незабаром</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Зручніше у браузері? На Android Kepuli-TV встановлюється і у Firefox: <a href="../../uk/iptv-player-android/">як це налаштувати</a>.</p>
 <p class="phone-note ios">На iPhone Kepuli-TV встановлюється в браузер Orion: <a href="../../uk/iptv-player-iphone/">як це налаштувати</a>.</p>
+</div>
 <figure class="shot">
   <a href="../../img/01-channels.png"><img src="../../img/01-channels.png" width="1280" height="800" alt="Канали наживо в Kepuli-TV, один із них грає поруч зі списком"></a>
   <figcaption>Усе показане — вигаданий демонстраційний вміст.</figcaption>
 </figure>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="підключися-до-порталу">Підключися до порталу</h2>
 
-<ol>
+<ol class="steps">
   <li>Встанови Kepuli-TV і натисни його значок на панелі інструментів.</li>
   <li>Встав адресу порталу в поле <strong>Посилання на підписку або плейлист</strong>.
 Адреса, що закінчується на <code>/c/</code>, розпізнається, і форма переходить на
@@ -155,8 +176,9 @@
 
 <aside class="note important"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.6"/><circle cx="10" cy="6.3" r=".9" fill="currentColor" stroke="none"/></svg><p>Користуйся лише MAC-адресою, зареєстрованою для твоєї власної підписки.
 Чужу адресу чи адресу зі спільного списку використовувати не можна: див.
-<a href="../../terms/">умови використання</a>.</p></aside>
-
+<a href="../../uk/terms/">умови використання</a>.</p></aside>
+</section>
+<section class="panel">
 <h2 id="що-працює">Що працює</h2>
 
 <ul>
@@ -167,7 +189,8 @@
 одного з’єднання, тож програвач просить нове щоразу, коли потік наживо
 відкривається знову.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="що-поки-не-працює">Що поки не працює</h2>
 
 <ul>
@@ -175,7 +198,8 @@
   <li><strong>Синхронізація</strong> пропускає акаунт Stalker, якщо не ввімкнено <strong>Додати
 паролі</strong>, бо MAC-адреса однаково що пароль.</li>
 </ul>
-
+</section>
+<section class="panel wide">
 <h2 id="як-він-дістається-до-порталу">Як він дістається до порталу</h2>
 
 <p>Портал чекає на приставку MAG: MAC-адресу в cookie й назву приставки
@@ -183,21 +207,37 @@
 задає їх лише для власних запитів до сервера порталу, а правило зникає,
 коли браузер закривається. Подробиці є в
 <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#stalker-portals" target="_blank" rel="noopener">посібнику користувача</a> (англійською).</p>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Встанови Kepuli-TV</h2>
 <p>Безкоштовно, з відкритим кодом. Каналів у ньому немає: потрібна власна підписка, і користуватися ним можна лише для вмісту, який ти маєш право дивитися.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Розширення для браузера</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener">Додати в Chrome</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener">Додати до Firefox</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">На Android Kepuli-TV встановлюється у Firefox: <a href="../../uk/iptv-player-android/">як це налаштувати</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Застосунок</p>
+<p class="stores">
+  <a data-store="android" href="../../uk/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone та iPad<small>Незабаром</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Зручніше у браузері? На Android Kepuli-TV встановлюється і у Firefox: <a href="../../uk/iptv-player-android/">як це налаштувати</a>.</p>
 <p class="phone-note ios">На iPhone Kepuli-TV встановлюється в браузер Orion: <a href="../../uk/iptv-player-iphone/">як це налаштувати</a>.</p>
 </section>
 
 <nav class="guides" aria-labelledby="guides">
 <h2 id="guides">Інструкції</h2>
 <ul>
+  <li><a href="../../uk/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-плеєр для Android</strong></a></li>
   <li><a href="../../uk/iptv-player-chrome/"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-плеєр для Chrome</strong></a></li>
   <li><a href="../../uk/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-плеєр для Firefox</strong></a></li>
   <li><a href="../../uk/iptv-player-android/"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-плеєр для Android, у Firefox</strong></a></li>
@@ -207,14 +247,13 @@
   <li><a href="../../uk/stalker-portal-player/" aria-current="page"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Плеєр порталів Stalker у браузері</strong></a></li>
   <li><a href="../../uk/iptv-epg-guide/"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-плеєр з телепрограмою</strong></a></li>
   <li><a href="../../uk/mkv-player-browser/"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV у браузері, зі звуком і субтитрами</strong></a></li>
-  <li><a href="../../uk/faq/"><img src="../../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Запитання й відповіді</strong></a></li>
 </ul>
 </nav>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, Ліцензія MIT. <a href="../../privacy/">Політика конфіденційності</a>, <a href="../../terms/">Умови використання</a> (англійською)</p>
-  <p>Kepuli-TV — лише програвач, не пов’язаний із жодним провайдером IPTV, Google, Mozilla чи Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Ліцензія MIT. <a href="../../uk/privacy/">Політика конфіденційності</a>, <a href="../../uk/terms/">Умови використання</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Код на GitHub</a>. Версія 1.19.1.</p>
+  <p>Kepuli-TV — лише програвач і незалежний проєкт, не пов’язаний ні з провайдерами IPTV, ні з будь-якими іншими компаніями. Назви й логотипи браузерів є торговельними марками їхніх власників.</p>
 </footer>
 
 </div>

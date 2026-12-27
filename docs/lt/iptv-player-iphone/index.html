@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Užverti" data-previous="Ankstesnis paveikslėlis" data-next="Kitas paveikslėlis" data-screenshot="Ekrano nuotrauka">
@@ -60,9 +60,11 @@
   <button type="button" class="site-menu" aria-label="Meniu" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../../lt/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Pradžia</a>
+    <a href="../../lt/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android programėlė</a>
     <details class="current">
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Vadovai</summary>
       <ul>
+        <li><a href="../../lt/iptv-app-android/">IPTV grotuvas Android įrenginiams</a></li>
         <li><a href="../../lt/iptv-player-chrome/">IPTV grotuvas naršyklei Chrome</a></li>
         <li><a href="../../lt/iptv-player-firefox/">IPTV grotuvas naršyklei Firefox</a></li>
         <li><a href="../../lt/iptv-player-android/">IPTV grotuvas Android įrenginiams, naršyklėje Firefox</a></li>
@@ -125,22 +127,28 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>IPTV grotuvas iPhone telefonui, naršyklėje Orion</h1>
 <p class="lead">Safari ir kitos iOS naršyklės tokių naršyklės plėtinių nediegia. Orion,
 Kagi sukurta naršyklė, diegia: ji iPhone telefone priima Firefox priedus, o
 Kepuli-TV yra vienas iš jų. Tada tavo M3U grojaraštis, Xtream Codes paskyra
 ar Stalker portalas groja Orion skirtuke.</p>
 <p class="stores">
-  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone" target="_blank" rel="noopener">Pridėti į „Firefox“</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Pridėti į „Firefox“</a>
 </p>
+</div>
 <figure class="shot">
   <a href="../../img/05-movie.png"><img src="../../img/05-movie.png" width="1280" height="800" alt="Kepuli-TV groja filmą, jo aprašymas šalia katalogo"></a>
   <figcaption>Visas rodomas turinys yra išgalvotas, demonstracinis.</figcaption>
 </figure>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="diegimas-iphone-telefone">Diegimas iPhone telefone</h2>
 
-<ol>
+<ol class="steps">
   <li>Įdiek <a href="https://apps.apple.com/app/orion-browser-by-kagi/id1484498200" target="_blank" rel="noopener">Orion Browser by Kagi</a>
 iš App Store.</li>
   <li>Orion meniu pasirink <strong>Extensions</strong>, tada <strong>+</strong> ir <strong>Install Firefox
@@ -148,7 +156,8 @@ extension</strong>, susirask Kepuli-TV ir įdiek.</li>
   <li>Orion meniu pasirink <strong>Kepuli-TV</strong>. Grotuvas atsidarys skirtuke.</li>
   <li>Įklijuok tiekėjo atsiųstą adresą ir paliesk <strong>Prisijungti</strong>.</li>
 </ol>
-
+</section>
+<section class="panel">
 <h2 id="kaip-groja-iphone">Kaip groja iPhone</h2>
 
 <ul>
@@ -163,28 +172,32 @@ nėra, App Store atsidaro ties jos puslapiu.</li>
   <li><strong>Chromecast</strong> nesiūlomas: iPhone jo nepasiekia jokia naršyklė.</li>
   <li><strong>Suplanuotas įrašymas</strong> laukia, kol grotuvas bus atvertas skirtuke.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="verta-žinoti">Verta žinoti</h2>
 
 <ul>
   <li>Kepuli-TV išbandytas ir išmatuotas iPhone telefone. Orion veikia ir iPad,
 bet ten jis dar nebandytas.</li>
-  <li>Android įrenginiuose kelias eina per Firefox: žr.
-<a href="../../lt/iptv-player-android/">Android</a>.</li>
+  <li>Netrukus pasirodys atskira programėlė, skirta iPhone ir iPad. Android
+įrenginiams ji jau yra: žr. <a href="../../lt/iptv-app-android/">Android programėlė</a>.</li>
   <li>Visa kita rasi <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md" target="_blank" rel="noopener">naudotojo vadove</a> (anglų kalba).</li>
 </ul>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Įsidiek Kepuli-TV</h2>
 <p>Nemokamas ir atvirojo kodo. Kanalų jame nėra: atsinešk savo prenumeratą ir naudok ją tik turiniui, kurį turi teisę žiūrėti.</p>
 <p class="stores">
-  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone-end" target="_blank" rel="noopener">Pridėti į „Firefox“</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Pridėti į „Firefox“</a>
 </p>
 </section>
 
 <nav class="guides" aria-labelledby="guides">
 <h2 id="guides">Vadovai</h2>
 <ul>
+  <li><a href="../../lt/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV grotuvas Android įrenginiams</strong></a></li>
   <li><a href="../../lt/iptv-player-chrome/"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV grotuvas naršyklei Chrome</strong></a></li>
   <li><a href="../../lt/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV grotuvas naršyklei Firefox</strong></a></li>
   <li><a href="../../lt/iptv-player-android/"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV grotuvas Android įrenginiams, naršyklėje Firefox</strong></a></li>
@@ -194,14 +207,13 @@ bet ten jis dar nebandytas.</li>
   <li><a href="../../lt/stalker-portal-player/"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Stalker portalo grotuvas naršyklėje</strong></a></li>
   <li><a href="../../lt/iptv-epg-guide/"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV grotuvas su programų gidu</strong></a></li>
   <li><a href="../../lt/mkv-player-browser/"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV naršyklėje, su garsu ir subtitrais</strong></a></li>
-  <li><a href="../../lt/faq/"><img src="../../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Klausimai ir atsakymai</strong></a></li>
 </ul>
 </nav>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, MIT licencija. <a href="../../privacy/">Privatumo politika</a>, <a href="../../terms/">Naudojimo sąlygos</a> (anglų kalba)</p>
-  <p>Kepuli-TV yra tik grotuvas ir nėra susijęs su jokiu IPTV tiekėju, Google, Mozilla ar Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, MIT licencija. <a href="../../lt/privacy/">Privatumo politika</a>, <a href="../../lt/terms/">Naudojimo sąlygos</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Išeitinis kodas GitHub</a>. Versija 1.19.1.</p>
+  <p>Kepuli-TV yra tik grotuvas: nepriklausomas projektas, nesusijęs su jokiu IPTV tiekėju ar kita įmone. Naršyklių pavadinimai ir logotipai yra jų savininkų prekių ženklai.</p>
 </footer>
 
 </div>

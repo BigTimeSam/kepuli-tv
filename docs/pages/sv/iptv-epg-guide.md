@@ -55,7 +55,7 @@ hur långt bakåt det räcker beror på tjänsten.
 
 På en smal skärm ger guiden nästan allt utrymme åt rutnätet: svep för att
 röra dig i tiden, och ett tryck på ett program öppnar dess detaljer som ett
-blad nedifrån. Se [Android](/iptv-player-android/) och
+blad nedifrån. Se [Android](/iptv-app-android/) och
 [iPhone](/iptv-player-iphone/).
 
 Allt om guiden finns i [användarhandboken](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (på engelska).

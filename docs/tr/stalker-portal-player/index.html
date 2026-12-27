@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Kapat" data-previous="Önceki resim" data-next="Sonraki resim" data-screenshot="Ekran görüntüsü">
@@ -60,9 +60,11 @@
   <button type="button" class="site-menu" aria-label="Menü" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../../tr/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Ana sayfa</a>
+    <a href="../../tr/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android uygulaması</a>
     <details class="current">
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Kılavuzlar</summary>
       <ul>
+        <li><a href="../../tr/iptv-app-android/">Android için IPTV oynatıcı</a></li>
         <li><a href="../../tr/iptv-player-chrome/">Chrome için IPTV oynatıcı</a></li>
         <li><a href="../../tr/iptv-player-firefox/">Firefox için IPTV oynatıcı</a></li>
         <li><a href="../../tr/iptv-player-android/">Android için IPTV oynatıcı, Firefox’ta</a></li>
@@ -125,25 +127,44 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>Tarayıcıda Stalker portalı oynatıcı</h1>
 <p class="lead">Hizmetini MAG set üstü kutular için satan bir sağlayıcı, çoğu zaman <code>/c/</code>
 ile biten bir portal adresi verir ve kutu için bir MAC adresi kaydeder.
 Kullanıcı adı ya da parola yoktur. Kepuli-TV böyle bir portalla tarayıcı
 sekmesinden konuşur; böylece abonelik kutu olmadan izlenebilir.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Tarayıcı eklentisi</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener">Chrome’a ekle</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener">Firefox’a ekle</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Android’de Kepuli-TV, Firefox’a kurulur: <a href="../../tr/iptv-player-android/">kurulum adımları</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Uygulama</p>
+<p class="stores">
+  <a data-store="android" href="../../tr/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone ve iPad<small>Yakında</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Tarayıcı kullanmayı mı yeğlersin? Android’de Kepuli-TV, Firefox’a da kurulur: <a href="../../tr/iptv-player-android/">kurulum adımları</a>.</p>
 <p class="phone-note ios">iPhone’da Kepuli-TV, Orion tarayıcısına kurulur: <a href="../../tr/iptv-player-iphone/">kurulum adımları</a>.</p>
+</div>
 <figure class="shot">
   <a href="../../img/01-channels.png"><img src="../../img/01-channels.png" width="1280" height="800" alt="Kepuli-TV’de canlı kanallar, biri listenin yanında oynuyor"></a>
   <figcaption>Gösterilen her şey kurgusal demo içeriktir.</figcaption>
 </figure>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="portala-bağlan">Portala bağlan</h2>
 
-<ol>
+<ol class="steps">
   <li>Kepuli-TV’yi kur ve araç çubuğundaki simgesine tıkla.</li>
   <li>Portalın adresini <strong>Abonelik veya oynatma listesi adresi</strong> alanına
 yapıştır. <code>/c/</code> ile biten bir adres tanınır ve form <strong>Stalker portalı
@@ -155,8 +176,9 @@ erişemeyeceğini sorduğunda <strong>İzin ver</strong>’i seç.</li>
 
 <aside class="note important"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.6"/><circle cx="10" cy="6.3" r=".9" fill="currentColor" stroke="none"/></svg><p>Yalnızca kendi aboneliğine kayıtlı MAC adresini kullan. Başkasının adresi
 ya da paylaşılan bir listeden alınmış bir adres kullanılamaz: bkz.
-<a href="../../terms/">kullanım koşulları</a>.</p></aside>
-
+<a href="../../tr/terms/">kullanım koşulları</a>.</p></aside>
+</section>
+<section class="panel">
 <h2 id="neler-çalışır">Neler çalışır</h2>
 
 <ul>
@@ -167,7 +189,8 @@ ya da paylaşılan bir listeden alınmış bir adres kullanılamaz: bkz.
 tek bir bağlantı için geçerlidir; bu yüzden oynatıcı, canlı bir yayın her
 yeniden açıldığında yenisini ister.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="henüz-çalışmayanlar">Henüz çalışmayanlar</h2>
 
 <ul>
@@ -175,7 +198,8 @@ yeniden açıldığında yenisini ister.</li>
   <li><strong>Eşitleme</strong>, <strong>Parolaları dahil et</strong> açık değilse Stalker hesabını
 dışarıda bırakır, çünkü MAC adresi parola kadar değerlidir.</li>
 </ul>
-
+</section>
+<section class="panel wide">
 <h2 id="portala-nasıl-ulaşır">Portala nasıl ulaşır</h2>
 
 <p>Portal bir MAG kutusu bekler: bir çerezde MAC adresi ve tarayıcı adı olarak
@@ -183,21 +207,37 @@ bir set üstü kutunun adı. Bir web sayfası bunları kendisi ayarlayamaz; bu
 yüzden eklenti bunları yalnızca portalın sunucusuna giden kendi istekleri
 için ayarlar ve kural tarayıcı kapanınca silinir. Ayrıntılar
 <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#stalker-portals" target="_blank" rel="noopener">kullanım kılavuzunda</a> (İngilizce).</p>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Kepuli-TV’yi kur</h2>
 <p>Ücretsiz ve açık kaynak. Yanında kanal gelmez: kendi aboneliğini getir ve onu yalnızca izleme hakkın olan içerikler için kullan.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Tarayıcı eklentisi</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener">Chrome’a ekle</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener">Firefox’a ekle</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Android’de Kepuli-TV, Firefox’a kurulur: <a href="../../tr/iptv-player-android/">kurulum adımları</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Uygulama</p>
+<p class="stores">
+  <a data-store="android" href="../../tr/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone ve iPad<small>Yakında</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Tarayıcı kullanmayı mı yeğlersin? Android’de Kepuli-TV, Firefox’a da kurulur: <a href="../../tr/iptv-player-android/">kurulum adımları</a>.</p>
 <p class="phone-note ios">iPhone’da Kepuli-TV, Orion tarayıcısına kurulur: <a href="../../tr/iptv-player-iphone/">kurulum adımları</a>.</p>
 </section>
 
 <nav class="guides" aria-labelledby="guides">
 <h2 id="guides">Kılavuzlar</h2>
 <ul>
+  <li><a href="../../tr/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Android için IPTV oynatıcı</strong></a></li>
   <li><a href="../../tr/iptv-player-chrome/"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>Chrome için IPTV oynatıcı</strong></a></li>
   <li><a href="../../tr/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>Firefox için IPTV oynatıcı</strong></a></li>
   <li><a href="../../tr/iptv-player-android/"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Android için IPTV oynatıcı, Firefox’ta</strong></a></li>
@@ -207,14 +247,13 @@ için ayarlar ve kural tarayıcı kapanınca silinir. Ayrıntılar
   <li><a href="../../tr/stalker-portal-player/" aria-current="page"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Tarayıcıda Stalker portalı oynatıcı</strong></a></li>
   <li><a href="../../tr/iptv-epg-guide/"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>Program rehberli IPTV oynatıcı</strong></a></li>
   <li><a href="../../tr/mkv-player-browser/"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>Tarayıcıda MKV, ses ve altyazılarla</strong></a></li>
-  <li><a href="../../tr/faq/"><img src="../../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Sorular ve yanıtlar</strong></a></li>
 </ul>
 </nav>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, MIT lisansı. <a href="../../privacy/">Gizlilik Politikası</a>, <a href="../../terms/">Kullanım Koşulları</a> (İngilizce)</p>
-  <p>Kepuli-TV yalnızca bir oynatıcıdır; hiçbir IPTV sağlayıcısıyla, Google, Mozilla veya Kagi ile bağlantısı yoktur.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, MIT lisansı. <a href="../../tr/privacy/">Gizlilik Politikası</a>, <a href="../../tr/terms/">Kullanım Koşulları</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">GitHub’da kaynak kodu</a>. Sürüm 1.19.1.</p>
+  <p>Kepuli-TV yalnızca bir oynatıcıdır: hiçbir IPTV sağlayıcısıyla ya da başka bir şirketle bağlantısı olmayan bağımsız bir projedir. Tarayıcıların adları ve logoları, sahiplerinin ticari markalarıdır.</p>
 </footer>
 
 </div>

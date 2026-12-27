@@ -43,9 +43,11 @@ Kepuli-TV обращаться к этому серверу: выбери **Ра
 
 ## Полезно знать
 
-- Chrome на Android и на iPhone расширений не устанавливает. Для телефона
-  см. [Android](/iptv-player-android/) и
-  [iPhone](/iptv-player-iphone/).
+- Для Microsoft Edge есть то же расширение в его собственном магазине, Edge
+  Add-ons.
+- Chrome на Android и на iPhone расширений не устанавливает. Для телефона,
+  планшета или телевизора см. [приложение для Android](/iptv-app-android/), а
+  для [iPhone](/iptv-player-iphone/) есть своя страница.
 - Файлы MKV играют во вкладке, с перемоткой, со звуком AC-3, E-AC-3 и DTS:
   см. [MKV в браузере](/mkv-player-browser/).
 - Всё остальное есть в [руководстве пользователя](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (на английском).

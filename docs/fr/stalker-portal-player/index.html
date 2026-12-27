@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Fermer" data-previous="Image précédente" data-next="Image suivante" data-screenshot="Capture d’écran">
@@ -60,9 +60,11 @@
   <button type="button" class="site-menu" aria-label="Menu" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../../fr/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Accueil</a>
+    <a href="../../fr/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Application Android</a>
     <details class="current">
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Guides</summary>
       <ul>
+        <li><a href="../../fr/iptv-app-android/">Lecteur IPTV pour Android</a></li>
         <li><a href="../../fr/iptv-player-chrome/">Lecteur IPTV pour Chrome</a></li>
         <li><a href="../../fr/iptv-player-firefox/">Lecteur IPTV pour Firefox</a></li>
         <li><a href="../../fr/iptv-player-android/">Lecteur IPTV pour Android, dans Firefox</a></li>
@@ -125,26 +127,45 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>Lecteur de portail Stalker dans le navigateur</h1>
 <p class="lead">Un fournisseur qui vend son service pour les boîtiers MAG donne une adresse
 de portail, qui se termine souvent par <code>/c/</code>, et enregistre une adresse MAC
 pour le boîtier. Il n’y a ni nom d’utilisateur ni mot de passe. Kepuli-TV
 dialogue avec un tel portail depuis un onglet du navigateur : l’abonnement
 se regarde donc sans le boîtier.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Extension de navigateur</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener">Ajouter à Chrome</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener">Ajouter à Firefox</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Sur Android, Kepuli-TV s’installe dans Firefox : <a href="../../fr/iptv-player-android/">comment l’installer</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Application</p>
+<p class="stores">
+  <a data-store="android" href="../../fr/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone et iPad<small>Bientôt</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Vous préférez un navigateur ? Sur Android, Kepuli-TV s’installe aussi dans Firefox : <a href="../../fr/iptv-player-android/">comment l’installer</a>.</p>
 <p class="phone-note ios">Sur iPhone, Kepuli-TV s’installe dans le navigateur Orion : <a href="../../fr/iptv-player-iphone/">comment l’installer</a>.</p>
+</div>
 <figure class="shot">
   <a href="../../img/01-channels.png"><img src="../../img/01-channels.png" width="1280" height="800" alt="Des chaînes en direct dans Kepuli-TV, l’une d’elles en lecture à côté de la liste"></a>
   <figcaption>Tout ce qui est montré est du contenu de démonstration fictif.</figcaption>
 </figure>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="se-connecter-à-un-portail">Se connecter à un portail</h2>
 
-<ol>
+<ol class="steps">
   <li>Installez Kepuli-TV et cliquez sur son icône dans la barre d’outils.</li>
   <li>Collez l’adresse du portail dans <strong>Adresse de l’abonnement ou de la
 playlist</strong>. Une adresse qui se termine par <code>/c/</code> est reconnue, et le
@@ -157,8 +178,9 @@ navigateur demande si Kepuli-TV peut accéder au portail.</li>
 <aside class="note important"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.6"/><circle cx="10" cy="6.3" r=".9" fill="currentColor" stroke="none"/></svg><p>N’utilisez que l’adresse MAC enregistrée pour votre propre abonnement.
 Celle d’une autre personne, ou une adresse tirée d’une liste partagée, ne
 doit pas être utilisée : voir les
-<a href="../../terms/">conditions d’utilisation</a>.</p></aside>
-
+<a href="../../fr/terms/">conditions d’utilisation</a>.</p></aside>
+</section>
+<section class="panel">
 <h2 id="ce-qui-fonctionne">Ce qui fonctionne</h2>
 
 <ul>
@@ -169,7 +191,8 @@ doit pas être utilisée : voir les
 une seule connexion ; le lecteur en demande donc un nouveau chaque fois
 qu’un flux en direct est rouvert.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="ce-qui-ne-fonctionne-pas-encore">Ce qui ne fonctionne pas encore</h2>
 
 <ul>
@@ -178,7 +201,8 @@ qu’un flux en direct est rouvert.</li>
 <strong>Inclure les mots de passe</strong> est activé, car l’adresse MAC vaut un mot de
 passe.</li>
 </ul>
-
+</section>
+<section class="panel wide">
 <h2 id="comment-il-atteint-le-portail">Comment il atteint le portail</h2>
 
 <p>Un portail s’attend à un boîtier MAG : l’adresse MAC dans un cookie et le
@@ -187,21 +211,37 @@ les définir elle-même ; l’extension les définit donc pour ses propres
 requêtes vers le serveur du portail, et pour elles seules, et la règle
 disparaît à la fermeture du navigateur. Les détails sont dans le
 <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#stalker-portals" target="_blank" rel="noopener">guide d’utilisation</a> (en anglais).</p>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Obtenir Kepuli-TV</h2>
 <p>Gratuit et open source. Il est livré sans aucune chaîne : apportez votre propre abonnement et ne l’utilisez que pour des contenus que vous avez le droit de regarder.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Extension de navigateur</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener">Ajouter à Chrome</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener">Ajouter à Firefox</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Sur Android, Kepuli-TV s’installe dans Firefox : <a href="../../fr/iptv-player-android/">comment l’installer</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Application</p>
+<p class="stores">
+  <a data-store="android" href="../../fr/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone et iPad<small>Bientôt</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Vous préférez un navigateur ? Sur Android, Kepuli-TV s’installe aussi dans Firefox : <a href="../../fr/iptv-player-android/">comment l’installer</a>.</p>
 <p class="phone-note ios">Sur iPhone, Kepuli-TV s’installe dans le navigateur Orion : <a href="../../fr/iptv-player-iphone/">comment l’installer</a>.</p>
 </section>
 
 <nav class="guides" aria-labelledby="guides">
 <h2 id="guides">Guides</h2>
 <ul>
+  <li><a href="../../fr/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Lecteur IPTV pour Android</strong></a></li>
   <li><a href="../../fr/iptv-player-chrome/"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>Lecteur IPTV pour Chrome</strong></a></li>
   <li><a href="../../fr/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>Lecteur IPTV pour Firefox</strong></a></li>
   <li><a href="../../fr/iptv-player-android/"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Lecteur IPTV pour Android, dans Firefox</strong></a></li>
@@ -211,14 +251,13 @@ disparaît à la fermeture du navigateur. Les détails sont dans le
   <li><a href="../../fr/stalker-portal-player/" aria-current="page"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Lecteur de portail Stalker dans le navigateur</strong></a></li>
   <li><a href="../../fr/iptv-epg-guide/"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>Lecteur IPTV avec guide des programmes</strong></a></li>
   <li><a href="../../fr/mkv-player-browser/"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>Le MKV dans le navigateur, avec le son et les sous-titres</strong></a></li>
-  <li><a href="../../fr/faq/"><img src="../../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Questions et réponses</strong></a></li>
 </ul>
 </nav>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, Licence MIT. <a href="../../privacy/">Politique de confidentialité</a>, <a href="../../terms/">Conditions d’utilisation</a> (en anglais)</p>
-  <p>Kepuli-TV n’est qu’un lecteur et n’est affilié à aucun fournisseur IPTV, ni à Google, Mozilla ou Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Licence MIT. <a href="../../fr/privacy/">Politique de confidentialité</a>, <a href="../../fr/terms/">Conditions d’utilisation</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Code source sur GitHub</a>. Version 1.19.1.</p>
+  <p>Kepuli-TV n’est qu’un lecteur : un projet indépendant, qui n’est affilié à aucun fournisseur IPTV ni à aucune autre entreprise. Les noms et les logos des navigateurs sont des marques de leurs propriétaires.</p>
 </footer>
 
 </div>

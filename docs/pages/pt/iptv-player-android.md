@@ -1,16 +1,18 @@
 ---
 title: Player IPTV para Android no Firefox, gratuito | Kepuli-TV
-description: Assista à sua própria assinatura de IPTV no celular ou tablet Android sem aplicativo separado. O Kepuli-TV é instalado no Firefox para Android como extensão, gratuito e de código aberto.
+description: Assista à sua própria assinatura de IPTV no Firefox em um celular ou tablet Android. O Kepuli-TV é instalado no Firefox para Android como extensão, gratuito e de código aberto.
 alt: O Kepuli-TV reproduzindo um canal ao vivo ao lado da lista de canais
 ---
 
 # Player IPTV para Android, no Firefox
 
-Em um celular ou tablet Android, o Kepuli-TV funciona no Firefox, que instala
-extensões ali como no computador. O Chrome para Android não instala
-extensões, então a opção é o Firefox. O player é o mesmo: canais ao vivo com
-guia de programação, filmes e séries da sua própria playlist M3U, conta
-Xtream Codes ou portal Stalker.
+O Kepuli-TV tem [um aplicativo próprio para Android](/iptv-app-android/), em
+teste no Google Play, para o celular, o tablet e a TV. Esta página é para quem
+prefere usá-lo no navegador: em um celular ou tablet Android, ele funciona no
+Firefox, que instala extensões ali como no computador. O Chrome para Android
+não instala extensões, então a opção é o Firefox. O player é o mesmo: canais
+ao vivo com guia de programação, filmes e séries da sua própria playlist M3U,
+conta Xtream Codes ou portal Stalker.
 
 ## Instale no Android
 
@@ -42,8 +44,8 @@ Xtream Codes ou portal Stalker.
 
 ## Bom saber
 
-- Android TV e set-top boxes não foram testados: isto é para celulares e
-  tablets com Firefox.
+- Para Android TV e Google TV existe [o aplicativo](/iptv-app-android/): isto
+  é para celulares e tablets com Firefox.
 - No iPhone, o caminho é outro navegador: veja
   [iPhone](/iptv-player-iphone/).
 - Todo o resto está no [guia do usuário](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (em inglês).

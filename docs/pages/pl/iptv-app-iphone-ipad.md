@@ -77,9 +77,8 @@ portal Stalker, które już masz.
 ## Warto wiedzieć
 
 - Samo Kepuli-TV niczego nie zbiera. To, co część aplikacji odpowiedzialna
-  za Chromecast wysyła do Google, opisuje [polityka prywatności](/privacy/)
-  (po angielsku).
+  za Chromecast wysyła do Google, opisuje [polityka prywatności](/privacy/).
 - Licencje kodu, na którym opiera się aplikacja, są na [stronie
-  licencji](/licences/) (po angielsku).
+  licencji](/licences/).
 - Pytania i usterki: [zgłoszenia projektu w
   GitHubie](https://github.com/BigTimeSam/kepuli-tv/issues).

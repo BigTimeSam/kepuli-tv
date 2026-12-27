@@ -1,0 +1,391 @@
+---
+title: Chính sách quyền riêng tư | Kepuli-TV
+description: Chính sách quyền riêng tư của tiện ích trình duyệt Kepuli-TV và các ứng dụng Kepuli-TV cho Android, iPhone và iPad: xử lý dữ liệu gì, gửi đi đâu và xóa như thế nào.
+note: Đây là bản dịch. Nếu bản dịch khác với văn bản tiếng Anh thì văn bản tiếng Anh được áp dụng:
+---
+
+<h1>Chính sách quyền riêng tư</h1>
+<p class="meta">Áp dụng cho tiện ích trình duyệt Kepuli-TV dành cho Chrome, Firefox và Edge và cho các ứng dụng Kepuli-TV dành cho điện thoại, máy tính bảng và TV Android cũng như cho iPhone và iPad. Có hiệu lực từ ngày 27 tháng 12 năm 2026, phiên bản 1.9</p>
+
+<section class="summary">
+  <h2>Tóm tắt</h2>
+  <ul>
+    <li><strong>Không có dữ liệu nào được gửi cho nhà phát triển</strong>, trừ câu trả lời mà bạn có thể tự chọn đưa ra trong biểu mẫu một câu hỏi mở ra khi bạn gỡ cài đặt tiện ích. Không phân tích, không theo dõi, không quảng cáo, không có tài khoản với nhà phát triển.</li>
+    <li><strong>Cài đặt và các danh sách cá nhân được lưu trên thiết bị của chính bạn</strong> và, chỉ khi bạn bật đồng bộ, trong bộ nhớ đồng bộ của chính trình duyệt, nơi trình duyệt chuyển chúng sang các máy tính khác của bạn. Thông tin đăng nhập được gửi đến dịch vụ mà bạn thiết lập để xác thực các yêu cầu.</li>
+    <li><strong>Nhà phát triển không bao giờ nhận, xem hay lưu trữ bất kỳ dữ liệu nào của bạn.</strong> Tiện ích không có hệ thống máy chủ phía sau.</li>
+    <li><strong>Các yêu cầu mạng đi đến những địa chỉ bạn chỉ định</strong>, tức là máy chủ IPTV hoặc danh sách phát của riêng bạn và lịch phát sóng mà danh sách đó nêu, và, đối với logo kênh, đến máy chủ tệp của GitHub, nơi lưu một bộ sưu tập logo công khai (xem mục 3).</li>
+    <li><strong>Tiện ích không thể thấy các trang bạn duyệt.</strong> Tiện ích không có tập lệnh nội dung và không yêu cầu quyền truy cập trang web nào khi cài đặt.</li>
+    <li><strong>Các ứng dụng cho Android, iPhone và iPad là cùng một trình phát.</strong> Ứng dụng chính là tiện ích, được một nhân trình duyệt bên trong ứng dụng chạy, nên mọi điều ở đây cũng đúng với ứng dụng. Những điểm khác ở ứng dụng (hệ thống được yêu cầu cho phép điều gì, chính nhân trình duyệt tra cứu gì, Google Play cho nhà phát triển biết gì, và phần mềm Cast của Google gửi gì cho Google khi bạn đã truyền sang Chromecast) nằm ở mục 6.</li>
+  </ul>
+</section>
+
+<h2><span class="num">1.</span>Kepuli-TV là gì</h2>
+<p>
+  Kepuli-TV là tiện ích trình duyệt phát, trong một thẻ trình duyệt, nội dung từ tài khoản IPTV Xtream Codes, danh sách phát M3U
+  hoặc cổng Stalker <strong>của chính người dùng</strong>. Tiện ích không kèm nội dung đa phương tiện, danh sách
+  kênh hay tài khoản nào: đây là trình phát, và không phát gì cho đến khi người dùng thêm tài khoản hoặc danh sách phát từ nhà cung cấp của mình.
+</p>
+<p>
+  Nhà phát triển và tác giả của chính sách này là <strong>BigTimeSam</strong>, một cá nhân.
+  Kepuli-TV là dự án cá nhân, không phải sản phẩm của công ty.
+  Liên hệ: <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>.
+</p>
+
+<h2><span class="num">2.</span>Tiện ích xử lý những dữ liệu nào</h2>
+<p>
+  Mọi thứ dưới đây do thao tác của chính người dùng trong thẻ của tiện ích tạo ra và được
+  lưu <strong>chỉ trên máy</strong>, trong bộ nhớ mà trình duyệt dành riêng cho tiện ích
+  (<code>chrome.storage.local</code> và <code>IndexedDB</code>) trên thiết bị đang dùng tiện ích.
+</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Dữ liệu</th><th>Vì sao được giữ</th><th>Nằm ở đâu</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Cài đặt kết nối của mỗi tài khoản bạn thêm: địa chỉ máy chủ, cổng kết nối, tên người dùng và mật khẩu, địa chỉ danh sách phát và địa chỉ lịch phát sóng, hoặc địa chỉ cổng Stalker và địa chỉ MAC mà nhà cung cấp đã đăng ký, cùng tên bạn đặt cho tài khoản</td>
+      <td>Để kết nối đến máy chủ IPTV của bạn mà không phải nhập lại thông tin đăng nhập mỗi lần mở</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Tùy chọn của trình phát: ngôn ngữ và cỡ phụ đề, chế độ luồng, việc ẩn các danh mục người lớn, mẫu trình phát ngoài</td>
+      <td>Để ghi nhớ cài đặt giao diện và phát</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Mục yêu thích, lịch sử xem, vị trí xem tiếp, và tên các chương trình bạn đã xem vài phút (cho phần gợi ý trên trang của trình phát khi trống)</td>
+      <td>Để hiển thị các danh sách của riêng bạn và phát tiếp từ chỗ đã dừng</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Lựa chọn của bạn về việc có đồng bộ hay không, và thời điểm đồng bộ gần nhất</td>
+      <td>Để chỉ đồng bộ khi bạn yêu cầu</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Các bản ghi bạn tạo và các bản ghi bạn đã hẹn trước</td>
+      <td>Để phát lại hoặc lưu thành tệp khi bạn chọn</td>
+      <td>Bộ nhớ tệp riêng tư mà trình duyệt dành cho tiện ích (origin private file system) và <code>chrome.storage.local</code>; không bao giờ được đồng bộ</td>
+    </tr>
+    <tr>
+      <td>Bộ nhớ đệm danh mục: danh sách kênh, phim và phim bộ, các danh mục và dữ liệu lịch phát sóng</td>
+      <td>Để không phải tải lại toàn bộ danh mục mỗi lần mở</td>
+      <td><code>IndexedDB</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  <strong>Đồng bộ giữa các máy tính tắt trừ khi bạn bật</strong> (<em>Cài đặt → Tài khoản và dữ liệu</em>).
+  Khi bật, các tài khoản, cài đặt, mục yêu thích, danh sách kênh, lời nhắc, và phần mới nhất của
+  lịch sử xem và vị trí xem tiếp của bạn cũng được ghi vào bộ nhớ đồng bộ của trình duyệt
+  (<code>chrome.storage.sync</code>), được Chrome giữ trong tài khoản Google của bạn, Firefox giữ trong
+  tài khoản Firefox của bạn và Edge giữ trong tài khoản Microsoft của bạn, và được chúng chuyển đến các máy tính đăng nhập cùng tài khoản.
+  Bộ nhớ đó là của trình duyệt và chịu sự điều chỉnh của các điều khoản của Google, Mozilla hoặc Microsoft; nhà phát triển không có quyền truy cập
+  vào đó. Mật khẩu chỉ được đưa vào đó nếu bạn cũng đánh dấu <em>Gồm cả mật khẩu</em>; nếu không,
+  tài khoản Xtream được chuyển mà không có mật khẩu, địa chỉ lịch phát sóng có chứa thông tin đăng nhập
+  được chuyển dưới dạng để trống, địa chỉ luồng của các mục yêu thích và lịch sử ở lại máy (chúng thường chứa
+  tên người dùng và mật khẩu của bạn), và danh sách phát có địa chỉ chứa thông tin đăng nhập hoàn toàn không được
+  chuyển, các danh sách của nó cũng vậy. Nếu không đánh dấu, tài khoản cổng Stalker cũng không được chuyển, vì địa chỉ
+  MAC của nó có tác dụng như mật khẩu. Trong bộ nhớ đồng bộ, các danh sách được đặt tên bằng một mã tạo từ tài khoản,
+  không phải bằng địa chỉ của tài khoản. Tắt đồng bộ thì việc đồng bộ dừng lại; bộ nhớ đệm danh mục không bao giờ được đồng bộ.
+</p>
+<p>
+  Tiện ích không hỏi và không xử lý tên, địa chỉ email, vị trí, thông tin
+  thanh toán, thông tin sức khỏe, danh bạ, tin nhắn hay lịch sử duyệt web.
+</p>
+
+<h2><span class="num">3.</span>Dữ liệu được gửi đi đâu</h2>
+<p>
+  Tiện ích không có máy chủ hay dịch vụ đám mây riêng và không gửi gì cho nhà phát triển.
+  Lưu lượng mạng chỉ phát sinh trong các trường hợp sau:
+</p>
+<ul>
+  <li>
+    <strong>Máy chủ IPTV của riêng bạn.</strong> Tiện ích lấy danh mục, dữ liệu chương trình và
+    các luồng nội dung từ địa chỉ bạn nhập trong phần cài đặt. Theo cách API Xtream Codes hoạt động,
+    tên người dùng và mật khẩu được truyền trong URL của yêu cầu. Nhà cung cấp của bạn thấy lưu lượng này,
+    kể cả địa chỉ IP của bạn và những gì bạn xem; việc đó do điều khoản và chính sách quyền riêng tư <strong>của họ</strong>
+    điều chỉnh, không phải chính sách này.
+  </li>
+  <li>
+    <strong>Danh sách phát của bạn và lịch phát sóng của nó.</strong> Với tài khoản danh sách phát M3U,
+    tiện ích tải danh sách phát từ địa chỉ bạn nhập, và tải lịch phát sóng XMLTV
+    từ địa chỉ bạn nhập hoặc địa chỉ mà danh sách phát nêu. Các máy chủ đó thấy yêu cầu,
+    kể cả địa chỉ IP của bạn.
+  </li>
+  <li>
+    <strong>Cổng Stalker của bạn.</strong> Với tài khoản cổng Stalker, tiện ích giao tiếp với
+    địa chỉ cổng bạn nhập giống như một đầu thu MAG: địa chỉ MAC bạn nhập được gửi trong
+    cookie, và yêu cầu nêu tên một đầu thu MAG trong User-Agent. Bản ghi được tạo từ chính
+    các luồng mà bạn có thể xem, và nằm lại trên thiết bị của bạn.
+  </li>
+  <li>
+    <strong>Tính năng đồng bộ của trình duyệt, chỉ khi bạn bật.</strong> Xem mục 2. Trình duyệt, không phải
+    tiện ích, gửi dữ liệu đó đến máy chủ của Google, Mozilla hoặc Microsoft.
+  </li>
+  <li>
+    <strong>Khi bạn gỡ cài đặt tiện ích.</strong> Trình duyệt mở một trang Google
+    Forms có một câu hỏi về lý do. Địa chỉ của trang chứa phiên bản tiện ích, loại trình duyệt (Chrome hoặc
+    Firefox) và ngôn ngữ giao diện, được điền sẵn vào biểu mẫu, và không có gì khác: không có thông tin về tài khoản,
+    máy chủ, danh sách phát hay việc xem. Không có gì được gửi trừ khi bạn chọn một câu trả lời và nhấn
+    Gửi; biểu mẫu không thu thập địa chỉ email của bạn và không yêu cầu bạn đăng nhập. Câu trả lời đến với
+    nhà phát triển qua Google Forms, theo chính sách quyền riêng tư của Google. Bạn có thể đơn giản là đóng trang.
+  </li>
+  <li>
+    <strong>Logo kênh.</strong> Địa chỉ logo của nhiều nhà cung cấp không dẫn đến đâu cả, nên với mỗi
+    kênh, tiện ích trước hết tìm logo trong tv-logos, một bộ sưu tập công khai các logo kênh
+    truyền hình trên GitHub, và tải logo khớp từ
+    <code>raw.githubusercontent.com</code>. Danh sách tệp của bộ sưu tập có sẵn trong
+    tiện ích, nên bản thân việc tra cứu không gửi gì; chỉ hình ảnh được tải, như bất kỳ trang web nào
+    tải một hình ảnh. GitHub thấy địa chỉ IP, thông tin trình duyệt của bạn và những tệp logo nào được
+    tải, nên có thể biết những kênh nào nằm trong các danh sách bạn mở. Yêu cầu không mang
+    tài khoản, máy chủ, thông tin đăng nhập hay mã định danh nào của bạn. Khi bộ sưu tập không có logo khớp,
+    logo được lấy từ địa chỉ mà nhà cung cấp của bạn đưa ra.
+  </li>
+  <li>
+    <strong>Ảnh bìa và logo của nhà cung cấp.</strong> Trình duyệt tải các hình ảnh này từ
+    những địa chỉ mà nhà cung cấp của bạn đưa vào danh sách (địa chỉ đến một trang tệp trên github.com được đọc
+    là cùng tệp đó trên <code>raw.githubusercontent.com</code>, nơi GitHub cung cấp tệp). Các địa chỉ đó có thể trỏ đến máy chủ của bên thứ ba, và máy chủ đó
+    khi ấy thấy địa chỉ IP và thông tin trình duyệt của bạn, đúng như khi bất kỳ trang web nào tải một hình ảnh.
+    Tiện ích không chọn các địa chỉ này và không thêm mã định danh nào vào chúng.
+  </li>
+  <li>
+    <strong>Chuyển sang trình phát ngoài.</strong> Nếu bạn dùng tính năng chuyển (VLC, IINA, mpv),
+    tiện ích tạo một tệp danh sách phát hoặc một URL và đưa cho hệ điều hành của bạn.
+    Địa chỉ chứa thông tin đăng nhập IPTV của bạn, nhưng không rời khỏi thiết bị: nó được chuyển
+    ngay trên máy cho trình phát bạn đã cài, và trình phát đó mở luồng từ máy chủ của riêng bạn.
+  </li>
+  <li>
+    <strong>Các liên kết bạn nhấp.</strong> Trang IMDb và đoạn giới thiệu trên YouTube của một phim hay phim bộ,
+    việc tìm trên IMDb một người trong danh sách diễn viên và ê-kíp, và phần Trợ giúp, mở hướng dẫn sử dụng trên GitHub,
+    chỉ mở trong thẻ mới khi bạn nhấp vào; trang web đó khi ấy thấy lượt truy cập như thấy mọi lượt
+    khác. Việc tìm trên IMDb gửi tên của người đó, và không gửi gì về tài khoản của bạn hay những gì bạn
+    xem.
+  </li>
+  <li>
+    <strong>Sao chép vào bộ nhớ tạm và tệp danh sách phát.</strong> URL của luồng chỉ được sao chép khi bạn
+    chủ động nhấp để sao chép, và tệp danh sách phát (<code>.m3u</code>) chỉ được lưu khi bạn
+    chọn lưu. Cả hai đều chứa thông tin đăng nhập của bạn: hãy giữ chúng như giữ mật khẩu, và cẩn thận khi
+    dán hoặc chia sẻ chúng ở đâu đó.
+  </li>
+</ul>
+
+<h2><span class="num">4.</span>Lưu trữ và bảo mật thông tin đăng nhập</h2>
+<div class="note">
+  <p>
+    Thông tin đăng nhập IPTV của bạn được lưu <strong>không mã hóa</strong> trong bộ nhớ tiện ích của trình duyệt,
+    như dữ liệu cục bộ của tiện ích nói chung. Bất kỳ ai có quyền truy cập tài khoản người dùng hoặc hồ sơ
+    trình duyệt của bạn trên thiết bị đó đều có thể đọc được. Đừng dùng tiện ích trên máy tính dùng chung hoặc không có người
+    trông coi nếu điều đó khiến bạn lo ngại.
+  </p>
+</div>
+<p>
+  Thông tin đăng nhập được gửi nguyên trạng đến địa chỉ bạn cung cấp. Nếu máy chủ của bạn dùng <code>http</code>,
+  lưu lượng đó cũng không được mã hóa trên mạng, vì vậy hãy dùng địa chỉ <code>https</code> bất cứ khi nào
+  nhà cung cấp có địa chỉ như vậy.
+</p>
+
+<h2><span class="num">5.</span>Các quyền và lý do yêu cầu</h2>
+<ul>
+  <li><strong><code>storage</code></strong> – để giữ cài đặt, thông tin đăng nhập, mục yêu thích, lịch sử và vị trí xem tiếp trên thiết bị, và, nếu bạn bật đồng bộ, trong bộ nhớ đồng bộ của trình duyệt.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – chỉ dành cho tài khoản cổng Stalker: một quy tắc có hiệu lực trong phiên trình duyệt đặt cookie chứa địa chỉ MAC và User-Agent của đầu thu MAG vào các yêu cầu gửi đến <strong>duy nhất địa chỉ của cổng đó</strong>, điều mà một trang không tự làm được. Quy tắc chỉ tác động lên các địa chỉ bạn đã cấp quyền truy cập, không thay đổi yêu cầu nào khác và biến mất khi đóng trình duyệt.</li>
+  <li><strong><code>alarms</code></strong> – để canh giờ của lời nhắc hoặc bản ghi hẹn trước trong khi trình phát đóng, để việc ghi bắt đầu và lời nhắc được báo. Không có gì rời khỏi thiết bị.</li>
+  <li><strong><code>notifications</code></strong> (tùy chọn) – <em>không</em> được yêu cầu khi cài đặt. Trình duyệt hỏi khi bạn đặt lời nhắc đầu tiên, hoặc khi bạn bật thông báo trong phần cài đặt; sau đó lời nhắc hiện dưới dạng thông báo trong khi trình phát đóng hoặc khuất tầm nhìn. Thông báo nêu tên chương trình và kênh của nó và chỉ hiện trên thiết bị của bạn.</li>
+  <li><strong><code>unlimitedStorage</code></strong> – cho bộ nhớ đệm danh mục và các bản ghi. Một danh mục IPTV thông thường nặng hàng chục megabyte và vượt quá hạn mức mặc định của trình duyệt.</li>
+  <li>
+    <strong>Quyền truy cập máy chủ tùy chọn</strong> (<code>http://*/*</code>, <code>https://*/*</code>) –
+    <em>không</em> được yêu cầu khi cài đặt. Trình duyệt chỉ hỏi xin quyền khi bạn nhập
+    địa chỉ máy chủ của riêng mình, và cấp quyền <strong>cho duy nhất địa chỉ đó</strong>. Quyền này cần thiết vì
+    không thể biết trước địa chỉ máy chủ của bạn.
+    Nếu nhà cung cấp chuyển hướng luồng sang một máy chủ khác, trình duyệt không tiết lộ đó là máy chủ nào;
+    khi đó trình phát đưa ra lựa chọn <strong>Cho phép mọi địa chỉ</strong>, và quyền truy cập mọi địa chỉ
+    chỉ được cấp nếu bạn nhấp vào đó và chấp nhận lời nhắc của trình duyệt. Quyền này chỉ được dùng để phát
+    các luồng của nhà cung cấp của bạn.
+  </li>
+</ul>
+<p>
+  Tiện ích không có tập lệnh nội dung: tiện ích không đọc, sửa đổi hay quan sát bất kỳ thẻ hay
+  trang web nào khác. Tiện ích chỉ hoạt động trong thẻ của chính nó.
+</p>
+
+<h2><span class="num">6.</span>Các ứng dụng cho Android, iPhone và iPad</h2>
+<p>
+  Ứng dụng cho điện thoại, máy tính bảng và TV Android (Google Play) và ứng dụng cho iPhone
+  và iPad (App Store), cả hai đều là <code>io.github.bigtimesam.kepulitv</code>, là cùng một
+  trình phát: chính các tệp của tiện ích, được một nhân trình duyệt chạy bên trong ứng dụng. Các mục 1 đến 5
+  mô tả các ứng dụng như mô tả tiện ích, đọc “ứng dụng” thay cho
+  “tiện ích”, với những khác biệt sau.
+</p>
+<ul>
+  <li>
+    <strong>Dữ liệu nằm ở đâu.</strong> Mọi thứ ở mục 2 được giữ trong bộ nhớ riêng tư của chính
+    ứng dụng trên thiết bị, nơi các ứng dụng khác không đọc được, và không ở nơi nào khác. Không có
+    tài khoản trình duyệt nào đứng sau ứng dụng, nên không có gì được đồng bộ sang thiết bị khác.
+  </li>
+  <li>
+    <strong>Không có câu hỏi khi gỡ cài đặt.</strong> Việc gỡ ứng dụng không mở biểu mẫu nào và không gửi gì.
+  </li>
+  <li>
+    <strong>Địa chỉ máy chủ của bạn.</strong> Không có trình duyệt nào hỏi thay cho ứng dụng, nên
+    ứng dụng không yêu cầu quyền nào trong các quyền trình duyệt ở mục 5: ứng dụng tự cho phép
+    những địa chỉ mà trình phát cần (máy chủ của bạn, và nơi nhà cung cấp gửi các luồng)
+    mà không hiện lời nhắc. Ứng dụng vẫn chỉ giao tiếp với các địa chỉ ở mục 3.
+  </li>
+  <li>
+    <strong>Lời nhắc.</strong> Hệ thống hỏi Kepuli-TV có được hiện
+    <strong>thông báo</strong> không khi bạn đặt lời nhắc đầu tiên hoặc bật thông báo
+    trong phần cài đặt. Lời nhắc là một thông báo được lên lịch ngay trên thiết bị: nó nêu tên
+    chương trình và kênh, và không có gì về nó được gửi đi đâu.
+  </li>
+  <li>
+    <strong>Truyền sang Chromecast.</strong> Các ứng dụng cho điện thoại, máy tính bảng, iPhone và
+    iPad có chứa phần mềm Cast của Google; ứng dụng trên TV thì không. Phần mềm này không
+    khởi động cho đến khi bạn chọn truyền lần đầu tiên: một ứng dụng không bao giờ truyền thì không gửi gì cho Google và
+    không dò tìm trong mạng. Từ lúc đó trở đi, phần mềm tìm các thiết bị Cast trong mạng cục bộ
+    của bạn. Khi bạn truyền, địa chỉ của luồng, vốn chứa thông tin đăng nhập IPTV của bạn, được
+    chuyển cho thiết bị bạn chọn qua mạng cục bộ, và thiết bị đó tự lấy
+    luồng từ nhà cung cấp của bạn. Sau khi khởi động, phần mềm của Google gửi cho Google dữ liệu
+    của riêng nó, được mô tả cho từng ứng dụng bên dưới, theo
+    <a href="https://policies.google.com/privacy" rel="noopener noreferrer">chính sách quyền riêng tư của Google</a>;
+    nhà phát triển Kepuli-TV không bao giờ nhận được và không thể xem dữ liệu đó.
+  </li>
+  <li>
+    <strong>Nhà phát triển vẫn không nhận gì.</strong> Các ứng dụng không có phân tích, quảng cáo,
+    tài khoản hay máy chủ riêng.
+  </li>
+</ul>
+
+<h3>Trên Android</h3>
+<ul>
+  <li>
+    <strong>Nhân trình duyệt không liên lạc với ai.</strong> Nhân của ứng dụng là GeckoView, nhân của
+    Firefox cho Android, và là một phần của ứng dụng. Nếu để mặc, nhân của một trình duyệt sẽ hỏi Mozilla và Google vài
+    điều khi khởi động (có trang đăng nhập nào chắn lối vào
+    mạng không, thiết bị đang ở quốc gia nào, danh sách các trang web độc hại, cài đặt của chính
+    nhân đó). Ứng dụng tắt tất cả những việc này: khi đo trên một ứng dụng mới cài (phiên bản
+    1.13.0.1, ba phút không thêm tài khoản nào), ứng dụng không tra cứu một địa chỉ nào. Bản thân
+    Android kiểm tra mạng theo cách của nó, như với mọi ứng dụng.
+  </li>
+  <li>
+    <strong>Google Play cho nhà phát triển biết gì.</strong> Google Play cài đặt và cập nhật
+    ứng dụng và cho nhà phát triển thấy các con số tổng: có bao nhiêu thiết bị cài ứng dụng, thuộc loại nào, ở những
+    quốc gia nào, và, nếu bạn đã đồng ý chia sẻ thông tin chẩn đoán với Google, các báo cáo sự cố không kèm
+    dữ liệu tài khoản hay dữ liệu xem của bạn. Những thông tin đó do Google thu thập theo chính sách quyền riêng tư của Google,
+    không phải do ứng dụng, và không có gì trong đó nêu tên bạn, nhà cung cấp của bạn hay những gì bạn xem.
+  </li>
+  <li>
+    <strong>Android được yêu cầu cho phép những gì.</strong> Truy cập mạng, để đến máy chủ của bạn. Trên
+    điện thoại hoặc máy tính bảng còn có: thông báo, cho các lời nhắc; chạy ở nền trước trong khi
+    đang phát, kèm thông báo của việc đó, để tiếng vẫn tiếp tục khi tắt màn hình hoặc khi
+    ứng dụng khác ở phía trước; giữ thiết bị không ngủ để nhận luồng trong lúc đó; và khởi động
+    sau khi thiết bị khởi động lại, chỉ để đặt lại báo thức cho các lời nhắc. Để lời nhắc
+    đến được khi ứng dụng đã đóng, tên chương trình, kênh và giờ của nó được giữ trong
+    bộ nhớ của ứng dụng cho đến khi chương trình kết thúc. Không điều nào trong số này rời khỏi thiết bị.
+  </li>
+  <li>
+    <strong>Phần mềm Cast của Google gửi gì.</strong> Một khi đã khởi động, phần mềm này chạy cùng ứng dụng
+    và gửi cho Google dữ liệu sử dụng của riêng nó (rằng đã tìm thiết bị, rằng một phiên
+    đã bắt đầu hoặc kết thúc, loại điện thoại cùng tên và phiên bản của ứng dụng), không kèm mã định danh
+    nào có thể truy ngược đến bạn, được mã hóa trên đường truyền, như Google mô tả trong
+    <a href="https://developers.google.com/cast/docs/android_sender/data_disclosure" rel="noopener noreferrer">bản công bố dữ liệu của phần mềm Cast</a>.
+    Cả bạn lẫn nhà phát triển đều không thể tắt việc đó bằng cách nào khác ngoài việc không truyền.
+  </li>
+  <li>
+    <strong>Tệp.</strong> Tệp bạn lưu từ trình phát (danh sách phát cho một trình phát khác,
+    cài đặt của bạn, một bản ghi) được đưa vào thư mục Tải xuống của thiết bị, nơi các ứng dụng khác mà bạn cho phép có thể
+    đọc; tệp danh sách phát chứa thông tin đăng nhập của bạn. Tệp bạn chọn cho trình phát được
+    sao chép vào bộ nhớ của chính ứng dụng để đọc và được thay thế bằng tệp tiếp theo.
+  </li>
+  <li>
+    <strong>Liên kết và trình phát khác.</strong> Liên kết mở trong trình duyệt của thiết bị, còn
+    việc chuyển sang trình phát ngoài mở trong ứng dụng của trình phát đó (mục 3), không phải bên trong Kepuli-TV.
+  </li>
+</ul>
+
+<h3>Trên iPhone và iPad</h3>
+<ul>
+  <li>
+    <strong>Không có ghi hình.</strong> Ứng dụng không có tính năng ghi hình, nên những gì mục 2 nói về
+    bản ghi không áp dụng cho ứng dụng này.
+  </li>
+  <li>
+    <strong>Mạng cục bộ của bạn.</strong> Hệ thống hỏi Kepuli-TV có được truy cập
+    <strong>mạng cục bộ</strong> của bạn không khi bạn truyền lần đầu, hoặc sớm hơn nếu địa chỉ của
+    nhà cung cấp nằm trong chính mạng của bạn.
+  </li>
+  <li>
+    <strong>Phần mềm Cast của Google gửi gì.</strong> Cùng với địa chỉ của luồng,
+    Chromecast nhận được tên và, nếu có, địa chỉ của ảnh bìa.
+    Theo khai báo của chính Google về Cast SDK, SDK này có thể thu thập và gửi cho Google
+    <strong>mã định danh thiết bị</strong>, <strong>vị trí gần đúng</strong> của thiết bị,
+    <strong>cách các hộp thoại Cast được sử dụng</strong>, và <strong>dữ liệu hiệu suất cùng dữ liệu
+    chẩn đoán khác</strong>, để phân tích và để SDK hoạt động; không dữ liệu nào trong số đó được liên kết với
+    danh tính của bạn hay dùng để theo dõi. Kepuli-TV tắt việc ghi nhật ký phân tích của SDK.
+  </li>
+  <li>
+    <strong>Liên kết và ứng dụng khác.</strong> Liên kết (IMDb, đoạn giới thiệu, hướng dẫn, chính sách này)
+    mở trong khung xem web của chính hệ thống ở phía trên trình phát, và trang web đó thấy lượt truy cập như
+    thấy mọi lượt khác. <em>Mở bằng VLC</em> chuyển địa chỉ của luồng, kèm thông tin đăng nhập của bạn,
+    cho ứng dụng VLC trên cùng thiết bị.
+  </li>
+</ul>
+
+<h2><span class="num">7.</span>Mã từ xa</h2>
+<p>
+  Tiện ích không tải và cũng không thực thi bất kỳ mã nào từ bên ngoài gói của nó. Toàn bộ mã
+  thực thi, kể cả các thư viện đa phương tiện và bộ giải mã âm thanh WebAssembly, có sẵn trong
+  gói tiện ích. Chỉ nội dung đa phương tiện và dữ liệu danh mục được lấy từ mạng; không bao giờ lấy mã.
+</p>
+
+<h2><span class="num">8.</span>Xóa dữ liệu của bạn</h2>
+<ul>
+  <li><strong>Bộ nhớ đệm:</strong> có thể xóa bất cứ lúc nào từ phần cài đặt của tiện ích
+    (<em>Cài đặt → Xóa bộ nhớ đệm</em>).</li>
+  <li><strong>Mọi thứ tiện ích đã lưu:</strong> <em>Cài đặt → Đặt lại tất cả</em> (“đặt lại”) xóa thông tin đăng nhập,
+    tùy chọn, mục yêu thích, lịch sử xem, vị trí xem tiếp và toàn bộ cơ sở dữ liệu bộ nhớ đệm, cùng những gì tiện ích đã đưa vào bộ nhớ đồng bộ của trình duyệt.</li>
+  <li><strong>Trên Android:</strong> ứng dụng có cùng các cài đặt đó, và mục
+    <strong>Cài đặt → Ứng dụng → Kepuli-TV → Bộ nhớ → Xóa bộ nhớ</strong> của chính Android, hoặc việc gỡ ứng dụng, sẽ xóa
+    mọi thứ ứng dụng đã lưu. Các tệp bạn lưu vào thư mục Tải xuống là của bạn và vẫn còn cho đến khi bạn xóa.</li>
+  <li><strong>Trên iPhone và iPad:</strong> ứng dụng có cùng các cài đặt đó, và việc gỡ ứng dụng sẽ xóa
+    mọi thứ ứng dụng đã lưu.</li>
+  <li><strong>Tất cả:</strong> gỡ cài đặt tiện ích sẽ xóa mọi dữ liệu mà tiện ích đã lưu trên thiết bị. Nhà phát triển không có gì để xóa, vì chưa từng có gì được gửi cho nhà phát triển, ngoài câu trả lời khi gỡ cài đặt mà bạn có thể đã chọn đưa ra, vốn không chứa gì giúp nhận dạng bạn.</li>
+</ul>
+
+<h2><span class="num">9.</span>Bán và chuyển giao dữ liệu</h2>
+<p>
+  Dữ liệu người dùng không được bán hay chuyển giao cho bên thứ ba. Dữ liệu không được sử dụng hay chuyển giao cho
+  những mục đích không liên quan đến mục đích duy nhất của tiện ích, cũng không để xác định mức độ tín nhiệm tín dụng hay
+  cho mục đích cho vay. Điều này được bảo đảm về mặt kỹ thuật: nhà phát triển hoàn toàn không nhận dữ liệu nào,
+  ngoài câu trả lời ẩn danh cho câu hỏi khi gỡ cài đặt, nếu bạn chọn đưa ra.
+</p>
+
+<h2><span class="num">10.</span>Trẻ em</h2>
+<p>
+  Tiện ích không hướng đến trẻ em dưới 13 tuổi và không thu thập dữ liệu nào từ trẻ em, cũng như
+  không thu thập từ bất kỳ ai.
+</p>
+
+<h2><span class="num">11.</span>Bên kiểm soát dữ liệu và GDPR</h2>
+<p>
+  Vì nhà phát triển không nhận, không xử lý và không lưu trữ dữ liệu cá nhân, việc sử dụng
+  tiện ích không tạo ra hồ sơ dữ liệu cá nhân nào do nhà phát triển nắm giữ. Dữ liệu trên thiết bị của bạn
+  nằm trong quyền kiểm soát của bạn và có thể được xóa như mô tả ở trên. Các yêu cầu của chủ thể dữ liệu (truy cập,
+  chỉnh sửa, xóa, chuyển dữ liệu) trên thực tế được gửi đến nhà cung cấp IPTV của bạn, vốn là
+  một bên kiểm soát dữ liệu riêng.
+</p>
+
+<h2><span class="num">12.</span>Thay đổi</h2>
+<p>
+  Nếu chính sách này thay đổi, phiên bản cập nhật được đăng tại địa chỉ này và ngày ở
+  đầu trang thay đổi theo. Những thay đổi quan trọng được nêu trong ghi chú phát hành của tiện ích.
+</p>
+
+<h2><span class="num">13.</span>Liên hệ</h2>
+<p>
+  BigTimeSam<br>
+  <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>
+</p>

@@ -36,5 +36,6 @@ konto või Stalkeri portaal mängib siis Orioni kaardil.
 
 - Kepuli-TV-d on mõõdetud iPhone'is. Orion töötab ka iPadis, kus seda
   pole veel proovitud.
-- Androidis käib see Firefoxi kaudu: vaata [Android](/iptv-player-android/).
+- Tulekul on omaette rakendus iPhone'ile ja iPadile. Androidile on see juba
+  olemas: vaata [Androidi rakendust](/iptv-app-android/).
 - Kõik muu on kirjas [kasutusjuhendis](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (inglise keeles).

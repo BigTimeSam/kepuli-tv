@@ -1,18 +1,19 @@
 # Kepuli-TV – IPTV Player
 
-Ingyenes, nyílt forráskódú IPTV-lejátszó Chrome-hoz és Firefoxhoz. Hozd a
-saját Xtream Codes fiókodat, M3U lejátszási listádat vagy Stalker portálodat,
-és nézz élő tévét, filmeket és sorozatokat egy böngészőlapon. Nem kell
-alkalmazást telepíteni, nálunk nem kell fiókot nyitni, és az adataid a
-böngésződben maradnak.
+Ingyenes, nyílt forráskódú IPTV-lejátszó Chrome-hoz, Firefoxhoz és Edge-hez,
+valamint alkalmazás androidos telefonra, táblagépre és tévére. Hozd a saját
+Xtream Codes fiókodat, M3U lejátszási listádat vagy Stalker portálodat, és
+nézz élő tévét, filmeket és sorozatokat. Nálunk nem kell fiókot nyitni, és az
+adataid az eszközödön maradnak.
 
-| Böngésző | Telepítés |
+| Eszköz vagy böngésző | Telepítés |
 | --- | --- |
 | Google Chrome 116 vagy újabb | [Chrome Webáruház](https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi) |
 | Mozilla Firefox 130 vagy újabb | [Firefox kiegészítők](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
+| Microsoft Edge | [Edge-bővítmények](https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj) |
+| Androidos telefon, táblagép vagy tévé: az alkalmazás | Tesztelés alatt a Google Playen, lásd: [Az androidos alkalmazás](#az-androidos-alkalmazás) |
 | Android: Firefox for Android 142 vagy újabb | [Firefox kiegészítők](https://addons.mozilla.org/firefox/addon/kepuli-tv/), lásd: [Telefonon vagy táblagépen](#telefonon-vagy-táblagépen) |
 | iPhone (iOS): Orion | Az Orion saját bővítménylistája, lásd: [Telefonon vagy táblagépen](#telefonon-vagy-táblagépen) |
-| Androidos telefon, táblagép vagy tévé: az alkalmazás | Tesztelés alatt a Google Playen, lásd: [Az androidos alkalmazás](#az-androidos-alkalmazás) |
 
 **[Nézd meg a négyperces bemutatót a YouTube-on](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -23,18 +24,20 @@ előfizetésfajtához, harminc nyelven.
 ## Fő funkciók
 
 - **Élő tévé** ország és téma szerint, azzal, ami éppen megy, interaktív
-  műsorfüzettel, visszanézéssel és műsorkereséssel
+  műsorfüzettel, visszanézéssel és műsorkereséssel; ha egy csatorna
+  adatfolyama visszafelé is elérhető, addig tekerhetsz vissza, ameddig tart
 - **Filmek és sorozatok** borítókként vagy listában, kategória és hossz
   szerint szűrve, cselekménnyel, értékeléssel, rendezővel, szereplőkkel,
-  hasonló címekkel, a fájl formátumával és azzal, hogy lejátszható-e a
-  böngésződben; a megnézett filmek meg vannak jelölve, a lejátszás ott
+  hasonló címekkel, a fájl formátumával és azzal, hogy lejátszható-e az
+  eszközödön; a megnézett filmek meg vannak jelölve, a lejátszás ott
   folytatódik, ahol abbahagytad, és jön a következő epizód
 - **Kezdőoldal** azzal, ami félbemaradt, ami a csatornáidon most megy és
   hamarosan kezdődik, és a mostanában nézett csatornákkal
 - **MKV a böngészőben**, tekeréssel együtt, a választott méretű és stílusú
   felirattal és minden hangsávval, AC-3, E-AC-3 és DTS hanggal is
 - **Felvétel** az éppen nézett csatornáról vagy a műsorfüzetből ütemezett
-  műsorról; a böngészőben marad, és akkor mented fájlba, amikor szeretnéd
+  műsorról; a lejátszóban marad, és akkor mented fájlba, amikor szeretnéd,
+  az adás eredeti formájában vagy nagyjából fele méretűre tömörítve
 - **Két csatorna egymás mellett**, ha az előfizetésed két adatfolyamot enged,
   vagy van egy második fiókod ugyanannál a szolgáltatónál
 - **Kedvencek** mindenhol, saját csatornalisták, és csak azok az országok és
@@ -43,12 +46,13 @@ előfizetésfajtához, harminc nyelven.
   böngésző saját szinkronizálásával, amely kikapcsolva marad, amíg be nem
   kapcsolod
 - **Chromecast**, kép a képben, és átadás a VLC-nek vagy más lejátszónak
-- **Billentyűzetre szabva**, harminc nyelven, sötét vagy világos témával
+- **Billentyűzetre**, ujjra és távirányítóra szabva, harminc nyelven, sötét
+  vagy világos témával
 
 ## Első lépések
 
 1. Telepítsd a Kepuli-TV-t a böngésződ áruházából, és kattints az ikonjára
-   az eszköztáron.
+   az eszköztáron, vagy nyisd meg az androidos alkalmazást.
 2. Illeszd be a szolgáltatód M3U-címét (vagy válaszd ki a lejátszási listát
    fájlként), vagy add meg az Xtream Codes szervert, a felhasználónevet és a
    jelszót, vagy egy Stalker portált az előfizetésedhez regisztrált
@@ -167,8 +171,8 @@ szolgáltatókat, és az ilyeneket kérő GitHub-hibajegyeket lezárja. A Kepuli
 egyetlen szolgáltatóhoz sem kötődik, és a neve és a logója nem használható
 szolgáltató reklámozására vagy ajánlására.
 
-A belépési adataidat a böngésző saját tárolója őrzi a számítógépeden, és
-csak akkor jutnak el más számítógépekre, ha bekapcsolod a szinkronizálást a
+A belépési adataidat a lejátszó saját tárolója őrzi az eszközödön, és csak
+akkor jutnak el más számítógépekre, ha bekapcsolod a szinkronizálást a
 jelszavakkal együtt. Lásd az
 [adatvédelmi irányelveket](https://kepuli.tv/privacy/) és a
 [felhasználási feltételeket](https://kepuli.tv/terms/).

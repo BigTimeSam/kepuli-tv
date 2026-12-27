@@ -58,6 +58,6 @@ Anbieters, wie weit es zurückreicht, hängt also vom Dienst ab.
 Auf einem schmalen Bildschirm überlässt die Übersicht fast alles dem Raster:
 Wische, um dich in der Zeit zu bewegen, und ein Tippen auf eine Sendung
 öffnet ihre Details als Blatt von unten. Siehe
-[Android](/iptv-player-android/) und [iPhone](/iptv-player-iphone/).
+[Android](/iptv-app-android/) und [iPhone](/iptv-player-iphone/).
 
 Alles Weitere steht im [Benutzerhandbuch](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (auf Englisch).

@@ -38,5 +38,6 @@ M3U, аккаунт Xtream Codes или портал Stalker играет во �
 
 - Kepuli-TV проверен на iPhone. Orion работает и на iPad, но там плеер пока
   не пробовали.
-- На Android путь лежит через Firefox: см. [Android](/iptv-player-android/).
+- Собственное приложение для iPhone и iPad скоро появится. Для Android оно уже
+  есть: см. [приложение для Android](/iptv-app-android/).
 - Всё остальное есть в [руководстве пользователя](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (на английском).

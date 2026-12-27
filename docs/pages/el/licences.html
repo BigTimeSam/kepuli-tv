@@ -1,0 +1,72 @@
+---
+title: Άδειες χρήσης | Kepuli-TV
+description: Ο ανοιχτός κώδικας στον οποίο βασίζεται το Kepuli-TV, στην επέκταση για browser και στην εφαρμογή για iPhone και iPad, με κάθε άδεια και το πού βρίσκεται ο πηγαίος κώδικας.
+note: Αυτή είναι μετάφραση. Αν διαφέρει από το αγγλικό κείμενο, ισχύει το αγγλικό κείμενο:
+---
+
+<h1>Άδειες χρήσης</h1>
+<p class="meta">Ο κώδικας στον οποίο βασίζεται το Kepuli-TV, στην επέκταση για browser και στην εφαρμογή για iPhone και iPad. Για το Kepuli-TV 1.15.0 και το Google Cast SDK 4.8.6.</p>
+
+<h2><span class="num">1.</span>Kepuli-TV</h2>
+<p>
+  Ο κώδικας του ίδιου του Kepuli-TV είναι ανοιχτός, με άδεια MIT. Ο πηγαίος κώδικας βρίσκεται στο
+  <a href="https://github.com/BigTimeSam/kepuli-tv">github.com/BigTimeSam/kepuli-tv</a>.
+</p>
+<!-- notices -->
+<h2><span class="num">2.</span>hls.js και mpegts.js</h2>
+<p>
+  Το <a href="https://github.com/video-dev/hls.js">hls.js</a> 1.7.4 παίζει ροές HLS και το
+  <a href="https://github.com/xqq/mpegts.js">mpegts.js</a> 1.8.2 παίζει ροές MPEG-TS. Και τα δύο
+  χρησιμοποιούνται χωρίς αλλαγές με την Apache License, έκδοση 2.0· το mpegts.js περιέχει το
+  es6-promise (άδεια MIT, © 2014 Yehuda Katz, Tom Dale, Stefan Penner και συνεισφέροντες). Το
+  κείμενο της άδειας βρίσκεται στο
+  <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a> και,
+  ολόκληρο, στις σημειώσεις της ενότητας 4.
+</p>
+
+<h2><span class="num">3.</span>Αποκωδικοποιητές ήχου του FFmpeg</h2>
+<p>
+  Ο ήχος σε AC-3, E-AC-3 και DTS αποκωδικοποιείται, και κωδικοποιείται σε AAC, από μια έκδοση
+  WebAssembly τμημάτων του <a href="https://ffmpeg.org/">FFmpeg</a> (ετικέτα n7.1.5, © 2000–2024 οι
+  προγραμματιστές του FFmpeg): τους αποκωδικοποιητές <code>ac3</code>, <code>eac3</code> και
+  <code>dca</code>, τους αναλυτές <code>ac3</code> και <code>dca</code> και τον κωδικοποιητή
+  <code>aac</code>. Το FFmpeg διατίθεται με την GNU Lesser General Public License, έκδοση 2.1 ή
+  μεταγενέστερη. Η μεταγλωττισμένη έκδοση δεν περιέχει κανένα τμήμα GPL ή μη ελεύθερο, και ο πηγαίος
+  κώδικας του FFmpeg μεταγλωττίζεται ως έχει, χωρίς αλλαγές.
+</p>
+<div class="note">
+  <p>
+    <strong>Ο πηγαίος κώδικας και πώς μεταγλωττίζεται ξανά.</strong> Οι πλήρεις εντολές
+    μεταγλώττισης βρίσκονται στο
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/build.sh"><code>dev/wasm/build.sh</code></a>
+    του αποθετηρίου του Kepuli-TV, που φέρνει τον πηγαίο κώδικα του FFmpeg, στην ετικέτα που
+    αναφέρεται παραπάνω, από το
+    <a href="https://github.com/FFmpeg/FFmpeg">github.com/FFmpeg/FFmpeg</a>· ο μόνος κώδικας που
+    έχει γραφτεί πάνω στη βιβλιοθήκη είναι το
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffaudio.c"><code>dev/wasm/ffaudio.c</code></a>.
+    Η εκτέλεση του σεναρίου δίνει το ίδιο <code>ffaudio.wasm</code>, και μια άλλη έκδοση του FFmpeg
+    δίνει την ίδια διεπαφή από εκείνη την έκδοση. Η βιβλιοθήκη είναι ξεχωριστό αρχείο
+    (<code>vendor/ffaudio/ffaudio.wasm</code>), που φορτώνεται όταν χρειάζεται, και όλο το Kepuli-TV
+    είναι ανοιχτού κώδικα, οπότε η επέκταση και η εφαρμογή μπορούν να μεταγλωττιστούν με μια
+    τροποποιημένη έκδοσή της.
+  </p>
+</div>
+<p>
+  Μια δεύτερη μεταγλώττιση του ίδιου πηγαίου κώδικα του FFmpeg περιέχει μόνο τους αποκωδικοποιητές
+  του H.264 και MPEG-2 (<code>vendor/ffvideo/ffvideo.wasm</code>, και ο κώδικας που έχει γραφτεί
+  πάνω της
+  <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffvideo.c"><code>dev/wasm/ffvideo.c</code></a>).
+  Αποκωδικοποιεί την εικόνα ενός καναλιού εκεί όπου δεν τη διαβάζει ο αποκωδικοποιητής του ίδιου του
+  browser, κυρίως ενός καναλιού με πλεκτή σάρωση στο Chrome. Για αυτήν ισχύουν η ίδια άδεια, το ίδιο
+  σενάριο και οι ίδιοι όροι.
+</p>
+<!-- notices -->
+<h2><span class="num">4.</span>Google Cast SDK, στην εφαρμογή για iPhone και iPad</h2>
+<p>
+  Η εφαρμογή στέλνει τη διεύθυνση μιας ροής σε ένα Chromecast με το Cast SDK της Google για iOS
+  (4.8.6), που είναι λογισμικό της ίδιας της Google και χρησιμοποιείται σύμφωνα με τους
+  <a href="https://developers.google.com/cast/docs/terms">Google Cast SDK Additional Developer Terms
+  of Service</a>. Η επέκταση για browser δεν το περιέχει. Το SDK βασίζεται στις παρακάτω βιβλιοθήκες
+  ανοιχτού κώδικα· αυτές είναι οι σημειώσεις τους όπως τις διαθέτει η Google μαζί με το SDK.
+</p>
+<!-- notices -->

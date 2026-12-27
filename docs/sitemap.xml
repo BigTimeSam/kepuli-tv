@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://kepuli.tv/</loc></url>
+  <url><loc>https://kepuli.tv/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/iptv-player-android/</loc></url>
@@ -11,7 +12,11 @@
   <url><loc>https://kepuli.tv/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/faq/</loc></url>
+  <url><loc>https://kepuli.tv/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/terms/</loc></url>
+  <url><loc>https://kepuli.tv/licences/</loc></url>
   <url><loc>https://kepuli.tv/fi/</loc></url>
+  <url><loc>https://kepuli.tv/fi/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/fi/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/fi/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/fi/iptv-player-android/</loc></url>
@@ -22,7 +27,11 @@
   <url><loc>https://kepuli.tv/fi/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/fi/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/fi/faq/</loc></url>
+  <url><loc>https://kepuli.tv/fi/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/fi/terms/</loc></url>
+  <url><loc>https://kepuli.tv/fi/licences/</loc></url>
   <url><loc>https://kepuli.tv/sv/</loc></url>
+  <url><loc>https://kepuli.tv/sv/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/sv/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/sv/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/sv/iptv-player-android/</loc></url>
@@ -33,7 +42,11 @@
   <url><loc>https://kepuli.tv/sv/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/sv/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/sv/faq/</loc></url>
+  <url><loc>https://kepuli.tv/sv/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/sv/terms/</loc></url>
+  <url><loc>https://kepuli.tv/sv/licences/</loc></url>
   <url><loc>https://kepuli.tv/nb/</loc></url>
+  <url><loc>https://kepuli.tv/nb/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/nb/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/nb/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/nb/iptv-player-android/</loc></url>
@@ -44,7 +57,11 @@
   <url><loc>https://kepuli.tv/nb/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/nb/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/nb/faq/</loc></url>
+  <url><loc>https://kepuli.tv/nb/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/nb/terms/</loc></url>
+  <url><loc>https://kepuli.tv/nb/licences/</loc></url>
   <url><loc>https://kepuli.tv/da/</loc></url>
+  <url><loc>https://kepuli.tv/da/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/da/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/da/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/da/iptv-player-android/</loc></url>
@@ -55,7 +72,11 @@
   <url><loc>https://kepuli.tv/da/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/da/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/da/faq/</loc></url>
+  <url><loc>https://kepuli.tv/da/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/da/terms/</loc></url>
+  <url><loc>https://kepuli.tv/da/licences/</loc></url>
   <url><loc>https://kepuli.tv/de/</loc></url>
+  <url><loc>https://kepuli.tv/de/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/de/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/de/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/de/iptv-player-android/</loc></url>
@@ -66,7 +87,11 @@
   <url><loc>https://kepuli.tv/de/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/de/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/de/faq/</loc></url>
+  <url><loc>https://kepuli.tv/de/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/de/terms/</loc></url>
+  <url><loc>https://kepuli.tv/de/licences/</loc></url>
   <url><loc>https://kepuli.tv/nl/</loc></url>
+  <url><loc>https://kepuli.tv/nl/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/nl/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/nl/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/nl/iptv-player-android/</loc></url>
@@ -77,7 +102,11 @@
   <url><loc>https://kepuli.tv/nl/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/nl/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/nl/faq/</loc></url>
+  <url><loc>https://kepuli.tv/nl/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/nl/terms/</loc></url>
+  <url><loc>https://kepuli.tv/nl/licences/</loc></url>
   <url><loc>https://kepuli.tv/fr/</loc></url>
+  <url><loc>https://kepuli.tv/fr/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/fr/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/fr/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/fr/iptv-player-android/</loc></url>
@@ -88,7 +117,11 @@
   <url><loc>https://kepuli.tv/fr/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/fr/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/fr/faq/</loc></url>
+  <url><loc>https://kepuli.tv/fr/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/fr/terms/</loc></url>
+  <url><loc>https://kepuli.tv/fr/licences/</loc></url>
   <url><loc>https://kepuli.tv/es/</loc></url>
+  <url><loc>https://kepuli.tv/es/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/es/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/es/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/es/iptv-player-android/</loc></url>
@@ -99,7 +132,11 @@
   <url><loc>https://kepuli.tv/es/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/es/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/es/faq/</loc></url>
+  <url><loc>https://kepuli.tv/es/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/es/terms/</loc></url>
+  <url><loc>https://kepuli.tv/es/licences/</loc></url>
   <url><loc>https://kepuli.tv/pt/</loc></url>
+  <url><loc>https://kepuli.tv/pt/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/pt/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/pt/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/pt/iptv-player-android/</loc></url>
@@ -110,7 +147,11 @@
   <url><loc>https://kepuli.tv/pt/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/pt/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/pt/faq/</loc></url>
+  <url><loc>https://kepuli.tv/pt/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/pt/terms/</loc></url>
+  <url><loc>https://kepuli.tv/pt/licences/</loc></url>
   <url><loc>https://kepuli.tv/it/</loc></url>
+  <url><loc>https://kepuli.tv/it/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/it/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/it/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/it/iptv-player-android/</loc></url>
@@ -121,7 +162,11 @@
   <url><loc>https://kepuli.tv/it/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/it/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/it/faq/</loc></url>
+  <url><loc>https://kepuli.tv/it/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/it/terms/</loc></url>
+  <url><loc>https://kepuli.tv/it/licences/</loc></url>
   <url><loc>https://kepuli.tv/pl/</loc></url>
+  <url><loc>https://kepuli.tv/pl/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/pl/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/pl/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/pl/iptv-player-android/</loc></url>
@@ -132,7 +177,11 @@
   <url><loc>https://kepuli.tv/pl/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/pl/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/pl/faq/</loc></url>
+  <url><loc>https://kepuli.tv/pl/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/pl/terms/</loc></url>
+  <url><loc>https://kepuli.tv/pl/licences/</loc></url>
   <url><loc>https://kepuli.tv/tr/</loc></url>
+  <url><loc>https://kepuli.tv/tr/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/tr/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/tr/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/tr/iptv-player-android/</loc></url>
@@ -143,7 +192,11 @@
   <url><loc>https://kepuli.tv/tr/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/tr/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/tr/faq/</loc></url>
+  <url><loc>https://kepuli.tv/tr/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/tr/terms/</loc></url>
+  <url><loc>https://kepuli.tv/tr/licences/</loc></url>
   <url><loc>https://kepuli.tv/cs/</loc></url>
+  <url><loc>https://kepuli.tv/cs/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/cs/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/cs/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/cs/iptv-player-android/</loc></url>
@@ -154,7 +207,11 @@
   <url><loc>https://kepuli.tv/cs/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/cs/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/cs/faq/</loc></url>
+  <url><loc>https://kepuli.tv/cs/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/cs/terms/</loc></url>
+  <url><loc>https://kepuli.tv/cs/licences/</loc></url>
   <url><loc>https://kepuli.tv/hu/</loc></url>
+  <url><loc>https://kepuli.tv/hu/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/hu/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/hu/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/hu/iptv-player-android/</loc></url>
@@ -165,7 +222,11 @@
   <url><loc>https://kepuli.tv/hu/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/hu/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/hu/faq/</loc></url>
+  <url><loc>https://kepuli.tv/hu/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/hu/terms/</loc></url>
+  <url><loc>https://kepuli.tv/hu/licences/</loc></url>
   <url><loc>https://kepuli.tv/ro/</loc></url>
+  <url><loc>https://kepuli.tv/ro/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/ro/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/ro/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/ro/iptv-player-android/</loc></url>
@@ -176,7 +237,11 @@
   <url><loc>https://kepuli.tv/ro/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/ro/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/ro/faq/</loc></url>
+  <url><loc>https://kepuli.tv/ro/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/ro/terms/</loc></url>
+  <url><loc>https://kepuli.tv/ro/licences/</loc></url>
   <url><loc>https://kepuli.tv/hr/</loc></url>
+  <url><loc>https://kepuli.tv/hr/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/hr/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/hr/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/hr/iptv-player-android/</loc></url>
@@ -187,7 +252,11 @@
   <url><loc>https://kepuli.tv/hr/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/hr/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/hr/faq/</loc></url>
+  <url><loc>https://kepuli.tv/hr/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/hr/terms/</loc></url>
+  <url><loc>https://kepuli.tv/hr/licences/</loc></url>
   <url><loc>https://kepuli.tv/sq/</loc></url>
+  <url><loc>https://kepuli.tv/sq/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/sq/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/sq/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/sq/iptv-player-android/</loc></url>
@@ -198,7 +267,11 @@
   <url><loc>https://kepuli.tv/sq/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/sq/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/sq/faq/</loc></url>
+  <url><loc>https://kepuli.tv/sq/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/sq/terms/</loc></url>
+  <url><loc>https://kepuli.tv/sq/licences/</loc></url>
   <url><loc>https://kepuli.tv/el/</loc></url>
+  <url><loc>https://kepuli.tv/el/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/el/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/el/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/el/iptv-player-android/</loc></url>
@@ -209,7 +282,11 @@
   <url><loc>https://kepuli.tv/el/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/el/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/el/faq/</loc></url>
+  <url><loc>https://kepuli.tv/el/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/el/terms/</loc></url>
+  <url><loc>https://kepuli.tv/el/licences/</loc></url>
   <url><loc>https://kepuli.tv/ru/</loc></url>
+  <url><loc>https://kepuli.tv/ru/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/ru/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/ru/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/ru/iptv-player-android/</loc></url>
@@ -220,7 +297,11 @@
   <url><loc>https://kepuli.tv/ru/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/ru/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/ru/faq/</loc></url>
+  <url><loc>https://kepuli.tv/ru/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/ru/terms/</loc></url>
+  <url><loc>https://kepuli.tv/ru/licences/</loc></url>
   <url><loc>https://kepuli.tv/uk/</loc></url>
+  <url><loc>https://kepuli.tv/uk/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/uk/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/uk/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/uk/iptv-player-android/</loc></url>
@@ -231,7 +312,11 @@
   <url><loc>https://kepuli.tv/uk/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/uk/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/uk/faq/</loc></url>
+  <url><loc>https://kepuli.tv/uk/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/uk/terms/</loc></url>
+  <url><loc>https://kepuli.tv/uk/licences/</loc></url>
   <url><loc>https://kepuli.tv/bg/</loc></url>
+  <url><loc>https://kepuli.tv/bg/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/bg/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/bg/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/bg/iptv-player-android/</loc></url>
@@ -242,7 +327,11 @@
   <url><loc>https://kepuli.tv/bg/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/bg/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/bg/faq/</loc></url>
+  <url><loc>https://kepuli.tv/bg/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/bg/terms/</loc></url>
+  <url><loc>https://kepuli.tv/bg/licences/</loc></url>
   <url><loc>https://kepuli.tv/sk/</loc></url>
+  <url><loc>https://kepuli.tv/sk/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/sk/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/sk/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/sk/iptv-player-android/</loc></url>
@@ -253,7 +342,11 @@
   <url><loc>https://kepuli.tv/sk/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/sk/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/sk/faq/</loc></url>
+  <url><loc>https://kepuli.tv/sk/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/sk/terms/</loc></url>
+  <url><loc>https://kepuli.tv/sk/licences/</loc></url>
   <url><loc>https://kepuli.tv/sl/</loc></url>
+  <url><loc>https://kepuli.tv/sl/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/sl/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/sl/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/sl/iptv-player-android/</loc></url>
@@ -264,7 +357,11 @@
   <url><loc>https://kepuli.tv/sl/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/sl/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/sl/faq/</loc></url>
+  <url><loc>https://kepuli.tv/sl/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/sl/terms/</loc></url>
+  <url><loc>https://kepuli.tv/sl/licences/</loc></url>
   <url><loc>https://kepuli.tv/sr/</loc></url>
+  <url><loc>https://kepuli.tv/sr/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/sr/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/sr/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/sr/iptv-player-android/</loc></url>
@@ -275,7 +372,11 @@
   <url><loc>https://kepuli.tv/sr/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/sr/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/sr/faq/</loc></url>
+  <url><loc>https://kepuli.tv/sr/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/sr/terms/</loc></url>
+  <url><loc>https://kepuli.tv/sr/licences/</loc></url>
   <url><loc>https://kepuli.tv/lt/</loc></url>
+  <url><loc>https://kepuli.tv/lt/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/lt/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/lt/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/lt/iptv-player-android/</loc></url>
@@ -286,7 +387,11 @@
   <url><loc>https://kepuli.tv/lt/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/lt/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/lt/faq/</loc></url>
+  <url><loc>https://kepuli.tv/lt/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/lt/terms/</loc></url>
+  <url><loc>https://kepuli.tv/lt/licences/</loc></url>
   <url><loc>https://kepuli.tv/lv/</loc></url>
+  <url><loc>https://kepuli.tv/lv/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/lv/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/lv/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/lv/iptv-player-android/</loc></url>
@@ -297,7 +402,11 @@
   <url><loc>https://kepuli.tv/lv/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/lv/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/lv/faq/</loc></url>
+  <url><loc>https://kepuli.tv/lv/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/lv/terms/</loc></url>
+  <url><loc>https://kepuli.tv/lv/licences/</loc></url>
   <url><loc>https://kepuli.tv/et/</loc></url>
+  <url><loc>https://kepuli.tv/et/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/et/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/et/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/et/iptv-player-android/</loc></url>
@@ -308,7 +417,11 @@
   <url><loc>https://kepuli.tv/et/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/et/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/et/faq/</loc></url>
+  <url><loc>https://kepuli.tv/et/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/et/terms/</loc></url>
+  <url><loc>https://kepuli.tv/et/licences/</loc></url>
   <url><loc>https://kepuli.tv/id/</loc></url>
+  <url><loc>https://kepuli.tv/id/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/id/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/id/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/id/iptv-player-android/</loc></url>
@@ -319,7 +432,11 @@
   <url><loc>https://kepuli.tv/id/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/id/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/id/faq/</loc></url>
+  <url><loc>https://kepuli.tv/id/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/id/terms/</loc></url>
+  <url><loc>https://kepuli.tv/id/licences/</loc></url>
   <url><loc>https://kepuli.tv/vi/</loc></url>
+  <url><loc>https://kepuli.tv/vi/iptv-app-android/</loc></url>
   <url><loc>https://kepuli.tv/vi/iptv-player-chrome/</loc></url>
   <url><loc>https://kepuli.tv/vi/iptv-player-firefox/</loc></url>
   <url><loc>https://kepuli.tv/vi/iptv-player-android/</loc></url>
@@ -330,7 +447,7 @@
   <url><loc>https://kepuli.tv/vi/iptv-epg-guide/</loc></url>
   <url><loc>https://kepuli.tv/vi/mkv-player-browser/</loc></url>
   <url><loc>https://kepuli.tv/vi/faq/</loc></url>
-  <url><loc>https://kepuli.tv/privacy/</loc></url>
-  <url><loc>https://kepuli.tv/terms/</loc></url>
-  <url><loc>https://kepuli.tv/licences/</loc></url>
+  <url><loc>https://kepuli.tv/vi/privacy/</loc></url>
+  <url><loc>https://kepuli.tv/vi/terms/</loc></url>
+  <url><loc>https://kepuli.tv/vi/licences/</loc></url>
 </urlset>

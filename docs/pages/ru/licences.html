@@ -1,0 +1,67 @@
+---
+title: Лицензии | Kepuli-TV
+description: Открытый исходный код, на котором построен Kepuli-TV, в браузерном расширении и в приложении для iPhone и iPad, с каждой лицензией и указанием, где находится исходный код.
+note: Это перевод. Если он расходится с английским текстом, действует английский текст:
+---
+
+<h1>Лицензии</h1>
+<p class="meta">Код, на котором построен Kepuli-TV, в браузерном расширении и в приложении для iPhone и iPad. Для Kepuli-TV 1.15.0 и Google Cast SDK 4.8.6.</p>
+
+<h2><span class="num">1.</span>Kepuli-TV</h2>
+<p>
+  Собственный код Kepuli-TV открыт под лицензией MIT. Исходный код находится по адресу
+  <a href="https://github.com/BigTimeSam/kepuli-tv">github.com/BigTimeSam/kepuli-tv</a>.
+</p>
+<!-- notices -->
+<h2><span class="num">2.</span>hls.js и mpegts.js</h2>
+<p>
+  <a href="https://github.com/video-dev/hls.js">hls.js</a> 1.7.4 воспроизводит потоки HLS, а
+  <a href="https://github.com/xqq/mpegts.js">mpegts.js</a> 1.8.2 — потоки MPEG-TS. Обе библиотеки
+  используются без изменений по лицензии Apache License, Version 2.0; mpegts.js включает es6-promise
+  (лицензия MIT, © 2014 Yehuda Katz, Tom Dale, Stefan Penner и участники проекта). Текст
+  лицензии находится по адресу <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>
+  и полностью приведён среди уведомлений раздела 4.
+</p>
+
+<h2><span class="num">3.</span>Декодеры звука FFmpeg</h2>
+<p>
+  Звук AC-3, E-AC-3 и DTS декодируется и кодируется в AAC сборкой WebAssembly
+  частей <a href="https://ffmpeg.org/">FFmpeg</a> (тег n7.1.5, © 2000–2024 разработчики
+  FFmpeg): это декодеры <code>ac3</code>, <code>eac3</code> и <code>dca</code>,
+  парсеры <code>ac3</code> и <code>dca</code> и кодировщик <code>aac</code>. FFmpeg
+  распространяется по лицензии GNU Lesser General Public License версии 2.1 или новее. Сборка
+  не содержит частей под GPL или несвободных частей, а исходный код FFmpeg компилируется как есть, без изменений.
+</p>
+<div class="note">
+  <p>
+    <strong>Исходный код и как собрать его заново.</strong> Полные команды сборки находятся в
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/build.sh"><code>dev/wasm/build.sh</code></a>
+    в репозитории Kepuli-TV; этот скрипт загружает исходный код FFmpeg с указанным выше тегом с
+    <a href="https://github.com/FFmpeg/FFmpeg">github.com/FFmpeg/FFmpeg</a>; единственный код,
+    написанный для работы с библиотекой, —
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffaudio.c"><code>dev/wasm/ffaudio.c</code></a>.
+    Запуск скрипта даёт тот же <code>ffaudio.wasm</code>, а другая версия FFmpeg
+    даёт тот же интерфейс из той версии. Библиотека — отдельный файл
+    (<code>vendor/ffaudio/ffaudio.wasm</code>), который загружается, когда он нужен, а весь
+    Kepuli-TV имеет открытый исходный код, поэтому расширение и приложение можно собрать с изменённой
+    версией библиотеки.
+  </p>
+</div>
+<p>
+  Вторая сборка того же исходного кода FFmpeg содержит только его декодеры H.264 и MPEG-2
+  (<code>vendor/ffvideo/ffvideo.wasm</code>, код для работы с ней —
+  <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffvideo.c"><code>dev/wasm/ffvideo.c</code></a>).
+  Она декодирует изображение канала там, где собственный декодер браузера его не читает, прежде всего
+  чересстрочный канал в Chrome. К ней относятся та же лицензия, тот же
+  скрипт и те же условия.
+</p>
+<!-- notices -->
+<h2><span class="num">4.</span>Google Cast SDK, в приложении для iPhone и iPad</h2>
+<p>
+  Приложение отправляет адрес потока на Chromecast с помощью Google Cast SDK для iOS (4.8.6),
+  собственного программного обеспечения Google, которое используется на условиях
+  <a href="https://developers.google.com/cast/docs/terms">Google Cast SDK Additional Developer Terms of Service</a>.
+  Браузерное расширение его не содержит. SDK построен на перечисленных ниже библиотеках
+  с открытым исходным кодом; это их уведомления в том виде, в каком Google поставляет их вместе с SDK.
+</p>
+<!-- notices -->

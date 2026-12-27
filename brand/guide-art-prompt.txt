@@ -58,6 +58,9 @@ __SUBJECT__
 faq
   The television character with a large rounded speech bubble rising from it, and inside the bubble one big question mark shape drawn as a thick geometric curve with a dot (this single symbol is allowed).
 
+iptv-app-android
+  A large flat modern television on a low stand, its wide screen showing the television character. In the foreground at the right, overlapping the television's lower corner, a generic smartphone held upright whose cyan screen shows one simple amber play triangle.
+
 iptv-epg-guide
   A timetable grid: three rows of rounded blocks of different lengths, with one vertical amber line crossing all rows to mark the present moment, and a small round clock face without numbers at its top corner. The television character stands in front of the grid at the right.
 

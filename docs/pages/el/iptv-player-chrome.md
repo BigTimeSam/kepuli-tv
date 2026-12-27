@@ -43,9 +43,11 @@ alt: Το Kepuli-TV σε καρτέλα του browser, με ένα ζωνταν
 
 ## Καλό να ξέρεις
 
+- Το Microsoft Edge έχει την ίδια επέκταση στο δικό του κατάστημα, το Edge
+  Add-ons.
 - Το Chrome σε Android και σε iPhone δεν εγκαθιστά επεκτάσεις. Για κινητό,
-  δες [Android](/iptv-player-android/) και
-  [iPhone](/iptv-player-iphone/).
+  tablet ή τηλεόραση, δες [την εφαρμογή για Android](/iptv-app-android/), και
+  για το [iPhone](/iptv-player-iphone/) τη δική του σελίδα.
 - Τα αρχεία MKV παίζουν στην καρτέλα, και με μετακίνηση στον χρόνο, με ήχο
   AC-3, E-AC-3 και DTS: δες [MKV στον browser](/mkv-player-browser/).
 - Όλα τα υπόλοιπα είναι στον [οδηγό χρήσης](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (στα αγγλικά).

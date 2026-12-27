@@ -43,9 +43,11 @@ attiecas tikai uz šo serveri.
 
 ## Der zināt
 
-- Chrome Android ierīcēs un iPhone tālrunī paplašinājumus neinstalē.
-  Telefonam skati [Android](/iptv-player-android/) un
-  [iPhone](/iptv-player-iphone/).
+- Pārlūkam Microsoft Edge tas pats paplašinājums ir tā paša veikalā Edge
+  Add-ons.
+- Chrome Android ierīcēs un iPhone tālrunī paplašinājumus neinstalē. Tālrunim,
+  planšetdatoram vai televizoram skati [Android lietotni](/iptv-app-android/),
+  bet [iPhone tālrunim](/iptv-player-iphone/) ir sava lapa.
 - MKV faili tiek atskaņoti cilnē, arī ar pārtīšanu, ar AC-3, E-AC-3 un DTS
   skaņu: skati [MKV pārlūkā](/mkv-player-browser/).
 - Viss pārējais ir [lietotāja rokasgrāmatā](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (angliski).

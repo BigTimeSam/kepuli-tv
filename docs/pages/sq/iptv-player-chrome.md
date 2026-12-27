@@ -43,9 +43,10 @@ server.
 
 ## Mirë të dihet
 
-- Chrome në Android dhe në iPhone nuk instalon shtesa. Për telefonin, shih
-  [Android](/iptv-player-android/) dhe
-  [iPhone](/iptv-player-iphone/).
+- Microsoft Edge e ka të njëjtën shtesë në dyqanin e vet, Edge Add-ons.
+- Chrome në Android dhe në iPhone nuk instalon shtesa. Për telefon, tablet ose
+  televizor, shih [aplikacionin për Android](/iptv-app-android/), kurse për
+  [iPhone](/iptv-player-iphone/) faqen e tij.
 - Skedarët MKV luhen në skedë, me lëvizje nëpër skedar dhe me zë AC-3,
   E-AC-3 dhe DTS: shih [MKV në shfletues](/mkv-player-browser/).
 - Gjithçka tjetër gjendet te [udhëzuesi i përdorimit](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (në anglisht).

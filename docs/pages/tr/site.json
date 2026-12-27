@@ -1,11 +1,38 @@
 {
- "frontTitle": "Kepuli-TV – Chrome ve Firefox için IPTV Oynatıcı, ücretsiz ve açık kaynak",
- "meta": "Kepuli-TV tarayıcı eklentisinin README dosyası, sürüm {version}.",
+ "frontTitle": "Kepuli-TV – Chrome, Firefox, Edge ve Android için IPTV Oynatıcı, ücretsiz ve açık kaynak",
+ "version": "Sürüm {version}",
+ "heroTitle": "IPTV aboneliğin bilgisayarda, telefonda ve televizyonda",
  "source": "GitHub’da kaynak kodu",
- "lead": "Kendi IPTV aboneliğin tarayıcı sekmesinde: program rehberiyle canlı TV, filmler ve diziler, kayıt; otuz dilde. Ücretsiz ve açık kaynak.",
+ "lead": "Program rehberiyle canlı TV, filmler, diziler ve kayıt: tarayıcı sekmesinde, Android’de ise kendi uygulamasında. Ücretsiz, açık kaynak ve otuz dilde.",
  "addChrome": "Chrome’a ekle",
  "addFirefox": "Firefox’a ekle",
- "noteAndroid": "Android’de Kepuli-TV, Firefox’a kurulur:",
+ "addEdge": "Edge’e ekle",
+ "extension": "Tarayıcı eklentisi",
+ "app": "Uygulama",
+ "iosApp": "iPhone ve iPad",
+ "soon": "Yakında",
+ "android": "Android uygulaması",
+ "androidTitle": "Telefonunda, tabletinde ve televizyonunda",
+ "androidText": "Android uygulaması aynı oynatıcının parmağa ve uzaktan kumandaya uyarlanmış hâlidir. Google Play’de test aşamasında ve herkes katılabilir: üç adım, birkaç dakika, ücretsiz.",
+ "stepTitles": [
+  "Test grubuna katıl",
+  "Test kullanıcısı ol",
+  "Uygulamayı yükle"
+ ],
+ "stepTexts": [
+  "Cihazının Play Store’da kullandığı Google hesabıyla oturum açıp grubu aç ve “Gruba katıl” düğmesine bas.",
+  "Aynı hesapla Google Play’deki test sayfasını aç ve “Test kullanıcısı olun” düğmesine bas.",
+  "Kepuli-TV’yi Google Play’den yükle. Sayfa bulunamazsa birkaç dakika bekleyip yeniden dene."
+ ],
+ "stepButtons": [
+  "Grubu aç",
+  "Test sayfasını aç",
+  "Google Play’i aç"
+ ],
+ "androidTv": "Televizyon için ilk iki adımı telefonda ya da bilgisayarda yap, sonra Kepuli-TV’yi televizyonun kendi Play Store’unda bul.",
+ "androidMore": "Her cihaz için ayrıntılı kılavuz",
+ "devicesAlt": "Televizyonda, tablette ve telefonda Kepuli-TV",
+ "noteAndroid": "Tarayıcı kullanmayı mı yeğlersin? Android’de Kepuli-TV, Firefox’a da kurulur:",
  "noteIos": "iPhone’da Kepuli-TV, Orion tarayıcısına kurulur:",
  "howTo": "kurulum adımları",
  "videoAlt": "Kepuli-TV, kanal listesinin yanında canlı bir kanal oynatıyor",
@@ -36,6 +63,5 @@
  "licence": "MIT lisansı",
  "privacy": "Gizlilik Politikası",
  "terms": "Kullanım Koşulları",
- "inEnglish": "İngilizce",
- "affiliation": "Kepuli-TV yalnızca bir oynatıcıdır; hiçbir IPTV sağlayıcısıyla, Google, Mozilla veya Kagi ile bağlantısı yoktur."
+ "affiliation": "Kepuli-TV yalnızca bir oynatıcıdır: hiçbir IPTV sağlayıcısıyla ya da başka bir şirketle bağlantısı olmayan bağımsız bir projedir. Tarayıcıların adları ve logoları, sahiplerinin ticari markalarıdır."
 }

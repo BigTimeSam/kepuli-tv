@@ -42,9 +42,10 @@ nå den serveren: velg **Tillat**, som bare gjelder den serveren.
 
 ## Greit å vite
 
-- Chrome på Android og på iPhone installerer ikke utvidelser. På en
-  telefon, se [Android](/iptv-player-android/) og
-  [iPhone](/iptv-player-iphone/).
+- Microsoft Edge har den samme utvidelsen i sin egen butikk, Edge Add-ons.
+- Chrome på Android og på iPhone installerer ikke utvidelser. For telefon,
+  nettbrett eller TV, se [Android-appen](/iptv-app-android/), og for
+  [iPhone](/iptv-player-iphone/) den egne siden.
 - MKV-filer spilles av i fanen, også med spoling, med AC-3-, E-AC-3- og
   DTS-lyd: se [MKV i nettleseren](/mkv-player-browser/).
 - Alt annet står i [brukerveiledningen](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (på engelsk).

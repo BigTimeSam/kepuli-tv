@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Tutup" data-previous="Gambar sebelumnya" data-next="Gambar berikutnya" data-screenshot="Tangkapan layar">
@@ -107,23 +107,30 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>Kepuli-TV di iPhone dan iPad</h1>
 <p class="lead">Aplikasi Kepuli-TV memutar langganan IPTV milikmu sendiri di iPhone atau
 iPad: saluran langsung dengan panduan acara, film, dan serial. Aplikasi ini
 tidak membawa saluran maupun penyedia. Kamu membawa daftar putar M3U, akun
 Xtream Codes, atau portal Stalker yang sudah kamu miliki.</p>
 
+</div>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="hubungkan-langgananmu">Hubungkan langgananmu</h2>
 
-<ol>
+<ol class="steps">
   <li>Buka Kepuli-TV. Pertama kali, aplikasi menanyakan cara menjangkau
 penyediamu.</li>
   <li>Tempel alamat yang dikirim penyedia. Tautan yang memuat nama pengguna dan
 kata sandimu mengisi kolom lainnya dengan sendirinya.</li>
   <li>Tekan <strong>Hubungkan</strong>. Saluran, film, dan serialmu muncul.</li>
 </ol>
-
+</section>
+<section class="panel">
 <h2 id="tiga-jenis-langganan">Tiga jenis langganan</h2>
 
 <ul>
@@ -135,7 +142,8 @@ masukkan.</li>
   <li><strong>Portal Stalker</strong>: alamat portal dan alamat MAC yang didaftarkan penyedia
 untuk perangkatmu.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="kirim-ke-chromecast">Kirim ke Chromecast</h2>
 
 <ul>
@@ -153,7 +161,8 @@ mengirim</strong> mengakhiri sesi, setelah itu gambar berlanjut di sini.</li>
 jika server penyedia mengizinkan perangkat lain membacanya. Yang lain,
 misalnya film MKV, diputar di sini, dan Kepuli-TV memberitahukannya.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="pengingat">Pengingat</h2>
 
 <ul>
@@ -163,7 +172,8 @@ misalnya film MKV, diputar di sini, dan Kepuli-TV memberitahukannya.</li>
 mulai, juga saat Kepuli-TV ditutup. Ketuk notifikasi itu dan salurannya
 mulai.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="perilaku-aplikasi">Perilaku aplikasi</h2>
 
 <ul>
@@ -185,23 +195,25 @@ penyedia itu, sehingga tombol <strong>Rekam</strong>, <strong>Rekaman</strong>, 
 terjadwal ditiadakan di iPhone dan iPad. Arsip saluran (catch-up) diputar
 seperti biasa, dan Kepuli-TV di browser pada komputer bisa merekam.</li>
 </ul>
-
+</section>
+<section class="panel wide">
 <h2 id="perlu-diketahui">Perlu diketahui</h2>
 
 <ul>
   <li>Kepuli-TV sendiri tidak mengumpulkan apa pun. Apa yang dikirim bagian
-Chromecast aplikasi ke Google ada di <a href="../../privacy/">kebijakan privasi</a> (dalam
-bahasa Inggris).</li>
-  <li>Lisensi kode yang menjadi dasar aplikasi ada di <a href="../../licences/">halaman
-lisensi</a> (dalam bahasa Inggris).</li>
+Chromecast aplikasi ke Google ada di <a href="../../id/privacy/">kebijakan privasi</a>.</li>
+  <li>Lisensi kode yang menjadi dasar aplikasi ada di <a href="../../id/licences/">halaman
+lisensi</a>.</li>
   <li>Pertanyaan dan gangguan: <a href="https://github.com/BigTimeSam/kepuli-tv/issues" target="_blank" rel="noopener">isu proyek di
 GitHub</a>.</li>
 </ul>
+</section>
+</div>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, Lisensi MIT. <a href="../../privacy/">Kebijakan Privasi</a>, <a href="../../terms/">Ketentuan Penggunaan</a> (dalam bahasa Inggris)</p>
-  <p>Kepuli-TV hanyalah pemutar dan tidak berafiliasi dengan penyedia IPTV mana pun, Google, Mozilla, maupun Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Lisensi MIT. <a href="../../id/privacy/">Kebijakan Privasi</a>, <a href="../../id/terms/">Ketentuan Penggunaan</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Kode sumber di GitHub</a>. Versi 1.19.1.</p>
+  <p>Kepuli-TV hanyalah pemutar: proyek independen yang tidak berafiliasi dengan penyedia IPTV atau perusahaan lain mana pun. Nama dan logo browser adalah merek dagang pemiliknya masing-masing.</p>
 </footer>
 
 </div>

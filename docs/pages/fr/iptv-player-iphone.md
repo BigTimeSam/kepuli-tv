@@ -43,6 +43,6 @@ Stalker se lit alors dans un onglet d’Orion.
 
 - Kepuli-TV a été testé et mesuré sur iPhone. Orion fonctionne aussi sur
   iPad, où il n’a pas encore été essayé.
-- Sur Android, il faut passer par Firefox : voir
-  [Android](/iptv-player-android/).
+- Une application pour l’iPhone et l’iPad arrive bientôt. Pour Android, elle
+  existe déjà : voir [l’application Android](/iptv-app-android/).
 - Tout le reste est dans le [guide d’utilisation](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (en anglais).

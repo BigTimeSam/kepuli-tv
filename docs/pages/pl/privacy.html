@@ -1,0 +1,391 @@
+---
+title: Polityka prywatności | Kepuli-TV
+description: Polityka prywatności rozszerzenia przeglądarki Kepuli-TV oraz aplikacji Kepuli-TV na Androida, iPhone'a i iPada: jakie dane przetwarzają, dokąd są one wysyłane i jak się je usuwa.
+note: To jest tłumaczenie. Jeśli różni się od tekstu angielskiego, obowiązuje tekst angielski:
+---
+
+<h1>Polityka prywatności</h1>
+<p class="meta">Dotyczy rozszerzenia przeglądarki Kepuli-TV do Chrome, Firefoksa i Edge oraz aplikacji Kepuli-TV na telefony, tablety i telewizory z Androidem, a także na iPhone'a i iPada. Obowiązuje od 27 grudnia 2026 r., wersja 1.9</p>
+
+<section class="summary">
+  <h2>W skrócie</h2>
+  <ul>
+    <li><strong>Do autora nie są wysyłane żadne dane</strong> – z wyjątkiem odpowiedzi, której możesz udzielić w formularzu z jednym pytaniem, otwieranym przy odinstalowaniu rozszerzenia. Bez analityki, bez śledzenia, bez reklam, bez konta u autora.</li>
+    <li><strong>Ustawienia i osobiste listy są przechowywane na Twoim własnym urządzeniu</strong> – oraz, tylko jeśli włączysz synchronizację, w pamięci synchronizacji Twojej przeglądarki, którą przeglądarka przenosi na Twoje inne komputery. Dane logowania są wysyłane do skonfigurowanej przez Ciebie usługi w celu uwierzytelnienia żądań.</li>
+    <li><strong>Autor nigdy nie otrzymuje, nie widzi ani nie przechowuje żadnych Twoich danych.</strong> Rozszerzenie nie ma zaplecza serwerowego.</li>
+    <li><strong>Żądania sieciowe trafiają pod adresy, które wskażesz</strong> – do Twojego własnego serwera IPTV lub playlisty oraz do przewodnika po programach, który ona wskazuje – a w przypadku logo kanałów do serwera plików GitHuba, na którym znajduje się publiczny zbiór logo (zobacz punkt 3).</li>
+    <li><strong>Rozszerzenie nie widzi stron, które przeglądasz.</strong> Nie ma skryptów treści i przy instalacji nie prosi o dostęp do żadnej witryny.</li>
+    <li><strong>Aplikacje na Androida, iPhone'a i iPada to ten sam odtwarzacz.</strong> Aplikacja to rozszerzenie uruchamiane przez silnik przeglądarki wewnątrz aplikacji, więc wszystko, co tu napisano, dotyczy także jej. Co w aplikacji jest inne (o jaką zgodę proszony jest system, z czym łączy się sam silnik, co Google Play przekazuje autorowi i co oprogramowanie Google Cast wysyła do Google, gdy zaczniesz przesyłać na Chromecasta), opisano w punkcie 6.</li>
+  </ul>
+</section>
+
+<h2><span class="num">1.</span>Czym jest Kepuli-TV</h2>
+<p>
+  Kepuli-TV to rozszerzenie przeglądarki, które odtwarza w karcie przeglądarki treści z <strong>własnego</strong>
+  konta IPTV Xtream Codes, playlisty M3U lub portalu Stalker użytkownika. Nie zawiera żadnych multimediów, listy
+  kanałów ani własnych kont: jest odtwarzaczem i niczego nie odtwarza, dopóki użytkownik nie doda konta lub playlisty od własnego dostawcy.
+</p>
+<p>
+  Twórcą rozszerzenia i autorem niniejszej polityki jest <strong>BigTimeSam</strong>, osoba prywatna.
+  Kepuli-TV to projekt osobisty, a nie produkt firmy.
+  Kontakt: <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>.
+</p>
+
+<h2><span class="num">2.</span>Jakie dane przetwarza rozszerzenie</h2>
+<p>
+  Wszystko, co wymieniono poniżej, powstaje w wyniku działań samego użytkownika w karcie rozszerzenia i jest
+  przechowywane <strong>wyłącznie lokalnie</strong>, w pamięci przeglądarki przeznaczonej dla danego rozszerzenia
+  (<code>chrome.storage.local</code> i <code>IndexedDB</code>), na urządzeniu, na którym się z niego korzysta.
+</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Dane</th><th>Po co są przechowywane</th><th>Gdzie się znajdują</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ustawienia połączenia każdego dodanego konta: adres serwera, port, nazwa użytkownika i hasło, adres playlisty i adres przewodnika po programach albo adres portalu Stalker i adres MAC zarejestrowany przez Twojego dostawcę, a także nazwa, którą nadajesz kontu</td>
+      <td>Aby łączyć się z Twoim własnym serwerem IPTV bez ponownego wpisywania danych logowania przy każdym uruchomieniu</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Preferencje odtwarzacza: język i rozmiar napisów, tryb strumienia, ukrywanie kategorii dla dorosłych, szablon zewnętrznego odtwarzacza</td>
+      <td>Aby zapamiętać ustawienia interfejsu i odtwarzania</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Ulubione, historia oglądania, miejsca wznowienia oraz tytuły programów oglądanych przez kilka minut (na potrzeby propozycji na stronie pustego odtwarzacza)</td>
+      <td>Aby pokazywać Twoje własne listy i wznawiać odtwarzanie tam, gdzie zostało przerwane</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Twój wybór, czy synchronizować, oraz czas ostatniej synchronizacji</td>
+      <td>Aby synchronizować tylko wtedy, gdy sobie tego życzysz</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Nagrania, które tworzysz, oraz nagrania, które zaplanowano</td>
+      <td>Aby je odtwarzać lub zapisywać jako pliki, kiedy zechcesz</td>
+      <td>Prywatna pamięć plików przeglądarki dla rozszerzenia (origin private file system) oraz <code>chrome.storage.local</code>; nigdy niesynchronizowane</td>
+    </tr>
+    <tr>
+      <td>Pamięć podręczna katalogu: listy kanałów, filmów i seriali, kategorie i dane przewodnika po programach</td>
+      <td>Aby nie pobierać ponownie całego katalogu przy każdym uruchomieniu</td>
+      <td><code>IndexedDB</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  <strong>Synchronizacja między komputerami jest wyłączona, dopóki jej nie włączysz</strong> (<em>Ustawienia → Konto i dane</em>).
+  Gdy jest włączona, Twoje konta, ustawienia, ulubione, listy kanałów, przypomnienia oraz najnowsza część
+  historii oglądania i miejsc wznowienia są zapisywane także w pamięci synchronizacji przeglądarki
+  (<code>chrome.storage.sync</code>), którą Chrome przechowuje na Twoim koncie Google, Firefox na Twoim
+  koncie Firefox, a Edge na Twoim koncie Microsoft, i którą przenoszą one na komputery zalogowane na to samo konto. Ta
+  pamięć należy do przeglądarki i podlega warunkom Google, Mozilli lub Microsoftu; autor nie ma do niej
+  dostępu. Hasła trafiają tam tylko wtedy, gdy zaznaczysz także <em>Dołącz hasła</em>; bez tego
+  konto Xtream jest przenoszone bez hasła, adres przewodnika po programach zawierający dane logowania
+  jest przenoszony jako pusty, adresy strumieni z ulubionych i historii pozostają na miejscu (często zawierają
+  Twoją nazwę użytkownika i hasło), a playlista, której adres zawiera dane logowania, nie jest przenoszona
+  wcale, podobnie jak jej listy. Bez tego nie jest przenoszone również konto portalu Stalker, ponieważ jego adres MAC
+  działa jak hasło. Listy są w pamięci synchronizacji nazwane kodem utworzonym na podstawie konta,
+  a nie adresem konta. Wyłączenie synchronizacji ją zatrzymuje; pamięć podręczna katalogu nigdy nie jest synchronizowana.
+</p>
+<p>
+  Rozszerzenie nie prosi o imiona i nazwiska, adresy e-mail, lokalizację, informacje o płatnościach,
+  informacje o zdrowiu, kontakty, wiadomości ani historię przeglądania i ich nie przetwarza.
+</p>
+
+<h2><span class="num">3.</span>Dokąd wysyłane są dane</h2>
+<p>
+  Rozszerzenie nie ma własnego serwera ani usługi w chmurze i niczego nie wysyła do autora.
+  Ruch sieciowy występuje wyłącznie w następujących przypadkach:
+</p>
+<ul>
+  <li>
+    <strong>Twój własny serwer IPTV.</strong> Rozszerzenie pobiera katalogi, dane programowe i
+    strumienie multimediów spod adresu, który wpisujesz w ustawieniach. Zgodnie z działaniem API Xtream Codes
+    nazwa użytkownika i hasło są przesyłane w adresie URL żądania. Twój dostawca widzi ten ruch,
+    w tym Twój adres IP i to, co oglądasz – podlega to <strong>jego</strong> warunkom i
+    polityce prywatności, a nie niniejszej.
+  </li>
+  <li>
+    <strong>Twoja playlista i jej przewodnik po programach.</strong> W przypadku konta z playlistą M3U
+    rozszerzenie pobiera playlistę spod adresu, który wpisujesz, a przewodnik po programach XMLTV
+    spod adresu, który wpisujesz, lub tego, który wskazuje playlista. Serwery te widzą żądanie,
+    w tym Twój adres IP.
+  </li>
+  <li>
+    <strong>Twój portal Stalker.</strong> W przypadku konta portalu Stalker rozszerzenie łączy się z wpisanym
+    przez Ciebie adresem portalu tak, jak robi to dekoder MAG: wpisany adres MAC jest wysyłany w pliku
+    cookie, a żądanie podaje w nagłówku User-Agent dekoder MAG. Nagranie powstaje z tych samych
+    strumieni, które możesz oglądać, i pozostaje na Twoim urządzeniu.
+  </li>
+  <li>
+    <strong>Synchronizacja przeglądarki, tylko jeśli ją włączysz.</strong> Zobacz punkt 2. Dane te wysyła na serwery
+    Google, Mozilli lub Microsoftu przeglądarka, a nie rozszerzenie.
+  </li>
+  <li>
+    <strong>Gdy odinstalujesz rozszerzenie.</strong> Przeglądarka otwiera stronę Formularzy Google z jednym
+    pytaniem o powód. Jej adres zawiera wersję rozszerzenia, rodzaj przeglądarki (Chrome lub
+    Firefox) i język interfejsu, wstępnie wpisane do formularza, i nic więcej: żadnych informacji o koncie,
+    serwerze, playliście ani oglądaniu. Nic nie zostaje wysłane, dopóki nie wybierzesz odpowiedzi i nie naciśniesz
+    „Prześlij”; formularz nie zbiera Twojego adresu e-mail ani nie prosi o zalogowanie. Odpowiedzi trafiają do
+    autora przez Formularze Google, zgodnie z polityką prywatności Google. Możesz po prostu zamknąć tę stronę.
+  </li>
+  <li>
+    <strong>Logo kanałów.</strong> Adresy logo u wielu dostawców prowadzą donikąd, dlatego dla każdego
+    kanału rozszerzenie najpierw szuka logo w tv-logos, publicznym zbiorze logo kanałów
+    telewizyjnych na GitHubie, i wczytuje pasujące z
+    <code>raw.githubusercontent.com</code>. Lista plików zbioru jest dostarczana w samym
+    rozszerzeniu, więc samo wyszukiwanie niczego nie wysyła; wczytywany jest tylko obraz, tak jak
+    wczytuje go każda strona internetowa. GitHub widzi Twój adres IP, dane przeglądarki i to, które pliki logo są
+    wczytywane, może więc ustalić, jakie kanały są na otwieranych przez Ciebie listach. Żądanie nie zawiera
+    Twojego konta, serwera, danych logowania ani identyfikatora. Gdy w zbiorze nie ma pasującego logo,
+    pochodzi ono spod adresu podanego przez Twojego dostawcę.
+  </li>
+  <li>
+    <strong>Okładki i logo od Twojego dostawcy.</strong> Przeglądarka wczytuje te obrazy spod
+    adresów, które Twój dostawca umieścił na liście (adres strony pliku na github.com jest odczytywany
+    jako ten sam plik na <code>raw.githubusercontent.com</code>, skąd GitHub go udostępnia). Mogą one prowadzić do serwera osoby trzeciej, który
+    widzi wtedy Twój adres IP i dane przeglądarki, dokładnie tak jak wtedy, gdy obraz wczytuje dowolna strona internetowa.
+    Rozszerzenie nie wybiera tych adresów i nie dodaje do nich żadnych identyfikatorów.
+  </li>
+  <li>
+    <strong>Przekazanie do zewnętrznego odtwarzacza.</strong> Jeśli korzystasz z funkcji przekazania (VLC, IINA, mpv),
+    rozszerzenie tworzy plik playlisty lub adres URL i przekazuje go systemowi operacyjnemu. Adres
+    ten zawiera Twoje dane logowania IPTV, ale nie opuszcza Twojego urządzenia: jest przekazywany
+    lokalnie do zainstalowanego przez Ciebie odtwarzacza, który otwiera strumień z Twojego własnego serwera.
+  </li>
+  <li>
+    <strong>Odnośniki, które klikasz.</strong> Strona filmu lub serialu w IMDb i zwiastun na YouTube,
+    wyszukiwanie w IMDb osoby z obsady lub ekipy oraz Pomoc, która otwiera instrukcję obsługi na GitHubie,
+    otwierają się w nowej karcie tylko wtedy, gdy je klikniesz; dana witryna widzi wtedy tę wizytę tak jak każdą
+    inną. Wyszukiwanie w IMDb wysyła nazwisko danej osoby i nic o Twoim koncie ani o tym, co
+    oglądasz.
+  </li>
+  <li>
+    <strong>Kopiowanie do schowka i pliki playlist.</strong> Adres URL strumienia jest kopiowany tylko wtedy, gdy
+    wyraźnie klikniesz jego kopiowanie, a plik playlisty (<code>.m3u</code>) jest zapisywany tylko wtedy, gdy
+    to wybierzesz. Oba zawierają Twoje dane logowania: traktuj je jak hasło i uważaj, gdzie
+    je wklejasz lub komu udostępniasz.
+  </li>
+</ul>
+
+<h2><span class="num">4.</span>Przechowywanie i bezpieczeństwo danych logowania</h2>
+<div class="note">
+  <p>
+    Twoje dane logowania IPTV są przechowywane <strong>w postaci niezaszyfrowanej</strong> w pamięci rozszerzeń przeglądarki,
+    jak to zwykle bywa z lokalnymi danymi rozszerzeń. Może je odczytać każdy, kto ma dostęp do Twojego konta użytkownika lub profilu
+    przeglądarki na tym urządzeniu. Jeśli stanowi to problem, nie używaj rozszerzenia na komputerze współdzielonym lub
+    pozostawianym bez nadzoru.
+  </p>
+</div>
+<p>
+  Dane logowania są wysyłane bez zmian pod podany przez Ciebie adres. Jeśli Twój serwer używa <code>http</code>,
+  ruch ten nie jest szyfrowany również w sieci – używaj adresu <code>https</code>, gdy tylko
+  Twój dostawca go oferuje.
+</p>
+
+<h2><span class="num">5.</span>Uprawnienia i powody, dla których są potrzebne</h2>
+<ul>
+  <li><strong><code>storage</code></strong> – aby przechowywać na urządzeniu ustawienia, dane logowania, ulubione, historię i miejsca wznowienia, a jeśli włączysz synchronizację, także w pamięci synchronizacji przeglądarki.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – tylko dla konta portalu Stalker: reguła obowiązująca na czas sesji przeglądarki dodaje plik cookie z adresem MAC i nagłówek User-Agent dekodera MAG do żądań kierowanych <strong>wyłącznie pod adres tego portalu</strong>, czego strona nie może zrobić sama. Działa tylko dla adresów, do których udzielono dostępu, nie zmienia żadnego innego żądania i znika po zamknięciu przeglądarki.</li>
+  <li><strong><code>alarms</code></strong> – aby pilnować czasu przypomnienia lub zaplanowanego nagrania, gdy odtwarzacz jest zamknięty, tak aby nagranie się rozpoczęło, a przypomnienie zostało pokazane. Nic nie opuszcza urządzenia.</li>
+  <li><strong><code>notifications</code></strong> (opcjonalne) – rozszerzenie <em>nie</em> prosi o nie przy instalacji. Przeglądarka pyta o nie, gdy ustawiasz pierwsze przypomnienie lub włączasz powiadomienia w ustawieniach; przypomnienie jest wtedy pokazywane jako powiadomienie, gdy odtwarzacz jest zamknięty lub niewidoczny. Podaje program i jego kanał i jest wyświetlane tylko na Twoim urządzeniu.</li>
+  <li><strong><code>unlimitedStorage</code></strong> – na pamięć podręczną katalogu i nagrania. Typowy katalog IPTV ma dziesiątki megabajtów i przekracza domyślny limit przeglądarki.</li>
+  <li>
+    <strong>Opcjonalny dostęp do hostów</strong> (<code>http://*/*</code>, <code>https://*/*</code>) –
+    rozszerzenie <em>nie</em> prosi o niego przy instalacji. Przeglądarka prosi o zgodę dopiero wtedy, gdy wpisujesz
+    adres własnego serwera, i udziela jej <strong>wyłącznie dla tego adresu</strong>. Jest potrzebny, ponieważ
+    adresu Twojego serwera nie można znać z góry.
+    Jeśli Twój dostawca przekierowuje strumienie na inny serwer, przeglądarka nie ujawnia, na który;
+    odtwarzacz proponuje wtedy <strong>Zezwól na wszystkie adresy</strong>, a dostęp do każdego adresu jest
+    udzielany tylko wtedy, gdy klikniesz tę opcję i zaakceptujesz monit przeglądarki. Służy on wyłącznie do odtwarzania
+    strumieni Twojego dostawcy.
+  </li>
+</ul>
+<p>
+  Rozszerzenie nie ma skryptów treści: nie odczytuje, nie zmienia ani nie obserwuje żadnej innej karty ani
+  strony internetowej. Działa wyłącznie we własnej karcie.
+</p>
+
+<h2><span class="num">6.</span>Aplikacje na Androida, iPhone'a i iPada</h2>
+<p>
+  Aplikacja na telefony, tablety i telewizory z Androidem (Google Play) oraz aplikacja na iPhone'a
+  i iPada (App Store), obie o identyfikatorze <code>io.github.bigtimesam.kepulitv</code>, to ten sam
+  odtwarzacz: pliki samego rozszerzenia uruchamiane wewnątrz aplikacji przez silnik przeglądarki. Punkty 1–5
+  opisują je tak samo jak rozszerzenie, przy czym zamiast „rozszerzenie” należy czytać
+  „aplikacja”, z następującymi różnicami.
+</p>
+<ul>
+  <li>
+    <strong>Gdzie znajdują się dane.</strong> Wszystko, co wymieniono w punkcie 2, jest przechowywane w prywatnej
+    pamięci samej aplikacji na urządzeniu, której inne aplikacje nie mogą odczytać, i nigdzie indziej. Za
+    aplikacją nie stoi konto przeglądarki, więc nic nie jest synchronizowane z innym urządzeniem.
+  </li>
+  <li>
+    <strong>Brak pytania przy odinstalowaniu.</strong> Usunięcie aplikacji nie otwiera żadnego formularza i niczego nie wysyła.
+  </li>
+  <li>
+    <strong>Adres Twojego serwera.</strong> Nie ma przeglądarki, która pytałaby w imieniu aplikacji, więc
+    aplikacja nie prosi o żadne z uprawnień przeglądarki z punktu 5: sama zezwala sobie na
+    adresy, o które prosi odtwarzacz (Twój serwer oraz miejsca, z których Twój dostawca wysyła strumienie),
+    bez pytania. Nadal łączy się tylko z adresami z punktu 3.
+  </li>
+  <li>
+    <strong>Przypomnienia.</strong> System pyta, czy Kepuli-TV może pokazywać
+    <strong>powiadomienia</strong>, gdy ustawiasz pierwsze przypomnienie lub włączasz powiadomienia
+    w ustawieniach. Przypomnienie to powiadomienie zaplanowane na samym urządzeniu: podaje
+    program i jego kanał, a żadne informacje o nim nie są nigdzie wysyłane.
+  </li>
+  <li>
+    <strong>Przesyłanie na Chromecasta.</strong> Aplikacje na telefon, tablet, iPhone'a i
+    iPada zawierają oprogramowanie Google Cast; aplikacja na telewizor go nie zawiera. Nie jest ono
+    uruchamiane, dopóki po raz pierwszy nie wybierzesz przesyłania: aplikacja, z której nigdy się nie przesyła, niczego nie wysyła do Google i
+    nie przeszukuje sieci. Od tego momentu szuka ona urządzeń Cast w Twojej sieci
+    lokalnej. Podczas przesyłania adres strumienia, który zawiera Twoje dane logowania IPTV, jest
+    przekazywany wybranemu urządzeniu przez sieć lokalną, a urządzenie samo pobiera
+    strumień od Twojego dostawcy. Po uruchomieniu oprogramowanie Google wysyła do Google własne
+    dane, opisane poniżej dla każdej aplikacji, zgodnie z
+    <a href="https://policies.google.com/privacy" rel="noopener noreferrer">polityką prywatności Google</a>;
+    autor Kepuli-TV nigdy ich nie otrzymuje i nie może ich zobaczyć.
+  </li>
+  <li>
+    <strong>Autor nadal niczego nie otrzymuje.</strong> Aplikacje nie mają analityki, reklam,
+    konta ani własnego serwera.
+  </li>
+</ul>
+
+<h3>Na Androidzie</h3>
+<ul>
+  <li>
+    <strong>Silnik działa tylko na potrzeby aplikacji.</strong> Silnikiem aplikacji jest GeckoView, silnik
+    Firefoksa na Androida, który jest częścią aplikacji. Silnik przeglądarki pozostawiony sam sobie pyta przy starcie
+    o kilka rzeczy Mozillę i Google (czy dostępu do sieci nie zasłania strona logowania,
+    w jakim kraju jest urządzenie, listy szkodliwych witryn, własne ustawienia
+    silnika). Aplikacja wyłącza to wszystko: w pomiarze na nowo zainstalowanej aplikacji (wersja
+    1.13.0.1, trzy minuty bez dodanego konta) nie wyszukała ona żadnego adresu. Sam Android
+    sprawdza sieć na swój sposób, tak jak dla każdej aplikacji.
+  </li>
+  <li>
+    <strong>Co Google Play przekazuje autorowi.</strong> Google Play instaluje i aktualizuje
+    aplikację i pokazuje autorowi dane zbiorcze: ile urządzeń ją ma, jakiego rodzaju, w jakich
+    krajach, a jeśli zgadzasz się udostępniać Google dane diagnostyczne, także raporty o awariach bez
+    danych o Twoim koncie i oglądaniu. Zbiera je Google zgodnie z polityką prywatności Google,
+    a nie aplikacja, i nic w nich nie wskazuje Ciebie, Twojego dostawcy ani tego, co oglądasz.
+  </li>
+  <li>
+    <strong>O jakie zgody proszony jest Android.</strong> Dostęp do sieci, dla Twojego serwera. Na
+    telefonie lub tablecie także: powiadomienia, dla przypomnień; działanie na pierwszym planie, gdy
+    coś jest odtwarzane, wraz z powiadomieniem o tym, aby dźwięk grał dalej przy wygaszonym ekranie lub
+    gdy na wierzchu jest inna aplikacja; utrzymywanie w tym czasie urządzenia w stanie aktywności na potrzeby strumienia; oraz uruchamianie
+    po ponownym uruchomieniu urządzenia, wyłącznie w celu ponownego ustawienia alarmów przypomnień. Aby przypomnienie
+    mogło się pojawić, gdy aplikacja jest zamknięta, nazwa programu, jego kanał i godzina są przechowywane w
+    pamięci aplikacji do zakończenia programu. Nic z tego nie opuszcza urządzenia.
+  </li>
+  <li>
+    <strong>Co wysyła oprogramowanie Google Cast.</strong> Po pierwszym uruchomieniu włącza się ono razem z aplikacją
+    i wysyła do Google własne dane o użyciu (że szukano urządzeń, że sesja
+    się rozpoczęła lub zakończyła, rodzaj telefonu oraz nazwę i wersję aplikacji), bez identyfikatora,
+    na podstawie którego można by dotrzeć do Ciebie, w postaci szyfrowanej podczas przesyłania, jak Google opisuje w
+    <a href="https://developers.google.com/cast/docs/android_sender/data_disclosure" rel="noopener noreferrer">informacji o danych oprogramowania Cast</a>.
+    Ani Ty, ani autor nie możecie tego wyłączyć inaczej niż przez nieprzesyłanie.
+  </li>
+  <li>
+    <strong>Pliki.</strong> Plik zapisany z odtwarzacza (playlista dla innego odtwarzacza,
+    Twoje ustawienia, nagranie) trafia do folderu Pobrane na urządzeniu, gdzie mogą go
+    odczytać inne aplikacje, którym na to pozwolisz; plik playlisty zawiera Twoje dane logowania. Plik wybrany dla odtwarzacza jest
+    kopiowany do odczytu do pamięci samej aplikacji i zastępowany przez następny.
+  </li>
+  <li>
+    <strong>Odnośniki i inne odtwarzacze.</strong> Odnośnik otwiera się w przeglądarce urządzenia, a
+    strumień przekazany do zewnętrznego odtwarzacza w aplikacji tego odtwarzacza (punkt 3), nie wewnątrz Kepuli-TV.
+  </li>
+</ul>
+
+<h3>Na iPhonie i iPadzie</h3>
+<ul>
+  <li>
+    <strong>Brak nagrywania.</strong> Aplikacja nie ma funkcji nagrywania, więc to, co punkt 2 mówi o
+    nagraniach, jej nie dotyczy.
+  </li>
+  <li>
+    <strong>Twoja sieć lokalna.</strong> System pyta, czy Kepuli-TV może uzyskać dostęp do Twojej
+    <strong>sieci lokalnej</strong>, przy pierwszym przesyłaniu lub wcześniej, jeśli adres Twojego dostawcy
+    znajduje się w Twojej własnej sieci.
+  </li>
+  <li>
+    <strong>Co wysyła oprogramowanie Google Cast.</strong> Wraz z adresem strumienia
+    Chromecast otrzymuje tytuł oraz, jeśli istnieje, adres obrazu okładki.
+    Według własnej deklaracji Google dotyczącej Cast SDK może ono zbierać i wysyłać do Google
+    <strong>identyfikator urządzenia</strong>, <strong>przybliżoną lokalizację</strong> urządzenia,
+    <strong>sposób korzystania z okien dialogowych Cast</strong> oraz <strong>dane o wydajności i inne
+    dane diagnostyczne</strong>, do celów analitycznych i na potrzeby działania SDK; żadne z nich nie są powiązane z
+    Twoją tożsamością ani używane do śledzenia. Kepuli-TV wyłącza rejestrowanie danych analitycznych w SDK.
+  </li>
+  <li>
+    <strong>Odnośniki i inne aplikacje.</strong> Odnośnik (IMDb, zwiastun, instrukcja, niniejsza polityka)
+    otwiera się w systemowym widoku strony nad odtwarzaczem, a dana witryna widzi tę wizytę tak jak
+    każdą inną. <em>Otwórz w VLC</em> przekazuje adres strumienia wraz z Twoimi danymi logowania
+    aplikacji VLC na tym samym urządzeniu.
+  </li>
+</ul>
+
+<h2><span class="num">7.</span>Kod zdalny</h2>
+<p>
+  Rozszerzenie nie wczytuje ani nie wykonuje żadnego kodu spoza swojego pakietu. Cały kod
+  wykonywalny – w tym biblioteki multimedialne i dekoder dźwięku WebAssembly – jest dostarczany w
+  pakiecie rozszerzenia. Z sieci pobierane są tylko multimedia i dane katalogu, nigdy kod.
+</p>
+
+<h2><span class="num">8.</span>Usuwanie Twoich danych</h2>
+<ul>
+  <li><strong>Pamięć podręczna:</strong> można ją w każdej chwili wyczyścić w ustawieniach rozszerzenia
+    (<em>Ustawienia → Wyczyść pamięć podręczną</em>).</li>
+  <li><strong>Wszystko, co zapisało rozszerzenie:</strong> <em>Ustawienia → Resetuj wszystko</em> („reset”) usuwa dane logowania,
+    preferencje, ulubione, historię oglądania, miejsca wznowienia i całą bazę pamięci podręcznej, a także to, co rozszerzenie umieściło w pamięci synchronizacji przeglądarki.</li>
+  <li><strong>Na Androidzie:</strong> te same ustawienia są w aplikacji, a systemowe
+    <strong>Ustawienia → Aplikacje → Kepuli-TV → Pamięć → Wyczyść pamięć</strong> lub usunięcie aplikacji kasuje
+    wszystko, co aplikacja zapisała. Pliki zapisane w folderze Pobrane należą do Ciebie i pozostają, dopóki ich nie usuniesz.</li>
+  <li><strong>Na iPhonie i iPadzie:</strong> te same ustawienia są w aplikacji, a usunięcie aplikacji kasuje
+    wszystko, co aplikacja zapisała.</li>
+  <li><strong>Wszystko:</strong> odinstalowanie rozszerzenia usuwa wszystkie dane, które zapisało na urządzeniu. Autor nie ma czego usuwać, ponieważ nic nigdy nie zostało do niego wysłane – poza odpowiedzią, której możesz udzielić przy odinstalowaniu i która nie zawiera niczego, co Cię identyfikuje.</li>
+</ul>
+
+<h2><span class="num">9.</span>Sprzedaż i przekazywanie danych</h2>
+<p>
+  Dane użytkowników nie są sprzedawane ani przekazywane osobom trzecim. Nie są używane ani przekazywane
+  w celach niezwiązanych z jedynym przeznaczeniem rozszerzenia, ani do oceny zdolności kredytowej, ani
+  do celów związanych z udzielaniem pożyczek. Gwarantuje to sama technika: autor nie otrzymuje żadnych danych,
+  poza anonimową odpowiedzią na pytanie przy odinstalowaniu, jeśli zechcesz jej udzielić.
+</p>
+
+<h2><span class="num">10.</span>Dzieci</h2>
+<p>
+  Rozszerzenie nie jest skierowane do dzieci poniżej 13. roku życia i nie zbiera od nich żadnych danych – tak jak
+  nie zbiera ich od nikogo.
+</p>
+
+<h2><span class="num">11.</span>Administrator danych i RODO</h2>
+<p>
+  Ponieważ autor nie otrzymuje, nie przetwarza ani nie przechowuje danych osobowych, korzystanie z
+  rozszerzenia nie tworzy żadnego zbioru danych osobowych prowadzonego przez autora. Dane na Twoim urządzeniu
+  są pod Twoją kontrolą i można je usunąć w sposób opisany powyżej. Żądania osób, których dane dotyczą (dostęp,
+  sprostowanie, usunięcie, przenoszenie), kieruje się w praktyce do Twojego dostawcy IPTV, który jest
+  odrębnym administratorem.
+</p>
+
+<h2><span class="num">12.</span>Zmiany</h2>
+<p>
+  Jeśli niniejsza polityka się zmieni, zaktualizowana wersja zostanie opublikowana pod tym adresem, a data na
+  górze strony ulegnie zmianie. Istotne zmiany są odnotowywane w informacjach o wydaniu rozszerzenia.
+</p>
+
+<h2><span class="num">13.</span>Kontakt</h2>
+<p>
+  BigTimeSam<br>
+  <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>
+</p>

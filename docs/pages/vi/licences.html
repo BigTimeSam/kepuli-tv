@@ -1,0 +1,67 @@
+---
+title: Giấy phép | Kepuli-TV
+description: Mã nguồn mở làm nền tảng cho Kepuli-TV, trong tiện ích trình duyệt và trong ứng dụng cho iPhone và iPad, kèm từng giấy phép và nơi có mã nguồn.
+note: Đây là bản dịch. Nếu bản dịch khác với văn bản tiếng Anh thì văn bản tiếng Anh được áp dụng:
+---
+
+<h1>Giấy phép</h1>
+<p class="meta">Mã làm nền tảng cho Kepuli-TV, trong tiện ích trình duyệt và trong ứng dụng cho iPhone và iPad. Dành cho Kepuli-TV 1.15.0 và Google Cast SDK 4.8.6.</p>
+
+<h2><span class="num">1.</span>Kepuli-TV</h2>
+<p>
+  Mã của chính Kepuli-TV là mã nguồn mở theo giấy phép MIT. Mã nguồn có tại
+  <a href="https://github.com/BigTimeSam/kepuli-tv">github.com/BigTimeSam/kepuli-tv</a>.
+</p>
+<!-- notices -->
+<h2><span class="num">2.</span>hls.js và mpegts.js</h2>
+<p>
+  <a href="https://github.com/video-dev/hls.js">hls.js</a> 1.7.4 phát các luồng HLS và
+  <a href="https://github.com/xqq/mpegts.js">mpegts.js</a> 1.8.2 phát các luồng MPEG-TS. Cả hai
+  được dùng nguyên bản theo Apache License, Version 2.0; mpegts.js có kèm es6-promise
+  (giấy phép MIT, © 2014 Yehuda Katz, Tom Dale, Stefan Penner và những người đóng góp). Văn bản
+  giấy phép có tại <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>
+  và, ở dạng đầy đủ, trong các thông báo ở mục 4.
+</p>
+
+<h2><span class="num">3.</span>Các bộ giải mã âm thanh của FFmpeg</h2>
+<p>
+  Âm thanh AC-3, E-AC-3 và DTS được giải mã, và được mã hóa sang AAC, bằng một bản dựng WebAssembly từ
+  các phần của <a href="https://ffmpeg.org/">FFmpeg</a> (thẻ phiên bản n7.1.5, © 2000–2024 các nhà phát triển
+  FFmpeg): các bộ giải mã <code>ac3</code>, <code>eac3</code> và <code>dca</code>, các
+  bộ phân tích cú pháp <code>ac3</code> và <code>dca</code>, và bộ mã hóa <code>aac</code>. FFmpeg được
+  cấp phép theo GNU Lesser General Public License, phiên bản 2.1 trở lên. Bản dựng
+  không chứa phần GPL hay phần không tự do nào, và mã nguồn của FFmpeg được biên dịch nguyên trạng, không có thay đổi.
+</p>
+<div class="note">
+  <p>
+    <strong>Mã nguồn và cách dựng lại.</strong> Toàn bộ các lệnh dựng nằm trong
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/build.sh"><code>dev/wasm/build.sh</code></a>
+    thuộc kho mã của Kepuli-TV, tập lệnh này lấy mã nguồn FFmpeg ở thẻ phiên bản nêu trên từ
+    <a href="https://github.com/FFmpeg/FFmpeg">github.com/FFmpeg/FFmpeg</a>; phần mã duy nhất
+    được viết để làm việc với thư viện là
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffaudio.c"><code>dev/wasm/ffaudio.c</code></a>.
+    Chạy tập lệnh sẽ cho ra cùng tệp <code>ffaudio.wasm</code>, và một phiên bản FFmpeg khác
+    sẽ cho cùng giao diện từ phiên bản đó. Thư viện là một tệp riêng
+    (<code>vendor/ffaudio/ffaudio.wasm</code>), được tải khi cần, và toàn bộ
+    Kepuli-TV là mã nguồn mở, nên có thể dựng tiện ích và ứng dụng với một phiên bản
+    đã sửa đổi của thư viện.
+  </p>
+</div>
+<p>
+  Bản dựng thứ hai từ cùng mã nguồn FFmpeg chỉ chứa các bộ giải mã H.264 và MPEG-2
+  (<code>vendor/ffvideo/ffvideo.wasm</code>, phần mã làm việc với nó là
+  <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffvideo.c"><code>dev/wasm/ffvideo.c</code></a>).
+  Bản dựng này giải mã hình của kênh khi bộ giải mã của chính trình duyệt không đọc được, trước hết là
+  kênh có hình xen kẽ trong Chrome. Cùng giấy phép, cùng tập lệnh
+  và cùng các điều khoản áp dụng cho bản dựng này.
+</p>
+<!-- notices -->
+<h2><span class="num">4.</span>Google Cast SDK, trong ứng dụng cho iPhone và iPad</h2>
+<p>
+  Ứng dụng gửi địa chỉ của luồng đến Chromecast bằng Cast SDK của Google cho iOS (4.8.6),
+  là phần mềm của chính Google, được dùng theo
+  <a href="https://developers.google.com/cast/docs/terms">Google Cast SDK Additional Developer Terms of Service</a>.
+  Tiện ích trình duyệt không chứa SDK này. SDK được xây dựng trên các thư viện mã nguồn mở
+  dưới đây; đây là các thông báo của chúng đúng như Google cung cấp kèm SDK.
+</p>
+<!-- notices -->

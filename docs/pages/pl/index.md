@@ -1,18 +1,19 @@
 # Kepuli-TV – IPTV Player
 
-Darmowy odtwarzacz IPTV z otwartym kodem źródłowym do Chrome i Firefoksa.
-Przynieś własne konto Xtream Codes, playlistę M3U lub portal Stalker i
-oglądaj telewizję na żywo, filmy i seriale w karcie przeglądarki. Nie trzeba
-instalować aplikacji ani zakładać u nas konta, a Twoje dane zostają w
-przeglądarce.
+Darmowy odtwarzacz IPTV z otwartym kodem źródłowym do Chrome, Firefoksa i
+Edge oraz aplikacja na telefony, tablety i telewizory z Androidem. Przynieś
+własne konto Xtream Codes, playlistę M3U lub portal Stalker i oglądaj
+telewizję na żywo, filmy i seriale. Nie trzeba zakładać u nas konta, a Twoje
+dane zostają na Twoim urządzeniu.
 
-| Przeglądarka | Instalacja |
+| Urządzenie lub przeglądarka | Instalacja |
 | --- | --- |
 | Google Chrome 116 lub nowszy | [Chrome Web Store](https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi) |
 | Mozilla Firefox 130 lub nowszy | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
+| Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj) |
+| Telefon, tablet lub telewizor z Androidem: aplikacja | W testach w Google Play, zobacz [Aplikacja na Androida](#aplikacja-na-androida) |
 | Android: Firefox na Androida 142 lub nowszy | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), zobacz [Na telefonie lub tablecie](#na-telefonie-lub-tablecie) |
 | iPhone (iOS): Orion | Lista rozszerzeń samego Oriona, zobacz [Na telefonie lub tablecie](#na-telefonie-lub-tablecie) |
-| Telefon, tablet lub telewizor z Androidem: aplikacja | W testach w Google Play, zobacz [Aplikacja na Androida](#aplikacja-na-androida) |
 
 **[Obejrzyj czterominutową prezentację w YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -24,10 +25,11 @@ trzydziestu językach.
 
 - **Telewizja na żywo** według kraju i tematu, z tym, co leci teraz,
   interaktywnym przewodnikiem po programach, catch-up i wyszukiwaniem
-  programów
+  programów; kanał, którego strumień sięga wstecz, przewiniesz do tyłu tak
+  daleko, jak to możliwe
 - **Filmy i seriale** jako okładki lub lista, filtrowane według kategorii i
   długości, z opisem fabuły, oceną, reżyserem, obsadą, podobnymi tytułami i
-  formatem pliku oraz informacją, czy odtworzy się w Twojej przeglądarce;
+  formatem pliku oraz informacją, czy odtworzy się na Twoim urządzeniu;
   filmy oznaczane jako obejrzane, odtwarzanie wznawiane tam, gdzie je
   przerwano, a następny odcinek włącza się sam
 - **Strona startowa** z tym, co zostało przerwane w połowie, co leci na
@@ -35,8 +37,9 @@ trzydziestu językach.
 - **MKV w przeglądarce**, także z przewijaniem, z napisami w wybranym
   rozmiarze i stylu oraz każdą ścieżką dźwiękową, również AC-3, E-AC-3 i DTS
 - **Nagrywanie** oglądanego kanału albo programu zaplanowanego w
-  przewodniku; nagranie zostaje w przeglądarce i zapisujesz je jako plik,
-  kiedy chcesz
+  przewodniku; nagranie zostaje w odtwarzaczu i zapisujesz je jako plik,
+  kiedy chcesz, w nadawanej postaci albo skompresowane do mniej więcej połowy
+  rozmiaru
 - **Dwa kanały obok siebie**, gdy subskrypcja pozwala na dwa strumienie lub
   masz drugie konto u tego samego dostawcy
 - **Ulubione** wszędzie, własne listy kanałów i tylko te kraje i kategorie,
@@ -45,13 +48,13 @@ trzydziestu językach.
   synchronizację samej przeglądarki, wyłączona, dopóki jej nie włączysz
 - **Chromecast**, obraz w obrazie i przekazanie strumienia do VLC lub innego
   odtwarzacza
-- **Stworzony do obsługi klawiaturą**, w trzydziestu językach, ciemny lub
-  jasny
+- **Stworzony do obsługi klawiaturą**, palcem i pilotem, w trzydziestu
+  językach, ciemny lub jasny
 
 ## Pierwsze kroki
 
 1. Zainstaluj Kepuli-TV ze sklepu swojej przeglądarki i kliknij jego ikonę
-   na pasku narzędzi.
+   na pasku narzędzi albo otwórz aplikację na Androida.
 2. Wklej adres M3U od dostawcy (albo wybierz playlistę jako plik) lub wpisz
    serwer Xtream Codes, nazwę użytkownika i hasło albo portal Stalker z
    adresem MAC zarejestrowanym dla Twojej subskrypcji.
@@ -164,8 +167,8 @@ dostawców, a zgłoszenia na GitHubie z prośbą o nie są zamykane. Kepuli-TV n
 jest powiązany z żadnym dostawcą, a jego nazwy i logo nie wolno używać do
 reklamowania ani polecania żadnego z nich.
 
-Twoje dane logowania są przechowywane w pamięci samej przeglądarki na Twoim
-komputerze i trafiają na inne komputery tylko wtedy, gdy włączysz
+Twoje dane logowania są przechowywane w pamięci samego odtwarzacza na Twoim
+urządzeniu i trafiają na inne komputery tylko wtedy, gdy włączysz
 synchronizację i dołączysz hasła. Zobacz
 [politykę prywatności](https://kepuli.tv/privacy/) i
 [warunki korzystania](https://kepuli.tv/terms/).

@@ -40,5 +40,6 @@ Codes account or Stalker portal then plays in an Orion tab.
 
 - Kepuli-TV has been measured on the iPhone. Orion also runs on the iPad,
   where it has not been tried yet.
-- On Android the route is Firefox: see [Android](/iptv-player-android/).
+- An app of its own for the iPhone and the iPad is coming. For Android there
+  already is one: see [the Android app](/iptv-app-android/).
 - Everything else is in the [user guide](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md).

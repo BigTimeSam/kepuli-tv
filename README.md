@@ -1,17 +1,18 @@
 # Kepuli-TV – IPTV Player
 
-A free, open-source IPTV player for Chrome and Firefox. Bring your own Xtream
-Codes account, M3U playlist or Stalker portal, and watch live TV, films and
-series in a browser tab. There is no app to install and no account with us,
-and your details stay in your browser.
+A free, open-source IPTV player for Chrome, Firefox and Edge, and an app for
+Android phones, tablets and televisions. Bring your own Xtream Codes account,
+M3U playlist or Stalker portal, and watch live TV, films and series. There is
+no account with us, and your details stay on your device.
 
-| Browser | Install |
+| Device or browser | Install |
 | --- | --- |
 | Google Chrome 116 or newer | [Chrome Web Store](https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi) |
 | Mozilla Firefox 130 or newer | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
+| Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj) |
+| Android phone, tablet or television: the app | In testing on Google Play, see [The Android app](#the-android-app) |
 | Android: Firefox for Android 142 or newer | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), see [On a phone or a tablet](#on-a-phone-or-a-tablet) |
 | iPhone (iOS): Orion | Orion's own extension list, see [On a phone or a tablet](#on-a-phone-or-a-tablet) |
-| Android phone, tablet or television: the app | In testing on Google Play, see [The Android app](#the-android-app) |
 
 **[Watch the four-minute tour on YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -22,17 +23,19 @@ thirty languages.
 ## Key features
 
 - **Live TV** by country and topic, with what is on now, an interactive
-  programme guide, catch-up and programme search
+  programme guide, catch-up and programme search; a channel whose stream
+  reaches back is wound back as far as it goes
 - **Films and series** as covers or a list, filtered by category and length,
   with the plot, rating, director, cast, titles alike and the file's format,
-  and whether it plays in your browser; films marked watched, playback
+  and whether it plays on your device; films marked watched, playback
   resumes where you stopped, and the next episode follows
 - **A start page** with what you left halfway, what is on your channels now and
   soon, and the channels you watched lately
 - **MKV in the browser**, seeking included, with subtitles in the size and style
   you choose and every audio track, AC-3, E-AC-3 and DTS too
 - **Recording** of the channel you watch, or a programme planned from the guide,
-  kept in the browser and saved as a file when you like
+  kept in the player and saved as a file when you like, as broadcast or
+  compressed to about half the size
 - **Two channels side by side**, when your subscription allows two streams or
   you have a second account with the same provider
 - **Favourites** everywhere, personal channel lists, and only the countries and
@@ -40,11 +43,13 @@ thirty languages.
 - **Several accounts** side by side, and sync between computers through the
   browser's own sync, off until you turn it on
 - **Chromecast**, picture-in-picture, and a hand-off to VLC or another player
-- **Made for the keyboard**, in thirty languages, dark or light
+- **Made for the keyboard**, the finger and the remote control, in thirty
+  languages, dark or light
 
 ## Getting started
 
-1. Install Kepuli-TV from your browser's store and click its toolbar icon.
+1. Install Kepuli-TV from your browser's store and click its toolbar icon, or
+   open the Android app.
 2. Paste your provider's M3U address (or choose the playlist as a file), or
    enter the Xtream Codes server, user name and password, or a Stalker portal
    with the MAC address registered to your subscription.
@@ -152,7 +157,7 @@ providers, and GitHub issues asking for them are closed. Kepuli-TV has no
 ties to any provider, and its name and logo may not be used to advertise or
 recommend one.
 
-Your credentials are kept in the browser's own storage on your computer, and
+Your credentials are kept in the player's own storage on your device, and
 reach other computers only if you turn on sync and include passwords. See the
 [privacy policy](https://kepuli.tv/privacy/) and the
 [terms of use](https://kepuli.tv/terms/).
@@ -201,4 +206,4 @@ Google's Cast SDK, which is fetched at build time and is not in this
 repository; every notice is on the
 [licences page](https://kepuli.tv/licences/).
 
-Copyright (c) 2026 Samuli Vainio
+Copyright (c) 2026 BigTimeSam

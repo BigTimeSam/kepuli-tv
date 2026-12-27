@@ -1,18 +1,18 @@
 ---
 title: Kysymyksiä ja vastauksia | Kepuli-TV – IPTV-soitin
-description: Onko Kepuli-TV ilmainen? Tuleeko sen mukana kanavia? Toimiiko se Androidissa ja iPhonessa? Lyhyet vastaukset Chromen ja Firefoxin IPTV-soitinlaajennuksesta.
+description: Onko Kepuli-TV ilmainen? Tuleeko sen mukana kanavia? Toimiiko se Androidissa ja iPhonessa? Lyhyet vastaukset IPTV-soittimesta Chromeen, Firefoxiin, Edgeen ja Androidiin.
 alt: Kepuli-TV toistaa suoraa kanavaa kanavalistan vieressä
 ---
 
 # Kysymyksiä ja vastauksia
 
-Lyhyitä vastauksia Kepuli-TV:stä, ilmaisesta IPTV-soitinlaajennuksesta
-Chromeen ja Firefoxiin, sekä linkki sivulle, jolla vaiheet neuvotaan.
+Lyhyitä vastauksia Kepuli-TV:stä, ilmaisesta IPTV-soittimesta Chromeen,
+Firefoxiin, Edgeen ja Androidiin, sekä linkki sivulle, jolla vaiheet neuvotaan.
 
 ## Onko Kepuli-TV ilmainen?
 
 On. Se on ilmainen ja avointa lähdekoodia MIT-lisenssillä. Meille ei luoda
-tiliä, maksullista versiota ei ole, eikä laajennus lähetä meille mitään.
+tiliä, maksullista versiota ei ole, eikä soitin lähetä meille mitään.
 
 ## Tuleeko Kepuli-TV:n mukana kanavia?
 
@@ -22,26 +22,36 @@ tilin tai soittolistan. Emme myy, tarjoa emmekä suosittele IPTV-tilauksia.
 
 ## Missä selaimissa se toimii?
 
-Tietokoneella Google Chromessa 116 tai uudemmassa ja Mozilla Firefoxissa 130
-tai uudemmassa, Androidissa Firefox for Androidissa 142 tai uudemmassa ja
+Tietokoneella Google Chromessa 116 tai uudemmassa, Mozilla Firefoxissa 130 tai
+uudemmassa ja Microsoft Edgessä, Androidissa Firefox for Androidissa 142 tai uudemmassa ja
 iPhonessa Orionissa. Katso
 [Chrome](/iptv-player-chrome/), [Firefox](/iptv-player-firefox/),
 [Android](/iptv-player-android/) ja [iPhone](/iptv-player-iphone/).
 
 ## Onko Kepuli-TV:llä yhteyttä johonkin IPTV-palveluntarjoajaan?
 
-Ei, eikä myöskään Googleen, Mozillaan tai Kagiin. Käytä sitä vain sisältöön,
+Ei, eikä mihinkään muuhunkaan yritykseen: se on itsenäinen projekti. Käytä sitä vain sisältöön,
 jonka katsomiseen sinulla on oikeus.
 
 ## Toimiiko se Androidissa?
 
-Toimii, Androidin Firefoxissa. Androidin Chromeen ei voi asentaa
-laajennuksia. Vaiheet ovat [Android-sivulla](/iptv-player-android/).
+Toimii. Kepuli-TV:llä on oma sovellus Android-puhelimille ja -tableteille, ja
+se on testattavana Google Playssa: testiin liitytään kolmessa vaiheessa, jotka
+ovat [Android-sovelluksen sivulla](/iptv-app-android/). Soitin toimii myös
+[Androidin Firefoxissa](/iptv-player-android/). Androidin Chromeen ei voi
+asentaa laajennuksia.
+
+## Toimiiko se Android TV:ssä ja Google TV:ssä?
+
+Toimii, samana [Android-sovelluksena](/iptv-app-android/), jota ohjataan
+kaukosäätimellä. Liity testiin puhelimella tai tietokoneella ja asenna
+sovellus television omasta Play Kaupasta.
 
 ## Toimiiko se iPhonessa?
 
 Toimii, Orion-selaimessa, johon voi iOS:ssä asentaa Firefoxin lisäosia.
-Safariin ei voi. Vaiheet ovat [iPhone-sivulla](/iptv-player-iphone/).
+Safariin ei voi. Vaiheet ovat [iPhone-sivulla](/iptv-player-iphone/). Oma sovellus
+iPhonelle ja iPadille on tulossa.
 
 ## Miten lisään M3U-soittolistan?
 
@@ -71,8 +81,7 @@ välilehdessä. Katso [MKV selaimessa](/mkv-player-browser/).
 
 ## Tarvitsenko erillisen mediasoittimen?
 
-Et. Kaikki toistuu selaimen välilehdessä. Jos selain ei poikkeuksellisesti
-pysty toistamaan jotain tiedostoa, soittimen valikosta voi luovuttaa virran
+Et. Kaikki toistuu Kepuli-TV:ssä itsessään. Jos se ei poikkeuksellisesti pysty toistamaan jotain tiedostoa, soittimen valikosta voi luovuttaa virran
 VLC:lle.
 
 ## Voinko tallentaa?
@@ -83,7 +92,7 @@ käyttöösi.
 
 ## Missä käyttäjätunnustani ja salasanaani säilytetään?
 
-Selaimen omassa tallennustilassa laitteellasi. Ne päätyvät muille koneillesi
+Soittimen omassa tallennustilassa laitteellasi. Ne päätyvät muille koneillesi
 vain, jos otat synkronoinnin käyttöön ja valitset mukaan myös salasanat.
 Katso [tietosuojakäytäntö](/privacy/).
 
@@ -95,4 +104,4 @@ Kolmeakymmentä. Kielen voi vaihtaa asetuksista.
 
 [Käyttöopas](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (englanniksi) käy läpi tavallisimmat syyt. Jos
 kyse on virheestä, avaa [GitHub-issue](https://github.com/BigTimeSam/kepuli-tv/issues),
-kerro selaimesi ja vaiheet ja jätä tunnuksesi pois.
+kerro selaimesi tai laitteesi ja vaiheet ja jätä tunnuksesi pois.

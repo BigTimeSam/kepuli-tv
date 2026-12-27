@@ -43,9 +43,11 @@ amely csak arra a szerverre vonatkozik.
 
 ## Jó tudni
 
-- Az androidos és az iPhone-os Chrome nem telepít bővítményeket. Telefonhoz
-  lásd: [Android](/iptv-player-android/) és
-  [iPhone](/iptv-player-iphone/).
+- A Microsoft Edge-hez ugyanez a bővítmény a saját áruházában, az
+  Edge-bővítmények között érhető el.
+- Az androidos és az iPhone-os Chrome nem telepít bővítményeket. Telefonhoz,
+  táblagéphez vagy tévéhez lásd [az androidos alkalmazást](/iptv-app-android/),
+  az [iPhone-hoz](/iptv-player-iphone/) pedig a saját oldalát.
 - Az MKV-fájlok a lapon játszhatók le, tekeréssel együtt, AC-3, E-AC-3 és
   DTS hanggal: lásd [MKV a böngészőben](/mkv-player-browser/).
 - Minden más a [felhasználói útmutatóban](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (angolul) van.

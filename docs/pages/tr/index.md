@@ -1,17 +1,19 @@
 # Kepuli-TV – IPTV Player
 
-Chrome ve Firefox için ücretsiz, açık kaynaklı bir IPTV oynatıcı. Kendi Xtream
-Codes hesabını, M3U oynatma listeni ya da Stalker portalını getir; canlı TV’yi,
-filmleri ve dizileri tarayıcı sekmesinde izle. Kurulacak ayrı bir uygulama ve
-bizde açılacak bir hesap yok, bilgilerin de tarayıcında kalır.
+Chrome, Firefox ve Edge için ücretsiz, açık kaynaklı bir IPTV oynatıcı;
+Android telefonlar, tabletler ve televizyonlar için de bir uygulama. Kendi
+Xtream Codes hesabını, M3U oynatma listeni ya da Stalker portalını getir;
+canlı TV’yi, filmleri ve dizileri izle. Bizde açılacak bir hesap yok,
+bilgilerin de cihazında kalır.
 
-| Tarayıcı | Kurulum |
+| Cihaz veya tarayıcı | Kurulum |
 | --- | --- |
 | Google Chrome 116 veya üzeri | [Chrome Web Mağazası](https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi) |
 | Mozilla Firefox 130 veya üzeri | [Firefox Eklentileri](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
+| Microsoft Edge | [Edge Eklentileri](https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj) |
+| Android telefon, tablet veya televizyon: uygulama | Google Play’de test aşamasında, bkz. [Android uygulaması](#android-uygulaması) |
 | Android: Android için Firefox 142 veya üzeri | [Firefox Eklentileri](https://addons.mozilla.org/firefox/addon/kepuli-tv/), bkz. [Telefonda veya tablette](#telefonda-veya-tablette) |
 | iPhone (iOS): Orion | Orion’un kendi eklenti listesi, bkz. [Telefonda veya tablette](#telefonda-veya-tablette) |
-| Android telefon, tablet veya televizyon: uygulama | Google Play’de test aşamasında, bkz. [Android uygulaması](#android-uygulaması) |
 
 **[Dört dakikalık tanıtımı YouTube’da izle](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -22,17 +24,19 @@ dilde.
 ## Öne çıkan özellikler
 
 - **Canlı TV**, ülkeye ve konuya göre; şu an yayında olanlar, etkileşimli
-  program rehberi, geri izleme ve program aramasıyla
+  program rehberi, geri izleme ve program aramasıyla; yayını geriye uzanan
+  bir kanal, yayının izin verdiği kadar geri sarılır
 - **Filmler ve diziler**, kapak ya da liste olarak, kategoriye ve süreye göre
   süzülür; konusu, puanı, yönetmeni, oyuncuları, benzer yapımlar, dosyanın
-  biçimi ve tarayıcında oynayıp oynamadığıyla; izlenen filmler işaretlenir,
+  biçimi ve cihazında oynayıp oynamadığıyla; izlenen filmler işaretlenir,
   oynatma kaldığın yerden sürer ve sonraki bölüm arkasından gelir
 - **Başlangıç sayfası**: yarıda bıraktıkların, kanallarında şu an ve birazdan
   yayında olanlar ve son izlediğin kanallar
 - **Tarayıcıda MKV**, ileri geri sarma dahil; seçtiğin boyut ve stilde
   altyazılar ve her ses parçasıyla, AC-3, E-AC-3 ve DTS de
-- **Kayıt**: izlediğin kanal ya da rehberden planlanan bir program tarayıcıda
-  tutulur, istediğinde dosya olarak kaydedilir
+- **Kayıt**: izlediğin kanal ya da rehberden planlanan bir program oynatıcıda
+  tutulur, istediğinde yayınlandığı gibi ya da yaklaşık yarı boyuta
+  sıkıştırılmış bir dosya olarak kaydedilir
 - **İki kanal yan yana**, aboneliğin iki yayına izin veriyorsa ya da aynı
   sağlayıcıda ikinci bir hesabın varsa
 - **Favoriler** her yerde, kişisel kanal listeleri ve yalnızca seçtiğin
@@ -41,12 +45,13 @@ dilde.
   bilgisayarlar arasında eşitleme; sen açana kadar kapalıdır
 - **Chromecast**, resim içinde resim ve yayını VLC’ye ya da başka bir
   oynatıcıya devretme
-- **Klavye için yapıldı**, otuz dilde, koyu ya da açık
+- **Klavye**, parmak ve uzaktan kumanda için yapıldı; otuz dilde, koyu ya da
+  açık
 
 ## Başlarken
 
 1. Kepuli-TV’yi tarayıcının mağazasından kur ve araç çubuğundaki simgesine
-   tıkla.
+   tıkla ya da Android uygulamasını aç.
 2. Sağlayıcının M3U adresini yapıştır (ya da oynatma listesini dosya olarak
    seç) veya Xtream Codes sunucusunu, kullanıcı adını ve parolayı ya da
    aboneliğine kayıtlı MAC adresiyle bir Stalker portalını gir.
@@ -64,30 +69,30 @@ testtedir: Google, mağazayı herkese ancak yeterli sayıda kişi bir uygulamay�
 iki hafta test ettikten sonra açar, bu yüzden her test kullanıcısı o günü
 yaklaştırır. Katılmak bir dakika sürer ve ücretsizdir:
 
-1. Telefonunuzun veya televizyonunuzun Play Store’da kullandığı Google
+1. Telefonunun veya televizyonunun Play Store’da kullandığı Google
    hesabıyla
    [Kepuli-TV test kullanıcıları grubuna](https://groups.google.com/g/kepuli-tv-testers)
-   katılın: sayfayı oturum açmış olarak açın ve **Gruba katıl**’a basın.
+   katıl: sayfayı oturum açmış olarak aç ve **Gruba katıl**’a bas.
 2. Aynı hesapla
    [Google Play’deki test sayfasını](https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv)
-   açın ve **Test kullanıcısı olun**’a basın.
+   aç ve **Test kullanıcısı olun**’a bas.
 3. [Kepuli-TV’yi Google Play’den](https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv)
-   yükleyin. Sayfa birkaç dakika boyunca uygulamanın bulunamadığını
-   söyleyebilir; Google sizi test kullanıcısı olarak kaydedince bu geçer.
+   yükle. Sayfa birkaç dakika boyunca uygulamanın bulunamadığını
+   söyleyebilir; Google seni test kullanıcısı olarak kaydedince bu geçer.
 
 **Televizyonda**, 1. ve 2. adımları televizyonun kullandığı hesapla oturum
-açmış bir telefonda veya bilgisayarda yapın. Sonra 3. adımdaki Play sayfasını
-orada açın, **Yükle**’ye basın ve cihaz olarak televizyonu seçin ya da
-Kepuli-TV’yi televizyonun kendi Play Store’unda arayın.
+açmış bir telefonda veya bilgisayarda yap. Sonra 3. adımdaki Play sayfasını
+orada aç, **Yükle**’ye bas ve cihaz olarak televizyonu seç ya da
+Kepuli-TV’yi televizyonun kendi Play Store’unda ara.
 
 Uygulama, tarayıcılardakiyle aynı oynatıcıdır ve aynı sürümleri alır;
-hesabınızı [Başlarken](#başlarken) bölümündeki gibi eklersiniz. Grup yalnızca
-Google Play’in istediği test kullanıcıları listesidir: katıldığınızda Google
-hesabınızın adresini grubun sahibi görür, başka kimse görmez; adres hiçbir şey
-için kullanılmaz ve gruptan ve testten istediğiniz zaman ayrılabilirsiniz.
+hesabını [Başlarken](#başlarken) bölümündeki gibi eklersin. Grup yalnızca
+Google Play’in istediği test kullanıcıları listesidir: katıldığında Google
+hesabının adresini grubun sahibi görür, başka kimse görmez; adres hiçbir şey
+için kullanılmaz ve gruptan ve testten istediğin zaman ayrılabilirsin.
 Çalışmayan şeyleri
 [GitHub kayıtlarında](https://github.com/BigTimeSam/kepuli-tv/issues)
-bildirin.
+bildir.
 
 ## Telefonda veya tablette
 
@@ -158,7 +163,7 @@ bunları isteyen GitHub kayıtları kapatılır. Kepuli-TV’nin hiçbir sağlay
 bağı yoktur; adı ve logosu bir sağlayıcının reklamını yapmak veya onu önermek
 için kullanılamaz.
 
-Giriş bilgilerin bilgisayarında, tarayıcının kendi depolama alanında tutulur
+Giriş bilgilerin cihazında, oynatıcının kendi depolama alanında tutulur
 ve başka bilgisayarlara ancak eşitlemeyi açıp parolaları dahil edersen
 ulaşır. [Gizlilik politikasına](https://kepuli.tv/privacy/)
 ve [kullanım koşullarına](https://kepuli.tv/terms/) bak.

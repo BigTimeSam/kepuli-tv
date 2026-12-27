@@ -54,7 +54,7 @@ selle ulatus sõltub teenusest.
 
 Kitsal ekraanil annab saatekava peaaegu kogu ruumi ruudustikule: ajas
 liikumiseks libista sõrmega ja saate puudutamine avab selle andmed alt
-üles kerkival lehel. Vaata [Android](/iptv-player-android/) ja
+üles kerkival lehel. Vaata [Android](/iptv-app-android/) ja
 [iPhone](/iptv-player-iphone/).
 
 Kõik sellest on kirjas [kasutusjuhendis](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (inglise keeles).

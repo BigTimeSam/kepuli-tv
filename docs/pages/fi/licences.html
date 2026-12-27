@@ -1,0 +1,67 @@
+---
+title: Lisenssit | Kepuli-TV
+description: Avoin lähdekoodi, jonka varaan Kepuli-TV on rakennettu selainlaajennuksessa sekä iPhonen ja iPadin sovelluksessa: kunkin osan lisenssi ja mistä lähdekoodi löytyy.
+note: Tämä on käännös. Jos se poikkeaa englanninkielisestä tekstistä, sovelletaan englanninkielistä tekstiä:
+---
+
+<h1>Lisenssit</h1>
+<p class="meta">Koodi, jonka varaan Kepuli-TV on rakennettu selainlaajennuksessa sekä iPhonen ja iPadin sovelluksessa. Koskee Kepuli-TV:n versiota 1.15.0 ja Google Cast SDK:n versiota 4.8.6.</p>
+
+<h2><span class="num">1.</span>Kepuli-TV</h2>
+<p>
+  Kepuli-TV:n oma koodi on avointa lähdekoodia MIT-lisenssillä. Lähdekoodi on osoitteessa
+  <a href="https://github.com/BigTimeSam/kepuli-tv">github.com/BigTimeSam/kepuli-tv</a>.
+</p>
+<!-- notices -->
+<h2><span class="num">2.</span>hls.js ja mpegts.js</h2>
+<p>
+  <a href="https://github.com/video-dev/hls.js">hls.js</a> 1.7.4 toistaa HLS-virtoja ja
+  <a href="https://github.com/xqq/mpegts.js">mpegts.js</a> 1.8.2 MPEG-TS-virtoja. Molempia
+  käytetään muuttamattomina lisenssillä Apache License, Version 2.0; mpegts.js sisältää es6-promise-kirjaston
+  (MIT-lisenssi, © 2014 Yehuda Katz, Tom Dale, Stefan Penner ja muut osallistujat). Lisenssin
+  teksti on osoitteessa <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>
+  ja kokonaisuudessaan kohdan 4 lisenssitekstien joukossa.
+</p>
+
+<h2><span class="num">3.</span>FFmpegin äänidekooderit</h2>
+<p>
+  AC-3-, E-AC-3- ja DTS-äänen purkaa ja AAC-muotoon pakkaa WebAssembly-koonnos, joka on tehty
+  <a href="https://ffmpeg.org/">FFmpegin</a> osista (tagi n7.1.5, © 2000–2024 FFmpegin
+  kehittäjät): dekooderit <code>ac3</code>, <code>eac3</code> ja <code>dca</code>,
+  jäsentimet <code>ac3</code> ja <code>dca</code> sekä enkooderi <code>aac</code>. FFmpegin
+  lisenssi on GNU Lesser General Public License, versio 2.1 tai uudempi. Koonnoksessa
+  ei ole GPL-lisensoituja eikä ei-vapaita osia, ja FFmpegin lähdekoodi käännetään sellaisenaan, ilman muutoksia.
+</p>
+<div class="note">
+  <p>
+    <strong>Lähdekoodi ja koonnoksen tekeminen itse.</strong> Täydelliset koontikomennot ovat Kepuli-TV:n koodivaraston tiedostossa
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/build.sh"><code>dev/wasm/build.sh</code></a>,
+    joka hakee FFmpegin lähdekoodin edellä mainitun tagin kohdalta osoitteesta
+    <a href="https://github.com/FFmpeg/FFmpeg">github.com/FFmpeg/FFmpeg</a>; ainoa kirjastoa
+    vasten kirjoitettu koodi on
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffaudio.c"><code>dev/wasm/ffaudio.c</code></a>.
+    Skriptin ajaminen tuottaa saman <code>ffaudio.wasm</code>-tiedoston, ja toisella FFmpegin versiolla
+    saa saman rajapinnan kyseisestä versiosta. Kirjasto on oma tiedostonsa
+    (<code>vendor/ffaudio/ffaudio.wasm</code>), joka ladataan tarvittaessa, ja koko
+    Kepuli-TV on avointa lähdekoodia, joten laajennuksen ja sovelluksen voi koota kirjaston
+    muokatulla versiolla.
+  </p>
+</div>
+<p>
+  Toinen koonnos samasta FFmpegin lähdekoodista sisältää vain sen H.264- ja MPEG-2-dekooderit
+  (<code>vendor/ffvideo/ffvideo.wasm</code>, sitä vasten kirjoitettu koodi
+  <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffvideo.c"><code>dev/wasm/ffvideo.c</code></a>).
+  Se purkaa kanavan kuvan silloin, kun selaimen oma dekooderi ei osaa lukea sitä, ennen kaikkea
+  lomitetun kanavan Chromessa. Siihen pätevät sama lisenssi, sama
+  skripti ja samat ehdot.
+</p>
+<!-- notices -->
+<h2><span class="num">4.</span>Google Cast SDK iPhonen ja iPadin sovelluksessa</h2>
+<p>
+  Sovellus lähettää virran osoitteen Chromecastiin Googlen Cast SDK:n iOS-versiolla (4.8.6),
+  joka on Googlen oma ohjelmisto ja jota käytetään ehdoilla
+  <a href="https://developers.google.com/cast/docs/terms">Google Cast SDK Additional Developer Terms of Service</a>.
+  Selainlaajennuksessa sitä ei ole. SDK on rakennettu alla lueteltujen avoimen lähdekoodin kirjastojen
+  varaan; nämä ovat niiden lisenssitekstit sellaisina kuin Google toimittaa ne SDK:n mukana.
+</p>
+<!-- notices -->

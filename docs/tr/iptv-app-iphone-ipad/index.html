@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Kapat" data-previous="Önceki resim" data-next="Sonraki resim" data-screenshot="Ekran görüntüsü">
@@ -107,22 +107,29 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>iPhone ve iPad’de Kepuli-TV</h1>
 <p class="lead">Kepuli-TV uygulaması kendi IPTV aboneliğini iPhone ya da iPad’de oynatır:
 program rehberiyle canlı kanallar, filmler ve diziler. İçinde kanal da
 sağlayıcı da yoktur. Zaten sahip olduğun M3U oynatma listesini, Xtream Codes
 hesabını ya da Stalker portalını sen getirirsin.</p>
 
+</div>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="aboneliğini-bağla">Aboneliğini bağla</h2>
 
-<ol>
+<ol class="steps">
   <li>Kepuli-TV’yi aç. İlk seferde sağlayıcına nasıl ulaşılacağını sorar.</li>
   <li>Sağlayıcının gönderdiği adresi yapıştır. Kullanıcı adını ve parolanı
 taşıyan bir bağlantı diğer alanları kendiliğinden doldurur.</li>
   <li><strong>Bağlan</strong>’a bas. Kanalların, filmlerin ve dizilerin görünür.</li>
 </ol>
-
+</section>
+<section class="panel">
 <h2 id="üç-abonelik-türü">Üç abonelik türü</h2>
 
 <ul>
@@ -134,7 +141,8 @@ adresinden gelir.</li>
   <li><strong>Stalker portalı</strong>: portalın adresi ve sağlayıcının cihazın için
 kaydettiği MAC adresi.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="chromecast-e-yansıt">Chromecast’e yansıt</h2>
 
 <ul>
@@ -153,7 +161,8 @@ yalnızca sağlayıcının sunucusu başka bir cihazın onu okumasına izin
 verdiğinde. Bunların dışındaki her şey, örneğin bir MKV film, burada
 oynatılır ve Kepuli-TV bunu söyler.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="hatırlatmalar">Hatırlatmalar</h2>
 
 <ul>
@@ -163,7 +172,8 @@ oynatılır ve Kepuli-TV bunu söyler.</li>
 hatırlatma, program başlamadan bir dakika önce bildirim olarak gelir;
 Kepuli-TV kapalıyken de. Bildirime dokun, kanal başlar.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="uygulama-nasıl-davranır">Uygulama nasıl davranır</h2>
 
 <ul>
@@ -184,23 +194,25 @@ vermez; bu yüzden <strong>Kayda al</strong> düğmesi, <strong>Kayıtlar</stron
 iPhone ve iPad’de yer almaz. Bir kanalın arşivi (geri izleme) her zamanki
 gibi oynatılır ve bilgisayardaki bir tarayıcıda Kepuli-TV kayıt yapar.</li>
 </ul>
-
+</section>
+<section class="panel wide">
 <h2 id="bilmekte-fayda-var">Bilmekte fayda var</h2>
 
 <ul>
   <li>Kepuli-TV’nin kendisi hiçbir şey toplamaz. Uygulamanın Chromecast
-bölümünün Google’a ne gönderdiği <a href="../../privacy/">gizlilik politikasında</a> yazar
-(İngilizce).</li>
-  <li>Uygulamanın dayandığı kodun lisansları <a href="../../licences/">lisanslar
-sayfasındadır</a> (İngilizce).</li>
+bölümünün Google’a ne gönderdiği <a href="../../tr/privacy/">gizlilik politikasında</a> yazar.</li>
+  <li>Uygulamanın dayandığı kodun lisansları <a href="../../tr/licences/">lisanslar
+sayfasındadır</a>.</li>
   <li>Sorular ve hatalar: <a href="https://github.com/BigTimeSam/kepuli-tv/issues" target="_blank" rel="noopener">projenin GitHub’daki sorun
 kayıtları</a>.</li>
 </ul>
+</section>
+</div>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, MIT lisansı. <a href="../../privacy/">Gizlilik Politikası</a>, <a href="../../terms/">Kullanım Koşulları</a> (İngilizce)</p>
-  <p>Kepuli-TV yalnızca bir oynatıcıdır; hiçbir IPTV sağlayıcısıyla, Google, Mozilla veya Kagi ile bağlantısı yoktur.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, MIT lisansı. <a href="../../tr/privacy/">Gizlilik Politikası</a>, <a href="../../tr/terms/">Kullanım Koşulları</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">GitHub’da kaynak kodu</a>. Sürüm 1.19.1.</p>
+  <p>Kepuli-TV yalnızca bir oynatıcıdır: hiçbir IPTV sağlayıcısıyla ya da başka bir şirketle bağlantısı olmayan bağımsız bir projedir. Tarayıcıların adları ve logoları, sahiplerinin ticari markalarıdır.</p>
 </footer>
 
 </div>

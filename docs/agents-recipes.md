@@ -104,8 +104,8 @@ the two differ. Every change ends the same way, so it is said once here:
    promotional text 170, description and review notes 4000) and correct the
    counts at the file's end.
 3. If the change is about what the app collects or contains, the privacy
-   policy's section on the app (`docs/privacy/index.html`) and
-   `docs/licences/index.html` change with it, then `node dev/site.mjs`.
+   policy's section on the app (`docs/pages/privacy.html`) and
+   `docs/pages/licences.html` change with it, in every language, then `node dev/site.mjs`.
 4. It reaches App Store Connect only by the owner's hand, after the go.
 
 ## Retake the store screenshots

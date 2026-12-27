@@ -75,8 +75,8 @@ eller den Stalker-portal med, som du allerede har.
 ## Godt at vide
 
 - Kepuli-TV indsamler ikke selv noget. Hvad appens Chromecast-del sender til
-  Google, står i [privatlivspolitikken](/privacy/) (på engelsk).
+  Google, står i [privatlivspolitikken](/privacy/).
 - Licenserne til den kode, appen bygger på, står på
-  [licenssiden](/licences/) (på engelsk).
+  [licenssiden](/licences/).
 - Spørgsmål og fejl: [projektets sager på
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).

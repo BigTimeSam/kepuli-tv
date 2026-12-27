@@ -43,9 +43,10 @@ server geldt.
 
 ## Goed om te weten
 
-- Chrome op Android en op de iPhone installeert geen extensies. Zie voor
-  een telefoon [Android](/iptv-player-android/) en
-  [iPhone](/iptv-player-iphone/).
+- Microsoft Edge heeft dezelfde extensie in zijn eigen winkel, Edge Add-ons.
+- Chrome op Android en op de iPhone installeert geen extensies. Zie voor een
+  telefoon, tablet of tv [de Android-app](/iptv-app-android/), en voor de
+  [iPhone](/iptv-player-iphone/) de eigen pagina.
 - MKV-bestanden spelen af in het tabblad, spoelen inbegrepen, met AC-3-,
   E-AC-3- en DTS-geluid: zie [MKV in de browser](/mkv-player-browser/).
 - Al het andere staat in de [handleiding](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (in het Engels).

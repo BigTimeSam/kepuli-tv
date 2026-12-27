@@ -1,0 +1,67 @@
+---
+title: Licences | Kepuli-TV
+description: Le code open source sur lequel repose Kepuli-TV, dans l’extension de navigateur et dans l’application pour l’iPhone et l’iPad, avec chaque licence et l’endroit où se trouve le code source.
+note: Ceci est une traduction. En cas de différence avec le texte anglais, c’est le texte anglais qui s’applique :
+---
+
+<h1>Licences</h1>
+<p class="meta">Le code sur lequel repose Kepuli-TV, dans l’extension de navigateur et dans l’application pour l’iPhone et l’iPad. Pour Kepuli-TV 1.15.0 et le SDK Google Cast 4.8.6.</p>
+
+<h2><span class="num">1.</span>Kepuli-TV</h2>
+<p>
+  Le code propre à Kepuli-TV est open source, sous licence MIT. Le code source se trouve sur
+  <a href="https://github.com/BigTimeSam/kepuli-tv">github.com/BigTimeSam/kepuli-tv</a>.
+</p>
+<!-- notices -->
+<h2><span class="num">2.</span>hls.js et mpegts.js</h2>
+<p>
+  <a href="https://github.com/video-dev/hls.js">hls.js</a> 1.7.4 lit les flux HLS et
+  <a href="https://github.com/xqq/mpegts.js">mpegts.js</a> 1.8.2 lit les flux MPEG-TS. Les deux
+  sont utilisés sans modification sous la licence Apache License, version 2.0 ; mpegts.js contient es6-promise
+  (licence MIT, © 2014 Yehuda Katz, Tom Dale, Stefan Penner et les contributeurs). Le texte de la
+  licence se trouve sur <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>
+  et, en entier, parmi les mentions de la section 4.
+</p>
+
+<h2><span class="num">3.</span>Décodeurs audio de FFmpeg</h2>
+<p>
+  Le son en AC-3, E-AC-3 et DTS est décodé, puis encodé en AAC, par une compilation WebAssembly de
+  parties de <a href="https://ffmpeg.org/">FFmpeg</a> (tag n7.1.5, © 2000–2024 les développeurs de
+  FFmpeg) : les décodeurs <code>ac3</code>, <code>eac3</code> et <code>dca</code>, les
+  analyseurs <code>ac3</code> et <code>dca</code>, et l’encodeur <code>aac</code>. FFmpeg est
+  distribué sous la licence GNU Lesser General Public License, version 2.1 ou ultérieure. La compilation
+  ne contient aucune partie sous GPL ni aucune partie non libre, et le code source de FFmpeg est compilé tel quel, sans modification.
+</p>
+<div class="note">
+  <p>
+    <strong>Le code source et comment le recompiler.</strong> Les commandes de compilation complètes se trouvent dans
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/build.sh"><code>dev/wasm/build.sh</code></a>,
+    dans le dépôt de Kepuli-TV, qui récupère le code source de FFmpeg au tag indiqué ci-dessus depuis
+    <a href="https://github.com/FFmpeg/FFmpeg">github.com/FFmpeg/FFmpeg</a> ; le seul code
+    écrit pour s’interfacer avec la bibliothèque est
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffaudio.c"><code>dev/wasm/ffaudio.c</code></a>.
+    L’exécution du script donne le même <code>ffaudio.wasm</code>, et une autre version de FFmpeg
+    donne la même interface à partir de cette version. La bibliothèque est un fichier à part
+    (<code>vendor/ffaudio/ffaudio.wasm</code>), chargé quand il est nécessaire, et tout
+    Kepuli-TV est open source : l’extension et l’application peuvent donc être compilées avec une version modifiée
+    de celle-ci.
+  </p>
+</div>
+<p>
+  Une seconde compilation du même code source de FFmpeg contient uniquement ses décodeurs H.264 et MPEG-2
+  (<code>vendor/ffvideo/ffvideo.wasm</code>, le code qui s’interface avec elle étant
+  <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffvideo.c"><code>dev/wasm/ffvideo.c</code></a>).
+  Elle décode l’image d’une chaîne là où le décodeur du navigateur ne la lit pas, avant tout une
+  chaîne entrelacée dans Chrome. La même licence, le même
+  script et les mêmes conditions s’y appliquent.
+</p>
+<!-- notices -->
+<h2><span class="num">4.</span>SDK Google Cast, dans l’application pour l’iPhone et l’iPad</h2>
+<p>
+  L’application envoie l’adresse d’un flux à un Chromecast avec le SDK Cast de Google pour iOS (4.8.6),
+  qui est un logiciel de Google, utilisé selon les
+  <a href="https://developers.google.com/cast/docs/terms">Google Cast SDK Additional Developer Terms of Service</a>.
+  L’extension de navigateur ne le contient pas. Le SDK repose sur les bibliothèques open source
+  ci-dessous ; voici leurs mentions telles que Google les livre avec le SDK.
+</p>
+<!-- notices -->

@@ -4,13 +4,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kepuli-TV – IPTV-speler voor Chrome en Firefox, gratis en open source</title>
-<meta name="description" content="Een gratis, opensource IPTV-speler voor Chrome en Firefox. Neem je eigen Xtream Codes-account, M3U-afspeellijst of Stalker-portal mee en kijk live-tv, films en series in een tabblad van je browser. Je hoeft geen app te installeren en geen account bij ons aan te maken, en je gegevens blijven in je browser.">
+<title>Kepuli-TV – IPTV-speler voor Chrome, Firefox, Edge en Android, gratis en open source</title>
+<meta name="description" content="Een gratis, opensource IPTV-speler voor Chrome, Firefox en Edge, en een app voor Android-telefoons, -tablets en -tv’s. Neem je eigen Xtream Codes-account, M3U-afspeellijst of Stalker-portal mee en kijk live-tv, films en series. Je hoeft geen account bij ons aan te maken, en je gegevens blijven op je apparaat.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kepuli-TV">
-<meta property="og:title" content="Kepuli-TV – IPTV-speler voor Chrome en Firefox, gratis en open source">
-<meta property="og:description" content="Een gratis, opensource IPTV-speler voor Chrome en Firefox. Neem je eigen Xtream Codes-account, M3U-afspeellijst of Stalker-portal mee en kijk live-tv, films en series in een tabblad van je browser. Je hoeft geen app te installeren en geen account bij ons aan te maken, en je gegevens blijven in je browser.">
+<meta property="og:title" content="Kepuli-TV – IPTV-speler voor Chrome, Firefox, Edge en Android, gratis en open source">
+<meta property="og:description" content="Een gratis, opensource IPTV-speler voor Chrome, Firefox en Edge, en een app voor Android-telefoons, -tablets en -tv’s. Neem je eigen Xtream Codes-account, M3U-afspeellijst of Stalker-portal mee en kijk live-tv, films en series. Je hoeft geen account bij ons aan te maken, en je gegevens blijven op je apparaat.">
 <meta property="og:url" content="https://kepuli.tv/nl/">
 <meta property="og:image" content="https://kepuli.tv/img/01-channels.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../img/icon128.png">
 <link rel="stylesheet" href="../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../site.js"></script>
 <script type="application/ld+json">
 {
@@ -57,12 +57,11 @@
  "@type": "SoftwareApplication",
  "name": "Kepuli-TV",
  "alternateName": "Kepuli-TV – IPTV Player",
- "description": "Een gratis, opensource IPTV-speler voor Chrome en Firefox. Neem je eigen Xtream Codes-account, M3U-afspeellijst of Stalker-portal mee en kijk live-tv, films en series in een tabblad van je browser. Je hoeft geen app te installeren en geen account bij ons aan te maken, en je gegevens blijven in je browser.",
+ "description": "Een gratis, opensource IPTV-speler voor Chrome, Firefox en Edge, en een app voor Android-telefoons, -tablets en -tv’s. Neem je eigen Xtream Codes-account, M3U-afspeellijst of Stalker-portal mee en kijk live-tv, films en series. Je hoeft geen account bij ons aan te maken, en je gegevens blijven op je apparaat.",
  "url": "https://kepuli.tv/nl/",
  "inLanguage": "nl",
  "applicationCategory": "MultimediaApplication",
- "applicationSubCategory": "Browser extension",
- "operatingSystem": "Chrome 116 or newer, Firefox 130 or newer, Firefox for Android 142 or newer, Orion on iOS",
+ "operatingSystem": "Chrome 116 or newer, Firefox 130 or newer, Microsoft Edge, Android 8.0 or newer (phone, tablet, Android TV), Firefox for Android 142 or newer, Orion on iOS",
  "softwareVersion": "1.19.1",
  "isAccessibleForFree": true,
  "offers": {
@@ -73,23 +72,29 @@
  "license": "https://opensource.org/license/mit",
  "installUrl": [
   "https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi",
-  "https://addons.mozilla.org/firefox/addon/kepuli-tv/"
+  "https://addons.mozilla.org/firefox/addon/kepuli-tv/",
+  "https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj"
  ],
  "screenshot": [
   "https://kepuli.tv/img/01-channels.png",
   "https://kepuli.tv/img/02-guide.png",
   "https://kepuli.tv/img/03-series.png",
   "https://kepuli.tv/img/04-subtitles.png",
-  "https://kepuli.tv/img/05-movie.png"
+  "https://kepuli.tv/img/05-movie.png",
+  "https://kepuli.tv/img/android/tv-channels.webp",
+  "https://kepuli.tv/img/android/tablet-guide.webp",
+  "https://kepuli.tv/img/android/phone-channels.webp",
+  "https://kepuli.tv/img/android/phone-player.webp"
  ],
  "author": {
   "@type": "Person",
-  "name": "Samuli Vainio"
+  "name": "BigTimeSam"
  },
  "sameAs": [
   "https://github.com/BigTimeSam/kepuli-tv",
   "https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi",
   "https://addons.mozilla.org/firefox/addon/kepuli-tv/",
+  "https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj",
   "https://youtu.be/Wr4FcXlTbOM"
  ]
 }
@@ -103,9 +108,11 @@
   <button type="button" class="site-menu" aria-label="Menu" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../nl/" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Home</a>
+    <a href="../nl/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android-app</a>
     <details>
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Handleidingen</summary>
       <ul>
+        <li><a href="../nl/iptv-app-android/">IPTV-speler voor Android</a></li>
         <li><a href="../nl/iptv-player-chrome/">IPTV-speler voor Chrome</a></li>
         <li><a href="../nl/iptv-player-firefox/">IPTV-speler voor Firefox</a></li>
         <li><a href="../nl/iptv-player-android/">IPTV-speler voor Android, in Firefox</a></li>
@@ -168,22 +175,61 @@
 <div class="wrap">
 
 <main>
-<h1>Kepuli-TV – IPTV Player</h1>
-<p class="meta">De README van de browserextensie Kepuli-TV, versie 1.19.1. <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Broncode op GitHub</a></p>
-
-<section class="hero" aria-label="Kepuli-TV installeren">
-<p class="lead">Je eigen IPTV-abonnement in een tabblad van je browser: live-tv met programmagids, films en series, opnemen, in dertig talen. Gratis en open source.</p>
+<section class="hero">
+<div class="hero-words">
+<h1>Je IPTV-abonnement op de computer, de telefoon en de tv</h1>
+<p class="lead">Live-tv met programmagids, films, series en opnemen: in een tabblad van je browser, en op Android in een eigen app. Gratis, open source en in dertig talen.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Browserextensie</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener">Toevoegen aan Chrome</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener">Toevoegen aan Firefox</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener"><img src="../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener"><img src="../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener"><img src="../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Op Android installeer je Kepuli-TV in Firefox: <a href="../nl/iptv-player-android/">zo stel je het in</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">App</p>
+<p class="stores">
+  <a data-store="android" href="../nl/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone en iPad<small>Binnenkort</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Gebruik je liever een browser? Op Android installeer je Kepuli-TV ook in Firefox: <a href="../nl/iptv-player-android/">zo stel je het in</a>.</p>
 <p class="phone-note ios">Op een iPhone installeer je Kepuli-TV in de browser Orion: <a href="../nl/iptv-player-iphone/">zo stel je het in</a>.</p>
+</div>
+<div class="hero-picture">
 <a class="video" href="https://youtu.be/Wr4FcXlTbOM" target="_blank" rel="noopener">
   <img src="../img/01-channels.png" width="1280" height="800" alt="Kepuli-TV speelt een live zender af naast de zenderlijst">
   <span class="play"><span>▶ Bekijk de rondleiding van vier minuten</span></span>
 </a>
+<span class="device phone"><img src="../img/android/phone-player.webp" width="800" height="1688" alt=""></span>
 <p class="video-note">Opent op YouTube. Alles wat je ziet is verzonnen demo-inhoud.</p>
+</div>
+</section>
+
+<section class="android" aria-labelledby="de-android-app">
+<div class="android-top">
+<div>
+<h2 id="de-android-app">Op je telefoon, je tablet en je tv</h2>
+<p>De Android-app is dezelfde speler, gemaakt voor de vinger en de afstandsbediening. Hij is in test op Google Play en iedereen mag meedoen: drie stappen, een paar minuten, helemaal gratis.</p>
+</div>
+<div class="devices">
+  <span class="device tv"><img src="../img/android/tv-channels.webp" width="1920" height="1080" loading="lazy" alt="Kepuli-TV op een tv, een tablet en een telefoon"></span>
+  <span class="device tablet"><img src="../img/android/tablet-guide.webp" width="1920" height="1200" loading="lazy" alt=""></span>
+  <span class="device phone"><img src="../img/android/phone-channels.webp" width="800" height="1688" loading="lazy" alt=""></span>
+</div>
+</div>
+<ol class="steps">
+  <li><h3>Sluit je aan bij de testers</h3><p>Open de groep, ingelogd met het Google-account dat je apparaat in de Play Store gebruikt, en druk op Lid worden van groep.</p><a class="button" href="https://groups.google.com/g/kepuli-tv-testers" target="_blank" rel="noopener">De groep openen</a></li>
+  <li><h3>Word tester</h3><p>Open de testpagina op Google Play met hetzelfde account en druk op Tester worden.</p><a class="button alt" href="https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv" target="_blank" rel="noopener">De testpagina openen</a></li>
+  <li><h3>Installeer de app</h3><p>Installeer Kepuli-TV via Google Play. Wordt de pagina niet gevonden, wacht dan een paar minuten en probeer het opnieuw.</p><a class="button alt" href="https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv" target="_blank" rel="noopener">Google Play openen</a></li>
+</ol>
+<p class="android-more">Voor een tv doe je de eerste twee stappen op een telefoon of computer en zoek je Kepuli-TV daarna op in de Play Store van de tv zelf. <a href="../nl/iptv-app-android/">Volledige uitleg voor elk apparaat</a></p>
+</section>
+
+<section class="gallery" aria-label="Schermafbeeldingen">
 <div class="side-scroll">
 <button type="button" class="side-scroll-arrow prev" aria-label="Vorige afbeelding" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg></button>
 <div class="shots" tabindex="0" aria-label="Schermafbeeldingen">
@@ -204,90 +250,44 @@
 </div>
 </section>
 
-<p>Een gratis, opensource IPTV-speler voor Chrome en Firefox. Neem je eigen
-Xtream Codes-account, M3U-afspeellijst of Stalker-portal mee en kijk live-tv,
-films en series in een tabblad van je browser. Je hoeft geen app te
-installeren en geen account bij ons aan te maken, en je gegevens blijven in
-je browser.</p>
-
-<div class="table-scroll">
-<table>
-  <thead><tr><th>Browser</th><th>Installeren</th></tr></thead>
-  <tbody>
-    <tr><td>Google Chrome 116 of nieuwer</td><td><a href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi" target="_blank" rel="noopener">Chrome Web Store</a></td></tr>
-    <tr><td>Mozilla Firefox 130 of nieuwer</td><td><a href="https://addons.mozilla.org/firefox/addon/kepuli-tv/" target="_blank" rel="noopener">Firefox Add-ons</a></td></tr>
-    <tr><td>Android: Firefox voor Android 142 of nieuwer</td><td><a href="https://addons.mozilla.org/firefox/addon/kepuli-tv/" target="_blank" rel="noopener">Firefox Add-ons</a>, zie <a href="#op-een-telefoon-of-tablet">Op een telefoon of tablet</a></td></tr>
-    <tr><td>iPhone (iOS): Orion</td><td>De eigen extensielijst van Orion, zie <a href="#op-een-telefoon-of-tablet">Op een telefoon of tablet</a></td></tr>
-    <tr><td>Android-telefoon, -tablet of -tv: de app</td><td>In test op Google Play, zie <a href="#de-android-app">De Android-app</a></td></tr>
-  </tbody>
-</table>
-</div>
-
-<p><strong><a href="https://youtu.be/Wr4FcXlTbOM" target="_blank" rel="noopener">Bekijk de rondleiding van vier minuten op YouTube</a></strong></p>
-
-<p>Op de <a href="https://kepuli.tv/">website van Kepuli-TV</a> staan
-stapsgewijze handleidingen voor elke browser, telefoon en soort abonnement,
-in dertig talen.</p>
-
-<nav class="guides" aria-labelledby="guides">
-<h2 id="guides">Handleidingen</h2>
-<ul>
-  <li><a href="../nl/iptv-player-chrome/"><img src="../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-speler voor Chrome</strong><span>Kepuli-TV is een gratis, opensource IPTV-speler als extensie voor Google Chrome. Voeg je eigen M3U-afspeellijst, Xtream Codes-account of Stalker-portal toe en kijk in een tabblad.</span></a></li>
-  <li><a href="../nl/iptv-player-firefox/"><img src="../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-speler voor Firefox</strong><span>Kepuli-TV is een gratis, opensource IPTV-add-on voor Mozilla Firefox. Speel je eigen M3U-afspeellijst, Xtream Codes-account of Stalker-portal af in een tabblad, met programmagids.</span></a></li>
-  <li><a href="../nl/iptv-player-android/"><img src="../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-speler voor Android, in Firefox</strong><span>Kijk je eigen IPTV-abonnement op een Android-telefoon of -tablet zonder aparte app. Kepuli-TV installeer je als add-on in Firefox voor Android, gratis en open source.</span></a></li>
-  <li><a href="../nl/iptv-player-iphone/"><img src="../img/guides/iptv-player-iphone.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-speler voor de iPhone, in Orion</strong><span>Kepuli-TV speelt je eigen IPTV-abonnement af op de iPhone in de browser Orion, die op iOS Firefox-add-ons installeert. Gratis, open source, zonder aparte IPTV-app.</span></a></li>
-  <li><a href="../nl/m3u-playlist-player/"><img src="../img/guides/m3u-playlist-player.webp" width="720" height="480" loading="lazy" alt=""><strong>M3U-afspeellijst afspelen in de browser</strong><span>Speel een M3U- of M3U8-afspeellijst af in Chrome of Firefox met Kepuli-TV. Plak het adres of kies het bestand, en je krijgt groepen, logo’s, een XMLTV-programmagids en terugkijken.</span></a></li>
-  <li><a href="../nl/xtream-codes-player/"><img src="../img/guides/xtream-codes-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Xtream Codes-speler in de browser</strong><span>Gebruik je Xtream Codes-account in de browser. Kepuli-TV neemt de server, de gebruikersnaam en het wachtwoord en toont live-tv, films, series, de programmagids en terugkijken.</span></a></li>
-  <li><a href="../nl/stalker-portal-player/"><img src="../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Stalker-portal kijken in de browser</strong><span>Kijk een Stalker-portal (MAG) in Chrome of Firefox zonder settopbox. Kepuli-TV gebruikt het adres van de portal en het MAC-adres dat bij je abonnement is geregistreerd.</span></a></li>
-  <li><a href="../nl/iptv-epg-guide/"><img src="../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-speler met programmagids</strong><span>Kepuli-TV toont de programmagids van je aanbieder als raster in de browser: wat er nu is, vijf dagen vooruit, terugkijken uit het archief, programma’s zoeken, herinneringen en opnemen.</span></a></li>
-  <li><a href="../nl/mkv-player-browser/"><img src="../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV in de browser, met geluid en ondertitels</strong><span>Kepuli-TV speelt de MKV-films en -afleveringen van je IPTV-abonnement af in een tabblad: spoelen, elk audiospoor, AC-3-, E-AC-3- en DTS-geluid, en tekstondertitels in je eigen stijl.</span></a></li>
-  <li><a href="../nl/faq/"><img src="../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Vragen en antwoorden</strong><span>Is Kepuli-TV gratis? Zitten er zenders bij? Werkt het op Android en de iPhone? Korte antwoorden over de IPTV-speler als extensie voor Chrome en Firefox.</span></a></li>
-</ul>
-</nav>
-
-<nav class="toc" aria-label="Inhoud">
-<ul>
-  <li><a href="#belangrijkste-functies">Belangrijkste functies</a></li>
-  <li><a href="#aan-de-slag">Aan de slag</a></li>
-  <li><a href="#de-android-app">De Android-app</a></li>
-  <li><a href="#op-een-telefoon-of-tablet">Op een telefoon of tablet</a></li>
-  <li><a href="#handleiding">Handleiding</a></li>
-  <li><a href="#bedoeld-gebruik">Bedoeld gebruik</a></li>
-</ul>
-</nav>
-
+<section>
 <h2 id="belangrijkste-functies">Belangrijkste functies</h2>
 
-<ul>
-  <li><strong>Live-tv</strong> op land en onderwerp, met wat er nu wordt uitgezonden, een
-interactieve programmagids, terugkijken en zoeken in programma’s</li>
-  <li><strong>Films en series</strong> als covers of als lijst, gefilterd op categorie en
+<ul class="features">
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg><strong>Live-tv</strong> op land en onderwerp, met wat er nu wordt uitgezonden, een
+interactieve programmagids, terugkijken en zoeken in programma’s; een zender
+waarvan de stream teruggaat, spoel je terug zo ver als die reikt</li>
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3.5" width="14" height="13" rx="1.6"/><path d="M6.5 3.5v13M13.5 3.5v13M3 10h14M3 6.8h3.5M3 13.2h3.5M13.5 6.8H17M13.5 13.2H17"/></svg><strong>Films en series</strong> als covers of als lijst, gefilterd op categorie en
 lengte, met het verhaal, de beoordeling, de regisseur, de cast,
-vergelijkbare titels en het formaat van het bestand, en of het in je
-browser afspeelt; films worden als gezien gemarkeerd, het afspelen gaat
+vergelijkbare titels en het formaat van het bestand, en of het op je
+apparaat afspeelt; films worden als gezien gemarkeerd, het afspelen gaat
 verder waar je was gebleven en de volgende aflevering start vanzelf</li>
-  <li><strong>Een startpagina</strong> met wat je halverwege hebt gelaten, wat er nu en straks
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.2 10 3.4l7 5.8M5 8v8.5h10V8M8.3 16.5v-4.6h3.4v4.6"/></svg><strong>Een startpagina</strong> met wat je halverwege hebt gelaten, wat er nu en straks
 op je zenders is en de zenders die je laatst hebt gekeken</li>
-  <li><strong>MKV in de browser</strong>, spoelen inbegrepen, met ondertitels in de grootte en
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.8"/><path d="M5.5 12.3h4M11.5 12.3h3M5.5 9.5h2"/></svg><strong>MKV in de browser</strong>, spoelen inbegrepen, met ondertitels in de grootte en
 stijl die je kiest en elk audiospoor, ook AC-3, E-AC-3 en DTS</li>
-  <li><strong>Opnemen</strong> van de zender die je kijkt of van een programma dat je in de
-gids hebt ingepland; de opname blijft in de browser en je slaat haar als
-bestand op wanneer je wilt</li>
-  <li><strong>Twee zenders naast elkaar</strong>, als je abonnement twee streams toestaat of je
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><circle cx="10" cy="10" r="2.8" fill="currentColor" stroke="none"/></svg><strong>Opnemen</strong> van de zender die je kijkt of van een programma dat je in de
+gids hebt ingepland; de opname blijft in de speler en je slaat haar als
+bestand op wanneer je wilt, zoals uitgezonden of gecomprimeerd tot ongeveer
+de helft van de grootte</li>
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.8"/><path d="M10 4.5v11"/></svg><strong>Twee zenders naast elkaar</strong>, als je abonnement twee streams toestaat of je
 een tweede account bij dezelfde aanbieder hebt</li>
-  <li><strong>Favorieten</strong> overal, eigen zenderlijsten en alleen de landen en
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2.8 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.1l5-.7z"/></svg><strong>Favorieten</strong> overal, eigen zenderlijsten en alleen de landen en
 categorieën die je kiest</li>
-  <li><strong>Meerdere accounts</strong> naast elkaar, en synchronisatie tussen computers via
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8.2a6.4 6.4 0 0 1 11.6-1.6M16 11.8a6.4 6.4 0 0 1-11.6 1.6M15.9 3.2v3.6h-3.6M4.1 16.8v-3.6h3.6"/></svg><strong>Meerdere accounts</strong> naast elkaar, en synchronisatie tussen computers via
 de synchronisatie van de browser zelf, uit totdat je ze aanzet</li>
-  <li><strong>Chromecast</strong>, beeld-in-beeld en doorgeven aan VLC of een andere speler</li>
-  <li><strong>Gemaakt voor het toetsenbord</strong>, in dertig talen, donker of licht</li>
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 7V5.8c0-.7.6-1.3 1.3-1.3h12.4c.7 0 1.3.6 1.3 1.3v8.4c0 .7-.6 1.3-1.3 1.3H12M2.5 9.5a6 6 0 0 1 6 6M2.5 12.5a3 3 0 0 1 3 3"/></svg><strong>Chromecast</strong>, beeld-in-beeld en doorgeven aan VLC of een andere speler</li>
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="5" width="16" height="10" rx="1.8"/><path d="M5 8h.01M8 8h.01M11 8h.01M14.5 8h.01M6.5 12h7"/></svg><strong>Gemaakt voor het toetsenbord</strong>, de vinger en de afstandsbediening, in
+dertig talen, donker of licht</li>
 </ul>
+</section>
 
+<section>
 <h2 id="aan-de-slag">Aan de slag</h2>
 
-<ol>
+<ol class="steps">
   <li>Installeer Kepuli-TV uit de winkel van je browser en klik op het icoon in
-de werkbalk.</li>
+de werkbalk, of open de Android-app.</li>
   <li>Plak het M3U-adres van je aanbieder (of kies de afspeellijst als
 bestand), of vul de Xtream Codes-server, de gebruikersnaam en het
 wachtwoord in, of een Stalker-portal met het MAC-adres dat bij je
@@ -296,90 +296,26 @@ abonnement is geregistreerd.</li>
 </ol>
 
 <aside class="note important"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.6"/><circle cx="10" cy="6.3" r=".9" fill="currentColor" stroke="none"/></svg><p>Kepuli-TV bevat geen zenders of content: je hebt een eigen abonnement nodig.</p></aside>
+</section>
 
-<h2 id="de-android-app">De Android-app</h2>
-
-<p>Kepuli-TV is er ook als eigen app voor Android-telefoons, tablets en Android
-TV (Google TV), met een speler die naar een Chromecast cast en op een tv met
-de afstandsbediening wordt bediend. De app zit in een gesloten test op Google
-Play: Google opent de winkel pas voor iedereen als genoeg mensen een app twee
-weken hebben getest, dus elke tester brengt die dag dichterbij. Meedoen kost
-een minuut en is gratis:</p>
-
-<ol>
-  <li>Word lid van de
-<a href="https://groups.google.com/g/kepuli-tv-testers" target="_blank" rel="noopener">groep van Kepuli-TV-testers</a>
-met het Google-account dat je telefoon of tv in de Play Store gebruikt:
-open de pagina terwijl je bent ingelogd en druk op
-<strong>Lid worden van groep</strong>.</li>
-  <li>Open de
-<a href="https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv" target="_blank" rel="noopener">testpagina op Google Play</a>
-met hetzelfde account en druk op <strong>Tester worden</strong>.</li>
-  <li>Installeer
-<a href="https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv" target="_blank" rel="noopener">Kepuli-TV via Google Play</a>.
-De pagina kan een paar minuten zeggen dat de app niet is gevonden; dat gaat
-voorbij zodra Google je als tester heeft genoteerd.</li>
-</ol>
-
-<p><strong>Op een tv</strong> doe je stap 1 en 2 op een telefoon of computer, ingelogd op het
-account dat de tv gebruikt. Open daarna daar de Play-pagina van stap 3, druk
-op <strong>Installeren</strong> en kies de tv als apparaat, of zoek Kepuli-TV in de Play
-Store van de tv zelf.</p>
-
-<p>De app is dezelfde speler als in de browsers en krijgt dezelfde versies, en je
-voegt je account erin toe zoals in <a href="#aan-de-slag">Aan de slag</a>. De groep is
-alleen de lijst met testers waar Google Play om vraagt: als je lid wordt, ziet
-de eigenaar van de groep, en niemand anders, het adres van je Google-account,
-het wordt nergens voor gebruikt, en je kunt de groep en de test verlaten
-wanneer je wilt. Meld wat niet werkt in de
-<a href="https://github.com/BigTimeSam/kepuli-tv/issues" target="_blank" rel="noopener">issues op GitHub</a>.</p>
-
-<h2 id="op-een-telefoon-of-tablet">Op een telefoon of tablet</h2>
-
-<p>Kepuli-TV werkt ook op Android en op de iPhone, in een browser die
-Firefox-add-ons aankan. Chrome voor Android en Safari installeren geen
-extensies, dus het wordt een van deze twee:</p>
-
-<p><strong>Android: Firefox</strong></p>
-
-<ol>
-  <li>Installeer <a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox" target="_blank" rel="noopener">Firefox</a>
-(142 of nieuwer) uit de Play Store.</li>
-  <li>Open daarin <a href="https://addons.mozilla.org/firefox/addon/kepuli-tv/" target="_blank" rel="noopener">Kepuli-TV op Firefox Add-ons</a>
-en tik op <strong>Toevoegen aan Firefox</strong>, of kies <strong>Extensies</strong> in het menu van
-Firefox en zoek daar naar Kepuli-TV.</li>
-  <li>Open het menu van Firefox, kies <strong>Extensies</strong> en dan <strong>Kepuli-TV</strong>: de
-speler opent in een tabblad.</li>
-</ol>
-
-<p><strong>iPhone (iOS): Orion</strong></p>
-
-<ol>
-  <li>Installeer <a href="https://apps.apple.com/app/orion-browser-by-kagi/id1484498200" target="_blank" rel="noopener">Orion Browser by Kagi</a>
-uit de App Store. Die installeert Firefox-add-ons, wat Safari en de
-andere browsers op iOS niet doen.</li>
-  <li>Kies in het menu van Orion <strong>Extensions</strong>, dan <strong>+</strong> en <strong>Install Firefox
-extension</strong>, zoek naar Kepuli-TV en installeer het.</li>
-  <li>Kies <strong>Kepuli-TV</strong> in het menu van Orion om de speler te openen.</li>
-</ol>
-
-<p>Vanaf daar gaat het zoals op een computer: voeg je account toe zoals in
-<a href="#aan-de-slag">Aan de slag</a>, en de lijsten, de programmagids en de speler
-passen zich aan het scherm aan. Wat op een telefoon anders is:</p>
-
+<nav class="guides" aria-labelledby="guides">
+<h2 id="guides">Handleidingen</h2>
 <ul>
-  <li><strong>Volledig scherm</strong> is op Android de knop in de kop, en op de iPhone de
-eigen videospeler van de iPhone.</li>
-  <li><strong>Openen in VLC</strong> in het menu van de speler geeft de stream door aan de
-VLC-app; is VLC niet geïnstalleerd, dan opent de winkelpagina ervan.</li>
-  <li><strong>Chromecast</strong> is er niet op de iPhone, waar geen enkele browser er een
-bereikt; AirPlay zit bij de bediening van de eigen speler van de iPhone in
-volledig scherm. Op Android kan VLC de stream doorsturen naar een
-Chromecast.</li>
-  <li><strong>Op de iPhone</strong> wacht een live zender soms op een tik op <strong>Afspelen</strong>
-voordat hij start, omdat iOS geluid pas na een aanraking toestaat.</li>
+  <li><a href="../nl/iptv-app-android/"><img src="../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-speler voor Android</strong><span>Kepuli-TV is een gratis IPTV-app voor Android-telefoons, tablets en Android TV, in test op Google Play. Sluit je in drie stappen aan bij de testers en installeer hem op je apparaten.</span></a></li>
+  <li><a href="../nl/iptv-player-chrome/"><img src="../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-speler voor Chrome</strong><span>Kepuli-TV is een gratis, opensource IPTV-speler als extensie voor Google Chrome. Voeg je eigen M3U-afspeellijst, Xtream Codes-account of Stalker-portal toe en kijk in een tabblad.</span></a></li>
+  <li><a href="../nl/iptv-player-firefox/"><img src="../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-speler voor Firefox</strong><span>Kepuli-TV is een gratis, opensource IPTV-add-on voor Mozilla Firefox. Speel je eigen M3U-afspeellijst, Xtream Codes-account of Stalker-portal af in een tabblad, met programmagids.</span></a></li>
+  <li><a href="../nl/iptv-player-android/"><img src="../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-speler voor Android, in Firefox</strong><span>Kijk je eigen IPTV-abonnement in Firefox op een Android-telefoon of -tablet. Kepuli-TV installeer je als add-on in Firefox voor Android, gratis en open source.</span></a></li>
+  <li><a href="../nl/iptv-player-iphone/"><img src="../img/guides/iptv-player-iphone.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-speler voor de iPhone, in Orion</strong><span>Kepuli-TV speelt je eigen IPTV-abonnement af op de iPhone in de browser Orion, die op iOS Firefox-add-ons installeert. Gratis, open source, zonder aparte IPTV-app.</span></a></li>
+  <li><a href="../nl/m3u-playlist-player/"><img src="../img/guides/m3u-playlist-player.webp" width="720" height="480" loading="lazy" alt=""><strong>M3U-afspeellijst afspelen in de browser</strong><span>Speel een M3U- of M3U8-afspeellijst af in Chrome of Firefox met Kepuli-TV. Plak het adres of kies het bestand, en je krijgt groepen, logo’s, een XMLTV-programmagids en terugkijken.</span></a></li>
+  <li><a href="../nl/xtream-codes-player/"><img src="../img/guides/xtream-codes-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Xtream Codes-speler in de browser</strong><span>Gebruik je Xtream Codes-account in de browser. Kepuli-TV neemt de server, de gebruikersnaam en het wachtwoord en toont live-tv, films, series, de programmagids en terugkijken.</span></a></li>
+  <li><a href="../nl/stalker-portal-player/"><img src="../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Stalker-portal kijken in de browser</strong><span>Kijk een Stalker-portal (MAG) in Chrome of Firefox zonder settopbox. Kepuli-TV gebruikt het adres van de portal en het MAC-adres dat bij je abonnement is geregistreerd.</span></a></li>
+  <li><a href="../nl/iptv-epg-guide/"><img src="../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-speler met programmagids</strong><span>Kepuli-TV toont de programmagids van je aanbieder als raster in de browser: wat er nu is, vijf dagen vooruit, terugkijken uit het archief, programma’s zoeken, herinneringen en opnemen.</span></a></li>
+  <li><a href="../nl/mkv-player-browser/"><img src="../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV in de browser, met geluid en ondertitels</strong><span>Kepuli-TV speelt de MKV-films en -afleveringen van je IPTV-abonnement af in een tabblad: spoelen, elk audiospoor, AC-3-, E-AC-3- en DTS-geluid, en tekstondertitels in je eigen stijl.</span></a></li>
 </ul>
+</nav>
 
+<div class="pair">
+<section>
 <h2 id="handleiding">Handleiding</h2>
 
 <p>De <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md" target="_blank" rel="noopener">handleiding</a>
@@ -392,7 +328,8 @@ met je browser en de stappen die ernaartoe leiden.</p>
 
 <aside class="note warning"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2 2.6 16.2h14.8z"/><path d="M10 8.2v3.6"/><circle cx="10" cy="14" r=".9" fill="currentColor" stroke="none"/></svg><p>Laat je inloggegevens, en elk streamadres waar ze in staan, weg uit een
 issue: het is openbaar.</p></aside>
-
+</section>
+<section>
 <h2 id="bedoeld-gebruik">Bedoeld gebruik</h2>
 
 <p>Kepuli-TV is alleen een speler. Er zitten geen zenders, afspeellijsten of
@@ -407,27 +344,42 @@ aan, en GitHub-issues die erom vragen worden gesloten. Kepuli-TV heeft geen
 banden met welke aanbieder dan ook, en de naam en het logo mogen niet worden
 gebruikt om er een aan te prijzen of aan te bevelen.</p>
 
-<p>Je inloggegevens worden bewaard in de eigen opslag van de browser op je
-computer, en komen alleen op andere computers als je synchronisatie aanzet
+<p>Je inloggegevens worden bewaard in de eigen opslag van de speler op je
+apparaat, en komen alleen op andere computers als je synchronisatie aanzet
 en wachtwoorden meeneemt. Zie het
-<a href="https://kepuli.tv/privacy/">privacybeleid</a> en de
-<a href="https://kepuli.tv/terms/">gebruiksvoorwaarden</a>.</p>
+<a href="../nl/privacy/">privacybeleid</a> en de
+<a href="../nl/terms/">gebruiksvoorwaarden</a>.</p>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Kepuli-TV installeren</h2>
 <p>Gratis en open source. Er zitten geen zenders bij: neem je eigen abonnement mee en gebruik het alleen voor content waarvoor je kijkrecht hebt.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Browserextensie</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener">Toevoegen aan Chrome</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener">Toevoegen aan Firefox</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener"><img src="../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener"><img src="../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener"><img src="../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Op Android installeer je Kepuli-TV in Firefox: <a href="../nl/iptv-player-android/">zo stel je het in</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">App</p>
+<p class="stores">
+  <a data-store="android" href="../nl/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone en iPad<small>Binnenkort</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Gebruik je liever een browser? Op Android installeer je Kepuli-TV ook in Firefox: <a href="../nl/iptv-player-android/">zo stel je het in</a>.</p>
 <p class="phone-note ios">Op een iPhone installeer je Kepuli-TV in de browser Orion: <a href="../nl/iptv-player-iphone/">zo stel je het in</a>.</p>
 </section>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, MIT-licentie. <a href="../privacy/">Privacybeleid</a>, <a href="../terms/">Gebruiksvoorwaarden</a> (in het Engels)</p>
-  <p>Kepuli-TV is alleen een speler en is niet verbonden aan een IPTV-aanbieder, Google, Mozilla of Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, MIT-licentie. <a href="../nl/privacy/">Privacybeleid</a>, <a href="../nl/terms/">Gebruiksvoorwaarden</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Broncode op GitHub</a>. Versie 1.19.1.</p>
+  <p>Kepuli-TV is alleen een speler: een onafhankelijk project, niet verbonden aan een IPTV-aanbieder of een ander bedrijf. De namen en logo’s van de browsers zijn handelsmerken van hun eigenaars.</p>
 </footer>
 
 </div>

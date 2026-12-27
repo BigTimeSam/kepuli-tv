@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Sulje" data-previous="Edellinen kuva" data-next="Seuraava kuva" data-screenshot="Kuvakaappaus">
@@ -60,9 +60,11 @@
   <button type="button" class="site-menu" aria-label="Valikko" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../../fi/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Etusivu</a>
+    <a href="../../fi/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android-sovellus</a>
     <details class="current">
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Oppaat</summary>
       <ul>
+        <li><a href="../../fi/iptv-app-android/">IPTV-soitin Androidiin</a></li>
         <li><a href="../../fi/iptv-player-chrome/">IPTV-soitin Chromeen</a></li>
         <li><a href="../../fi/iptv-player-firefox/">IPTV-soitin Firefoxiin</a></li>
         <li><a href="../../fi/iptv-player-android/">IPTV-soitin Androidiin, Firefoxissa</a></li>
@@ -125,26 +127,45 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>Stalker-portaalin soitin selaimessa</h1>
 <p class="lead">Palveluntarjoaja, joka myy palveluaan MAG-bokseille, antaa portaalin
 osoitteen, jonka lopussa on usein <code>/c/</code>, ja rekisteröi boksin MAC-osoitteen.
 Käyttäjätunnusta tai salasanaa ei ole. Kepuli-TV keskustelee tällaisen
 portaalin kanssa selaimen välilehdestä, joten tilausta voi katsoa ilman
 boksia.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Selainlaajennus</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener">Lisää Chromeen</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener">Lisää Firefoxiin</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Androidissa Kepuli-TV asennetaan Firefoxiin: <a href="../../fi/iptv-player-android/">näin otat sen käyttöön</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Sovellus</p>
+<p class="stores">
+  <a data-store="android" href="../../fi/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone ja iPad<small>Tulossa</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Käytätkö mieluummin selainta? Androidissa Kepuli-TV asentuu myös Firefoxiin: <a href="../../fi/iptv-player-android/">näin otat sen käyttöön</a>.</p>
 <p class="phone-note ios">iPhonessa Kepuli-TV asennetaan Orion-selaimeen: <a href="../../fi/iptv-player-iphone/">näin otat sen käyttöön</a>.</p>
+</div>
 <figure class="shot">
   <a href="../../img/01-channels.png"><img src="../../img/01-channels.png" width="1280" height="800" alt="Suoria kanavia Kepuli-TV:ssä, yksi niistä toistuu listan vieressä"></a>
   <figcaption>Kaikki näkyvä sisältö on kuvitteellista demosisältöä.</figcaption>
 </figure>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="yhdistä-portaaliin">Yhdistä portaaliin</h2>
 
-<ol>
+<ol class="steps">
   <li>Asenna Kepuli-TV ja napsauta sen kuvaketta työkalupalkissa.</li>
   <li>Liitä portaalin osoite kenttään <strong>Tilaus- tai soittolistaosoite</strong>.
 Soitin tunnistaa osoitteen, jonka lopussa on <code>/c/</code>, ja lomake siirtyy
@@ -156,8 +177,9 @@ Kepuli-TV ottaa yhteyden portaaliin.</li>
 
 <aside class="note important"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.6"/><circle cx="10" cy="6.3" r=".9" fill="currentColor" stroke="none"/></svg><p>Käytä vain omaan tilaukseesi rekisteröityä MAC-osoitetta. Toisen henkilön
 osoitetta tai jaetulta listalta poimittua osoitetta ei saa käyttää: katso
-<a href="../../terms/">käyttöehdot</a>.</p></aside>
-
+<a href="../../fi/terms/">käyttöehdot</a>.</p></aside>
+</section>
+<section class="panel">
 <h2 id="mikä-toimii">Mikä toimii</h2>
 
 <ul>
@@ -168,7 +190,8 @@ osoitetta tai jaetulta listalta poimittua osoitetta ei saa käyttää: katso
 vain yhteen yhteyteen, joten soitin pyytää uuden aina, kun suora lähetys
 avataan uudelleen.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="mikä-ei-vielä-toimi">Mikä ei vielä toimi</h2>
 
 <ul>
@@ -176,7 +199,8 @@ avataan uudelleen.</li>
   <li><strong>Synkronointi</strong> jättää Stalker-tilin pois, ellei <strong>Synkronoi myös
 salasanat</strong> ole päällä, sillä MAC-osoite vastaa salasanaa.</li>
 </ul>
-
+</section>
+<section class="panel wide">
 <h2 id="miten-yhteys-portaaliin-syntyy">Miten yhteys portaaliin syntyy</h2>
 
 <p>Portaali odottaa MAG-boksia: MAC-osoitetta evästeessä ja digiboksin nimeä
@@ -185,21 +209,37 @@ asettaa ne vain omiin pyyntöihinsä portaalin palvelimelle, ja sääntö
 poistuu, kun selain suljetaan. Yksityiskohdat ovat
 <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#stalker-portals" target="_blank" rel="noopener">käyttöoppaassa</a>
 (englanniksi).</p>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Hanki Kepuli-TV</h2>
 <p>Ilmainen ja avointa lähdekoodia. Mukana ei tule kanavia: tuo oma tilauksesi ja käytä sitä vain sisältöön, jonka katsomiseen sinulla on oikeus.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Selainlaajennus</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener">Lisää Chromeen</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener">Lisää Firefoxiin</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Androidissa Kepuli-TV asennetaan Firefoxiin: <a href="../../fi/iptv-player-android/">näin otat sen käyttöön</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Sovellus</p>
+<p class="stores">
+  <a data-store="android" href="../../fi/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone ja iPad<small>Tulossa</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Käytätkö mieluummin selainta? Androidissa Kepuli-TV asentuu myös Firefoxiin: <a href="../../fi/iptv-player-android/">näin otat sen käyttöön</a>.</p>
 <p class="phone-note ios">iPhonessa Kepuli-TV asennetaan Orion-selaimeen: <a href="../../fi/iptv-player-iphone/">näin otat sen käyttöön</a>.</p>
 </section>
 
 <nav class="guides" aria-labelledby="guides">
 <h2 id="guides">Oppaat</h2>
 <ul>
+  <li><a href="../../fi/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-soitin Androidiin</strong></a></li>
   <li><a href="../../fi/iptv-player-chrome/"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-soitin Chromeen</strong></a></li>
   <li><a href="../../fi/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-soitin Firefoxiin</strong></a></li>
   <li><a href="../../fi/iptv-player-android/"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-soitin Androidiin, Firefoxissa</strong></a></li>
@@ -209,14 +249,13 @@ poistuu, kun selain suljetaan. Yksityiskohdat ovat
   <li><a href="../../fi/stalker-portal-player/" aria-current="page"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Stalker-portaalin soitin selaimessa</strong></a></li>
   <li><a href="../../fi/iptv-epg-guide/"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-soitin, jossa on ohjelmaopas</strong></a></li>
   <li><a href="../../fi/mkv-player-browser/"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV selaimessa, äänineen ja tekstityksineen</strong></a></li>
-  <li><a href="../../fi/faq/"><img src="../../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Kysymyksiä ja vastauksia</strong></a></li>
 </ul>
 </nav>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, MIT-lisenssi. <a href="../../privacy/">Tietosuojakäytäntö</a>, <a href="../../terms/">Käyttöehdot</a> (englanniksi)</p>
-  <p>Kepuli-TV on pelkkä soitin, eikä sillä ole yhteyttä yhteenkään IPTV-palveluntarjoajaan, Googleen, Mozillaan eikä Kagiin.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, MIT-lisenssi. <a href="../../fi/privacy/">Tietosuojakäytäntö</a>, <a href="../../fi/terms/">Käyttöehdot</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Lähdekoodi GitHubissa</a>. Versio 1.19.1.</p>
+  <p>Kepuli-TV on pelkkä soitin ja itsenäinen projekti, jolla ei ole yhteyttä IPTV-palveluntarjoajiin eikä muihin yrityksiin. Selainten nimet ja logot ovat omistajiensa tavaramerkkejä.</p>
 </footer>
 
 </div>

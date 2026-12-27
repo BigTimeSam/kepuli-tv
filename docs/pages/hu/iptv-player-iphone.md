@@ -43,5 +43,6 @@ játszható le.
 
 - A Kepuli-TV-t iPhone-on mértük ki. Az Orion iPaden is fut, ott még nem
   próbáltuk ki.
-- Androidon a Firefox az út: lásd [Android](/iptv-player-android/).
+- Hamarosan önálló alkalmazás érkezik iPhone-ra és iPadre. Androidra már van:
+  lásd [az androidos alkalmazást](/iptv-app-android/).
 - Minden más a [felhasználói útmutatóban](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (angolul) van.

@@ -1,0 +1,391 @@
+---
+title: Privacybeleid | Kepuli-TV
+description: Het privacybeleid van de browserextensie Kepuli-TV en van de Kepuli-TV-apps voor Android, de iPhone en de iPad: welke gegevens ze verwerken, waar die naartoe gaan en hoe ze worden verwijderd.
+note: Dit is een vertaling. Als die afwijkt van de Engelse tekst, geldt de Engelse tekst:
+---
+
+<h1>Privacybeleid</h1>
+<p class="meta">Van toepassing op de browserextensie Kepuli-TV voor Chrome, Firefox en Edge en op de Kepuli-TV-apps voor Android-telefoons, -tablets en -tv’s en voor de iPhone en de iPad. Geldig vanaf 27 december 2026, versie 1.9</p>
+
+<section class="summary">
+  <h2>In het kort</h2>
+  <ul>
+    <li><strong>Er worden geen gegevens naar de ontwikkelaar gestuurd</strong> – behalve het antwoord dat je eventueel geeft in het formulier met één vraag dat opent als je de extensie verwijdert. Geen analyse, geen tracking, geen advertenties, geen account bij de ontwikkelaar.</li>
+    <li><strong>Instellingen en persoonlijke lijsten worden op je eigen apparaat opgeslagen</strong> – en, alleen als je synchronisatie aanzet, in de eigen synchronisatieopslag van je browser, die je browser naar je andere computers overbrengt. Inloggegevens worden naar de dienst gestuurd die je instelt, om verzoeken te authenticeren.</li>
+    <li><strong>De ontwikkelaar ontvangt, ziet of bewaart nooit gegevens van jou.</strong> De extensie heeft geen achterliggende server.</li>
+    <li><strong>Netwerkverzoeken gaan naar de adressen die jij opgeeft</strong> – je eigen IPTV-server of afspeellijst en de programmagids die daarin wordt genoemd – en, voor zenderlogo’s, naar de bestandsserver van GitHub, waar een openbare verzameling logo’s staat (zie paragraaf 3).</li>
+    <li><strong>De extensie kan de pagina’s die je bezoekt niet zien.</strong> Ze heeft geen contentscripts en vraagt bij de installatie geen toegang tot websites.</li>
+    <li><strong>De apps voor Android, de iPhone en de iPad zijn dezelfde speler.</strong> Een app is de extensie, uitgevoerd door een browserengine in de app, dus alles hier geldt ook daarvoor. Wat in een app anders is (wat het systeem wordt gevraagd toe te staan, wat de engine zelf opzoekt, wat Google Play de ontwikkelaar vertelt, en wat de Cast-software van Google naar Google stuurt zodra je naar een Chromecast cast), staat in paragraaf 6.</li>
+  </ul>
+</section>
+
+<h2><span class="num">1.</span>Wat Kepuli-TV is</h2>
+<p>
+  Kepuli-TV is een browserextensie die in een tabblad van de browser de inhoud afspeelt van het <strong>eigen</strong>
+  Xtream Codes-account voor IPTV, de eigen M3U-afspeellijst of de eigen Stalker-portal van de gebruiker. Er zitten geen media, geen zenderlijst
+  en geen eigen accounts bij: het is een speler, en die speelt niets af totdat de gebruiker een account of een afspeellijst van de eigen aanbieder toevoegt.
+</p>
+<p>
+  De ontwikkelaar en auteur van dit beleid is <strong>BigTimeSam</strong>, een privépersoon.
+  Kepuli-TV is een persoonlijk project, geen product van een bedrijf.
+  Contact: <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>.
+</p>
+
+<h2><span class="num">2.</span>Welke gegevens de extensie verwerkt</h2>
+<p>
+  Alles hieronder ontstaat door handelingen van de gebruiker zelf in het eigen tabblad van de extensie en wordt
+  <strong>alleen lokaal</strong> opgeslagen, in de browseropslag die elke extensie apart heeft
+  (<code>chrome.storage.local</code> en <code>IndexedDB</code>), op het apparaat waarop ze wordt gebruikt.
+</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Gegevens</th><th>Waarom ze worden bewaard</th><th>Waar ze staan</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Verbindingsinstellingen van elk account dat je toevoegt: serveradres, poort, gebruikersnaam en wachtwoord, een adres van een afspeellijst en een adres van een programmagids, of het adres van een Stalker-portal en het MAC-adres dat je aanbieder heeft geregistreerd, en de naam die je het account geeft</td>
+      <td>Om verbinding te maken met je eigen IPTV-server zonder de inloggegevens bij elke start opnieuw in te typen</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Voorkeuren van de speler: taal en grootte van de ondertitels, streammodus, verbergen van categorieën voor volwassenen, sjabloon voor een externe speler</td>
+      <td>Om instellingen voor de interface en het afspelen te onthouden</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Favorieten, kijkgeschiedenis, hervatposities en de titels van de programma’s die je een paar minuten hebt gekeken (voor de suggesties op de pagina van de lege speler)</td>
+      <td>Om je eigen lijsten te tonen en het afspelen te hervatten waar het stopte</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Je keuze om wel of niet te synchroniseren, en wanneer er voor het laatst is gesynchroniseerd</td>
+      <td>Om alleen te synchroniseren als je daarom hebt gevraagd</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Opnames die je maakt, en de opnames die je hebt gepland</td>
+      <td>Om ze af te spelen of als bestand op te slaan wanneer je daarvoor kiest</td>
+      <td>De privébestandsopslag van de browser voor de extensie (origin private file system) en <code>chrome.storage.local</code>; nooit gesynchroniseerd</td>
+    </tr>
+    <tr>
+      <td>Cache van de catalogus: lijsten met zenders, films en series, categorieën en gegevens van de programmagids</td>
+      <td>Om niet bij elke start de hele catalogus opnieuw te downloaden</td>
+      <td><code>IndexedDB</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  <strong>Synchronisatie tussen computers staat uit, tenzij je haar aanzet</strong> (<em>Instellingen → Account &amp; data</em>).
+  Als ze aanstaat, worden je accounts, instellingen, favorieten, zenderlijsten, herinneringen en het nieuwste deel van
+  je kijkgeschiedenis en hervatposities ook naar de synchronisatieopslag van de browser geschreven
+  (<code>chrome.storage.sync</code>), die Chrome in je Google-account bewaart, Firefox in je
+  Firefox-account en Edge in je Microsoft-account, en die ze overbrengen naar de computers die op hetzelfde account zijn ingelogd. Die
+  opslag is van de browser en valt onder de voorwaarden van Google, Mozilla of Microsoft; de ontwikkelaar heeft er geen toegang
+  toe. Wachtwoorden komen daar alleen terecht als je ook <em>Wachtwoorden meenemen</em> aanvinkt; zonder dat gaat een
+  Xtream-account mee zonder het wachtwoord, gaat een adres van een programmagids met inloggegevens erin
+  leeg mee, blijven de streamadressen van je favorieten en geschiedenis achter (daar staan vaak
+  je gebruikersnaam en wachtwoord in), en gaat een afspeellijst met inloggegevens in het adres helemaal niet
+  mee, en de lijsten ervan evenmin. Zonder dat gaat ook een account van een Stalker-portal niet mee, omdat het
+  MAC-adres ervan als wachtwoord werkt. De lijsten krijgen in de synchronisatieopslag een naam in de vorm van een code die van het account is afgeleid,
+  niet het adres van het account. Als je synchronisatie uitzet, stopt ze; de cache van de catalogus wordt nooit gesynchroniseerd.
+</p>
+<p>
+  De extensie vraagt niet om namen, e-mailadressen, locatie, betaalgegevens,
+  gezondheidsgegevens, contacten, berichten of browsegeschiedenis en verwerkt die ook niet.
+</p>
+
+<h2><span class="num">3.</span>Waar gegevens naartoe gaan</h2>
+<p>
+  De extensie heeft geen eigen server of clouddienst en stuurt niets naar de ontwikkelaar.
+  Netwerkverkeer vindt alleen als volgt plaats:
+</p>
+<ul>
+  <li>
+    <strong>Je eigen IPTV-server.</strong> De extensie haalt catalogi, programmagegevens en
+    mediastreams op van het adres dat je in de instellingen invoert. Door de werking van de Xtream Codes-API
+    gaan de gebruikersnaam en het wachtwoord mee in de URL van het verzoek. Je aanbieder ziet dit verkeer,
+    ook je IP-adres en wat je kijkt – daarop zijn <strong>diens</strong> voorwaarden en
+    privacybeleid van toepassing, niet dit beleid.
+  </li>
+  <li>
+    <strong>Je afspeellijst en de programmagids ervan.</strong> Voor een account met een M3U-afspeellijst downloadt de
+    extensie de afspeellijst van het adres dat je invoert, en de XMLTV-programmagids
+    van het adres dat je invoert of het adres dat de afspeellijst noemt. Die servers zien het verzoek,
+    ook je IP-adres.
+  </li>
+  <li>
+    <strong>Je Stalker-portal.</strong> Voor een account van een Stalker-portal communiceert de extensie met het
+    portaladres dat je invoert zoals een MAG-settopbox dat doet: het MAC-adres dat je invoert, wordt in een
+    cookie meegestuurd, en het verzoek noemt een MAG-box in de User-Agent. Een opname wordt gemaakt van dezelfde
+    streams die je zou kunnen kijken, en blijft op je apparaat.
+  </li>
+  <li>
+    <strong>De synchronisatie van je browser, alleen als je die aanzet.</strong> Zie paragraaf 2. De browser, niet
+    de extensie, stuurt die gegevens naar de servers van Google, Mozilla of Microsoft.
+  </li>
+  <li>
+    <strong>Als je de extensie verwijdert.</strong> De browser opent een pagina van Google
+    Forms met één vraag: waarom. In het adres staan de versie van de extensie, het soort browser (Chrome of
+    Firefox) en de taal van de interface, vooraf ingevuld in het formulier, en verder niets: geen gegevens over account,
+    server, afspeellijst of kijkgedrag. Er wordt niets verstuurd tenzij je een antwoord kiest en op
+    Verzenden drukt; het formulier verzamelt je e-mailadres niet en vraagt je niet om in te loggen. Antwoorden gaan
+    via Google Forms naar de ontwikkelaar, onder het privacybeleid van Google. Je kunt de pagina gewoon sluiten.
+  </li>
+  <li>
+    <strong>Zenderlogo’s.</strong> De logoadressen van veel aanbieders leiden nergens heen, dus zoekt de
+    extensie het logo van elke zender eerst in tv-logos, een openbare verzameling logo’s van
+    tv-zenders op GitHub, en laadt ze een gevonden logo van
+    <code>raw.githubusercontent.com</code>. De lijst met bestanden van de verzameling zit in de
+    extensie, dus het opzoeken zelf verstuurt niets; alleen de afbeelding wordt geladen, zoals elke webpagina
+    een afbeelding laadt. GitHub ziet je IP-adres, je browsergegevens en welke logobestanden er worden
+    geladen, en zou dus kunnen zien welke zenders er in de lijsten staan die je opent. Het verzoek bevat geen
+    account, server, inloggegevens of identificatiecode van jou. Als de verzameling het logo niet heeft, komt
+    het van het adres dat je aanbieder heeft opgegeven.
+  </li>
+  <li>
+    <strong>Covers en de logo’s van je aanbieder.</strong> De browser laadt deze afbeeldingen van de
+    adressen die je aanbieder in de lijst heeft gezet (een adres van een bestandspagina op github.com wordt gelezen
+    als hetzelfde bestand op <code>raw.githubusercontent.com</code>, waar GitHub het aanbiedt). Die kunnen naar een server van een derde verwijzen, die
+    dan je IP-adres en browsergegevens ziet, precies zoals wanneer een webpagina een afbeelding laadt.
+    De extensie kiest deze adressen niet en voegt er geen identificatiecodes aan toe.
+  </li>
+  <li>
+    <strong>Doorgeven aan een externe speler.</strong> Als je de doorgeeffunctie gebruikt (VLC, IINA, mpv),
+    maakt de extensie een afspeellijstbestand of een URL en geeft die aan je besturingssysteem. Het
+    adres bevat je IPTV-inloggegevens, maar verlaat je apparaat niet: het wordt
+    lokaal doorgegeven aan de speler die je hebt geïnstalleerd, die de stream van je eigen server opent.
+  </li>
+  <li>
+    <strong>Links waarop je klikt.</strong> De IMDb-pagina van een film of serie en de trailer op YouTube, een
+    zoekopdracht op IMDb naar een persoon uit de credits, en Help, dat de handleiding op GitHub opent,
+    openen alleen in een nieuw tabblad als je erop klikt; die site ziet het bezoek dan zoals elk
+    ander bezoek. De zoekopdracht op IMDb verstuurt de naam van de persoon, en niets over je account of wat je
+    kijkt.
+  </li>
+  <li>
+    <strong>Kopiëren naar het klembord en afspeellijstbestanden.</strong> Een stream-URL wordt alleen gekopieerd als je
+    uitdrukkelijk klikt om hem te kopiëren, en een afspeellijstbestand (<code>.m3u</code>) wordt alleen opgeslagen als je
+    daarvoor kiest. Beide bevatten je inloggegevens: behandel ze als je wachtwoord, en let op waar
+    je ze plakt of deelt.
+  </li>
+</ul>
+
+<h2><span class="num">4.</span>Opslag van inloggegevens en beveiliging</h2>
+<div class="note">
+  <p>
+    Je IPTV-inloggegevens worden <strong>onversleuteld</strong> opgeslagen in de extensieopslag van de browser,
+    zoals dat met lokale extensiegegevens in het algemeen gebeurt. Iedereen met toegang tot je gebruikersaccount of browserprofiel
+    op dat apparaat kan ze lezen. Gebruik de extensie niet op een gedeelde of onbeheerde
+    computer als dat een bezwaar is.
+  </p>
+</div>
+<p>
+  Inloggegevens worden ongewijzigd naar het adres gestuurd dat je opgeeft. Als je server <code>http</code> gebruikt,
+  is dat verkeer ook op het netwerk onversleuteld – gebruik een <code>https</code>-adres wanneer
+  je aanbieder er een heeft.
+</p>
+
+<h2><span class="num">5.</span>Machtigingen en waarom erom wordt gevraagd</h2>
+<ul>
+  <li><strong><code>storage</code></strong> – om instellingen, inloggegevens, favorieten, geschiedenis en hervatposities op het apparaat te bewaren en, als je synchronisatie aanzet, in de synchronisatieopslag van de browser.</li>
+  <li><strong><code>declarativeNetRequestWithHostAccess</code></strong> – alleen voor een account van een Stalker-portal: een regel die zolang de browsersessie duurt geldt, voegt de cookie met het MAC-adres en de User-Agent van een MAG-box toe aan de verzoeken aan <strong>uitsluitend het adres van die portal</strong>, wat een pagina zelf niet kan. De regel werkt alleen op adressen waartoe je toegang hebt gegeven, verandert geen enkel ander verzoek en is weg als de browser sluit.</li>
+  <li><strong><code>alarms</code></strong> – om het tijdstip van een herinnering of een geplande opname bij te houden terwijl de speler gesloten is, zodat de opname start en de herinnering wordt gegeven. Er verlaat niets het apparaat.</li>
+  <li><strong><code>notifications</code></strong> (optioneel) – wordt <em>niet</em> bij de installatie gevraagd. De browser vraagt het als je je eerste herinnering instelt, of als je de meldingen in de instellingen aanzet; een herinnering verschijnt dan als melding terwijl de speler gesloten of uit beeld is. De melding noemt het programma en de zender en verschijnt alleen op je apparaat.</li>
+  <li><strong><code>unlimitedStorage</code></strong> – voor de cache van de catalogus en opnames. Een gemiddelde IPTV-catalogus is tientallen megabytes groot en overschrijdt het standaardquotum van de browser.</li>
+  <li>
+    <strong>Optionele hosttoegang</strong> (<code>http://*/*</code>, <code>https://*/*</code>) –
+    wordt <em>niet</em> bij de installatie gevraagd. De browser vraagt pas om toestemming als je
+    je eigen serveradres invoert, en verleent die <strong>alleen voor dat adres</strong>. Ze is nodig omdat
+    het adres van je server niet vooraf bekend kan zijn.
+    Als je aanbieder zijn streams omleidt naar een andere server, maakt de browser niet bekend welke;
+    de speler biedt dan <strong>Alle adressen toestaan</strong> aan, en toegang tot elk adres
+    wordt alleen verleend als je daarop klikt en de vraag van de browser accepteert. Ze wordt uitsluitend gebruikt om de
+    streams van je aanbieder af te spelen.
+  </li>
+</ul>
+<p>
+  De extensie heeft geen contentscripts: ze leest, wijzigt of observeert geen enkel ander tabblad of
+  andere webpagina. Ze werkt uitsluitend binnen haar eigen tabblad.
+</p>
+
+<h2><span class="num">6.</span>De apps voor Android, de iPhone en de iPad</h2>
+<p>
+  De app voor Android-telefoons, -tablets en -tv’s (Google Play) en de app voor de iPhone
+  en de iPad (App Store), beide <code>io.github.bigtimesam.kepulitv</code>, zijn dezelfde
+  speler: de eigen bestanden van de extensie, in de app uitgevoerd door een browserengine. De paragrafen 1 tot en met 5
+  beschrijven ze zoals ze de extensie beschrijven, met &lsquo;de app&rsquo; gelezen in plaats van
+  &lsquo;de extensie&rsquo;, met deze verschillen.
+</p>
+<ul>
+  <li>
+    <strong>Waar de gegevens staan.</strong> Alles uit paragraaf 2 wordt bewaard in de eigen
+    privéopslag van de app op het apparaat, die andere apps niet kunnen lezen, en nergens anders. Achter een
+    app zit geen browseraccount, dus er wordt niets met een ander apparaat gesynchroniseerd.
+  </li>
+  <li>
+    <strong>Geen vraag bij het verwijderen.</strong> Het verwijderen van de app opent geen formulier en verstuurt niets.
+  </li>
+  <li>
+    <strong>Het adres van je server.</strong> Er is geen browser die het namens de app kan vragen, dus
+    een app vraagt om geen van de browsermachtigingen uit paragraaf 5: hij geeft zichzelf zonder te vragen toegang tot de
+    adressen waar de speler om vraagt (je server, en waar je aanbieder zijn streams naartoe
+    stuurt). Hij communiceert nog steeds alleen met de adressen uit paragraaf 3.
+  </li>
+  <li>
+    <strong>Herinneringen.</strong> Het systeem vraagt of Kepuli-TV
+    <strong>meldingen</strong> mag tonen als je je eerste herinnering instelt of de meldingen
+    in de instellingen aanzet. Een herinnering is een melding die op het apparaat zelf wordt gepland: ze noemt
+    het programma en de zender, en er wordt niets over verstuurd, waarheen dan ook.
+  </li>
+  <li>
+    <strong>Casten naar een Chromecast.</strong> De apps voor een telefoon, een tablet, de iPhone en
+    de iPad bevatten de Cast-software van Google; de app voor de tv bevat die niet. Ze wordt pas
+    gestart als je voor het eerst kiest voor casten: een app die nooit cast, stuurt Google niets en
+    doorzoekt het netwerk niet. Vanaf dan zoekt ze naar Cast-apparaten op je lokale
+    netwerk. Als je cast, wordt het adres van de stream, waarin je IPTV-inloggegevens staan,
+    via je lokale netwerk doorgegeven aan het apparaat dat je hebt gekozen, en haalt dat apparaat de
+    stream zelf bij je aanbieder op. Eenmaal gestart stuurt de software van Google eigen gegevens
+    naar Google, hieronder per app beschreven, onder
+    <a href="https://policies.google.com/privacy" rel="noopener noreferrer">het privacybeleid van Google</a>;
+    de ontwikkelaar van Kepuli-TV ontvangt die nooit en kan ze niet zien.
+  </li>
+  <li>
+    <strong>De ontwikkelaar ontvangt nog steeds niets.</strong> De apps hebben geen eigen analyse, advertenties,
+    account of server.
+  </li>
+</ul>
+
+<h3>Op Android</h3>
+<ul>
+  <li>
+    <strong>De engine houdt zich afzijdig.</strong> De engine van de app is GeckoView, de engine van
+    Firefox voor Android, die deel uitmaakt van de app. Een browserengine die haar gang mag gaan, vraagt bij het starten een paar
+    dingen aan Mozilla en Google (of een inlogpagina de toegang tot
+    het netwerk verspert, in welk land het apparaat is, lijsten met schadelijke sites, de eigen
+    instellingen van de engine). De app zet dat allemaal uit: gemeten bij een pas geïnstalleerde app (versie
+    1.13.0.1, drie minuten zonder toegevoegd account) werd er geen enkel adres opgezocht. Android
+    zelf controleert het netwerk op zijn eigen manier, zoals het voor elke app doet.
+  </li>
+  <li>
+    <strong>Wat Google Play de ontwikkelaar vertelt.</strong> Google Play installeert de app en werkt hem
+    bij, en toont de ontwikkelaar totalen: op hoeveel apparaten de app staat, van welk soort, in welke
+    landen, en, als je ermee hebt ingestemd diagnostische gegevens met Google te delen, crashrapporten zonder
+    je account of kijkgegevens. Dat wordt door Google verzameld onder het privacybeleid van Google,
+    niet door de app, en niets erin noemt jou, je aanbieder of wat je kijkt.
+  </li>
+  <li>
+    <strong>Wat Android wordt gevraagd toe te staan.</strong> Netwerktoegang, voor je server. Op een
+    telefoon of tablet ook: meldingen, voor herinneringen; op de voorgrond actief zijn terwijl
+    er iets speelt, met de bijbehorende melding, zodat het geluid doorgaat met het scherm uit of
+    een andere app op de voorgrond; het apparaat ondertussen wakker houden voor de stream; en starten
+    nadat het apparaat opnieuw is opgestart, alleen om de alarmen van de herinneringen opnieuw in te stellen. Om een herinnering te kunnen
+    geven terwijl de app gesloten is, worden de naam van het programma, de zender en het tijdstip in
+    de opslag van de app bewaard tot het programma voorbij is. Niets hiervan verlaat het apparaat.
+  </li>
+  <li>
+    <strong>Wat de Cast-software van Google verstuurt.</strong> Eenmaal gestart, start ze voortaan samen met de app,
+    en stuurt ze Google eigen gebruiksgegevens (dat er naar apparaten is gezocht, dat een sessie
+    is begonnen of beëindigd, het soort telefoon en de naam en versie van de app), zonder identificatiecode
+    die naar jou te herleiden is, onderweg versleuteld, zoals Google beschrijft in zijn
+    <a href="https://developers.google.com/cast/docs/android_sender/data_disclosure" rel="noopener noreferrer">toelichting op de gegevens van de Cast-software</a>.
+    Jij noch de ontwikkelaar kan dat uitzetten, behalve door niet te casten.
+  </li>
+  <li>
+    <strong>Bestanden.</strong> Een bestand dat je vanuit de speler opslaat (een afspeellijst voor een andere speler,
+    je instellingen, een opname), komt in Downloads op het apparaat, waar andere apps die je dat toestaat het kunnen
+    lezen; een afspeellijstbestand bevat je inloggegevens. Een bestand dat je voor de speler kiest, wordt
+    naar de eigen opslag van de app gekopieerd om het te lezen, en vervangen door het volgende.
+  </li>
+  <li>
+    <strong>Links en andere spelers.</strong> Een link opent in de browser van het apparaat, en wat je
+    aan een externe speler doorgeeft, opent in de app van die speler (paragraaf 3), niet binnen Kepuli-TV.
+  </li>
+</ul>
+
+<h3>Op de iPhone en de iPad</h3>
+<ul>
+  <li>
+    <strong>Geen opnames.</strong> De app kan niet opnemen, dus wat paragraaf 2 over
+    opnames zegt, geldt er niet voor.
+  </li>
+  <li>
+    <strong>Je lokale netwerk.</strong> Het systeem vraagt of Kepuli-TV toegang mag tot je
+    <strong>lokale netwerk</strong> wanneer je voor het eerst cast, of eerder als het adres van je
+    aanbieder op je eigen netwerk is.
+  </li>
+  <li>
+    <strong>Wat de Cast-software van Google verstuurt.</strong> Samen met het adres van de stream krijgt de
+    Chromecast de titel en, als die er is, het adres van de coverafbeelding.
+    Volgens Googles eigen verklaring over zijn Cast SDK kan die het volgende verzamelen en naar Google sturen:
+    een <strong>apparaat-ID</strong>, de <strong>globale locatie</strong> van het apparaat,
+    <strong>hoe de Cast-dialoogvensters worden gebruikt</strong>, en <strong>prestatiegegevens en andere
+    diagnostische gegevens</strong>, voor analyse en om de SDK te laten werken; niets daarvan wordt aan
+    je identiteit gekoppeld of voor tracking gebruikt. Kepuli-TV zet de analyseregistratie van de SDK uit.
+  </li>
+  <li>
+    <strong>Links en andere apps.</strong> Een link (IMDb, een trailer, de handleiding, dit beleid)
+    opent in de eigen webweergave van het systeem boven de speler, en die site ziet het bezoek zoals
+    elk ander bezoek. <em>Openen in VLC</em> geeft het adres van de stream, met je inloggegevens,
+    door aan de VLC-app op hetzelfde apparaat.
+  </li>
+</ul>
+
+<h2><span class="num">7.</span>Externe code</h2>
+<p>
+  De extensie laadt geen code van buiten haar pakket en voert die ook niet uit. Alle uitvoerbare
+  code – ook de mediabibliotheken en de audiodecoder in WebAssembly – zit in het
+  pakket van de extensie. Alleen media en catalogusgegevens worden van het netwerk gehaald; nooit code.
+</p>
+
+<h2><span class="num">8.</span>Je gegevens verwijderen</h2>
+<ul>
+  <li><strong>Cache:</strong> kan op elk moment worden gewist via de instellingen van de extensie
+    (<em>Instellingen → Cache wissen</em>).</li>
+  <li><strong>Alles wat de extensie heeft opgeslagen:</strong> <em>Instellingen → Alles resetten</em> (&lsquo;reset&rsquo;) verwijdert de inloggegevens,
+    voorkeuren, favorieten, kijkgeschiedenis, hervatposities en de hele cachedatabase, en wat de extensie in de synchronisatieopslag van de browser heeft gezet.</li>
+  <li><strong>Op Android:</strong> dezelfde instellingen zitten in de app, en met Androids eigen
+    <strong>Instellingen → Apps → Kepuli-TV → Opslag → Opslagruimte wissen</strong>, of door de app te verwijderen, verwijder je
+    alles wat de app heeft opgeslagen. Bestanden die je in Downloads hebt opgeslagen, zijn van jou en blijven staan tot je ze verwijdert.</li>
+  <li><strong>Op de iPhone en de iPad:</strong> dezelfde instellingen zitten in de app, en door de app te verwijderen verwijder je
+    alles wat de app heeft opgeslagen.</li>
+  <li><strong>Alles:</strong> het verwijderen van de extensie verwijdert alle gegevens die ze op het apparaat heeft opgeslagen. Voor de ontwikkelaar valt er niets te verwijderen, omdat er nooit iets naar de ontwikkelaar is gestuurd – afgezien van een antwoord dat je bij het verwijderen eventueel hebt gegeven, waarin niets staat dat jou identificeert.</li>
+</ul>
+
+<h2><span class="num">9.</span>Verkoop en doorgifte van gegevens</h2>
+<p>
+  Gebruikersgegevens worden niet verkocht of doorgegeven aan derden. Ze worden niet gebruikt of doorgegeven voor
+  doeleinden die losstaan van het enige doel van de extensie, en evenmin om kredietwaardigheid te bepalen of
+  voor kredietverlening. Dit is technisch gegarandeerd: de ontwikkelaar ontvangt helemaal geen gegevens,
+  afgezien van het anonieme antwoord op de vraag bij het verwijderen, als je ervoor kiest dat te geven.
+</p>
+
+<h2><span class="num">10.</span>Kinderen</h2>
+<p>
+  De extensie is niet gericht op kinderen onder de 13 jaar en verzamelt geen gegevens van hen – zoals ze
+  die van niemand verzamelt.
+</p>
+
+<h2><span class="num">11.</span>Verwerkingsverantwoordelijke en AVG</h2>
+<p>
+  Omdat de ontwikkelaar geen persoonsgegevens ontvangt, verwerkt of opslaat, ontstaat er door het gebruik van
+  de extensie geen bestand met persoonsgegevens bij de ontwikkelaar. De gegevens op je apparaat
+  heb je zelf in de hand en kunnen worden verwijderd zoals hierboven beschreven. Verzoeken van betrokkenen (inzage,
+  rectificatie, wissing, overdraagbaarheid) worden in de praktijk gericht aan je IPTV-aanbieder, die
+  zelf verwerkingsverantwoordelijke is.
+</p>
+
+<h2><span class="num">12.</span>Wijzigingen</h2>
+<p>
+  Als dit beleid verandert, wordt de bijgewerkte versie op dit adres gepubliceerd en verandert de datum
+  bovenaan de pagina. Wezenlijke wijzigingen worden vermeld in de release-opmerkingen van de extensie.
+</p>
+
+<h2><span class="num">13.</span>Contact</h2>
+<p>
+  BigTimeSam<br>
+  <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>
+</p>

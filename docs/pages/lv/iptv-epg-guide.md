@@ -56,7 +56,7 @@ tāpēc tas, cik tālu atpakaļ tas sniedzas, ir atkarīgs no pakalpojuma.
 
 Šaurā ekrānā ceļvedis gandrīz visu vietu atdod režģim: velc, lai
 pārvietotos laikā, un pieskāriens raidījumam atver tā aprakstu kā lapu no
-apakšas. Skati [Android](/iptv-player-android/) un
+apakšas. Skati [Android](/iptv-app-android/) un
 [iPhone](/iptv-player-iphone/).
 
 Viss pārējais ir [lietotāja rokasgrāmatā](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (angliski).

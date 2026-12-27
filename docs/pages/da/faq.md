@@ -1,18 +1,18 @@
 ---
 title: Spørgsmål og svar | Kepuli-TV – IPTV-afspiller
-description: Er Kepuli-TV gratis? Følger der kanaler med? Virker den på Android og iPhone? Korte svar om IPTV-afspilleren, en udvidelse til Chrome og Firefox.
+description: Er Kepuli-TV gratis? Følger der kanaler med? Virker den på Android og iPhone? Korte svar om IPTV-afspilleren til Chrome, Firefox, Edge og Android.
 alt: Kepuli-TV afspiller en live-kanal ved siden af kanallisten
 ---
 
 # Spørgsmål og svar
 
-Korte svar om Kepuli-TV, den gratis IPTV-afspiller til Chrome og Firefox,
-med et link til den side, der har trinene.
+Korte svar om Kepuli-TV, den gratis IPTV-afspiller til Chrome, Firefox, Edge
+og Android, med et link til den side, der har trinene.
 
 ## Er Kepuli-TV gratis?
 
 Ja. Den er gratis og open source under MIT-licensen. Der er ingen konto hos
-os og ingen betalingsversion, og udvidelsen sender os ingenting.
+os og ingen betalingsversion, og afspilleren sender os ingenting.
 
 ## Følger der kanaler med Kepuli-TV?
 
@@ -23,25 +23,35 @@ ikke IPTV-abonnementer.
 
 ## Hvilke browsere kører den i?
 
-Google Chrome 116 eller nyere og Mozilla Firefox 130 eller nyere på en
-computer, Firefox til Android 142 eller nyere og Orion på iPhone. Se
+Google Chrome 116 eller nyere, Mozilla Firefox 130 eller nyere og Microsoft
+Edge på en computer, Firefox til Android 142 eller nyere og Orion på iPhone. Se
 [Chrome](/iptv-player-chrome/), [Firefox](/iptv-player-firefox/),
 [Android](/iptv-player-android/) og [iPhone](/iptv-player-iphone/).
 
 ## Er Kepuli-TV tilknyttet en IPTV-udbyder?
 
-Nej, og heller ikke Google, Mozilla eller Kagi. Brug den kun til indhold,
-du har ret til at se.
+Nej, og heller ikke nogen anden virksomhed: det er et uafhængigt projekt. Brug
+den kun til indhold, du har ret til at se.
 
 ## Virker den på Android?
 
-Ja, i Firefox til Android. Chrome til Android installerer ikke udvidelser.
-Trinene står på [Android-siden](/iptv-player-android/).
+Ja. Kepuli-TV findes som en selvstændig app til Android-telefoner og -tablets
+og testes på Google Play: du kommer med i testen i tre trin, som står på
+[siden om Android-appen](/iptv-app-android/). Den kører også i
+[Firefox til Android](/iptv-player-android/). Chrome til Android installerer
+ikke udvidelser.
+
+## Virker den på Android TV og Google TV?
+
+Ja, som den samme [Android-app](/iptv-app-android/), styret med
+fjernbetjeningen. Du tilmelder dig testen på en telefon eller computer og
+installerer appen fra tv'ets egen Play Butik.
 
 ## Virker den på iPhone?
 
 Ja, i browseren Orion, som installerer Firefox-tilføjelser på iOS. Det gør
-Safari ikke. Trinene står på [iPhone-siden](/iptv-player-iphone/).
+Safari ikke. Trinene står på [iPhone-siden](/iptv-player-iphone/). En
+selvstændig app til iPhone og iPad er på vej.
 
 ## Hvordan tilføjer jeg en M3U-afspilningsliste?
 
@@ -71,7 +81,7 @@ genoptagelsespunkter, og MKV-filer afspilles i fanen. Se
 
 ## Skal jeg bruge en særskilt medieafspiller?
 
-Nej. Alt afspilles i browserfanen. For den sjældne fil, browseren ikke kan
+Nej. Alt afspilles i selve Kepuli-TV. For den sjældne fil, den ikke kan
 afspille, giver afspillerens menu streamen videre til VLC.
 
 ## Kan jeg optage?
@@ -82,7 +92,7 @@ eget brug.
 
 ## Hvor opbevares mit brugernavn og min adgangskode?
 
-I browserens eget lager på din enhed. De når kun dine andre computere, hvis
+I afspillerens eget lager på din enhed. De når kun dine andre computere, hvis
 du slår synkronisering til og medtager adgangskoder. Se
 [privatlivspolitikken](/privacy/).
 
@@ -94,4 +104,4 @@ Tredive, og du skifter i indstillingerne.
 
 [Brugervejledningen](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (på engelsk) gennemgår de
 sædvanlige årsager. Ved en fejl opretter du en [GitHub-sag](https://github.com/BigTimeSam/kepuli-tv/issues)
-med din browser og trinene, og udelader dine loginoplysninger.
+med din browser eller enhed og trinene, og udelader dine loginoplysninger.

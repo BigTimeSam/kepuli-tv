@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Đóng" data-previous="Ảnh trước" data-next="Ảnh sau" data-screenshot="Ảnh chụp màn hình">
@@ -60,9 +60,11 @@
   <button type="button" class="site-menu" aria-label="Menu" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../../vi/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Trang chủ</a>
+    <a href="../../vi/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Ứng dụng Android</a>
     <details class="current">
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Hướng dẫn</summary>
       <ul>
+        <li><a href="../../vi/iptv-app-android/">Trình phát IPTV cho Android</a></li>
         <li><a href="../../vi/iptv-player-chrome/">Trình phát IPTV cho Chrome</a></li>
         <li><a href="../../vi/iptv-player-firefox/">Trình phát IPTV cho Firefox</a></li>
         <li><a href="../../vi/iptv-player-android/">Trình phát IPTV cho Android, trong Firefox</a></li>
@@ -125,24 +127,43 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>Trình phát danh sách phát M3U trong trình duyệt</h1>
 <p class="lead">Kepuli-TV phát danh sách phát M3U trong một thẻ trình duyệt. Đưa cho nó địa
 chỉ của danh sách phát hoặc chính tệp đó, và các kênh, phim và phim bộ trong
 đó hiện thành những danh sách bạn có thể tìm kiếm, lọc và đánh dấu yêu thích.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Tiện ích trình duyệt</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=m3u-playlist-player" target="_blank" rel="noopener">Thêm vào Chrome</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=m3u-playlist-player" target="_blank" rel="noopener">Thêm vào Firefox</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=m3u-playlist-player" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=m3u-playlist-player" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=m3u-playlist-player" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Trên Android, Kepuli-TV được cài vào Firefox: <a href="../../vi/iptv-player-android/">cách thiết lập</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Ứng dụng</p>
+<p class="stores">
+  <a data-store="android" href="../../vi/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone và iPad<small>Sắp có</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Bạn thích dùng trình duyệt hơn? Trên Android, Kepuli-TV cũng cài được vào Firefox: <a href="../../vi/iptv-player-android/">cách thiết lập</a>.</p>
 <p class="phone-note ios">Trên iPhone, Kepuli-TV được cài vào trình duyệt Orion: <a href="../../vi/iptv-player-iphone/">cách thiết lập</a>.</p>
+</div>
 <figure class="shot">
   <a href="../../img/01-channels.png"><img src="../../img/01-channels.png" width="1280" height="800" alt="Các kênh của một danh sách phát được nhóm theo quốc gia trong Kepuli-TV, một kênh đang phát"></a>
   <figcaption>Mọi nội dung hiển thị đều là nội dung demo hư cấu.</figcaption>
 </figure>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="thêm-danh-sách-phát-bằng-địa-chỉ">Thêm danh sách phát bằng địa chỉ</h2>
 
-<ol>
+<ol class="steps">
   <li>Cài Kepuli-TV rồi nhấp biểu tượng của nó trên thanh công cụ.</li>
   <li>Dán địa chỉ của danh sách phát vào <strong>Địa chỉ đăng ký hoặc danh sách
 phát</strong>. Biểu mẫu bắt đầu ở <strong>Địa chỉ danh sách phát (M3U)</strong>.</li>
@@ -152,7 +173,8 @@ không: chọn <strong>Cho phép</strong>, quyền này chỉ áp dụng cho má
 
 <p>Danh sách phát không cần đăng nhập, chẳng hạn danh sách miễn phí, cũng dán
 vào cùng ô đó.</p>
-
+</section>
+<section class="panel">
 <h2 id="hoặc-chọn-tệp">Hoặc chọn tệp</h2>
 
 <p><strong>Chọn tệp…</strong> dưới ô địa chỉ nhận một danh sách phát bạn có sẵn trên thiết
@@ -160,7 +182,8 @@ bị: <code>.m3u</code>, <code>.m3u8</code> hoặc nén gzip. Tệp được đ�
 <strong>Kết nối</strong>, và không có gì được tải xuống cho việc này. Để cập nhật, hãy
 chọn lại tệp trong <strong>Cài đặt</strong>: tài khoản, mục yêu thích và lịch sử của nó
 vẫn giữ nguyên.</p>
-
+</section>
+<section class="panel">
 <h2 id="những-gì-được-đọc-từ-danh-sách-phát">Những gì được đọc từ danh sách phát</h2>
 
 <ul>
@@ -174,7 +197,8 @@ kênh được sắp theo quốc gia và chủ đề.</li>
   <li><strong>Danh sách đơn giản không có nhóm</strong> mà đánh dấu các phần bằng dòng tiêu
 đề (“===== Sweden =====”) sẽ được nhóm theo các tiêu đề đó.</li>
 </ul>
-
+</section>
+<section class="panel wide">
 <h2 id="khi-không-hoạt-động">Khi không hoạt động</h2>
 
 <ul>
@@ -189,21 +213,37 @@ danh mục, ảnh bìa và lịch phát sóng của máy chủ. Xem
 
 <p>Có thể giữ nhiều danh sách phát cạnh nhau dưới dạng tài khoản, mỗi cái có
 mục yêu thích và lịch sử riêng. Xem thêm trong <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#several-accounts" target="_blank" rel="noopener">hướng dẫn sử dụng</a> (bằng tiếng Anh).</p>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Tải Kepuli-TV</h2>
 <p>Miễn phí và mã nguồn mở. Tiện ích không kèm kênh nào: hãy dùng gói của riêng bạn, và chỉ xem nội dung bạn có quyền xem.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Tiện ích trình duyệt</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=m3u-playlist-player-end" target="_blank" rel="noopener">Thêm vào Chrome</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=m3u-playlist-player-end" target="_blank" rel="noopener">Thêm vào Firefox</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=m3u-playlist-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=m3u-playlist-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=m3u-playlist-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Trên Android, Kepuli-TV được cài vào Firefox: <a href="../../vi/iptv-player-android/">cách thiết lập</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Ứng dụng</p>
+<p class="stores">
+  <a data-store="android" href="../../vi/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone và iPad<small>Sắp có</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Bạn thích dùng trình duyệt hơn? Trên Android, Kepuli-TV cũng cài được vào Firefox: <a href="../../vi/iptv-player-android/">cách thiết lập</a>.</p>
 <p class="phone-note ios">Trên iPhone, Kepuli-TV được cài vào trình duyệt Orion: <a href="../../vi/iptv-player-iphone/">cách thiết lập</a>.</p>
 </section>
 
 <nav class="guides" aria-labelledby="guides">
 <h2 id="guides">Hướng dẫn</h2>
 <ul>
+  <li><a href="../../vi/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Trình phát IPTV cho Android</strong></a></li>
   <li><a href="../../vi/iptv-player-chrome/"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>Trình phát IPTV cho Chrome</strong></a></li>
   <li><a href="../../vi/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>Trình phát IPTV cho Firefox</strong></a></li>
   <li><a href="../../vi/iptv-player-android/"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Trình phát IPTV cho Android, trong Firefox</strong></a></li>
@@ -213,14 +253,13 @@ mục yêu thích và lịch sử riêng. Xem thêm trong <a href="https://githu
   <li><a href="../../vi/stalker-portal-player/"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Trình phát cổng Stalker trong trình duyệt</strong></a></li>
   <li><a href="../../vi/iptv-epg-guide/"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>Trình phát IPTV có lịch phát sóng</strong></a></li>
   <li><a href="../../vi/mkv-player-browser/"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV trong trình duyệt, có tiếng và phụ đề</strong></a></li>
-  <li><a href="../../vi/faq/"><img src="../../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Câu hỏi và trả lời</strong></a></li>
 </ul>
 </nav>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, Giấy phép MIT. <a href="../../privacy/">Chính sách quyền riêng tư</a>, <a href="../../terms/">Điều khoản sử dụng</a> (bằng tiếng Anh)</p>
-  <p>Kepuli-TV chỉ là trình phát và không liên kết với bất kỳ nhà cung cấp IPTV nào, cũng như với Google, Mozilla hay Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Giấy phép MIT. <a href="../../vi/privacy/">Chính sách quyền riêng tư</a>, <a href="../../vi/terms/">Điều khoản sử dụng</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Mã nguồn trên GitHub</a>. Phiên bản 1.19.1.</p>
+  <p>Kepuli-TV chỉ là trình phát: một dự án độc lập, không liên kết với bất kỳ nhà cung cấp IPTV hay công ty nào khác. Tên và logo của các trình duyệt là nhãn hiệu của chủ sở hữu tương ứng.</p>
 </footer>
 
 </div>

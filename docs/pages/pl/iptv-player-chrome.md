@@ -43,9 +43,11 @@ dotyczy tylko tego serwera.
 
 ## Warto wiedzieć
 
-- Chrome na Androidzie i na iPhonie nie instaluje rozszerzeń. Jeśli
-  chodzi o telefon, zobacz [Android](/iptv-player-android/) i
-  [iPhone](/iptv-player-iphone/).
+- Microsoft Edge ma to samo rozszerzenie we własnym sklepie, Edge Add-ons.
+- Chrome na Androidzie i na iPhonie nie instaluje rozszerzeń. Jeśli chodzi o
+  telefon, tablet lub telewizor, zobacz
+  [aplikację na Androida](/iptv-app-android/), a dla
+  [iPhone'a](/iptv-player-iphone/) jest osobna strona.
 - Pliki MKV odtwarzają się w karcie, także z przewijaniem, z dźwiękiem
   AC-3, E-AC-3 i DTS: zobacz [MKV w przeglądarce](/mkv-player-browser/).
 - Cała reszta jest w [instrukcji obsługi](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (po angielsku).

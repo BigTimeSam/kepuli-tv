@@ -55,7 +55,7 @@ sa prapa shkon varet nga shërbimi.
 
 Në një ekran të ngushtë udhëzuesi ia lë rrjetës pothuajse gjithë hapësirën:
 rrëshqit për të lëvizur në kohë, dhe një prekje mbi një program i hap
-detajet e tij si fletë nga poshtë. Shih [Android](/iptv-player-android/) dhe
+detajet e tij si fletë nga poshtë. Shih [Android](/iptv-app-android/) dhe
 [iPhone](/iptv-player-iphone/).
 
 Gjithçka tjetër gjendet te [udhëzuesi i përdorimit](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (në anglisht).

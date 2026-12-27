@@ -1,18 +1,18 @@
 ---
 title: Otázky a odpovede | Kepuli-TV – IPTV prehrávač
-description: Je Kepuli-TV zadarmo? Obsahuje kanály? Funguje na Androide a na iPhone? Krátke odpovede o rozšírení na prehrávanie IPTV pre Chrome a Firefox.
+description: Je Kepuli-TV zadarmo? Obsahuje kanály? Funguje na Androide a na iPhone? Krátke odpovede o IPTV prehrávači pre Chrome, Firefox, Edge a Android.
 alt: Kepuli-TV prehráva živý kanál vedľa zoznamu kanálov
 ---
 
 # Otázky a odpovede
 
-Krátke odpovede o Kepuli-TV, bezplatnom rozšírení na prehrávanie IPTV pre
-Chrome a Firefox, s odkazom na stránku, kde je postup.
+Krátke odpovede o Kepuli-TV, bezplatnom IPTV prehrávači pre Chrome, Firefox,
+Edge a Android, s odkazom na stránku, kde je postup.
 
 ## Je Kepuli-TV zadarmo?
 
 Áno. Je zadarmo a s otvoreným kódom pod licenciou MIT. Nezakladáš si u nás
-účet, platená verzia neexistuje a rozšírenie nám nič neposiela.
+účet, platená verzia neexistuje a prehrávač nám nič neposiela.
 
 ## Obsahuje Kepuli-TV kanály?
 
@@ -22,25 +22,35 @@ Predplatné IPTV nepredávame, neposkytujeme ani neodporúčame.
 
 ## V ktorých prehliadačoch beží?
 
-V Google Chrome 116 alebo novšom a Mozilla Firefox 130 alebo novšom na
-počítači, vo Firefoxe pre Android 142 alebo novšom a v Orione na iPhone.
-Pozri [Chrome](/iptv-player-chrome/), [Firefox](/iptv-player-firefox/),
+V Google Chrome 116 alebo novšom, Mozilla Firefox 130 alebo novšom a Microsoft
+Edge na počítači, vo Firefoxe pre Android 142 alebo novšom a v Orione na
+iPhone. Pozri [Chrome](/iptv-player-chrome/), [Firefox](/iptv-player-firefox/),
 [Android](/iptv-player-android/) a [iPhone](/iptv-player-iphone/).
 
 ## Je Kepuli-TV spojený s nejakým poskytovateľom IPTV?
 
-Nie, a ani so spoločnosťami Google, Mozilla či Kagi. Používaj ho len na
-obsah, ktorý smieš sledovať.
+Nie, ani so žiadnou inou spoločnosťou: je to nezávislý projekt. Používaj ho
+len na obsah, ktorý smieš sledovať.
 
 ## Funguje na Androide?
 
-Áno, vo Firefoxe pre Android. Chrome pre Android rozšírenia neinštaluje.
-Postup je na [stránke o Androide](/iptv-player-android/).
+Áno. Kepuli-TV je samostatná aplikácia pre telefóny a tablety s Androidom, v
+testovaní na Google Play: k testovaniu sa pridáš v troch krokoch, ktoré
+nájdeš na [stránke aplikácie pre Android](/iptv-app-android/). Beží aj vo
+[Firefoxe pre Android](/iptv-player-android/). Chrome pre Android rozšírenia
+neinštaluje.
+
+## Funguje na Android TV a Google TV?
+
+Áno, ako tá istá [aplikácia pre Android](/iptv-app-android/), ovládaná
+diaľkovým ovládačom. K testovaniu sa pridáš na telefóne alebo počítači a
+aplikáciu nainštaluješ z Obchodu Play priamo na televízore.
 
 ## Funguje na iPhone?
 
 Áno, v prehliadači Orion, ktorý na iOS inštaluje doplnky pre Firefox. Safari
-to nevie. Postup je na [stránke o iPhone](/iptv-player-iphone/).
+to nevie. Postup je na [stránke o iPhone](/iptv-player-iphone/). Samostatnú
+aplikáciu pre iPhone a iPad pripravujeme.
 
 ## Ako pridám playlist M3U?
 
@@ -70,8 +80,8 @@ skončil, a súbory MKV sa prehrajú priamo na karte. Pozri
 
 ## Potrebujem samostatný prehrávač médií?
 
-Nie. Všetko sa prehráva na karte prehliadača. Pri výnimočnom súbore, ktorý
-prehliadač neprehrá, odovzdá ponuka prehrávača stream do VLC.
+Nie. Všetko sa prehráva priamo v Kepuli-TV. Výnimočný súbor, ktorý neprehrá,
+odovzdá ponuka prehrávača do VLC.
 
 ## Môžem nahrávať?
 
@@ -81,7 +91,7 @@ tvoju vlastnú potrebu.
 
 ## Kde sú uložené moje používateľské meno a heslo?
 
-Vo vlastnom úložisku prehliadača na tvojom zariadení. Na tvoje ďalšie
+Vo vlastnom úložisku prehrávača na tvojom zariadení. Na tvoje ďalšie
 počítače sa dostanú, len ak zapneš synchronizáciu a zahrnieš heslá. Pozri
 [zásady ochrany súkromia](/privacy/).
 
@@ -93,4 +103,4 @@ Tridsiatimi, prepínajú sa v nastaveniach.
 
 [Používateľská príručka](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (po anglicky) rozoberá
 bežné príčiny. Pri chybe založ [hlásenie na GitHube](https://github.com/BigTimeSam/kepuli-tv/issues),
-uveď prehliadač a kroky a vynechaj prihlasovacie údaje.
+uveď prehliadač alebo zariadenie a kroky a vynechaj prihlasovacie údaje.

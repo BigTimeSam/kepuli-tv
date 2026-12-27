@@ -55,7 +55,7 @@ to, jak daleko sięga, zależy od usługi.
 
 Na wąskim ekranie przewodnik oddaje siatce niemal wszystko: przesuwaj
 palcem, aby poruszać się w czasie, a dotknięcie programu otwiera jego
-szczegóły w panelu wysuwanym od dołu. Zobacz [Android](/iptv-player-android/) i
+szczegóły w panelu wysuwanym od dołu. Zobacz [Android](/iptv-app-android/) i
 [iPhone](/iptv-player-iphone/).
 
 Wszystko opisano w [instrukcji obsługi](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (po angielsku).

@@ -1,11 +1,38 @@
 {
- "frontTitle": "Kepuli-TV – IPTV grotuvas Chrome ir Firefox naršyklėms, nemokamas ir atvirojo kodo",
- "meta": "Naršyklės plėtinio Kepuli-TV README, versija {version}.",
+ "frontTitle": "Kepuli-TV – IPTV grotuvas, skirtas Chrome, Firefox, Edge ir Android, nemokamas ir atvirojo kodo",
+ "version": "Versija {version}",
+ "heroTitle": "Tavo IPTV prenumerata kompiuteryje, telefone ir televizoriuje",
  "source": "Išeitinis kodas GitHub",
- "lead": "Tavo IPTV prenumerata naršyklės skirtuke: tiesioginė televizija su programų gidu, filmai ir serialai, įrašymas, trisdešimčia kalbų. Nemokamas ir atvirojo kodo.",
+ "lead": "Tiesioginė televizija su programų gidu, filmai, serialai ir įrašymas: naršyklės skirtuke, o Android įrenginiuose – atskiroje programėlėje. Nemokamas, atvirojo kodo, trisdešimčia kalbų.",
  "addChrome": "Pridėti prie „Chrome“",
  "addFirefox": "Pridėti į „Firefox“",
- "noteAndroid": "Android įrenginyje Kepuli-TV diegiamas į Firefox:",
+ "addEdge": "Pridėti prie „Edge“",
+ "extension": "Naršyklės plėtinys",
+ "app": "Programėlė",
+ "iosApp": "iPhone ir iPad",
+ "soon": "Netrukus",
+ "android": "Android programėlė",
+ "androidTitle": "Telefone, planšetėje ir televizoriuje",
+ "androidText": "Android programėlė yra tas pats grotuvas, pritaikytas pirštui ir nuotolinio valdymo pultui. Ji testuojama Google Play, ir prisijungti gali kiekvienas: trys žingsniai, pora minučių, nemokamai.",
+ "stepTitles": [
+  "Prisijunk prie testuotojų",
+  "Tapk bandytoju",
+  "Įdiek programėlę"
+ ],
+ "stepTexts": [
+  "Atverk grupę prisijungęs prie tos Google paskyros, kurią tavo įrenginys naudoja Play parduotuvėje, ir paspausk „Prisijungti prie grupės“.",
+  "Ta pačia paskyra atverk testavimo puslapį Google Play ir paspausk „Tapti bandytoju“.",
+  "Įdiek Kepuli-TV iš Google Play. Jei puslapis nerandamas, palauk kelias minutes ir bandyk dar kartą."
+ ],
+ "stepButtons": [
+  "Atverti grupę",
+  "Atverti testavimo puslapį",
+  "Atverti Google Play"
+ ],
+ "androidTv": "Jei nori žiūrėti televizoriuje, pirmus du žingsnius atlik telefone ar kompiuteryje, o Kepuli-TV susirask paties televizoriaus Play parduotuvėje.",
+ "androidMore": "Išsamios instrukcijos kiekvienam įrenginiui",
+ "devicesAlt": "Kepuli-TV televizoriuje, planšetėje ir telefone",
+ "noteAndroid": "Labiau patinka naršyklė? Android įrenginyje Kepuli-TV galima įdiegti ir į Firefox:",
  "noteIos": "iPhone telefone Kepuli-TV diegiamas į naršyklę Orion:",
  "howTo": "kaip jį paruošti",
  "videoAlt": "Kepuli-TV groja tiesioginį kanalą šalia kanalų sąrašo",
@@ -36,6 +63,5 @@
  "licence": "MIT licencija",
  "privacy": "Privatumo politika",
  "terms": "Naudojimo sąlygos",
- "inEnglish": "anglų kalba",
- "affiliation": "Kepuli-TV yra tik grotuvas ir nėra susijęs su jokiu IPTV tiekėju, Google, Mozilla ar Kagi."
+ "affiliation": "Kepuli-TV yra tik grotuvas: nepriklausomas projektas, nesusijęs su jokiu IPTV tiekėju ar kita įmone. Naršyklių pavadinimai ir logotipai yra jų savininkų prekių ženklai."
 }

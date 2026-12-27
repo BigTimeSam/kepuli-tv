@@ -1,11 +1,38 @@
 {
- "frontTitle": "Kepuli-TV – IPTV plejer za Chrome i Firefox, besplatan i otvorenog koda",
- "meta": "README proširenja za pregledače Kepuli-TV, verzija {version}.",
+ "frontTitle": "Kepuli-TV – IPTV plejer za Chrome, Firefox, Edge i Android, besplatan i otvorenog koda",
+ "version": "Verzija {version}",
+ "heroTitle": "Tvoja IPTV pretplata na računaru, telefonu i televizoru",
  "source": "Izvorni kod na GitHubu",
- "lead": "Tvoja IPTV pretplata u kartici pregledača: TV uživo sa vodičem kroz program, filmovi i serije, snimanje, na trideset jezika. Besplatan i otvorenog koda.",
+ "lead": "TV uživo sa vodičem kroz program, filmovi, serije i snimanje: u kartici pregledača, a na Androidu i u sopstvenoj aplikaciji. Besplatan, otvorenog koda i na trideset jezika.",
  "addChrome": "Dodaj u Chrome",
  "addFirefox": "Dodaj u Firefox",
- "noteAndroid": "Na Androidu se Kepuli-TV instalira u Firefox:",
+ "addEdge": "Dodaj u Edge",
+ "extension": "Proširenje za pregledač",
+ "app": "Aplikacija",
+ "iosApp": "iPhone i iPad",
+ "soon": "Uskoro",
+ "android": "Aplikacija za Android",
+ "androidTitle": "Na telefonu, tabletu i televizoru",
+ "androidText": "Aplikacija za Android je isti plejer, prilagođen prstu i daljinskom upravljaču. Na testiranju je na Google Play-u i svako može da se pridruži: tri koraka, par minuta, besplatno.",
+ "stepTitles": [
+  "Pridruži se testerima",
+  "Postani tester",
+  "Instaliraj aplikaciju"
+ ],
+ "stepTexts": [
+  "Otvori grupu prijavljen na Google nalog koji tvoj uređaj koristi u Play prodavnici i pritisni „Pridruži se grupi”.",
+  "Otvori stranicu za testiranje na Google Play-u istim nalogom i pritisni „Postanite tester”.",
+  "Instaliraj Kepuli-TV sa Google Play-a. Ako stranica nije pronađena, sačekaj nekoliko minuta i pokušaj ponovo."
+ ],
+ "stepButtons": [
+  "Otvori grupu",
+  "Otvori stranicu za testiranje",
+  "Otvori Google Play"
+ ],
+ "androidTv": "Za televizor uradi prva dva koraka na telefonu ili računaru, pa potraži Kepuli-TV u Play prodavnici na samom televizoru.",
+ "androidMore": "Potpuna uputstva za svaki uređaj",
+ "devicesAlt": "Kepuli-TV na televizoru, tabletu i telefonu",
+ "noteAndroid": "Radije bi u pregledaču? Na Androidu se Kepuli-TV instalira i u Firefox:",
  "noteIos": "Na iPhone-u se Kepuli-TV instalira u pregledač Orion:",
  "howTo": "kako se podešava",
  "videoAlt": "Kepuli-TV pušta kanal uživo pored liste kanala",
@@ -36,6 +63,5 @@
  "licence": "Licenca MIT",
  "privacy": "Politika privatnosti",
  "terms": "Uslovi korišćenja",
- "inEnglish": "na engleskom",
- "affiliation": "Kepuli-TV je samo plejer i nije povezan ni sa jednim IPTV provajderom, kao ni sa kompanijama Google, Mozilla i Kagi."
+ "affiliation": "Kepuli-TV je samo plejer i nezavisan projekat, koji nije povezan ni sa IPTV provajderima ni sa bilo kojom drugom kompanijom. Imena i logotipi pregledača su žigovi svojih vlasnika."
 }

@@ -57,7 +57,7 @@ penyedia, jadi seberapa jauh ke belakang jangkauannya tergantung layanannya.
 
 Di layar sempit, panduan memberikan hampir seluruh ruang kepada kisi: usap
 untuk bergerak dalam waktu, dan ketukan pada acara membuka detailnya sebagai
-lembar dari bawah. Lihat [Android](/iptv-player-android/) dan
+lembar dari bawah. Lihat [Android](/iptv-app-android/) dan
 [iPhone](/iptv-player-iphone/).
 
 Selengkapnya ada di [panduan pengguna](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (dalam bahasa Inggris).

@@ -1,0 +1,478 @@
+---
+title: Politica de confidențialitate | Kepuli-TV
+description: Politica de confidențialitate a extensiei de browser Kepuli-TV și a aplicațiilor Kepuli-TV pentru Android, iPhone și iPad: ce date gestionează, unde sunt trimise și cum se șterg.
+note: Aceasta este o traducere. Dacă diferă de textul în engleză, se aplică textul în engleză:
+---
+
+<h1>Politica de confidențialitate</h1>
+<p class="meta">Se aplică extensiei de browser Kepuli-TV pentru Chrome, Firefox și Edge și aplicațiilor Kepuli-TV pentru telefoane, tablete și televizoare cu Android și pentru iPhone și iPad. În vigoare de la 27 decembrie 2026, versiunea 1.9</p>
+
+<section class="summary">
+  <h2>Pe scurt</h2>
+  <ul>
+    <li>
+      <strong>Nu se trimit date dezvoltatorului</strong>, cu excepția răspunsului pe care poți alege
+      să îl dai în formularul cu o singură întrebare care se deschide când dezinstalezi extensia.
+      Fără statistici de utilizare, fără urmărire, fără reclame, fără cont la dezvoltator.
+    </li>
+    <li>
+      <strong>Setările și listele personale sunt păstrate pe propriul tău dispozitiv</strong> și,
+      numai dacă pornești sincronizarea, în stocarea de sincronizare a browserului tău, pe care
+      browserul o duce pe celelalte calculatoare ale tale. Datele de autentificare sunt trimise
+      serviciului pe care îl configurezi, pentru autentificarea cererilor.
+    </li>
+    <li>
+      <strong>Dezvoltatorul nu primește, nu vede și nu stochează niciodată vreuna dintre datele
+      tale.</strong> Extensia nu are backend.
+    </li>
+    <li>
+      <strong>Cererile de rețea merg la adresele pe care i le indici</strong>, adică propriul tău
+      server IPTV sau playlist și ghidul de programe pe care acesta îl numește, iar, pentru siglele
+      canalelor, la serverul de fișiere al GitHub, care găzduiește o colecție publică de sigle (vezi
+      secțiunea 3).
+    </li>
+    <li>
+      <strong>Extensia nu poate vedea paginile pe care le vizitezi.</strong> Nu are scripturi de
+      conținut și nu cere acces la niciun site la instalare.
+    </li>
+    <li>
+      <strong>Aplicațiile pentru Android, iPhone și iPad sunt același player.</strong> O aplicație
+      este extensia, rulată de un motor de browser în interiorul aplicației, așa că tot ce scrie
+      aici este valabil și pentru ea. Ce diferă într-o aplicație (ce i se cere sistemului să
+      permită, ce caută motorul însuși în rețea, ce îi comunică Google Play dezvoltatorului și ce
+      trimite software-ul Cast de la Google către Google odată ce transmiți pe un Chromecast) se
+      află în secțiunea 6.
+    </li>
+  </ul>
+</section>
+
+<h2><span class="num">1.</span>Ce este Kepuli-TV</h2>
+<p>
+  Kepuli-TV este o extensie de browser care redă într-o filă de browser conținutul contului IPTV
+  Xtream Codes, al playlistului M3U sau al portalului Stalker <strong>propriu al
+  utilizatorului</strong>. Nu vine cu conținut media, cu liste de canale sau cu conturi proprii:
+  este un player și nu redă nimic până când utilizatorul nu adaugă un cont sau un playlist de la
+  propriul furnizor.
+</p>
+<p>
+  Dezvoltatorul și autorul acestei politici este <strong>BigTimeSam</strong>, o persoană fizică.
+  Kepuli-TV este un proiect personal, nu produsul unei companii. Contact:
+  <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>.
+</p>
+
+<h2><span class="num">2.</span>Ce date gestionează extensia</h2>
+<p>
+  Tot ce urmează este creat de acțiunile utilizatorului în fila proprie a extensiei și este stocat
+  <strong>numai local</strong>, în stocarea pe care browserul o rezervă fiecărei extensii
+  (<code>chrome.storage.local</code> și <code>IndexedDB</code>), pe dispozitivul pe care este
+  folosită.
+</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Date</th><th>De ce sunt păstrate</th><th>Unde se află</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Setările de conexiune ale fiecărui cont pe care îl adaugi: adresa serverului, portul, numele de utilizator și parola, adresa unui playlist și adresa unui ghid de programe, sau adresa unui portal Stalker și adresa MAC înregistrată de furnizorul tău, precum și numele pe care îl dai contului</td>
+      <td>Pentru conectarea la propriul tău server IPTV fără a reintroduce datele de autentificare la fiecare pornire</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Preferințele playerului: limba și mărimea subtitrărilor, modul fluxului, ascunderea categoriilor pentru adulți, șablonul pentru playerul extern</td>
+      <td>Pentru reținerea setărilor de interfață și de redare</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Favoritele, istoricul vizionărilor, punctele de reluare și titlurile emisiunilor pe care le-ai urmărit câteva minute (pentru recomandările de pe pagina playerului gol)</td>
+      <td>Pentru afișarea propriilor tale liste și continuarea redării de unde s-a oprit</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Alegerea ta de a sincroniza sau nu și momentul ultimei sincronizări</td>
+      <td>Pentru a sincroniza numai când ai cerut acest lucru</td>
+      <td><code>chrome.storage.local</code></td>
+    </tr>
+    <tr>
+      <td>Înregistrările pe care le faci și înregistrările pe care le-ai programat</td>
+      <td>Pentru redarea lor sau salvarea lor ca fișiere atunci când alegi</td>
+      <td>Stocarea privată de fișiere rezervată de browser extensiei (origin private file system) și <code>chrome.storage.local</code>; nu se sincronizează niciodată</td>
+    </tr>
+    <tr>
+      <td>Memoria cache a catalogului: listele de canale, filme și seriale, categoriile și datele ghidului de programe</td>
+      <td>Pentru a nu descărca din nou întregul catalog la fiecare pornire</td>
+      <td><code>IndexedDB</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  <strong>Sincronizarea între calculatoare este oprită dacă nu o pornești tu</strong> (<em>Setări →
+  Cont și date</em>). Când este pornită, conturile, setările, favoritele, listele de canale,
+  mementourile și cele mai noi elemente din istoricul vizionărilor și din punctele de reluare sunt
+  scrise și în stocarea de sincronizare a browserului (<code>chrome.storage.sync</code>), pe care
+  Chrome o păstrează în contul tău Google, Firefox în contul tău Firefox și Edge în contul tău
+  Microsoft și pe care acestea o aduc pe calculatoarele conectate la același cont. Stocarea aceea
+  este a browserului și este guvernată de condițiile Google, Mozilla sau Microsoft; dezvoltatorul nu
+  are acces la ea. Parolele ajung acolo numai dacă bifezi și <em>Include parolele</em>; fără această
+  opțiune, un cont Xtream se transferă fără parolă, adresa unui ghid de programe care conține date
+  de autentificare se transferă goală, adresele fluxurilor din favorite și din istoric rămân pe loc
+  (conțin adesea numele tău de utilizator și parola), iar un playlist a cărui adresă conține date de
+  autentificare nu se transferă deloc și nici listele lui. Fără această opțiune nu se transferă nici
+  contul unui portal Stalker, deoarece adresa lui MAC funcționează ca o parolă. În stocarea de
+  sincronizare, listele sunt denumite printr-un cod format din cont, nu prin adresa contului.
+  Oprirea sincronizării o încetează; memoria cache a catalogului nu se sincronizează niciodată.
+</p>
+<p>
+  Extensia nu cere și nu gestionează nume, adrese de e-mail, locația, informații de plată,
+  informații despre sănătate, contacte, mesaje sau istoricul de navigare.
+</p>
+
+<h2><span class="num">3.</span>Unde sunt trimise datele</h2>
+<p>
+  Extensia nu are server sau serviciu cloud propriu și nu trimite nimic dezvoltatorului. Traficul de
+  rețea are loc numai în următoarele situații:
+</p>
+<ul>
+  <li>
+    <strong>Propriul tău server IPTV.</strong> Extensia preia cataloage, date de program și fluxuri
+    media de la adresa pe care o introduci în setări. Așa cum funcționează API-ul Xtream Codes,
+    numele de utilizator și parola circulă în adresa URL a cererii. Furnizorul tău vede acest
+    trafic, inclusiv adresa ta IP și ce urmărești; acest lucru este guvernat de condițiile și de
+    politica de confidențialitate <strong>ale lui</strong>, nu de aceasta.
+  </li>
+  <li>
+    <strong>Playlistul tău și ghidul lui de programe.</strong> Pentru un cont cu playlist M3U,
+    extensia descarcă playlistul de la adresa pe care o introduci, iar ghidul de programe XMLTV de
+    la adresa pe care o introduci sau de la cea pe care o numește playlistul. Serverele respective
+    văd cererea, inclusiv adresa ta IP.
+  </li>
+  <li>
+    <strong>Portalul tău Stalker.</strong> Pentru contul unui portal Stalker, extensia comunică cu
+    adresa portalului pe care o introduci așa cum o face un receptor MAG: adresa MAC pe care o
+    introduci este trimisă într-un cookie, iar cererea numește un receptor MAG în User-Agent. O
+    înregistrare este făcută din aceleași fluxuri pe care le-ai putea urmări și rămâne pe
+    dispozitivul tău.
+  </li>
+  <li>
+    <strong>Sincronizarea browserului tău, numai dacă o pornești.</strong> Vezi secțiunea 2.
+    Browserul, nu extensia, trimite aceste date către serverele Google, Mozilla sau Microsoft.
+  </li>
+  <li>
+    <strong>Când dezinstalezi extensia.</strong> Browserul deschide o pagină Formulare Google cu o
+    singură întrebare, despre motiv. Adresa ei conține versiunea extensiei, tipul browserului (cel
+    al lui Chrome sau cel al lui Firefox) și limba interfeței, completate dinainte în formular, și
+    nimic altceva: nicio informație despre cont, server, playlist sau vizionare. Nu se trimite nimic
+    dacă nu alegi un răspuns și nu apeși Trimite; formularul nu colectează adresa ta de e-mail și nu
+    îți cere să te conectezi. Răspunsurile ajung la dezvoltator prin Formulare Google, conform
+    politicii de confidențialitate Google. Poți pur și simplu să închizi pagina.
+  </li>
+  <li>
+    <strong>Siglele canalelor.</strong> Adresele de sigle ale multor furnizori nu duc nicăieri, așa
+    că pentru fiecare canal extensia îi caută mai întâi sigla în tv-logos, o colecție publică de
+    sigle de canale TV de pe GitHub, și încarcă sigla potrivită de la
+    <code>raw.githubusercontent.com</code>. Lista fișierelor din colecție este inclusă în extensie,
+    așa că însăși căutarea nu trimite nimic; se încarcă numai imaginea, așa cum orice pagină web
+    încarcă o imagine. GitHub vede adresa ta IP, detaliile browserului tău și ce fișiere de sigle se
+    încarcă și ar putea astfel să își dea seama ce canale se află în listele pe care le deschizi.
+    Cererea nu conține niciun cont, server, date de autentificare sau identificator de-al tău. Când
+    colecția nu are o potrivire, sigla vine de la adresa dată de furnizorul tău.
+  </li>
+  <li>
+    <strong>Coperțile și siglele furnizorului tău.</strong> Browserul încarcă aceste imagini de la
+    adresele puse în listă de furnizorul tău (o adresă către pagina unui fișier de pe github.com
+    este citită ca același fișier de pe <code>raw.githubusercontent.com</code>, de unde îl livrează
+    GitHub). Acestea pot duce la serverul unui terț, care vede atunci adresa ta IP și detaliile
+    browserului, exact ca atunci când orice pagină web încarcă o imagine. Extensia nu alege aceste
+    adrese și nu le adaugă identificatori.
+  </li>
+  <li>
+    <strong>Predarea către un player extern.</strong> Dacă folosești funcția de predare (VLC, IINA,
+    mpv), extensia creează un fișier de playlist sau o adresă URL și o dă sistemului tău de operare.
+    Adresa conține datele tale de autentificare IPTV, dar nu părăsește dispozitivul: este transmisă
+    local playerului pe care l-ai instalat, care deschide fluxul de pe propriul tău server.
+  </li>
+  <li>
+    <strong>Linkurile pe care dai clic.</strong> Pagina IMDb și trailerul de pe YouTube ale unui
+    film sau serial, o căutare pe IMDb a unei persoane din distribuție sau din echipă și Ajutorul,
+    care deschide ghidul utilizatorului pe GitHub, se deschid într-o filă nouă numai când dai clic
+    pe ele; site-ul respectiv vede atunci vizita așa cum vede oricare alta. Căutarea pe IMDb trimite
+    numele persoanei și nimic despre contul tău sau despre ce urmărești.
+  </li>
+  <li>
+    <strong>Copierea în clipboard și fișierele de playlist.</strong> Adresa URL a unui flux este
+    copiată numai când dai clic în mod explicit pentru a o copia, iar un fișier de playlist
+    (<code>.m3u</code>) este salvat numai când alegi acest lucru. Ambele conțin datele tale de
+    autentificare: tratează-le ca pe parola ta și ai grijă unde le lipești sau cui le trimiți.
+  </li>
+</ul>
+
+<h2><span class="num">4.</span>Stocarea și securitatea datelor de autentificare</h2>
+<div class="note">
+  <p>
+    Datele tale de autentificare IPTV sunt stocate <strong>necriptate</strong> în stocarea de
+    extensii a browserului, așa cum sunt în general datele locale ale extensiilor. Oricine are acces
+    la contul tău de utilizator sau la profilul tău de browser de pe acel dispozitiv le poate citi.
+    Nu folosi extensia pe un calculator partajat sau nesupravegheat dacă acest lucru te
+    îngrijorează.
+  </p>
+</div>
+<p>
+  Datele de autentificare sunt trimise ca atare la adresa pe care o furnizezi. Dacă serverul tău
+  folosește <code>http</code>, traficul acela este necriptat și în rețea: folosește o adresă
+  <code>https</code> ori de câte ori furnizorul tău oferă una.
+</p>
+
+<h2><span class="num">5.</span>Permisiunile și de ce sunt cerute</h2>
+<ul>
+  <li>
+    <strong><code>storage</code></strong>: pentru păstrarea setărilor, a datelor de autentificare, a
+    favoritelor, a istoricului și a punctelor de reluare pe dispozitiv și, dacă pornești
+    sincronizarea, în stocarea de sincronizare a browserului.
+  </li>
+  <li>
+    <strong><code>declarativeNetRequestWithHostAccess</code></strong>: numai pentru contul unui
+    portal Stalker: o regulă valabilă pe durata sesiunii de browser pune cookie-ul cu adresa MAC și
+    User-Agent-ul unui receptor MAG pe cererile către <strong>adresa acelui portal și numai către
+    ea</strong>, ceea ce o pagină nu poate face singură. Acționează numai asupra adreselor la care
+    ai acordat acces, nu modifică nicio altă cerere și dispare când se închide browserul.
+  </li>
+  <li>
+    <strong><code>alarms</code></strong>: pentru a ține ora unui memento sau a unei înregistrări
+    programate cât timp playerul este închis, astfel încât înregistrarea să pornească și mementoul
+    să fie dat. Nimic nu părăsește dispozitivul.
+  </li>
+  <li>
+    <strong><code>notifications</code></strong> (opțională): <em>nu</em> se cere la instalare.
+    Browserul întreabă când setezi primul memento sau când pornești notificările din setări; un
+    memento este apoi afișat ca notificare cât timp playerul este închis sau nu se vede. Numește
+    emisiunea și canalul ei și este afișat numai pe dispozitivul tău.
+  </li>
+  <li>
+    <strong><code>unlimitedStorage</code></strong>: pentru memoria cache a catalogului și pentru
+    înregistrări. Un catalog IPTV obișnuit are zeci de megabyți și depășește cota implicită a
+    browserului.
+  </li>
+  <li>
+    <strong>Acces opțional la gazde</strong> (<code>http://*/*</code>, <code>https://*/*</code>):
+    <em>nu</em> se cere la instalare. Browserul cere permisiunea numai când introduci adresa
+    propriului tău server și o acordă <strong>numai pentru acea adresă</strong>. Este necesară
+    deoarece adresa serverului tău nu poate fi cunoscută dinainte. Dacă furnizorul tău își
+    redirecționează fluxurile către alt server, browserul nu dezvăluie care este acesta; playerul
+    oferă atunci <strong>Permite toate adresele</strong>, iar accesul la orice adresă este acordat
+    numai dacă dai clic pe această opțiune și accepți solicitarea browserului. Este folosit exclusiv
+    pentru redarea fluxurilor furnizorului tău.
+  </li>
+</ul>
+<p>
+  Extensia nu are scripturi de conținut: nu citește, nu modifică și nu observă nicio altă filă sau
+  pagină web. Funcționează exclusiv în propria filă.
+</p>
+
+<h2><span class="num">6.</span>Aplicațiile pentru Android, iPhone și iPad</h2>
+<p>
+  Aplicația pentru telefoane, tablete și televizoare cu Android (Google Play) și aplicația pentru
+  iPhone și iPad (App Store), ambele <code>io.github.bigtimesam.kepulitv</code>, sunt același
+  player: fișierele extensiei înseși, rulate în interiorul aplicației de un motor de browser.
+  Secțiunile 1-5 le descriu așa cum descriu extensia, citind „aplicația” în loc de „extensia”, cu
+  următoarele diferențe.
+</p>
+<ul>
+  <li>
+    <strong>Unde se află datele.</strong> Tot ce este în secțiunea 2 se păstrează în stocarea
+    privată a aplicației de pe dispozitiv, pe care alte aplicații nu o pot citi, și nicăieri
+    altundeva. În spatele unei aplicații nu există un cont de browser, așa că nimic nu se
+    sincronizează cu alt dispozitiv.
+  </li>
+  <li>
+    <strong>Nicio întrebare la dezinstalare.</strong> Eliminarea aplicației nu deschide niciun
+    formular și nu trimite nimic.
+  </li>
+  <li>
+    <strong>Adresa serverului tău.</strong> Nu există un browser care să întrebe în numele
+    aplicației, așa că o aplicație nu cere niciuna dintre permisiunile de browser din secțiunea 5:
+    își permite singură, fără solicitare, adresele pe care le cere playerul (serverul tău și locul
+    de unde furnizorul tău își trimite fluxurile). Comunică în continuare numai cu adresele din
+    secțiunea 3.
+  </li>
+  <li>
+    <strong>Mementouri.</strong> Sistemul întreabă dacă Kepuli-TV poate afișa
+    <strong>notificări</strong> când setezi primul memento sau pornești notificările din setări. Un
+    memento este o notificare programată chiar pe dispozitiv: numește emisiunea și canalul ei și
+    nimic despre el nu este trimis nicăieri.
+  </li>
+  <li>
+    <strong>Transmiterea pe un Chromecast.</strong> Aplicațiile pentru telefon, tabletă, iPhone și
+    iPad conțin software-ul Cast de la Google; aplicația pentru televizor nu îl conține. Acesta nu
+    este pornit până când nu alegi prima dată să transmiți: o aplicație care nu transmite niciodată
+    nu trimite nimic către Google și nu caută în rețea. Din acel moment caută dispozitive Cast în
+    rețeaua ta locală. Când transmiți, adresa fluxului, care conține datele tale de autentificare
+    IPTV, este predată prin rețeaua locală dispozitivului ales de tine, iar dispozitivul preia
+    singur fluxul de la furnizorul tău. Odată pornit, software-ul Google trimite către Google date
+    proprii, descrise mai jos pentru fiecare aplicație, conform
+    <a href="https://policies.google.com/privacy" rel="noopener noreferrer">politicii de
+    confidențialitate Google</a>; dezvoltatorul Kepuli-TV nu le primește niciodată și nu le poate
+    vedea.
+  </li>
+  <li>
+    <strong>Dezvoltatorul tot nu primește nimic.</strong> Aplicațiile nu au statistici de utilizare,
+    reclame, cont sau server proprii.
+  </li>
+</ul>
+
+<h3>Pe Android</h3>
+<ul>
+  <li>
+    <strong>Motorul își vede de treaba lui.</strong> Motorul aplicației este GeckoView, motorul din
+    Firefox pentru Android, care face parte din aplicație. Lăsat ca atare, motorul unui browser
+    întreabă la pornire câteva lucruri la Mozilla și Google (dacă o pagină de conectare stă în calea
+    rețelei, în ce țară se află dispozitivul, liste de site-uri dăunătoare, setările motorului
+    însuși). Aplicația le oprește pe toate: la o măsurătoare pe o aplicație proaspăt instalată
+    (versiunea 1.13.0.1, trei minute fără niciun cont adăugat), nu a căutat nicio adresă. Android
+    însuși verifică rețeaua în felul lui, așa cum face pentru orice aplicație.
+  </li>
+  <li>
+    <strong>Ce îi comunică Google Play dezvoltatorului.</strong> Google Play instalează și
+    actualizează aplicația și îi arată dezvoltatorului totaluri: câte dispozitive o au, de ce tip,
+    în ce țări și, dacă ai acceptat să partajezi cu Google date de diagnosticare, rapoarte de
+    blocare fără datele contului tău sau ale vizionărilor tale. Acestea sunt colectate de Google
+    conform politicii de confidențialitate Google, nu de aplicație, și nimic din ele nu te numește
+    pe tine, furnizorul tău sau ce urmărești.
+  </li>
+  <li>
+    <strong>Ce i se cere sistemului Android să permită.</strong> Acces la rețea, pentru serverul
+    tău. Pe telefon sau pe tabletă, în plus: notificări, pentru mementouri; rularea în prim-plan cât
+    timp se redă ceva, cu notificarea aferentă, pentru ca sunetul să continue cu ecranul stins sau
+    cu altă aplicație în față; ținerea dispozitivului activ pentru flux în acest timp; și pornirea
+    după o repornire a dispozitivului, numai pentru a seta din nou alarmele mementourilor. Pentru ca
+    un memento să vină cât timp aplicația este închisă, numele emisiunii, canalul și ora ei sunt
+    păstrate în stocarea aplicației până se termină emisiunea. Nimic din toate acestea nu părăsește
+    dispozitivul.
+  </li>
+  <li>
+    <strong>Ce trimite software-ul Cast de la Google.</strong> Odată pornit, pornește de atunci
+    împreună cu aplicația și trimite către Google date de utilizare proprii (că s-au căutat
+    dispozitive, că o sesiune a început sau s-a încheiat, tipul telefonului și numele și versiunea
+    aplicației), fără un identificator care să poată duce la tine, criptate pe parcurs, așa cum
+    descrie Google în
+    <a href="https://developers.google.com/cast/docs/android_sender/data_disclosure" rel="noopener noreferrer">informarea
+    privind datele software-ului Cast</a>. Nici tu, nici dezvoltatorul nu puteți opri acest lucru
+    altfel decât netransmițând.
+  </li>
+  <li>
+    <strong>Fișiere.</strong> Un fișier pe care îl salvezi din player (un playlist pentru alt
+    player, setările tale, o înregistrare) ajunge în Descărcări pe dispozitiv, unde îl pot citi alte
+    aplicații cărora le permiți; un fișier de playlist conține datele tale de autentificare. Un
+    fișier pe care îl alegi pentru player este copiat în stocarea proprie a aplicației pentru a fi
+    citit și este înlocuit de următorul.
+  </li>
+  <li>
+    <strong>Linkuri și alte playere.</strong> Un link se deschide în browserul dispozitivului, iar o
+    predare către un player extern, în aplicația acelui player (secțiunea 3), nu în Kepuli-TV.
+  </li>
+</ul>
+
+<h3>Pe iPhone și iPad</h3>
+<ul>
+  <li>
+    <strong>Fără înregistrare.</strong> Aplicația nu are funcție de înregistrare, așa că ce spune
+    secțiunea 2 despre înregistrări nu i se aplică.
+  </li>
+  <li>
+    <strong>Rețeaua ta locală.</strong> Sistemul întreabă dacă Kepuli-TV poate accesa
+    <strong>rețeaua locală</strong> prima dată când transmiți sau mai devreme, dacă adresa
+    furnizorului tău se află în propria ta rețea.
+  </li>
+  <li>
+    <strong>Ce trimite software-ul Cast de la Google.</strong> Odată cu adresa fluxului,
+    Chromecastul primește titlul și, acolo unde există, adresa imaginii de copertă. Potrivit
+    declarației Google pentru propriul Cast SDK, acesta poate colecta și trimite către Google un
+    <strong>identificator al dispozitivului</strong>, <strong>locația aproximativă</strong> a
+    dispozitivului, <strong>modul în care sunt folosite ferestrele de dialog Cast</strong> și
+    <strong>date de performanță și alte date de diagnosticare</strong>, pentru statistici și pentru
+    funcționarea SDK-ului; niciuna dintre acestea nu este asociată cu identitatea ta și nu este
+    folosită pentru urmărire. Kepuli-TV oprește jurnalizarea statistică a SDK-ului.
+  </li>
+  <li>
+    <strong>Linkuri și alte aplicații.</strong> Un link (IMDb, un trailer, ghidul, această politică)
+    se deschide în vizualizarea web proprie a sistemului, peste player, iar site-ul respectiv vede
+    vizita așa cum vede oricare alta. <em>Deschide în VLC</em> predă adresa fluxului, cu datele tale
+    de autentificare, aplicației VLC de pe același dispozitiv.
+  </li>
+</ul>
+
+<h2><span class="num">7.</span>Cod la distanță</h2>
+<p>
+  Extensia nu încarcă și nu execută niciun cod din afara pachetului ei. Tot codul executabil,
+  inclusiv bibliotecile media și decodorul audio WebAssembly, este livrat în pachetul extensiei. Din
+  rețea se preiau numai conținut media și date de catalog; niciodată cod.
+</p>
+
+<h2><span class="num">8.</span>Ștergerea datelor tale</h2>
+<ul>
+  <li>
+    <strong>Memoria cache:</strong> poate fi golită oricând din setările extensiei (<em>Setări →
+    Golește memoria cache</em>).
+  </li>
+  <li>
+    <strong>Tot ce a stocat extensia:</strong> <em>Setări → Resetează tot</em> („resetare”) elimină
+    datele de autentificare, preferințele, favoritele, istoricul vizionărilor, punctele de reluare
+    și întreaga bază de date cache, precum și ce a pus extensia în stocarea de sincronizare a
+    browserului.
+  </li>
+  <li>
+    <strong>Pe Android:</strong> aceleași setări se află în aplicație, iar calea proprie a
+    sistemului Android, <strong>Setări → Aplicații → Kepuli-TV → Stocare → Golește
+    stocarea</strong>, sau eliminarea aplicației șterge tot ce a stocat aplicația. Fișierele pe care
+    le-ai salvat în Descărcări sunt ale tale și rămân până le ștergi.
+  </li>
+  <li>
+    <strong>Pe iPhone și iPad:</strong> aceleași setări se află în aplicație, iar eliminarea
+    aplicației șterge tot ce a stocat aplicația.
+  </li>
+  <li>
+    <strong>Tot:</strong> dezinstalarea extensiei elimină toate datele pe care le-a stocat pe
+    dispozitiv. Dezvoltatorul nu are ce șterge, deoarece nu i s-a trimis niciodată nimic, în afara
+    unui răspuns la dezinstalare pe care poate ai ales să îl dai și care nu conține nimic ce te-ar
+    identifica.
+  </li>
+</ul>
+
+<h2><span class="num">9.</span>Vânzarea și transferul datelor</h2>
+<p>
+  Datele utilizatorilor nu sunt vândute și nu sunt transferate unor terți. Nu sunt folosite sau
+  transferate în scopuri fără legătură cu scopul unic al extensiei și nici pentru stabilirea
+  bonității sau în scopuri de creditare. Acest lucru este garantat tehnic: dezvoltatorul nu primește
+  niciun fel de date, în afara răspunsului anonim la întrebarea de la dezinstalare, dacă alegi să
+  dai unul.
+</p>
+
+<h2><span class="num">10.</span>Copii</h2>
+<p>
+  Extensia nu se adresează copiilor sub 13 ani și nu colectează date de la ei, așa cum nu colectează
+  de la nimeni.
+</p>
+
+<h2><span class="num">11.</span>Operatorul de date și GDPR</h2>
+<p>
+  Deoarece dezvoltatorul nu primește, nu prelucrează și nu stochează date cu caracter personal,
+  folosirea extensiei nu creează nicio evidență de date cu caracter personal deținută de
+  dezvoltator. Datele de pe dispozitivul tău sunt sub controlul tău și pot fi șterse așa cum este
+  descris mai sus. Cererile persoanelor vizate (acces, rectificare, ștergere, portabilitate) se
+  adresează în practică furnizorului tău IPTV, care este el însuși operator de date.
+</p>
+
+<h2><span class="num">12.</span>Modificări</h2>
+<p>
+  Dacă această politică se modifică, versiunea actualizată este publicată la această adresă, iar
+  data din partea de sus a paginii se schimbă. Modificările importante sunt menționate în notele de
+  lansare ale extensiei.
+</p>
+
+<h2><span class="num">13.</span>Contact</h2>
+<p>
+  BigTimeSam<br>
+  <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>
+</p>

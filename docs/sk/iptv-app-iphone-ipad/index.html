@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Zavrieť" data-previous="Predchádzajúci obrázok" data-next="Nasledujúci obrázok" data-screenshot="Snímka obrazovky">
@@ -107,23 +107,30 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>Kepuli-TV na iPhone a iPade</h1>
 <p class="lead">Aplikácia Kepuli-TV prehráva tvoje vlastné predplatné IPTV na iPhone alebo
 iPade: živé kanály s programovým sprievodcom, filmy a seriály. Neobsahuje
 žiadne kanály ani poskytovateľa. Prinesieš si playlist M3U, účet Xtream
 Codes alebo portál Stalker, ktorý už máš.</p>
 
+</div>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="pripoj-svoje-predplatné">Pripoj svoje predplatné</h2>
 
-<ol>
+<ol class="steps">
   <li>Otvor Kepuli-TV. Prvýkrát sa spýta, ako sa dostať k tvojmu
 poskytovateľovi.</li>
   <li>Vlož adresu, ktorú ti poslal poskytovateľ. Odkaz, ktorý obsahuje tvoje
 používateľské meno a heslo, vyplní ostatné polia sám.</li>
   <li>Stlač <strong>Pripojiť</strong>. Zobrazia sa tvoje kanály, filmy a seriály.</li>
 </ol>
-
+</section>
+<section class="panel">
 <h2 id="tri-druhy-predplatného">Tri druhy predplatného</h2>
 
 <ul>
@@ -134,7 +141,8 @@ pochádza z adresy XMLTV, ktorú uvádza playlist alebo ktorú zadáš.</li>
   <li><strong>Portál Stalker</strong>: adresa portálu a MAC adresa, ktorú poskytovateľ
 zaregistroval pre tvoj box.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="prenášať-na-chromecast">Prenášať na Chromecast</h2>
 
 <ul>
@@ -151,7 +159,8 @@ ukončí reláciu, potom obraz pokračuje tu.</li>
 keď ho server poskytovateľa nechá čítať iné zariadenie. Všetko ostatné,
 napríklad film MKV, sa prehráva tu a Kepuli-TV to oznámi.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="pripomienky">Pripomienky</h2>
 
 <ul>
@@ -161,7 +170,8 @@ napríklad film MKV, sa prehráva tu a Kepuli-TV to oznámi.</li>
 oznámenia</strong>, pripomienka príde ako oznámenie minútu pred začiatkom
 relácie, aj keď je Kepuli-TV zatvorená. Ťukni na ňu a kanál sa spustí.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="ako-sa-aplikácia-správa">Ako sa aplikácia správa</h2>
 
 <ul>
@@ -184,22 +194,25 @@ povolenia, preto na iPhone a iPade chýba tlačidlo <strong>Nahrať</strong>, <s
 aj naplánované nahrávania. Archív kanála (catch-up) sa prehráva ako
 zvyčajne a Kepuli-TV v prehliadači na počítači nahráva.</li>
 </ul>
-
+</section>
+<section class="panel wide">
 <h2 id="dobré-vedieť">Dobré vedieť</h2>
 
 <ul>
   <li>Samotná Kepuli-TV nič nezbiera. Čo posiela Googlu časť aplikácie pre
-Chromecast, je v <a href="../../privacy/">zásadách ochrany súkromia</a> (po anglicky).</li>
-  <li>Licencie kódu, na ktorom aplikácia stojí, sú na <a href="../../licences/">stránke
-licencií</a> (po anglicky).</li>
+Chromecast, je v <a href="../../sk/privacy/">zásadách ochrany súkromia</a>.</li>
+  <li>Licencie kódu, na ktorom aplikácia stojí, sú na <a href="../../sk/licences/">stránke
+licencií</a>.</li>
   <li>Otázky a chyby: <a href="https://github.com/BigTimeSam/kepuli-tv/issues" target="_blank" rel="noopener">hlásenia projektu na
 GitHube</a>.</li>
 </ul>
+</section>
+</div>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, Licencia MIT. <a href="../../privacy/">Zásady ochrany súkromia</a>, <a href="../../terms/">Podmienky používania</a> (po anglicky)</p>
-  <p>Kepuli-TV je iba prehrávač a nie je spojený so žiadnym poskytovateľom IPTV ani so spoločnosťami Google, Mozilla či Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Licencia MIT. <a href="../../sk/privacy/">Zásady ochrany súkromia</a>, <a href="../../sk/terms/">Podmienky používania</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Zdrojový kód na GitHube</a>. Verzia 1.19.1.</p>
+  <p>Kepuli-TV je iba prehrávač: nezávislý projekt, ktorý nie je spojený so žiadnym poskytovateľom IPTV ani so žiadnou inou spoločnosťou. Názvy a logá prehliadačov sú ochranné známky ich vlastníkov.</p>
 </footer>
 
 </div>

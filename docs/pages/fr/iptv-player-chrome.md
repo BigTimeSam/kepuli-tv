@@ -44,9 +44,11 @@ vaut que pour ce serveur.
 
 ## À savoir
 
-- Chrome sur Android et sur iPhone n’installe pas d’extensions. Sur un
-  téléphone, voir [Android](/iptv-player-android/) et
-  [iPhone](/iptv-player-iphone/).
+- Microsoft Edge a la même extension dans sa propre boutique, Edge Add-ons.
+- Chrome sur Android et sur iPhone n’installe pas d’extensions. Pour un
+  téléphone, une tablette ou un téléviseur, voir [l’application
+  Android](/iptv-app-android/) ; l’[iPhone](/iptv-player-iphone/) a sa propre
+  page.
 - Les fichiers MKV se lisent dans l’onglet, déplacement dans le fichier
   compris, avec le son AC-3, E-AC-3 et DTS : voir
   [Le MKV dans le navigateur](/mkv-player-browser/).

@@ -1,16 +1,18 @@
 ---
 title: Luajtës IPTV për Android në Firefox, falas | Kepuli-TV
-description: Shiko abonimin tënd IPTV në telefon ose tablet Android pa aplikacion të veçantë. Kepuli-TV instalohet si shtesë në Firefox për Android, falas dhe me kod të hapur.
+description: Shiko abonimin tënd IPTV në Firefox, në telefon ose tablet Android. Kepuli-TV instalohet si shtesë në Firefox për Android, falas dhe me kod të hapur.
 alt: Kepuli-TV duke luajtur një kanal drejtpërdrejt pranë listës së kanaleve
 ---
 
 # Luajtës IPTV për Android, në Firefox
 
-Në një telefon ose tablet Android, Kepuli-TV punon në Firefox, i cili
-instalon shtesa aty njësoj si në kompjuter. Chrome për Android nuk instalon
-shtesa, ndaj mbetet Firefox-i. Merr të njëjtin luajtës: kanale drejtpërdrejt
-me udhëzues programesh, filma dhe seriale nga lista jote M3U, llogaria
-Xtream Codes ose portali Stalker.
+Kepuli-TV ka [aplikacionin e vet për Android](/iptv-app-android/), në testim
+në Google Play, për telefonin, tabletin dhe televizorin. Kjo faqe është për
+ata që e parapëlqejnë në shfletues: në një telefon ose tablet Android ai punon
+në Firefox, i cili instalon shtesa aty njësoj si në kompjuter. Chrome për
+Android nuk instalon shtesa, ndaj mbetet Firefox-i. Merr të njëjtin luajtës:
+kanale drejtpërdrejt me udhëzues programesh, filma dhe seriale nga lista jote
+M3U, llogaria Xtream Codes ose portali Stalker.
 
 ## Instaloje në Android
 
@@ -41,8 +43,8 @@ Xtream Codes ose portali Stalker.
 
 ## Mirë të dihet
 
-- Android TV ose një kuti televizori nuk janë provuar: kjo është për
-  telefona dhe tabletë me Firefox.
+- Për Android TV dhe Google TV ka [aplikacionin](/iptv-app-android/): kjo faqe
+  është për telefona dhe tabletë me Firefox.
 - Në iPhone rruga është një shfletues tjetër: shih
   [iPhone](/iptv-player-iphone/).
 - Gjithçka tjetër gjendet te [udhëzuesi i përdorimit](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (në anglisht).

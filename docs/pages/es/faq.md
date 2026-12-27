@@ -1,18 +1,18 @@
 ---
 title: Preguntas y respuestas | Kepuli-TV – Reproductor IPTV
-description: ¿Kepuli-TV es gratis? ¿Incluye canales? ¿Funciona en Android y en el iPhone? Respuestas breves sobre la extensión de reproductor IPTV para Chrome y Firefox.
+description: ¿Kepuli-TV es gratis? ¿Incluye canales? ¿Funciona en Android y en el iPhone? Respuestas breves sobre el reproductor IPTV para Chrome, Firefox, Edge y Android.
 alt: Kepuli-TV reproduce un canal en directo junto a la lista de canales
 ---
 
 # Preguntas y respuestas
 
-Respuestas breves sobre Kepuli-TV, la extensión gratuita de reproductor IPTV
-para Chrome y Firefox, con un enlace a la página que explica los pasos.
+Respuestas breves sobre Kepuli-TV, el reproductor IPTV gratuito para Chrome,
+Firefox, Edge y Android, con un enlace a la página que explica los pasos.
 
 ## ¿Kepuli-TV es gratis?
 
 Sí. Es gratuito y de código abierto, con licencia MIT. No hay cuenta que abrir
-con nosotros ni versión de pago, y la extensión no nos envía nada.
+con nosotros ni versión de pago, y el reproductor no nos envía nada.
 
 ## ¿Kepuli-TV incluye canales?
 
@@ -23,25 +23,36 @@ IPTV.
 
 ## ¿En qué navegadores funciona?
 
-En Google Chrome 116 o posterior y Mozilla Firefox 130 o posterior en un
-ordenador, en Firefox para Android 142 o posterior y en Orion en el iPhone.
-Consulta [Chrome](/iptv-player-chrome/), [Firefox](/iptv-player-firefox/),
-[Android](/iptv-player-android/) e [iPhone](/iptv-player-iphone/).
+En Google Chrome 116 o posterior, Mozilla Firefox 130 o posterior y Microsoft
+Edge en un ordenador, en Firefox para Android 142 o posterior y en Orion en el
+iPhone. Consulta [Chrome](/iptv-player-chrome/),
+[Firefox](/iptv-player-firefox/), [Android](/iptv-player-android/) e
+[iPhone](/iptv-player-iphone/).
 
 ## ¿Kepuli-TV está vinculado a algún proveedor de IPTV?
 
-No, y tampoco a Google, Mozilla ni Kagi. Úsalo solo para contenido que tengas
-derecho a ver.
+No, ni a ninguna otra empresa: es un proyecto independiente. Úsalo solo para
+contenido que tengas derecho a ver.
 
 ## ¿Funciona en Android?
 
-Sí, en Firefox para Android. Chrome para Android no instala extensiones. Los
-pasos están en la [página de Android](/iptv-player-android/).
+Sí. Kepuli-TV es una aplicación propia para móviles y tabletas Android, en
+pruebas en Google Play: apuntarse a la prueba son tres pasos, que están en la
+[página de la aplicación para Android](/iptv-app-android/). También funciona
+en [Firefox para Android](/iptv-player-android/). Chrome para Android no
+instala extensiones.
+
+## ¿Funciona en Android TV y Google TV?
+
+Sí, con la misma [aplicación para Android](/iptv-app-android/), que se maneja
+con el mando a distancia. Te apuntas a la prueba en un móvil o un ordenador e
+instalas la aplicación desde la Play Store del propio televisor.
 
 ## ¿Funciona en el iPhone?
 
 Sí, en el navegador Orion, que instala complementos de Firefox en iOS. Safari
 no lo hace. Los pasos están en la [página del iPhone](/iptv-player-iphone/).
+Próximamente habrá una aplicación propia para el iPhone y el iPad.
 
 ## ¿Cómo añado una lista M3U?
 
@@ -71,9 +82,8 @@ pestaña. Consulta [MKV en el navegador](/mkv-player-browser/).
 
 ## ¿Necesito un reproductor multimedia aparte?
 
-No. Todo se reproduce en la pestaña del navegador. Para el raro archivo que
-el navegador no puede reproducir, el menú del reproductor pasa la emisión a
-VLC.
+No. Todo se reproduce en el propio Kepuli-TV. Para el raro archivo que no
+puede reproducir, el menú del reproductor pasa la emisión a VLC.
 
 ## ¿Puedo grabar?
 
@@ -83,9 +93,9 @@ grabaciones son para tu uso personal.
 
 ## ¿Dónde se guardan mi usuario y mi contraseña?
 
-En el almacenamiento del propio navegador, en tu dispositivo. Solo llegan a
-tus otros ordenadores si activas la sincronización e incluyes las
-contraseñas. Consulta la [política de privacidad](/privacy/).
+En el almacenamiento del propio reproductor, en tu dispositivo. Solo llegan a
+tus otros ordenadores si activas la sincronización e incluyes las contraseñas.
+Consulta la [política de privacidad](/privacy/).
 
 ## ¿Qué idiomas habla?
 
@@ -93,6 +103,8 @@ Treinta, y se cambian en los ajustes.
 
 ## Algo no funciona. ¿Dónde pregunto?
 
-La [guía de usuario](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (en inglés) explica las causas habituales. Si
-es un error, abre una [incidencia en GitHub](https://github.com/BigTimeSam/kepuli-tv/issues)
-con tu navegador y los pasos, y no incluyas tus credenciales.
+La [guía de
+usuario](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong)
+(en inglés) explica las causas habituales. Si es un error, abre una
+[incidencia en GitHub](https://github.com/BigTimeSam/kepuli-tv/issues) con tu
+navegador o dispositivo y los pasos, y no incluyas tus credenciales.

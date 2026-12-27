@@ -1,13 +1,15 @@
 ---
 title: IPTV reproduktor (player) za Android u Firefoxu, besplatan | Kepuli-TV
-description: Gledaj vlastitu IPTV pretplatu na Android telefonu ili tabletu bez zasebne aplikacije. Kepuli-TV se instalira u Firefox za Android kao dodatak, besplatan i otvorenog koda.
+description: Gledaj vlastitu IPTV pretplatu u Firefoxu na Android telefonu ili tabletu. Kepuli-TV se instalira u Firefox za Android kao dodatak, besplatan i otvorenog koda.
 alt: Kepuli-TV reproducira kanal uživo pokraj popisa kanala
 ---
 
 # IPTV reproduktor za Android, u Firefoxu
 
-Na Android telefonu ili tabletu Kepuli-TV radi u Firefoxu, koji ondje
-instalira dodatke kao i na računalu. Chrome za Android ne instalira
+Kepuli-TV ima i [zasebnu aplikaciju za Android](/iptv-app-android/), na
+testiranju na Google Playu, za telefon, tablet i televizor. Ova je stranica
+za one koji ga radije žele u pregledniku: na Android telefonu ili tabletu
+radi u Firefoxu, koji ondje instalira dodatke kao i na računalu. Chrome za Android ne instalira
 proširenja, pa ostaje Firefox. Dobivaš isti reproduktor: kanale uživo s TV
 vodičem, filmove i serije iz vlastitog M3U popisa za reprodukciju, Xtream
 Codes računa ili Stalker portala.
@@ -42,8 +44,8 @@ Codes računa ili Stalker portala.
 
 ## Dobro je znati
 
-- Android TV i TV prijamnici nisu isprobani: ovo je za telefone i tablete s
-  Firefoxom.
+- Za Android TV i Google TV postoji [aplikacija](/iptv-app-android/): ovo je
+  za telefone i tablete s Firefoxom.
 - Na iPhoneu put vodi kroz drugi preglednik: vidi
   [iPhone](/iptv-player-iphone/).
 - Sve ostalo je u [korisničkom priručniku](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (na engleskom).

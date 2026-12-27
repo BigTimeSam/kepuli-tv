@@ -80,8 +80,8 @@ Codes-account of het Stalker-portal mee dat je al hebt.
 ## Goed om te weten
 
 - Kepuli-TV verzamelt zelf niets. Wat het Chromecast-deel van de app naar
-  Google stuurt, staat in het [privacybeleid](/privacy/) (in het Engels).
+  Google stuurt, staat in het [privacybeleid](/privacy/).
 - De licenties van de code waarop de app is gebouwd, staan op de
-  [licentiepagina](/licences/) (in het Engels).
+  [licentiepagina](/licences/).
 - Vragen en fouten: [de issues van het project op
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).

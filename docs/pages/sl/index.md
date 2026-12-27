@@ -1,18 +1,19 @@
 # Kepuli-TV – IPTV Player
 
-Brezplačen, odprtokoden predvajalnik IPTV za Chrome in Firefox. Prinesi svoj
-račun Xtream Codes, seznam predvajanja M3U ali portal Stalker in glej
-televizijo v živo, filme in serije v zavihku brskalnika. Ni aplikacije, ki bi
-jo bilo treba namestiti, ne računa pri nas, tvoji podatki pa ostanejo v
-tvojem brskalniku.
+Brezplačen, odprtokoden predvajalnik IPTV za Chrome, Firefox in Edge ter
+aplikacija za telefone, tablice in televizorje z Androidom. Prinesi svoj račun
+Xtream Codes, seznam predvajanja M3U ali portal Stalker in glej televizijo v
+živo, filme in serije. Računa pri nas ni, tvoji podatki pa ostanejo na tvoji
+napravi.
 
-| Brskalnik | Namestitev |
+| Naprava ali brskalnik | Namestitev |
 | --- | --- |
 | Google Chrome 116 ali novejši | [Spletna trgovina Chrome](https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi) |
 | Mozilla Firefox 130 ali novejši | [Dodatki za Firefox](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
+| Microsoft Edge | [Dodatki za Edge](https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj) |
+| Telefon, tablica ali televizor z Androidom: aplikacija | V preizkušanju v Googlu Play, glej [Aplikacija za Android](#aplikacija-za-android) |
 | Android: Firefox za Android 142 ali novejši | [Dodatki za Firefox](https://addons.mozilla.org/firefox/addon/kepuli-tv/), glej [Na telefonu ali tablici](#na-telefonu-ali-tablici) |
 | iPhone (iOS): Orion | Orionov lastni seznam razširitev, glej [Na telefonu ali tablici](#na-telefonu-ali-tablici) |
-| Telefon, tablica ali televizor z Androidom: aplikacija | V preizkušanju v Googlu Play, glej [Aplikacija za Android](#aplikacija-za-android) |
 
 **[Oglej si štiriminutno predstavitev na YouTubu](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -23,10 +24,11 @@ tridesetih jezikih.
 ## Glavne zmožnosti
 
 - **Televizija v živo** po državah in temah, s tem, kar je zdaj na sporedu,
-  interaktivnim programskim vodičem, catch-upom in iskanjem oddaj
+  interaktivnim programskim vodičem, catch-upom in iskanjem oddaj; kanal,
+  katerega pretok sega v preteklost, previješ nazaj, do koder sega
 - **Filmi in serije** kot naslovnice ali seznam, filtrirani po kategoriji in
   dolžini, z opisom, oceno, režiserjem, igralci, podobnimi naslovi in obliko
-  datoteke ter podatkom, ali se predvaja v tvojem brskalniku; ogledani filmi
+  datoteke ter podatkom, ali se predvaja na tvoji napravi; ogledani filmi
   so označeni, predvajanje se nadaljuje tam, kjer si končal, in sledi
   naslednja epizoda
 - **Začetna stran** s tem, kar si pustil na pol poti, kar je na tvojih kanalih
@@ -34,7 +36,8 @@ tridesetih jezikih.
 - **MKV v brskalniku**, tudi s previjanjem, s podnapisi v velikosti in slogu,
   ki ju izbereš, in z vsako zvočno sledjo, tudi AC-3, E-AC-3 in DTS
 - **Snemanje** kanala, ki ga gledaš, ali oddaje, načrtovane iz vodiča;
-  posnetek ostane v brskalniku in ga shraniš kot datoteko, ko želiš
+  posnetek ostane v predvajalniku in ga shraniš kot datoteko, ko želiš, takega,
+  kot je bil oddajan, ali stisnjenega na približno polovico velikosti
 - **Dva kanala vzporedno**, če naročnina dovoljuje dva pretoka ali imaš drug
   račun pri istem ponudniku
 - **Priljubljeni** povsod, lastni seznami kanalov ter samo države in
@@ -42,12 +45,13 @@ tridesetih jezikih.
 - **Več računov** drug ob drugem in sinhronizacija med računalniki prek
   sinhronizacije brskalnika, izklopljena, dokler je ne vklopiš
 - **Chromecast**, slika v sliki in predaja v VLC ali drug predvajalnik
-- **Narejen za tipkovnico**, v tridesetih jezikih, temen ali svetel
+- **Narejen za tipkovnico**, prst in daljinski upravljalnik, v tridesetih
+  jezikih, temen ali svetel
 
 ## Prvi koraki
 
 1. Namesti Kepuli-TV iz trgovine svojega brskalnika in klikni njegovo ikono v
-   orodni vrstici.
+   orodni vrstici ali pa odpri aplikacijo za Android.
 2. Prilepi naslov M3U svojega ponudnika (ali izberi seznam predvajanja kot
    datoteko) ali vnesi strežnik Xtream Codes, uporabniško ime in geslo ali pa
    portal Stalker z naslovom MAC, ki je registriran za tvojo naročnino.
@@ -159,7 +163,7 @@ prijave na GitHubu, ki sprašujejo po njih, pa se zaprejo. Kepuli-TV ni povezan
 z nobenim ponudnikom, njegovega imena in logotipa pa ni dovoljeno uporabljati
 za oglaševanje ali priporočanje katerega od njih.
 
-Tvoji prijavni podatki so shranjeni v lastni shrambi brskalnika na tvojem
-računalniku, do drugih računalnikov pa pridejo le, če vklopiš sinhronizacijo
+Tvoji prijavni podatki so shranjeni v lastni shrambi predvajalnika na tvoji
+napravi, do drugih računalnikov pa pridejo le, če vklopiš sinhronizacijo
 in vključiš gesla. Glej [pravilnik o zasebnosti](https://kepuli.tv/privacy/)
 in [pogoje uporabe](https://kepuli.tv/terms/).

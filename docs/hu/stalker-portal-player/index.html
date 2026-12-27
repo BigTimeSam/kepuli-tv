@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Bezárás" data-previous="Előző kép" data-next="Következő kép" data-screenshot="Képernyőkép">
@@ -60,9 +60,11 @@
   <button type="button" class="site-menu" aria-label="Menü" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../../hu/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Kezdőlap</a>
+    <a href="../../hu/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Androidos alkalmazás</a>
     <details class="current">
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Útmutatók</summary>
       <ul>
+        <li><a href="../../hu/iptv-app-android/">IPTV-lejátszó Androidra</a></li>
         <li><a href="../../hu/iptv-player-chrome/">IPTV-lejátszó Chrome-hoz</a></li>
         <li><a href="../../hu/iptv-player-firefox/">IPTV-lejátszó Firefoxhoz</a></li>
         <li><a href="../../hu/iptv-player-android/">IPTV-lejátszó Androidra, a Firefoxban</a></li>
@@ -125,25 +127,44 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>Stalker portál a böngészőben</h1>
 <p class="lead">Az a szolgáltató, amely MAG beltéri egységekhez árulja a szolgáltatását,
 egy portálcímet ad, amely gyakran <code>/c/</code> végű, és regisztrál egy MAC-címet
 az egységhez. Felhasználónév és jelszó nincs. A Kepuli-TV egy böngészőlapról
 beszél az ilyen portállal, így az előfizetés az egység nélkül is nézhető.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Böngészőbővítmény</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener">Hozzáadás a Chrome-hoz</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener">Hozzáadás a Firefoxhoz</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Androidon a Kepuli-TV a Firefoxba telepíthető: <a href="../../hu/iptv-player-android/">így állíthatod be</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Alkalmazás</p>
+<p class="stores">
+  <a data-store="android" href="../../hu/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone és iPad<small>Hamarosan</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Inkább böngészőt használnál? Androidon a Kepuli-TV a Firefoxba is telepíthető: <a href="../../hu/iptv-player-android/">így állíthatod be</a>.</p>
 <p class="phone-note ios">iPhone-on a Kepuli-TV az Orion böngészőbe telepíthető: <a href="../../hu/iptv-player-iphone/">így állíthatod be</a>.</p>
+</div>
 <figure class="shot">
   <a href="../../img/01-channels.png"><img src="../../img/01-channels.png" width="1280" height="800" alt="Élő csatornák a Kepuli-TV-ben, az egyik a lista mellett megy"></a>
   <figcaption>Minden, ami látható, kitalált bemutató tartalom.</figcaption>
 </figure>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="csatlakozás-egy-portálhoz">Csatlakozás egy portálhoz</h2>
 
-<ol>
+<ol class="steps">
   <li>Telepítsd a Kepuli-TV-t, és kattints az ikonjára az eszköztáron.</li>
   <li>Illeszd be a portál címét az <strong>Előfizetési vagy lejátszási lista címe</strong>
 mezőbe. A <code>/c/</code> végű címet az űrlap felismeri, és átvált a
@@ -155,8 +176,9 @@ gombot, amikor a böngésző megkérdezi, elérheti-e a Kepuli-TV a portált.</l
 
 <aside class="note important"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.6"/><circle cx="10" cy="6.3" r=".9" fill="currentColor" stroke="none"/></svg><p>Csak a saját előfizetésedhez regisztrált MAC-címet használd. Másét vagy
 megosztott listáról származót nem szabad használni: lásd a
-<a href="../../terms/">felhasználási feltételeket</a>.</p></aside>
-
+<a href="../../hu/terms/">felhasználási feltételeket</a>.</p></aside>
+</section>
+<section class="panel">
 <h2 id="ami-működik">Ami működik</h2>
 
 <ul>
@@ -167,7 +189,8 @@ megosztott listáról származót nem szabad használni: lásd a
 kapcsolatra érvényes, ezért a lejátszó újat kér, valahányszor újra
 megnyílik egy élő adatfolyam.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="ami-még-nem">Ami még nem</h2>
 
 <ul>
@@ -175,7 +198,8 @@ megnyílik egy élő adatfolyam.</li>
   <li><strong>A szinkronizálás</strong> kihagyja a Stalker fiókot, hacsak a <strong>Jelszavak is</strong>
 nincs bekapcsolva, mert a MAC-cím felér egy jelszóval.</li>
 </ul>
-
+</section>
+<section class="panel wide">
 <h2 id="hogyan-éri-el-a-portált">Hogyan éri el a portált</h2>
 
 <p>A portál MAG egységre számít: a MAC-címre egy sütiben, és arra, hogy a
@@ -184,21 +208,37 @@ nem tudja beállítani, ezért a bővítmény állítja be őket, kizárólag a 
 a portál szerveréhez intézett kéréseihez, és a szabály megszűnik, amikor a
 böngésző bezárul. A részletek a
 <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#stalker-portals" target="_blank" rel="noopener">felhasználói útmutatóban</a> (angolul) vannak.</p>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Szerezd meg a Kepuli-TV-t</h2>
 <p>Ingyenes és nyílt forráskódú. Csatornák nem járnak hozzá: hozd a saját előfizetésedet, és csak olyan tartalomhoz használd, amelyet jogod van nézni.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Böngészőbővítmény</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener">Hozzáadás a Chrome-hoz</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener">Hozzáadás a Firefoxhoz</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=stalker-portal-player-end" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Androidon a Kepuli-TV a Firefoxba telepíthető: <a href="../../hu/iptv-player-android/">így állíthatod be</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Alkalmazás</p>
+<p class="stores">
+  <a data-store="android" href="../../hu/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone és iPad<small>Hamarosan</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Inkább böngészőt használnál? Androidon a Kepuli-TV a Firefoxba is telepíthető: <a href="../../hu/iptv-player-android/">így állíthatod be</a>.</p>
 <p class="phone-note ios">iPhone-on a Kepuli-TV az Orion böngészőbe telepíthető: <a href="../../hu/iptv-player-iphone/">így állíthatod be</a>.</p>
 </section>
 
 <nav class="guides" aria-labelledby="guides">
 <h2 id="guides">Útmutatók</h2>
 <ul>
+  <li><a href="../../hu/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-lejátszó Androidra</strong></a></li>
   <li><a href="../../hu/iptv-player-chrome/"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-lejátszó Chrome-hoz</strong></a></li>
   <li><a href="../../hu/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-lejátszó Firefoxhoz</strong></a></li>
   <li><a href="../../hu/iptv-player-android/"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-lejátszó Androidra, a Firefoxban</strong></a></li>
@@ -208,14 +248,13 @@ böngésző bezárul. A részletek a
   <li><a href="../../hu/stalker-portal-player/" aria-current="page"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Stalker portál a böngészőben</strong></a></li>
   <li><a href="../../hu/iptv-epg-guide/"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-lejátszó műsorfüzettel</strong></a></li>
   <li><a href="../../hu/mkv-player-browser/"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV a böngészőben, hanggal és felirattal</strong></a></li>
-  <li><a href="../../hu/faq/"><img src="../../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Kérdések és válaszok</strong></a></li>
 </ul>
 </nav>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, MIT-licenc. <a href="../../privacy/">Adatvédelmi irányelvek</a>, <a href="../../terms/">Felhasználási feltételek</a> (angolul)</p>
-  <p>A Kepuli-TV csupán lejátszó, és nem áll kapcsolatban egyetlen IPTV-szolgáltatóval, a Google-lel, a Mozillával vagy a Kagival sem.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, MIT-licenc. <a href="../../hu/privacy/">Adatvédelmi irányelvek</a>, <a href="../../hu/terms/">Felhasználási feltételek</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Forráskód a GitHubon</a>. 1.19.1 verzió.</p>
+  <p>A Kepuli-TV csupán lejátszó: független projekt, amely nem áll kapcsolatban sem IPTV-szolgáltatóval, sem más céggel. A böngészők neve és logója a tulajdonosaik védjegye.</p>
 </footer>
 
 </div>

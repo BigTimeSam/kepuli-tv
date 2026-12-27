@@ -1,18 +1,18 @@
 ---
 title: Vragen en antwoorden | Kepuli-TV – IPTV-speler
-description: Is Kepuli-TV gratis? Zitten er zenders bij? Werkt het op Android en de iPhone? Korte antwoorden over de IPTV-speler als extensie voor Chrome en Firefox.
+description: Is Kepuli-TV gratis? Zitten er zenders bij? Werkt het op Android en de iPhone? Korte antwoorden over de IPTV-speler voor Chrome, Firefox, Edge en Android.
 alt: Kepuli-TV speelt een live zender af naast de zenderlijst
 ---
 
 # Vragen en antwoorden
 
-Korte antwoorden over Kepuli-TV, de gratis IPTV-speler als extensie voor
-Chrome en Firefox, met een link naar de pagina waar de stappen staan.
+Korte antwoorden over Kepuli-TV, de gratis IPTV-speler voor Chrome, Firefox,
+Edge en Android, met een link naar de pagina waar de stappen staan.
 
 ## Is Kepuli-TV gratis?
 
 Ja. Het is gratis en open source onder de MIT-licentie. Er is geen account
-bij ons, geen betaalde versie, en de extensie stuurt ons niets.
+bij ons, geen betaalde versie, en de speler stuurt ons niets.
 
 ## Zitten er zenders bij Kepuli-TV?
 
@@ -23,25 +23,36 @@ IPTV-abonnementen aan.
 
 ## In welke browsers werkt het?
 
-Google Chrome 116 of nieuwer en Mozilla Firefox 130 of nieuwer op een
-computer, Firefox voor Android 142 of nieuwer, en Orion op de iPhone. Zie
+Google Chrome 116 of nieuwer, Mozilla Firefox 130 of nieuwer en Microsoft Edge
+op een computer, Firefox voor Android 142 of nieuwer, en Orion op de iPhone.
+Zie
 [Chrome](/iptv-player-chrome/), [Firefox](/iptv-player-firefox/),
 [Android](/iptv-player-android/) en [iPhone](/iptv-player-iphone/).
 
 ## Is Kepuli-TV verbonden aan een IPTV-aanbieder?
 
-Nee, en ook niet aan Google, Mozilla of Kagi. Gebruik het alleen voor
-content waarvoor je kijkrecht hebt.
+Nee, en ook niet aan een ander bedrijf: het is een onafhankelijk project.
+Gebruik het alleen voor content waarvoor je kijkrecht hebt.
 
 ## Werkt het op Android?
 
-Ja, in Firefox voor Android. Chrome voor Android installeert geen
-extensies. De stappen staan op de [Android-pagina](/iptv-player-android/).
+Ja. Kepuli-TV is er als eigen app voor Android-telefoons en -tablets, in test
+op Google Play: meedoen aan de test kost drie stappen, die op de
+[pagina van de Android-app](/iptv-app-android/) staan. Het werkt ook in
+[Firefox voor Android](/iptv-player-android/). Chrome voor Android installeert
+geen extensies.
+
+## Werkt het op Android TV en Google TV?
+
+Ja, als dezelfde [Android-app](/iptv-app-android/), bediend met de
+afstandsbediening. Je meldt je op een telefoon of computer aan voor de test en
+installeert de app uit de Play Store van de tv zelf.
 
 ## Werkt het op de iPhone?
 
 Ja, in de browser Orion, die op iOS Firefox-add-ons installeert. Safari
 doet dat niet. De stappen staan op de [iPhone-pagina](/iptv-player-iphone/).
+Een eigen app voor de iPhone en de iPad is op komst.
 
 ## Hoe voeg ik een M3U-afspeellijst toe?
 
@@ -71,9 +82,8 @@ hervatposities, en MKV-bestanden spelen af in het tabblad. Zie
 
 ## Heb ik een aparte mediaspeler nodig?
 
-Nee. Alles speelt af in het tabblad van de browser. Voor dat ene bestand
-dat de browser niet kan afspelen, geeft het menu van de speler de stream
-door aan VLC.
+Nee. Alles speelt af in Kepuli-TV zelf. Voor dat ene bestand dat het niet kan
+afspelen, geeft het menu van de speler de stream door aan VLC.
 
 ## Kan ik opnemen?
 
@@ -83,7 +93,7 @@ voor eigen gebruik.
 
 ## Waar worden mijn gebruikersnaam en wachtwoord bewaard?
 
-In de eigen opslag van de browser op je apparaat. Ze komen alleen op je
+In de eigen opslag van de speler op je apparaat. Ze komen alleen op je
 andere computers als je synchronisatie aanzet en wachtwoorden meeneemt. Zie
 het [privacybeleid](/privacy/).
 
@@ -95,4 +105,4 @@ Dertig, te wisselen in de instellingen.
 
 De [handleiding](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#if-something-goes-wrong) (in het Engels) behandelt de gebruikelijke oorzaken. Open
 voor een fout een [GitHub-issue](https://github.com/BigTimeSam/kepuli-tv/issues)
-met je browser en de stappen, en laat je inloggegevens weg.
+met je browser of apparaat en de stappen, en laat je inloggegevens weg.

@@ -73,8 +73,8 @@ Codes-konto eller den Stalker-portal du redan har.
 ## Bra att veta
 
 - Kepuli-TV samlar inte in något själv. Vad appens Chromecast-del skickar
-  till Google står i [integritetspolicyn](/privacy/) (på engelska).
+  till Google står i [integritetspolicyn](/privacy/).
 - Licenserna för koden som appen bygger på finns på
-  [licenssidan](/licences/) (på engelska).
+  [licenssidan](/licences/).
 - Frågor och fel: [projektets ärenden på
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).

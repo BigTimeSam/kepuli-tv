@@ -59,7 +59,7 @@ archívuma, ezért a szolgáltatástól függ, milyen messzire nyúlik vissza.
 
 Keskeny képernyőn a műsorfüzet szinte mindent a rácsnak ad: húzással
 mozoghatsz az időben, és ha rákoppintasz egy műsorra, az adatai alulról
-felcsúszó lapon nyílnak meg. Lásd: [Android](/iptv-player-android/) és
+felcsúszó lapon nyílnak meg. Lásd: [Android](/iptv-app-android/) és
 [iPhone](/iptv-player-iphone/).
 
 Az egész a [felhasználói útmutatóban](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (angolul) olvasható.

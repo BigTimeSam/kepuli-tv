@@ -1,11 +1,38 @@
 {
- "frontTitle": "Kepuli-TV – IPTV-mängija Chrome'ile ja Firefoxile, tasuta ja avatud lähtekoodiga",
- "meta": "Brauserilaienduse Kepuli-TV README, versioon {version}.",
+ "frontTitle": "Kepuli-TV – IPTV-mängija Chrome'ile, Firefoxile, Edge'ile ja Androidile, tasuta ja avatud lähtekoodiga",
+ "version": "Versioon {version}",
+ "heroTitle": "Sinu IPTV-tellimus arvutis, telefonis ja teleris",
  "source": "Lähtekood GitHubis",
- "lead": "Sinu oma IPTV-tellimus brauseri kaardil: otsekanalid koos saatekavaga, filmid ja sarjad, salvestamine, kolmekümnes keeles. Tasuta ja avatud lähtekoodiga.",
+ "lead": "Otsekanalid koos saatekavaga, filmid, sarjad ja salvestamine: brauseri kaardil ning Androidis omaette rakenduses. Tasuta, avatud lähtekoodiga ja kolmekümnes keeles.",
  "addChrome": "Lisa Chrome'i",
  "addFirefox": "Lisa Firefoxile",
- "noteAndroid": "Androidis paigaldatakse Kepuli-TV Firefoxi:",
+ "addEdge": "Lisa Edge'i",
+ "extension": "Brauserilaiendus",
+ "app": "Rakendus",
+ "iosApp": "iPhone ja iPad",
+ "soon": "Tulekul",
+ "android": "Androidi rakendus",
+ "androidTitle": "Sinu telefonis, tahvelarvutis ja teleris",
+ "androidText": "Androidi rakendus on sama mängija, kohandatud sõrmele ja kaugjuhtimispuldile. See on Google Plays testimisel ja liituda võib igaüks: kolm sammu, paar minutit, tasuta.",
+ "stepTitles": [
+  "Liitu testijatega",
+  "Hakka testijaks",
+  "Paigalda rakendus"
+ ],
+ "stepTexts": [
+  "Ava grupp, olles sisse logitud Google'i kontoga, mida sinu seade Play poes kasutab, ja vajuta „Liitu grupiga“.",
+  "Ava sama kontoga testimisleht Google Plays ja vajuta „Hakka testijaks“.",
+  "Paigalda Kepuli-TV Google Playst. Kui lehte ei leita, oota mõni minut ja proovi uuesti."
+ ],
+ "stepButtons": [
+  "Ava grupp",
+  "Ava testimisleht",
+  "Ava Google Play"
+ ],
+ "androidTv": "Teleri jaoks tee kaks esimest sammu telefonis või arvutis ja otsi Kepuli-TV üles teleri enda Play poest.",
+ "androidMore": "Täielik juhend iga seadme jaoks",
+ "devicesAlt": "Kepuli-TV teleris, tahvelarvutis ja telefonis",
+ "noteAndroid": "Kasutad meelsamini brauserit? Androidis saab Kepuli-TV paigaldada ka Firefoxi:",
  "noteIos": "iPhone'is paigaldatakse Kepuli-TV Orioni brauserisse:",
  "howTo": "kuidas see käib",
  "videoAlt": "Kepuli-TV esitab otsekanalit kanaliloendi kõrval",
@@ -36,6 +63,5 @@
  "licence": "MIT-litsents",
  "privacy": "Privaatsuspoliitika",
  "terms": "Kasutustingimused",
- "inEnglish": "inglise keeles",
- "affiliation": "Kepuli-TV on ainult mängija ega ole seotud ühegi IPTV-teenusepakkuja, Google'i, Mozilla ega Kagiga."
+ "affiliation": "Kepuli-TV on ainult mängija: sõltumatu projekt, mis ei ole seotud ühegi IPTV-teenusepakkuja ega muu ettevõttega. Brauserite nimed ja logod on nende omanike kaubamärgid."
 }

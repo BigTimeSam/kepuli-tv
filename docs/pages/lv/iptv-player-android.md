@@ -1,16 +1,19 @@
 ---
 title: Bezmaksas IPTV atskaņotājs Android ierīcēm pārlūkā Firefox | Kepuli-TV
-description: Skaties savu IPTV abonementu Android telefonā vai planšetdatorā bez atsevišķas lietotnes. Kepuli-TV instalē pārlūkā Firefox for Android kā bezmaksas papildinājumu.
+description: Skaties savu IPTV abonementu pārlūkā Firefox Android tālrunī vai planšetdatorā. Kepuli-TV instalē pārlūkā Firefox for Android kā bezmaksas atvērtā pirmkoda papildinājumu.
 alt: Kepuli-TV atskaņo tiešraides kanālu blakus kanālu sarakstam
 ---
 
 # IPTV atskaņotājs Android ierīcēm, pārlūkā Firefox
 
-Android telefonā vai planšetdatorā Kepuli-TV darbojas pārlūkā Firefox, kas
-tur instalē papildinājumus tāpat kā datorā. Chrome for Android
-paplašinājumus neinstalē, tāpēc paliek Firefox. Atskaņotājs ir tas pats:
-tiešraides kanāli ar programmas ceļvedi, filmas un seriāli no tava M3U
-atskaņošanas saraksta, Xtream Codes konta vai Stalker portāla.
+Kepuli-TV ir arī [atsevišķa Android lietotne](/iptv-app-android/) tālrunim,
+planšetdatoram un televizoram, kas tiek testēta pakalpojumā Google Play. Šī
+lapa ir tiem, kam labāk patīk pārlūks: Android telefonā vai planšetdatorā
+Kepuli-TV darbojas pārlūkā Firefox, kas tur instalē papildinājumus tāpat kā
+datorā. Chrome for Android paplašinājumus neinstalē, tāpēc paliek Firefox.
+Atskaņotājs ir tas pats: tiešraides kanāli ar programmas ceļvedi, filmas un
+seriāli no tava M3U atskaņošanas saraksta, Xtream Codes konta vai Stalker
+portāla.
 
 ## Instalēšana Android ierīcē
 
@@ -41,8 +44,8 @@ atskaņošanas saraksta, Xtream Codes konta vai Stalker portāla.
 
 ## Der zināt
 
-- Android TV un televizora priedēkļi nav izmēģināti: tas ir domāts
-  telefoniem un planšetdatoriem ar Firefox.
+- Android TV un Google TV ir paredzēta [lietotne](/iptv-app-android/), bet šī
+  lapa ir telefoniem un planšetdatoriem ar Firefox.
 - iPhone tālrunī ceļš ved caur citu pārlūku: skati
   [iPhone](/iptv-player-iphone/).
 - Viss pārējais ir [lietotāja rokasgrāmatā](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (angliski).

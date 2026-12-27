@@ -3,7 +3,7 @@ title: Xtream Codes player for Chrome and Firefox | Kepuli-TV
 description: Use your Xtream Codes account in the browser. Kepuli-TV takes the server, user name and password and shows live TV, films, series, the programme guide and catch-up.
 shot: 03-series
 alt: A series of an Xtream Codes account in Kepuli-TV, with its seasons and episodes
-stores: chrome,firefox
+stores: chrome, firefox, edge, android
 order: 6
 ---
 

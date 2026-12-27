@@ -1,18 +1,19 @@
 # Kepuli-TV – IPTV Player
 
-En gratis IPTV-spelare med öppen källkod för Chrome och Firefox. Ta med ditt
-eget Xtream Codes-konto, din M3U-spellista eller din Stalker-portal och se
-live-tv, filmer och serier i en webbläsarflik. Det finns ingen app att
-installera och inget konto hos oss, och dina uppgifter stannar i din
-webbläsare.
+En gratis IPTV-spelare med öppen källkod för Chrome, Firefox och Edge, och en
+app för Android-telefoner, surfplattor och tv-apparater. Ta med ditt eget
+Xtream Codes-konto, din M3U-spellista eller din Stalker-portal och se live-tv,
+filmer och serier. Det finns inget konto hos oss, och dina uppgifter stannar
+på din enhet.
 
-| Webbläsare | Installera |
+| Enhet eller webbläsare | Installera |
 | --- | --- |
 | Google Chrome 116 eller senare | [Chrome Web Store](https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi) |
 | Mozilla Firefox 130 eller senare | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
+| Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj) |
+| Android-telefon, surfplatta eller tv: appen | Testas på Google Play, se [Android-appen](#android-appen) |
 | Android: Firefox för Android 142 eller senare | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), se [På en telefon eller surfplatta](#på-en-telefon-eller-surfplatta) |
 | iPhone (iOS): Orion | Orions egen lista över tillägg, se [På en telefon eller surfplatta](#på-en-telefon-eller-surfplatta) |
-| Android-telefon, surfplatta eller tv: appen | Testas på Google Play, se [Android-appen](#android-appen) |
 
 **[Se rundturen på fyra minuter på YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -23,19 +24,19 @@ trettio språk.
 ## Viktiga funktioner
 
 - **Live-tv** efter land och ämne, med vad som går just nu, en interaktiv
-  programguide, uppspelning i efterhand och programsökning
+  programguide, uppspelning i efterhand och programsökning; en kanal vars
+  ström sträcker sig bakåt går att spola tillbaka så långt den räcker
 - **Filmer och serier** som omslag eller lista, filtrerade efter kategori och
   längd, med handling, betyg, regissör, skådespelare, liknande titlar och
-  filens format, och om den går att spela i din webbläsare; filmer markeras
-  som sedda, uppspelningen fortsätter där du slutade och nästa avsnitt
-  följer
+  filens format, och om den går att spela på din enhet; filmer markeras som
+  sedda, uppspelningen fortsätter där du slutade och nästa avsnitt följer
 - **En startsida** med det du lämnade halvvägs, vad som går på dina kanaler
   nu och snart, och kanalerna du såg senast
 - **MKV i webbläsaren**, även med spolning, med undertexter i den storlek och
   stil du väljer och alla ljudspår, även AC-3, E-AC-3 och DTS
 - **Inspelning** av kanalen du tittar på, eller av ett program som planeras
-  från guiden; den ligger kvar i webbläsaren och sparas som en fil när du
-  vill
+  från guiden; den ligger kvar i spelaren och sparas som en fil när du vill,
+  som den sänds eller komprimerad till ungefär halva storleken
 - **Två kanaler sida vid sida**, när ditt abonnemang tillåter två strömmar
   eller du har ett konto till hos samma leverantör
 - **Favoriter** överallt, egna kanallistor, och bara de länder och
@@ -44,12 +45,13 @@ trettio språk.
   webbläsarens egen synkronisering, avstängd tills du slår på den
 - **Chromecast**, bild i bild, och överlämning till VLC eller en annan
   spelare
-- **Gjord för tangentbordet**, på trettio språk, mörk eller ljus
+- **Gjord för tangentbordet**, fingret och fjärrkontrollen, på trettio språk,
+  mörk eller ljus
 
 ## Kom igång
 
 1. Installera Kepuli-TV från din webbläsares butik och klicka på ikonen i
-   verktygsfältet.
+   verktygsfältet, eller öppna Android-appen.
 2. Klistra in M3U-adressen från din leverantör (eller välj spellistan som en
    fil), eller ange Xtream Codes-servern, användarnamnet och lösenordet,
    eller en Stalker-portal med den MAC-adress som är registrerad på ditt
@@ -162,7 +164,7 @@ IPTV-abonnemang eller leverantörer, och ärenden på GitHub som ber om sådana
 stängs. Kepuli-TV har ingen koppling till någon leverantör, och dess namn och
 logotyp får inte användas för att marknadsföra eller rekommendera en sådan.
 
-Dina inloggningsuppgifter sparas i webbläsarens egen lagring på din dator
+Dina inloggningsuppgifter sparas i spelarens egen lagring på din enhet
 och når andra datorer bara om du slår på synkronisering och tar med
 lösenord. Se [integritetspolicyn](https://kepuli.tv/privacy/)
 och [användarvillkoren](https://kepuli.tv/terms/).

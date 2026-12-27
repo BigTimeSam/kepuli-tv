@@ -3,7 +3,7 @@ title: IPTV player for Chrome, a free extension | Kepuli-TV
 description: Kepuli-TV is a free, open-source IPTV player extension for Google Chrome. Add your own M3U playlist, Xtream Codes account or Stalker portal and watch in a tab.
 shot: 01-channels
 alt: Kepuli-TV in a browser tab, a live channel playing beside the channel list
-stores: chrome,firefox
+stores: chrome, firefox, edge, android
 order: 1
 ---
 
@@ -46,9 +46,10 @@ only.
 
 ## Good to know
 
-- Chrome on Android and on the iPhone does not install extensions. On a
-  phone, see [Android](/iptv-player-android/) and
-  [iPhone](/iptv-player-iphone/).
+- Microsoft Edge has the same extension in its own store, Edge Add-ons.
+- Chrome on Android and on the iPhone does not install extensions. For a
+  phone, a tablet or a television, see [the Android app](/iptv-app-android/),
+  and for the [iPhone](/iptv-player-iphone/) its own page.
 - MKV files play in the tab, seeking included, with AC-3, E-AC-3 and DTS
   sound: see [MKV in the browser](/mkv-player-browser/).
 - Everything else is in the [user guide](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md).

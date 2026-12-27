@@ -1,16 +1,18 @@
 ---
 title: IPTV grotuvas Android įrenginiams naršyklėje Firefox, nemokamas | Kepuli-TV
-description: Žiūrėk savo IPTV prenumeratą Android telefone ar planšetėje be atskiros programėlės. Kepuli-TV diegiamas į Firefox for Android kaip priedas, nemokamas ir atvirojo kodo.
+description: Žiūrėk savo IPTV prenumeratą naršyklėje Firefox Android telefone ar planšetėje. Kepuli-TV diegiamas į Firefox for Android kaip priedas, nemokamas ir atvirojo kodo.
 alt: Kepuli-TV groja tiesioginį kanalą šalia kanalų sąrašo
 ---
 
 # IPTV grotuvas Android įrenginiams, naršyklėje Firefox
 
-Android telefone ar planšetėje Kepuli-TV veikia naršyklėje Firefox, kuri
-ten diegia priedus taip pat, kaip kompiuteryje. Chrome for Android plėtinių
-nediegia, tad lieka Firefox. Grotuvas tas pats: tiesioginiai kanalai su
-programų gidu, filmai ir serialai iš tavo M3U grojaraščio, Xtream Codes
-paskyros arba Stalker portalo.
+Kepuli-TV turi [atskirą Android programėlę](/iptv-app-android/), testuojamą
+Google Play ir skirtą telefonui, planšetei bei televizoriui. Šis puslapis
+tiems, kam labiau patinka naršyklė: Android telefone ar planšetėje Kepuli-TV
+veikia naršyklėje Firefox, kuri ten diegia priedus taip pat, kaip
+kompiuteryje. Chrome for Android plėtinių nediegia, tad lieka Firefox.
+Grotuvas tas pats: tiesioginiai kanalai su programų gidu, filmai ir serialai
+iš tavo M3U grojaraščio, Xtream Codes paskyros arba Stalker portalo.
 
 ## Diegimas Android įrenginyje
 
@@ -42,8 +44,8 @@ paskyros arba Stalker portalo.
 
 ## Verta žinoti
 
-- Android TV ir priedėliai neišbandyti: tai skirta telefonams ir planšetėms
-  su Firefox.
+- Android TV ir Google TV skirta [programėlė](/iptv-app-android/), o šis
+  puslapis skirtas telefonams ir planšetėms su Firefox.
 - iPhone telefone kelias eina per kitą naršyklę: žr.
   [iPhone](/iptv-player-iphone/).
 - Visa kita rasi [naudotojo vadove](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (anglų kalba).

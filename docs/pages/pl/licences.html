@@ -1,0 +1,67 @@
+---
+title: Licencje | Kepuli-TV
+description: Otwarty kod źródłowy, na którym zbudowano Kepuli-TV, w rozszerzeniu przeglądarki oraz w aplikacji na iPhone'a i iPada, z licencją każdego składnika i miejscem, gdzie jest jego kod.
+note: To jest tłumaczenie. Jeśli różni się od tekstu angielskiego, obowiązuje tekst angielski:
+---
+
+<h1>Licencje</h1>
+<p class="meta">Kod, na którym zbudowano Kepuli-TV, w rozszerzeniu przeglądarki oraz w aplikacji na iPhone'a i iPada. Dotyczy Kepuli-TV 1.15.0 i Google Cast SDK 4.8.6.</p>
+
+<h2><span class="num">1.</span>Kepuli-TV</h2>
+<p>
+  Własny kod Kepuli-TV jest otwarty i objęty licencją MIT. Kod źródłowy znajduje się pod adresem
+  <a href="https://github.com/BigTimeSam/kepuli-tv">github.com/BigTimeSam/kepuli-tv</a>.
+</p>
+<!-- notices -->
+<h2><span class="num">2.</span>hls.js i mpegts.js</h2>
+<p>
+  <a href="https://github.com/video-dev/hls.js">hls.js</a> 1.7.4 odtwarza strumienie HLS, a
+  <a href="https://github.com/xqq/mpegts.js">mpegts.js</a> 1.8.2 strumienie MPEG-TS. Oba
+  są używane bez zmian na licencji Apache License, Version 2.0; mpegts.js zawiera es6-promise
+  (licencja MIT, © 2014 Yehuda Katz, Tom Dale, Stefan Penner i współtwórcy). Tekst licencji
+  znajduje się pod adresem <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>
+  oraz, w całości, wśród informacji w punkcie 4.
+</p>
+
+<h2><span class="num">3.</span>Dekodery dźwięku FFmpeg</h2>
+<p>
+  Dźwięk AC-3, E-AC-3 i DTS jest dekodowany i kodowany do AAC przez kompilację WebAssembly
+  części <a href="https://ffmpeg.org/">FFmpeg</a> (tag n7.1.5, © 2000–2024 twórcy
+  FFmpeg): dekodery <code>ac3</code>, <code>eac3</code> i <code>dca</code>,
+  parsery <code>ac3</code> i <code>dca</code> oraz koder <code>aac</code>. FFmpeg jest
+  objęty licencją GNU Lesser General Public License w wersji 2.1 lub nowszej. Kompilacja
+  nie zawiera żadnej części na licencji GPL ani niewolnej, a kod źródłowy FFmpeg jest kompilowany taki, jaki jest, bez zmian.
+</p>
+<div class="note">
+  <p>
+    <strong>Kod źródłowy i sposób ponownego zbudowania.</strong> Kompletne polecenia kompilacji są w pliku
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/build.sh"><code>dev/wasm/build.sh</code></a>
+    w repozytorium Kepuli-TV, który pobiera kod źródłowy FFmpeg z tagiem podanym wyżej z
+    <a href="https://github.com/FFmpeg/FFmpeg">github.com/FFmpeg/FFmpeg</a>; jedyny kod
+    napisany z użyciem tej biblioteki to
+    <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffaudio.c"><code>dev/wasm/ffaudio.c</code></a>.
+    Uruchomienie skryptu daje ten sam plik <code>ffaudio.wasm</code>, a inna wersja FFmpeg
+    daje ten sam interfejs z tamtej wersji. Biblioteka jest osobnym plikiem
+    (<code>vendor/ffaudio/ffaudio.wasm</code>), wczytywanym, gdy jest potrzebny, a cały
+    Kepuli-TV ma otwarty kod źródłowy, więc rozszerzenie i aplikację można zbudować ze zmienioną
+    wersją tej biblioteki.
+  </p>
+</div>
+<p>
+  Druga kompilacja tego samego kodu źródłowego FFmpeg zawiera wyłącznie jego dekodery H.264 i MPEG-2
+  (<code>vendor/ffvideo/ffvideo.wasm</code>, a korzystający z niej kod to
+  <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/dev/wasm/ffvideo.c"><code>dev/wasm/ffvideo.c</code></a>).
+  Dekoduje ona obraz kanału tam, gdzie nie odczytuje go własny dekoder przeglądarki, przede wszystkim
+  kanału z przeplotem w Chrome. Obowiązują dla niej ta sama licencja, ten sam
+  skrypt i te same warunki.
+</p>
+<!-- notices -->
+<h2><span class="num">4.</span>Google Cast SDK w aplikacji na iPhone'a i iPada</h2>
+<p>
+  Aplikacja wysyła adres strumienia do Chromecasta za pomocą Google Cast SDK dla iOS (4.8.6),
+  które jest własnym oprogramowaniem Google, używanym zgodnie z
+  <a href="https://developers.google.com/cast/docs/terms">Google Cast SDK Additional Developer Terms of Service</a>.
+  Rozszerzenie przeglądarki go nie zawiera. SDK jest zbudowane na poniższych bibliotekach
+  open source; są to informacje o nich w postaci, w jakiej Google dostarcza je z SDK.
+</p>
+<!-- notices -->

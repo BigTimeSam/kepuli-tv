@@ -77,9 +77,8 @@ Stalker që e ke tashmë.
 ## Mirë të dihet
 
 - Vetë Kepuli-TV nuk mbledh asgjë. Çfarë i dërgon Google-it pjesa e
-  Chromecast-it në aplikacion gjendet te [politika e privatësisë](/privacy/)
-  (në anglisht).
+  Chromecast-it në aplikacion gjendet te [politika e privatësisë](/privacy/).
 - Licencat e kodit mbi të cilin ngrihet aplikacioni janë te [faqja e
-  licencave](/licences/) (në anglisht).
+  licencave](/licences/).
 - Pyetje dhe defekte: [çështjet e projektit në
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).

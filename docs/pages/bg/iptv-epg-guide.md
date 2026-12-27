@@ -56,7 +56,7 @@ Kepuli-TV чете данните за програмата (EPG) на твоя 
 
 На тесен екран програмата дава почти всичко на таблицата: плъзни, за да се
 движиш във времето, а докосване на предаване отваря подробностите му като
-панел отдолу. Виж [Android](/iptv-player-android/) и
+панел отдолу. Виж [Android](/iptv-app-android/) и
 [iPhone](/iptv-player-iphone/).
 
 Всичко останало е в [ръководството за потребителя](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (на английски).

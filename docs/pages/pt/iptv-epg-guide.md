@@ -56,7 +56,7 @@ provedor, então até onde ele volta depende do serviço.
 
 Em uma tela estreita, o guia dá quase todo o espaço à grade: deslize para
 andar no tempo, e um toque em um programa abre os detalhes em um painel que
-sobe da parte de baixo. Veja [Android](/iptv-player-android/) e
+sobe da parte de baixo. Veja [Android](/iptv-app-android/) e
 [iPhone](/iptv-player-iphone/).
 
 Tudo isso está no [guia do usuário](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (em inglês).

@@ -76,9 +76,8 @@ Stalker-portaalin, joka sinulla jo on.
 ## Hyvä tietää
 
 - Kepuli-TV itse ei kerää mitään. Se, mitä sovelluksen Chromecast-osa
-  lähettää Googlelle, kerrotaan [tietosuojakäytännössä](/privacy/)
-  (englanniksi).
+  lähettää Googlelle, kerrotaan [tietosuojakäytännössä](/privacy/).
 - Sovelluksen pohjana olevan koodin lisenssit ovat
-  [lisenssisivulla](/licences/) (englanniksi).
+  [lisenssisivulla](/licences/).
 - Kysymykset ja viat: [projektin issues-sivu
   GitHubissa](https://github.com/BigTimeSam/kepuli-tv/issues).

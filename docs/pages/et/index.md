@@ -1,17 +1,19 @@
 # Kepuli-TV – IPTV Player
 
-Tasuta ja avatud lähtekoodiga IPTV-mängija Chrome'ile ja Firefoxile. Võta
-kaasa oma Xtream Codesi konto, M3U-esitusloend või Stalkeri portaal ning vaata
-otsekanaleid, filme ja sarju brauseri kaardil. Rakendust pole vaja paigaldada
-ega meie juures kontot luua ning sinu andmed jäävad sinu brauserisse.
+Tasuta ja avatud lähtekoodiga IPTV-mängija Chrome'ile, Firefoxile ja
+Edge'ile ning rakendus Androidi telefonidele, tahvelarvutitele ja teleritele.
+Võta kaasa oma Xtream Codesi konto, M3U-esitusloend või Stalkeri portaal ning
+vaata otsekanaleid, filme ja sarju. Meie juures pole vaja kontot luua ning
+sinu andmed jäävad sinu seadmesse.
 
-| Brauser | Paigaldamine |
+| Seade või brauser | Paigaldamine |
 | --- | --- |
 | Google Chrome 116 või uuem | [Chrome'i veebipood](https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi) |
 | Mozilla Firefox 130 või uuem | [Firefoxi lisad](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
+| Microsoft Edge | [Edge'i lisandmoodulid](https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj) |
+| Androidi telefon, tahvelarvuti või teler: rakendus | Testimisel Google Plays, vaata [Androidi rakendus](#androidi-rakendus) |
 | Android: Firefox Androidile 142 või uuem | [Firefoxi lisad](https://addons.mozilla.org/firefox/addon/kepuli-tv/), vaata [Telefonis või tahvelarvutis](#telefonis-või-tahvelarvutis) |
 | iPhone (iOS): Orion | Orioni enda laienduste loend, vaata [Telefonis või tahvelarvutis](#telefonis-või-tahvelarvutis) |
-| Androidi telefon, tahvelarvuti või teler: rakendus | Testimisel Google Plays, vaata [Androidi rakendus](#androidi-rakendus) |
 
 **[Vaata neljaminutilist tutvustust YouTube'is](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -22,10 +24,11 @@ kolmekümnes keeles.
 ## Peamised võimalused
 
 - **Otsekanalid** riigi ja teema järgi: mis on praegu eetris, interaktiivne
-  saatekava, järelvaatamine ja saadete otsing
+  saatekava, järelvaatamine ja saadete otsing; kanalit, mille voog ulatub
+  ajas tagasi, saab tagasi kerida nii kaugele, kui voogu jätkub
 - **Filmid ja sarjad** kaantena või loendina, filtreeritavad kategooria ja
   pikkuse järgi; näha on sisukirjeldus, hinnang, režissöör, näitlejad,
-  sarnased pealkirjad, faili vorming ja see, kas fail sinu brauseris mängib;
+  sarnased pealkirjad, faili vorming ja see, kas fail sinu seadmes mängib;
   vaadatud filmid on märgitud, esitus jätkub sealt, kus pooleli jäi, ja
   järgmine episood algab ise
 - **Avaleht**, kus on pooleli jäänu, sinu kanalitel praegu ja peagi algavad
@@ -33,7 +36,8 @@ kolmekümnes keeles.
 - **MKV brauseris**, ka kerimisega, subtiitrid sinu valitud suuruses ja
   stiilis ning kõik helirajad, ka AC-3, E-AC-3 ja DTS
 - **Salvestamine**: kanal, mida vaatad, või saatekavast plaanitud saade;
-  salvestis püsib brauseris ja selle saab failina salvestada, kui soovid
+  salvestis püsib mängijas ja selle saab soovi korral failina salvestada,
+  edastatud kujul või umbes poole väiksemaks tihendatuna
 - **Kaks kanalit kõrvuti**, kui tellimus lubab kahte voogu või sul on teine
   konto sama pakkuja juures
 - **Lemmikud** igal pool, oma kanaliloendid ning ainult need riigid ja
@@ -41,12 +45,13 @@ kolmekümnes keeles.
 - **Mitu kontot** kõrvuti ning sünkroonimine arvutite vahel brauseri enda
   sünkroonimise kaudu, välja lülitatud seni, kuni selle sisse lülitad
 - **Chromecast**, pilt pildis ja voo üleandmine VLC-le või muule mängijale
-- **Loodud klaviatuuriga kasutamiseks**, kolmekümnes keeles, tume või hele
+- **Loodud klaviatuuri**, sõrme ja kaugjuhtimispuldiga kasutamiseks,
+  kolmekümnes keeles, tume või hele
 
 ## Alustamine
 
 1. Paigalda Kepuli-TV oma brauseri poest ja klõpsa tööriistaribal selle
-   ikooni.
+   ikooni või ava Androidi rakendus.
 2. Kleebi pakkuja M3U-aadress (või vali esitusloend failina) või sisesta
    Xtream Codesi server, kasutajanimi ja parool või Stalkeri portaal koos
    sinu tellimusele registreeritud MAC-aadressiga.
@@ -156,7 +161,7 @@ GitHubi teated, kus neid küsitakse, suletakse. Kepuli-TV ei ole seotud ühegi
 teenusepakkujaga ning selle nime ja logo ei tohi kasutada ühegi pakkuja
 reklaamimiseks ega soovitamiseks.
 
-Sinu kasutajaandmeid hoitakse sinu arvutis brauseri enda salvestusruumis ja
+Sinu kasutajaandmeid hoitakse sinu seadmes mängija enda salvestusruumis ja
 teistesse arvutitesse jõuavad need ainult siis, kui lülitad sisse
 sünkroonimise ja kaasad paroolid. Vaata
 [privaatsuspoliitikat](https://kepuli.tv/privacy/) ja

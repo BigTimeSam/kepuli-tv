@@ -82,8 +82,8 @@ Xtream-Codes-Konto oder das Stalker-Portal mit, das du schon hast.
 ## Gut zu wissen
 
 - Kepuli-TV selbst sammelt nichts. Was der Chromecast-Teil der App an Google
-  sendet, steht in der [Datenschutzerklärung](/privacy/) (auf Englisch).
+  sendet, steht in der [Datenschutzerklärung](/privacy/).
 - Die Lizenzen des Codes, auf dem die App aufbaut, stehen auf der
-  [Lizenzseite](/licences/) (auf Englisch).
+  [Lizenzseite](/licences/).
 - Fragen und Fehler: [die Issues des Projekts auf
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).

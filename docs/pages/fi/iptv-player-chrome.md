@@ -43,9 +43,10 @@ koskee vain sitä palvelinta.
 
 ## Hyvä tietää
 
-- Androidin ja iPhonen Chromeen ei voi asentaa laajennuksia. Puhelimelle
-  katso [Android](/iptv-player-android/) ja
-  [iPhone](/iptv-player-iphone/).
+- Microsoft Edgelle on sama laajennus sen omassa kaupassa, Edge Add-onsissa.
+- Androidin ja iPhonen Chromeen ei voi asentaa laajennuksia. Puhelimelle,
+  tabletille ja televisiolle on [Android-sovellus](/iptv-app-android/), ja
+  [iPhonelle](/iptv-player-iphone/) on oma sivunsa.
 - MKV-tiedostot toistuvat välilehdessä kelauksineen ja AC-3-, E-AC-3- ja
   DTS-äänineen: katso [MKV selaimessa](/mkv-player-browser/).
 - Kaikki muu on [käyttöoppaassa](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (englanniksi).

@@ -1,11 +1,38 @@
 {
- "frontTitle": "Kepuli-TV – Player IPTV pentru Chrome și Firefox, gratuit și open source",
- "meta": "README-ul extensiei de browser Kepuli-TV, versiunea {version}.",
+ "frontTitle": "Kepuli-TV – Player IPTV pentru Chrome, Firefox, Edge și Android, gratuit și open source",
+ "version": "Versiunea {version}",
+ "heroTitle": "Abonamentul tău IPTV pe calculator, pe telefon și pe televizor",
  "source": "Codul sursă pe GitHub",
- "lead": "Propriul tău abonament IPTV, redat într-o filă de browser: TV în direct cu ghid de programe, filme și seriale, înregistrare, în treizeci de limbi. Gratuit și open source.",
+ "lead": "TV în direct cu ghid de programe, filme, seriale și înregistrare: într-o filă de browser, iar pe Android într-o aplicație proprie. Gratuit, open source și în treizeci de limbi.",
  "addChrome": "Adaugă în Chrome",
  "addFirefox": "Adaugă în Firefox",
- "noteAndroid": "Pe Android, Kepuli-TV se instalează în Firefox:",
+ "addEdge": "Adaugă în Edge",
+ "extension": "Extensie de browser",
+ "app": "Aplicație",
+ "iosApp": "iPhone și iPad",
+ "soon": "În curând",
+ "android": "Aplicația Android",
+ "androidTitle": "Pe telefon, pe tabletă și pe televizor",
+ "androidText": "Aplicația pentru Android este același player, gândit pentru deget și pentru telecomandă. Este în testare pe Google Play și oricine se poate înscrie: trei pași, câteva minute, gratuit.",
+ "stepTitles": [
+  "Alătură-te testerilor",
+  "Devino tester",
+  "Instalează aplicația"
+ ],
+ "stepTexts": [
+  "Deschide grupul cu contul Google pe care dispozitivul tău îl folosește în Magazin Play și apasă Înscrie-te în grup.",
+  "Deschide pagina de testare de pe Google Play cu același cont și apasă Devino tester.",
+  "Instalează Kepuli-TV din Google Play. Dacă pagina nu este găsită, așteaptă câteva minute și încearcă din nou."
+ ],
+ "stepButtons": [
+  "Deschide grupul",
+  "Deschide pagina de testare",
+  "Deschide Google Play"
+ ],
+ "androidTv": "Pentru televizor, fă primii doi pași pe un telefon sau pe un calculator, apoi caută Kepuli-TV în Magazin Play de pe televizor.",
+ "androidMore": "Instrucțiuni complete pentru fiecare dispozitiv",
+ "devicesAlt": "Kepuli-TV pe un televizor, o tabletă și un telefon",
+ "noteAndroid": "Preferi un browser? Pe Android, Kepuli-TV se instalează și în Firefox:",
  "noteIos": "Pe iPhone, Kepuli-TV se instalează în browserul Orion:",
  "howTo": "cum îl configurezi",
  "videoAlt": "Kepuli-TV redă un canal în direct lângă lista de canale",
@@ -36,6 +63,5 @@
  "licence": "Licența MIT",
  "privacy": "Politica de confidențialitate",
  "terms": "Condiții de utilizare",
- "inEnglish": "în engleză",
- "affiliation": "Kepuli-TV este doar un player și nu are nicio legătură cu vreun furnizor IPTV, cu Google, Mozilla sau Kagi."
+ "affiliation": "Kepuli-TV este doar un player: un proiect independent, fără legătură cu vreun furnizor IPTV sau cu vreo altă companie. Numele și siglele browserelor sunt mărci ale proprietarilor lor."
 }

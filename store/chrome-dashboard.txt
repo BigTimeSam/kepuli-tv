@@ -454,5 +454,5 @@ The homepage is README.md rendered as a page by node dev/site.mjs; the
 privacy policy and the terms of use are under it at /privacy/ and
 /terms/.
 
-The source of the page is in this repository: docs/privacy/index.html (one
-file, no dependencies). The address has to be public and require no sign-in.
+The source of the page is in this repository: docs/pages/privacy.html, made
+into docs/privacy/index.html by node dev/site.mjs. The address has to be public and require no sign-in.

@@ -1,11 +1,38 @@
 {
- "frontTitle": "Kepuli-TV – IPTV atskaņotājs pārlūkiem Chrome un Firefox, bezmaksas un atvērtā pirmkoda",
- "meta": "Pārlūka paplašinājuma Kepuli-TV README, versija {version}.",
+ "frontTitle": "Kepuli-TV – IPTV atskaņotājs pārlūkiem Chrome, Firefox un Edge un Android ierīcēm, bezmaksas un atvērtā pirmkoda",
+ "version": "Versija {version}",
+ "heroTitle": "Tavs IPTV abonements datorā, tālrunī un televizorā",
  "source": "Pirmkods vietnē GitHub",
- "lead": "Tavs IPTV abonements pārlūka cilnē: tiešraides ar programmas ceļvedi, filmas un seriāli, ierakstīšana, trīsdesmit valodās. Bezmaksas un atvērtā pirmkoda.",
+ "lead": "Tiešraides ar programmas ceļvedi, filmas, seriāli un ierakstīšana: pārlūka cilnē, bet Android ierīcēs atsevišķā lietotnē. Bezmaksas, atvērtā pirmkoda un trīsdesmit valodās.",
  "addChrome": "Pievienot pārlūkam Chrome",
  "addFirefox": "Pievienot Firefox",
- "noteAndroid": "Android ierīcē Kepuli-TV instalē pārlūkā Firefox:",
+ "addEdge": "Pievienot pārlūkam Edge",
+ "extension": "Pārlūka paplašinājums",
+ "app": "Lietotne",
+ "iosApp": "iPhone un iPad",
+ "soon": "Drīzumā",
+ "android": "Android lietotne",
+ "androidTitle": "Tālrunī, planšetdatorā un televizorā",
+ "androidText": "Android lietotne ir tas pats atskaņotājs, pielāgots pirkstam un tālvadības pultij. Tā tiek testēta pakalpojumā Google Play, un pievienoties var ikviens: trīs soļi, pāris minūšu, bez maksas.",
+ "stepTitles": [
+  "Pievienojies testētājiem",
+  "Kļūsti par testētāju",
+  "Instalē lietotni"
+ ],
+ "stepTexts": [
+  "Atver grupu, pierakstoties ar Google kontu, ko tava ierīce izmanto Play veikalā, un nospied “Pievienoties grupai”.",
+  "Ar to pašu kontu atver testēšanas lapu pakalpojumā Google Play un nospied “Kļūt par testētāju”.",
+  "Instalē Kepuli-TV no Google Play. Ja lapa nav atrasta, pagaidi dažas minūtes un mēģini vēlreiz."
+ ],
+ "stepButtons": [
+  "Atvērt grupu",
+  "Atvērt testēšanas lapu",
+  "Atvērt Google Play"
+ ],
+ "androidTv": "Televizoram pirmos divus soļus veic tālrunī vai datorā un sameklē Kepuli-TV paša televizora Play veikalā.",
+ "androidMore": "Pilna pamācība katrai ierīcei",
+ "devicesAlt": "Kepuli-TV televizorā, planšetdatorā un tālrunī",
+ "noteAndroid": "Labāk patīk pārlūks? Android ierīcē Kepuli-TV var instalēt arī pārlūkā Firefox:",
  "noteIos": "iPhone tālrunī Kepuli-TV instalē pārlūkā Orion:",
  "howTo": "kā to iestatīt",
  "videoAlt": "Kepuli-TV atskaņo tiešraides kanālu blakus kanālu sarakstam",
@@ -36,6 +63,5 @@
  "licence": "MIT licence",
  "privacy": "Privātuma politika",
  "terms": "Lietošanas noteikumi",
- "inEnglish": "angliski",
- "affiliation": "Kepuli-TV ir tikai atskaņotājs un nav saistīts ne ar vienu IPTV sniedzēju, ne ar Google, Mozilla vai Kagi."
+ "affiliation": "Kepuli-TV ir tikai atskaņotājs: neatkarīgs projekts, kas nav saistīts ne ar vienu IPTV sniedzēju vai citu uzņēmumu. Pārlūku nosaukumi un logotipi ir to īpašnieku preču zīmes."
 }

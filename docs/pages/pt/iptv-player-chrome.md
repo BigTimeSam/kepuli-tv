@@ -43,9 +43,10 @@ para esse servidor.
 
 ## Bom saber
 
-- O Chrome no Android e no iPhone não instala extensões. No celular, veja
-  [Android](/iptv-player-android/) e
-  [iPhone](/iptv-player-iphone/).
+- O Microsoft Edge tem a mesma extensão na loja dele, a Edge Add-ons.
+- O Chrome no Android e no iPhone não instala extensões. Para celular, tablet
+  ou TV, veja [o aplicativo para Android](/iptv-app-android/); o
+  [iPhone](/iptv-player-iphone/) tem uma página própria.
 - Arquivos MKV tocam na aba, com avanço e retrocesso e som AC-3, E-AC-3 e
   DTS: veja [MKV no navegador](/mkv-player-browser/).
 - Todo o resto está no [guia do usuário](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (em inglês).

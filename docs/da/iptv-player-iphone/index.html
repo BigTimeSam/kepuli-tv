@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Luk" data-previous="Forrige billede" data-next="Næste billede" data-screenshot="Skærmbillede">
@@ -60,9 +60,11 @@
   <button type="button" class="site-menu" aria-label="Menu" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../../da/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Forside</a>
+    <a href="../../da/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android-app</a>
     <details class="current">
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Vejledninger</summary>
       <ul>
+        <li><a href="../../da/iptv-app-android/">IPTV-afspiller til Android</a></li>
         <li><a href="../../da/iptv-player-chrome/">IPTV-afspiller til Chrome</a></li>
         <li><a href="../../da/iptv-player-firefox/">IPTV-afspiller til Firefox</a></li>
         <li><a href="../../da/iptv-player-android/">IPTV-afspiller til Android, i Firefox</a></li>
@@ -125,6 +127,8 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>IPTV-afspiller til iPhone, i Orion</h1>
 <p class="lead">Safari og de andre browsere på iOS installerer ikke browserudvidelser af
 denne slags. Det gør Orion, en browser fra Kagi: den installerer
@@ -132,16 +136,20 @@ Firefox-tilføjelser på iPhone, og Kepuli-TV er en af dem. Din egen
 M3U-afspilningsliste, Xtream Codes-konto eller Stalker-portal afspilles så i
 en fane i Orion.</p>
 <p class="stores">
-  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone" target="_blank" rel="noopener">Føj til Firefox</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Føj til Firefox</a>
 </p>
+</div>
 <figure class="shot">
   <a href="../../img/05-movie.png"><img src="../../img/05-movie.png" width="1280" height="800" alt="Kepuli-TV afspiller en film med beskrivelsen ved siden af kataloget"></a>
   <figcaption>Alt det viste er fiktivt demoindhold.</figcaption>
 </figure>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="installér-den-på-iphone">Installér den på iPhone</h2>
 
-<ol>
+<ol class="steps">
   <li>Installér <a href="https://apps.apple.com/app/orion-browser-by-kagi/id1484498200" target="_blank" rel="noopener">Orion Browser by Kagi</a>
 fra App Store.</li>
   <li>Vælg <strong>Extensions</strong> i Orions menu, derefter <strong>+</strong> og <strong>Install Firefox
@@ -150,7 +158,8 @@ extension</strong>, søg efter Kepuli-TV, og installér den.</li>
   <li>Indsæt den adresse, din udbyder har sendt dig, og tryk på <strong>Opret
 forbindelse</strong>.</li>
 </ol>
-
+</section>
+<section class="panel">
 <h2 id="sådan-afspiller-den-på-iphone">Sådan afspiller den på iPhone</h2>
 
 <ul>
@@ -165,27 +174,32 @@ Uden VLC åbner App Store på dens side.</li>
   <li><strong>Chromecast</strong> tilbydes ikke: ingen browser på iPhone kan nå en.</li>
   <li><strong>En planlagt optagelse</strong> venter på, at afspilleren er åben i en fane.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="godt-at-vide">Godt at vide</h2>
 
 <ul>
   <li>Kepuli-TV er målt på iPhone. Orion kører også på iPad, hvor den endnu
 ikke er afprøvet.</li>
-  <li>På Android går vejen gennem Firefox: se <a href="../../da/iptv-player-android/">Android</a>.</li>
+  <li>En selvstændig app til iPhone og iPad er på vej. Til Android findes der
+allerede en: se <a href="../../da/iptv-app-android/">Android-appen</a>.</li>
   <li>Alt andet står i <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md" target="_blank" rel="noopener">brugervejledningen</a> (på engelsk).</li>
 </ul>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Hent Kepuli-TV</h2>
 <p>Gratis og open source. Der følger ingen kanaler med: medbring dit eget abonnement, og brug det kun til indhold, du har ret til at se.</p>
 <p class="stores">
-  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone-end" target="_blank" rel="noopener">Føj til Firefox</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-iphone-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Føj til Firefox</a>
 </p>
 </section>
 
 <nav class="guides" aria-labelledby="guides">
 <h2 id="guides">Vejledninger</h2>
 <ul>
+  <li><a href="../../da/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-afspiller til Android</strong></a></li>
   <li><a href="../../da/iptv-player-chrome/"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-afspiller til Chrome</strong></a></li>
   <li><a href="../../da/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-afspiller til Firefox</strong></a></li>
   <li><a href="../../da/iptv-player-android/"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-afspiller til Android, i Firefox</strong></a></li>
@@ -195,14 +209,13 @@ ikke er afprøvet.</li>
   <li><a href="../../da/stalker-portal-player/"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Afspiller til Stalker-portaler i browseren</strong></a></li>
   <li><a href="../../da/iptv-epg-guide/"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>IPTV-afspiller med programguide</strong></a></li>
   <li><a href="../../da/mkv-player-browser/"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV i browseren, med lyd og undertekster</strong></a></li>
-  <li><a href="../../da/faq/"><img src="../../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Spørgsmål og svar</strong></a></li>
 </ul>
 </nav>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, MIT-licens. <a href="../../privacy/">Privatlivspolitik</a>, <a href="../../terms/">Vilkår for brug</a> (på engelsk)</p>
-  <p>Kepuli-TV er kun en afspiller og er ikke tilknyttet nogen IPTV-udbyder, Google, Mozilla eller Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, MIT-licens. <a href="../../da/privacy/">Privatlivspolitik</a>, <a href="../../da/terms/">Vilkår for brug</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Kildekode på GitHub</a>. Version 1.19.1.</p>
+  <p>Kepuli-TV er kun en afspiller: et uafhængigt projekt uden tilknytning til nogen IPTV-udbyder eller nogen anden virksomhed. Browsernes navne og logoer er varemærker, der tilhører deres ejere.</p>
 </footer>
 
 </div>

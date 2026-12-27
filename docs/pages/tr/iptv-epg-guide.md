@@ -56,7 +56,7 @@ geriye gittiği hizmete bağlıdır.
 
 Dar ekranda rehber alanın neredeyse tamamını tabloya verir: zamanda gezinmek
 için kaydır; bir programa dokununca ayrıntıları alttan açılan bir panelde
-görünür. Bkz. [Android](/iptv-player-android/) ve
+görünür. Bkz. [Android](/iptv-app-android/) ve
 [iPhone](/iptv-player-iphone/).
 
 Tamamı [kullanım kılavuzunda](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (İngilizce).

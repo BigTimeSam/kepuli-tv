@@ -43,9 +43,12 @@ ainult selle serveri kohta.
 
 ## Hea teada
 
-- Chrome Androidis ja iPhone'is laiendusi ei paigalda. Telefoni kohta
-  vaata [Android](/iptv-player-android/) ja
-  [iPhone](/iptv-player-iphone/).
+- Microsoft Edge'i jaoks on sama laiendus selle enda poes, Edge'i
+  lisandmoodulite seas.
+- Chrome Androidis ja iPhone'is laiendusi ei paigalda. Telefoni,
+  tahvelarvuti või teleri jaoks vaata
+  [Androidi rakendust](/iptv-app-android/), [iPhone'il](/iptv-player-iphone/)
+  on oma leht.
 - MKV-failid mängivad kaardil, ka kerimisega ning AC-3, E-AC-3 ja DTS
   heliga: vaata [MKV brauseris](/mkv-player-browser/).
 - Kõik muu on kirjas [kasutusjuhendis](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (inglise keeles).

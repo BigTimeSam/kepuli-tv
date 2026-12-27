@@ -55,6 +55,6 @@ jis siekia, priklauso nuo paslaugos.
 
 Siaurame ekrane gidas beveik viską atiduoda tinkleliui: braukdamas judi
 laiku, o palietus laidą jos informacija iškyla iš apačios. Žr.
-[Android](/iptv-player-android/) ir [iPhone](/iptv-player-iphone/).
+[Android](/iptv-app-android/) ir [iPhone](/iptv-player-iphone/).
 
 Viskas aprašyta [naudotojo vadove](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (anglų kalba).

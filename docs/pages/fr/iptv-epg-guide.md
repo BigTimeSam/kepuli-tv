@@ -62,6 +62,6 @@ service.
 Sur un écran étroit, le guide laisse presque toute la place à la grille :
 balayez pour vous déplacer dans le temps, et touchez un programme pour
 ouvrir ses détails dans un volet qui monte du bas. Voir
-[Android](/iptv-player-android/) et [iPhone](/iptv-player-iphone/).
+[Android](/iptv-app-android/) et [iPhone](/iptv-player-iphone/).
 
 Tout est décrit dans le [guide d’utilisation](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (en anglais).

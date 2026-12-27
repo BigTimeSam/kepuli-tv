@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Zamknij" data-previous="Poprzedni obraz" data-next="Następny obraz" data-screenshot="Zrzut ekranu">
@@ -60,9 +60,11 @@
   <button type="button" class="site-menu" aria-label="Menu" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../../pl/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Strona główna</a>
+    <a href="../../pl/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Aplikacja na Androida</a>
     <details class="current">
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Poradniki</summary>
       <ul>
+        <li><a href="../../pl/iptv-app-android/">Odtwarzacz IPTV na Androida</a></li>
         <li><a href="../../pl/iptv-player-chrome/">Odtwarzacz IPTV do Chrome</a></li>
         <li><a href="../../pl/iptv-player-firefox/">Odtwarzacz IPTV do Firefoksa</a></li>
         <li><a href="../../pl/iptv-player-android/">Odtwarzacz IPTV na Androida, w Firefoksie</a></li>
@@ -125,22 +127,41 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>MKV w przeglądarce, z dźwiękiem i napisami</h1>
 <p class="lead">Przeglądarki nie odtwarzają plików MKV, a większość dostawców IPTV
 udostępnia filmy i seriale właśnie jako MKV. Kepuli-TV na bieżąco
 przepakowuje nadchodzący plik do postaci, którą przeglądarka odtwarza, więc
 film rusza w karcie bez pobierania i bez zewnętrznego odtwarzacza.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Rozszerzenie przeglądarki</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=mkv-player-browser" target="_blank" rel="noopener">Dodaj do Chrome</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=mkv-player-browser" target="_blank" rel="noopener">Dodaj do Firefoksa</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=mkv-player-browser" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=mkv-player-browser" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=mkv-player-browser" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Na Androidzie Kepuli-TV instaluje się w Firefoksie: <a href="../../pl/iptv-player-android/">jak to zrobić</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Aplikacja</p>
+<p class="stores">
+  <a data-store="android" href="../../pl/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone i iPad<small>Wkrótce</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Wolisz przeglądarkę? Na Androidzie Kepuli-TV instaluje się także w Firefoksie: <a href="../../pl/iptv-player-android/">jak to zrobić</a>.</p>
 <p class="phone-note ios">Na iPhonie Kepuli-TV instaluje się w przeglądarce Orion: <a href="../../pl/iptv-player-iphone/">jak to zrobić</a>.</p>
+</div>
 <figure class="shot">
   <a href="../../img/04-subtitles.png"><img src="../../img/04-subtitles.png" width="1280" height="800" alt="Odcinek MKV odtwarzany w Kepuli-TV z napisami oraz wybór ich języka i rozmiaru"></a>
   <figcaption>Wszystko, co widać, to fikcyjne treści demonstracyjne.</figcaption>
 </figure>
+</section>
 
+<div class="panels">
+<section class="panel">
 <h2 id="co-działa">Co działa</h2>
 
 <ul>
@@ -153,7 +174,8 @@ odtwarzacz dekoduje go sam. Dla nielicznych ścieżek, z którymi sobie nie
 radzi, jest <strong>Odtwarzaj bez dźwięku</strong>.</li>
   <li><strong>Napisy tekstowe</strong> z pliku, rysowane przez odtwarzacz.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="napisy-po-swojemu">Napisy po swojemu</h2>
 
 <p>Przycisk <strong>Aa</strong> obok wyboru napisów oraz <strong>Ustawienia</strong> pozwalają wybrać
@@ -161,7 +183,8 @@ wygląd: cień, kontur, żółte, tło lub wysoki kontrast, w dowolnym
 rozmiarze. <code>+</code> i <code>−</code> zmieniają rozmiar podczas oglądania. Wybrany język
 przechodzi na kolejne odcinki. Napisy zapisane jako obrazy, a nie tekst,
 nie są wyświetlane.</p>
-
+</section>
+<section class="panel">
 <h2 id="zanim-klikniesz">Zanim klikniesz</h2>
 
 <p>Plik, którego przeglądarka nie odtworzy, jest oznaczony na liście, zanim
@@ -171,7 +194,8 @@ napisy, więc widać, co plik zawiera.</p>
 <p>Sam obraz dekoduje przeglądarka. To, czy dany format wideo się odtworzy,
 zależy więc od Twojej przeglądarki i urządzenia, a oznaczenie na liście
 mówi, które pliki zadziałają.</p>
-
+</section>
+<section class="panel">
 <h2 id="gdy-przeglądarka-nie-daje-rady">Gdy przeglądarka nie daje rady</h2>
 
 <p>Menu odtwarzacza przekazuje strumień do VLC lub innego odtwarzacza na
@@ -179,27 +203,44 @@ komputerze. Na telefonie ta pozycja nazywa się <strong>Otwórz w VLC</strong>.<
 
 <aside class="note warning"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2 2.6 16.2h14.8z"/><path d="M10 8.2v3.6"/><circle cx="10" cy="14" r=".9" fill="currentColor" stroke="none"/></svg><p>Przekazywany adres zawiera Twoją nazwę użytkownika i hasło, więc
 traktuj go tak jak hasło.</p></aside>
-
+</section>
+<section class="panel wide">
 <h2 id="gdzie-to-działa">Gdzie to działa</h2>
 
 <p>W <a href="../../pl/iptv-player-chrome/">Chrome</a> i <a href="../../pl/iptv-player-firefox/">Firefoksie</a>, w
 <a href="../../pl/iptv-player-android/">Firefoksie na Androida</a> oraz na
 <a href="../../pl/iptv-player-iphone/">iPhonie</a> w Orionie.</p>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Pobierz Kepuli-TV</h2>
 <p>Za darmo i z otwartym kodem źródłowym. Bez żadnych kanałów: przynieś własną subskrypcję i korzystaj z niej tylko do oglądania treści, do których masz prawo.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Rozszerzenie przeglądarki</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=mkv-player-browser-end" target="_blank" rel="noopener">Dodaj do Chrome</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=mkv-player-browser-end" target="_blank" rel="noopener">Dodaj do Firefoksa</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=mkv-player-browser-end" target="_blank" rel="noopener"><img src="../../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=mkv-player-browser-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=mkv-player-browser-end" target="_blank" rel="noopener"><img src="../../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Na Androidzie Kepuli-TV instaluje się w Firefoksie: <a href="../../pl/iptv-player-android/">jak to zrobić</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Aplikacja</p>
+<p class="stores">
+  <a data-store="android" href="../../pl/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone i iPad<small>Wkrótce</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Wolisz przeglądarkę? Na Androidzie Kepuli-TV instaluje się także w Firefoksie: <a href="../../pl/iptv-player-android/">jak to zrobić</a>.</p>
 <p class="phone-note ios">Na iPhonie Kepuli-TV instaluje się w przeglądarce Orion: <a href="../../pl/iptv-player-iphone/">jak to zrobić</a>.</p>
 </section>
 
 <nav class="guides" aria-labelledby="guides">
 <h2 id="guides">Poradniki</h2>
 <ul>
+  <li><a href="../../pl/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz IPTV na Androida</strong></a></li>
   <li><a href="../../pl/iptv-player-chrome/"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz IPTV do Chrome</strong></a></li>
   <li><a href="../../pl/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz IPTV do Firefoksa</strong></a></li>
   <li><a href="../../pl/iptv-player-android/"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz IPTV na Androida, w Firefoksie</strong></a></li>
@@ -209,14 +250,13 @@ traktuj go tak jak hasło.</p></aside>
   <li><a href="../../pl/stalker-portal-player/"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz portali Stalker w przeglądarce</strong></a></li>
   <li><a href="../../pl/iptv-epg-guide/"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>Odtwarzacz IPTV z przewodnikiem po programach</strong></a></li>
   <li><a href="../../pl/mkv-player-browser/" aria-current="page"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV w przeglądarce, z dźwiękiem i napisami</strong></a></li>
-  <li><a href="../../pl/faq/"><img src="../../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Pytania i odpowiedzi</strong></a></li>
 </ul>
 </nav>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, Licencja MIT. <a href="../../privacy/">Polityka prywatności</a>, <a href="../../terms/">Warunki korzystania</a> (po angielsku)</p>
-  <p>Kepuli-TV to wyłącznie odtwarzacz, niepowiązany z żadnym dostawcą IPTV ani z firmami Google, Mozilla czy Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Licencja MIT. <a href="../../pl/privacy/">Polityka prywatności</a>, <a href="../../pl/terms/">Warunki korzystania</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Kod źródłowy na GitHubie</a>. Wersja 1.19.1.</p>
+  <p>Kepuli-TV to wyłącznie odtwarzacz: niezależny projekt, niepowiązany z żadnym dostawcą IPTV ani z żadną inną firmą. Nazwy i logo przeglądarek są znakami towarowymi ich właścicieli.</p>
 </footer>
 
 </div>

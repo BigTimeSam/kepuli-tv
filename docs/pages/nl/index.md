@@ -1,18 +1,19 @@
 # Kepuli-TV – IPTV Player
 
-Een gratis, opensource IPTV-speler voor Chrome en Firefox. Neem je eigen
-Xtream Codes-account, M3U-afspeellijst of Stalker-portal mee en kijk live-tv,
-films en series in een tabblad van je browser. Je hoeft geen app te
-installeren en geen account bij ons aan te maken, en je gegevens blijven in
-je browser.
+Een gratis, opensource IPTV-speler voor Chrome, Firefox en Edge, en een app
+voor Android-telefoons, -tablets en -tv’s. Neem je eigen Xtream Codes-account,
+M3U-afspeellijst of Stalker-portal mee en kijk live-tv, films en series. Je
+hoeft geen account bij ons aan te maken, en je gegevens blijven op je
+apparaat.
 
-| Browser | Installeren |
+| Apparaat of browser | Installeren |
 | --- | --- |
 | Google Chrome 116 of nieuwer | [Chrome Web Store](https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi) |
 | Mozilla Firefox 130 of nieuwer | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
+| Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj) |
+| Android-telefoon, -tablet of -tv: de app | In test op Google Play, zie [De Android-app](#de-android-app) |
 | Android: Firefox voor Android 142 of nieuwer | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), zie [Op een telefoon of tablet](#op-een-telefoon-of-tablet) |
 | iPhone (iOS): Orion | De eigen extensielijst van Orion, zie [Op een telefoon of tablet](#op-een-telefoon-of-tablet) |
-| Android-telefoon, -tablet of -tv: de app | In test op Google Play, zie [De Android-app](#de-android-app) |
 
 **[Bekijk de rondleiding van vier minuten op YouTube](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -23,19 +24,21 @@ in dertig talen.
 ## Belangrijkste functies
 
 - **Live-tv** op land en onderwerp, met wat er nu wordt uitgezonden, een
-  interactieve programmagids, terugkijken en zoeken in programma’s
+  interactieve programmagids, terugkijken en zoeken in programma’s; een zender
+  waarvan de stream teruggaat, spoel je terug zo ver als die reikt
 - **Films en series** als covers of als lijst, gefilterd op categorie en
   lengte, met het verhaal, de beoordeling, de regisseur, de cast,
-  vergelijkbare titels en het formaat van het bestand, en of het in je
-  browser afspeelt; films worden als gezien gemarkeerd, het afspelen gaat
+  vergelijkbare titels en het formaat van het bestand, en of het op je
+  apparaat afspeelt; films worden als gezien gemarkeerd, het afspelen gaat
   verder waar je was gebleven en de volgende aflevering start vanzelf
 - **Een startpagina** met wat je halverwege hebt gelaten, wat er nu en straks
   op je zenders is en de zenders die je laatst hebt gekeken
 - **MKV in de browser**, spoelen inbegrepen, met ondertitels in de grootte en
   stijl die je kiest en elk audiospoor, ook AC-3, E-AC-3 en DTS
 - **Opnemen** van de zender die je kijkt of van een programma dat je in de
-  gids hebt ingepland; de opname blijft in de browser en je slaat haar als
-  bestand op wanneer je wilt
+  gids hebt ingepland; de opname blijft in de speler en je slaat haar als
+  bestand op wanneer je wilt, zoals uitgezonden of gecomprimeerd tot ongeveer
+  de helft van de grootte
 - **Twee zenders naast elkaar**, als je abonnement twee streams toestaat of je
   een tweede account bij dezelfde aanbieder hebt
 - **Favorieten** overal, eigen zenderlijsten en alleen de landen en
@@ -43,12 +46,13 @@ in dertig talen.
 - **Meerdere accounts** naast elkaar, en synchronisatie tussen computers via
   de synchronisatie van de browser zelf, uit totdat je ze aanzet
 - **Chromecast**, beeld-in-beeld en doorgeven aan VLC of een andere speler
-- **Gemaakt voor het toetsenbord**, in dertig talen, donker of licht
+- **Gemaakt voor het toetsenbord**, de vinger en de afstandsbediening, in
+  dertig talen, donker of licht
 
 ## Aan de slag
 
 1. Installeer Kepuli-TV uit de winkel van je browser en klik op het icoon in
-   de werkbalk.
+   de werkbalk, of open de Android-app.
 2. Plak het M3U-adres van je aanbieder (of kies de afspeellijst als
    bestand), of vul de Xtream Codes-server, de gebruikersnaam en het
    wachtwoord in, of een Stalker-portal met het MAC-adres dat bij je
@@ -162,8 +166,8 @@ aan, en GitHub-issues die erom vragen worden gesloten. Kepuli-TV heeft geen
 banden met welke aanbieder dan ook, en de naam en het logo mogen niet worden
 gebruikt om er een aan te prijzen of aan te bevelen.
 
-Je inloggegevens worden bewaard in de eigen opslag van de browser op je
-computer, en komen alleen op andere computers als je synchronisatie aanzet
+Je inloggegevens worden bewaard in de eigen opslag van de speler op je
+apparaat, en komen alleen op andere computers als je synchronisatie aanzet
 en wachtwoorden meeneemt. Zie het
 [privacybeleid](https://kepuli.tv/privacy/) en de
 [gebruiksvoorwaarden](https://kepuli.tv/terms/).

@@ -4,13 +4,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kepuli-TV – Player IPTV pentru Chrome și Firefox, gratuit și open source</title>
-<meta name="description" content="Un player IPTV gratuit și open source pentru Chrome și Firefox. Adu-ți contul Xtream Codes, playlistul M3U sau portalul Stalker și urmărește TV în direct, filme și seriale într-o filă de browser. Nu instalezi nicio aplicație și nu îți faci cont la noi, iar datele tale rămân în browserul tău.">
+<title>Kepuli-TV – Player IPTV pentru Chrome, Firefox, Edge și Android, gratuit și open source</title>
+<meta name="description" content="Un player IPTV gratuit și open source pentru Chrome, Firefox și Edge și o aplicație pentru telefoane, tablete și televizoare cu Android. Adu-ți contul Xtream Codes, playlistul M3U sau portalul Stalker și urmărește TV în direct, filme și seriale. Nu îți faci cont la noi, iar datele tale rămân pe dispozitivul tău.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kepuli-TV">
-<meta property="og:title" content="Kepuli-TV – Player IPTV pentru Chrome și Firefox, gratuit și open source">
-<meta property="og:description" content="Un player IPTV gratuit și open source pentru Chrome și Firefox. Adu-ți contul Xtream Codes, playlistul M3U sau portalul Stalker și urmărește TV în direct, filme și seriale într-o filă de browser. Nu instalezi nicio aplicație și nu îți faci cont la noi, iar datele tale rămân în browserul tău.">
+<meta property="og:title" content="Kepuli-TV – Player IPTV pentru Chrome, Firefox, Edge și Android, gratuit și open source">
+<meta property="og:description" content="Un player IPTV gratuit și open source pentru Chrome, Firefox și Edge și o aplicație pentru telefoane, tablete și televizoare cu Android. Adu-ți contul Xtream Codes, playlistul M3U sau portalul Stalker și urmărește TV în direct, filme și seriale. Nu îți faci cont la noi, iar datele tale rămân pe dispozitivul tău.">
 <meta property="og:url" content="https://kepuli.tv/ro/">
 <meta property="og:image" content="https://kepuli.tv/img/01-channels.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../img/icon128.png">
 <link rel="stylesheet" href="../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../site.js"></script>
 <script type="application/ld+json">
 {
@@ -57,12 +57,11 @@
  "@type": "SoftwareApplication",
  "name": "Kepuli-TV",
  "alternateName": "Kepuli-TV – IPTV Player",
- "description": "Un player IPTV gratuit și open source pentru Chrome și Firefox. Adu-ți contul Xtream Codes, playlistul M3U sau portalul Stalker și urmărește TV în direct, filme și seriale într-o filă de browser. Nu instalezi nicio aplicație și nu îți faci cont la noi, iar datele tale rămân în browserul tău.",
+ "description": "Un player IPTV gratuit și open source pentru Chrome, Firefox și Edge și o aplicație pentru telefoane, tablete și televizoare cu Android. Adu-ți contul Xtream Codes, playlistul M3U sau portalul Stalker și urmărește TV în direct, filme și seriale. Nu îți faci cont la noi, iar datele tale rămân pe dispozitivul tău.",
  "url": "https://kepuli.tv/ro/",
  "inLanguage": "ro",
  "applicationCategory": "MultimediaApplication",
- "applicationSubCategory": "Browser extension",
- "operatingSystem": "Chrome 116 or newer, Firefox 130 or newer, Firefox for Android 142 or newer, Orion on iOS",
+ "operatingSystem": "Chrome 116 or newer, Firefox 130 or newer, Microsoft Edge, Android 8.0 or newer (phone, tablet, Android TV), Firefox for Android 142 or newer, Orion on iOS",
  "softwareVersion": "1.19.1",
  "isAccessibleForFree": true,
  "offers": {
@@ -73,23 +72,29 @@
  "license": "https://opensource.org/license/mit",
  "installUrl": [
   "https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi",
-  "https://addons.mozilla.org/firefox/addon/kepuli-tv/"
+  "https://addons.mozilla.org/firefox/addon/kepuli-tv/",
+  "https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj"
  ],
  "screenshot": [
   "https://kepuli.tv/img/01-channels.png",
   "https://kepuli.tv/img/02-guide.png",
   "https://kepuli.tv/img/03-series.png",
   "https://kepuli.tv/img/04-subtitles.png",
-  "https://kepuli.tv/img/05-movie.png"
+  "https://kepuli.tv/img/05-movie.png",
+  "https://kepuli.tv/img/android/tv-channels.webp",
+  "https://kepuli.tv/img/android/tablet-guide.webp",
+  "https://kepuli.tv/img/android/phone-channels.webp",
+  "https://kepuli.tv/img/android/phone-player.webp"
  ],
  "author": {
   "@type": "Person",
-  "name": "Samuli Vainio"
+  "name": "BigTimeSam"
  },
  "sameAs": [
   "https://github.com/BigTimeSam/kepuli-tv",
   "https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi",
   "https://addons.mozilla.org/firefox/addon/kepuli-tv/",
+  "https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj",
   "https://youtu.be/Wr4FcXlTbOM"
  ]
 }
@@ -103,9 +108,11 @@
   <button type="button" class="site-menu" aria-label="Meniu" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../ro/" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Acasă</a>
+    <a href="../ro/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Aplicația Android</a>
     <details>
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Ghiduri</summary>
       <ul>
+        <li><a href="../ro/iptv-app-android/">Player IPTV pentru Android</a></li>
         <li><a href="../ro/iptv-player-chrome/">Player IPTV pentru Chrome</a></li>
         <li><a href="../ro/iptv-player-firefox/">Player IPTV pentru Firefox</a></li>
         <li><a href="../ro/iptv-player-android/">Player IPTV pentru Android, în Firefox</a></li>
@@ -168,22 +175,61 @@
 <div class="wrap">
 
 <main>
-<h1>Kepuli-TV – IPTV Player</h1>
-<p class="meta">README-ul extensiei de browser Kepuli-TV, versiunea 1.19.1. <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Codul sursă pe GitHub</a></p>
-
-<section class="hero" aria-label="Instalează Kepuli-TV">
-<p class="lead">Propriul tău abonament IPTV, redat într-o filă de browser: TV în direct cu ghid de programe, filme și seriale, înregistrare, în treizeci de limbi. Gratuit și open source.</p>
+<section class="hero">
+<div class="hero-words">
+<h1>Abonamentul tău IPTV pe calculator, pe telefon și pe televizor</h1>
+<p class="lead">TV în direct cu ghid de programe, filme, seriale și înregistrare: într-o filă de browser, iar pe Android într-o aplicație proprie. Gratuit, open source și în treizeci de limbi.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Extensie de browser</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener">Adaugă în Chrome</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener">Adaugă în Firefox</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener"><img src="../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener"><img src="../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home" target="_blank" rel="noopener"><img src="../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Pe Android, Kepuli-TV se instalează în Firefox: <a href="../ro/iptv-player-android/">cum îl configurezi</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Aplicație</p>
+<p class="stores">
+  <a data-store="android" href="../ro/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone și iPad<small>În curând</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Preferi un browser? Pe Android, Kepuli-TV se instalează și în Firefox: <a href="../ro/iptv-player-android/">cum îl configurezi</a>.</p>
 <p class="phone-note ios">Pe iPhone, Kepuli-TV se instalează în browserul Orion: <a href="../ro/iptv-player-iphone/">cum îl configurezi</a>.</p>
+</div>
+<div class="hero-picture">
 <a class="video" href="https://youtu.be/Wr4FcXlTbOM" target="_blank" rel="noopener">
   <img src="../img/01-channels.png" width="1280" height="800" alt="Kepuli-TV redă un canal în direct lângă lista de canale">
   <span class="play"><span>▶ Urmărește turul de patru minute</span></span>
 </a>
+<span class="device phone"><img src="../img/android/phone-player.webp" width="800" height="1688" alt=""></span>
 <p class="video-note">Se deschide pe YouTube. Tot ce se vede este conținut demonstrativ fictiv.</p>
+</div>
+</section>
+
+<section class="android" aria-labelledby="aplicația-pentru-android">
+<div class="android-top">
+<div>
+<h2 id="aplicația-pentru-android">Pe telefon, pe tabletă și pe televizor</h2>
+<p>Aplicația pentru Android este același player, gândit pentru deget și pentru telecomandă. Este în testare pe Google Play și oricine se poate înscrie: trei pași, câteva minute, gratuit.</p>
+</div>
+<div class="devices">
+  <span class="device tv"><img src="../img/android/tv-channels.webp" width="1920" height="1080" loading="lazy" alt="Kepuli-TV pe un televizor, o tabletă și un telefon"></span>
+  <span class="device tablet"><img src="../img/android/tablet-guide.webp" width="1920" height="1200" loading="lazy" alt=""></span>
+  <span class="device phone"><img src="../img/android/phone-channels.webp" width="800" height="1688" loading="lazy" alt=""></span>
+</div>
+</div>
+<ol class="steps">
+  <li><h3>Alătură-te testerilor</h3><p>Deschide grupul cu contul Google pe care dispozitivul tău îl folosește în Magazin Play și apasă Înscrie-te în grup.</p><a class="button" href="https://groups.google.com/g/kepuli-tv-testers" target="_blank" rel="noopener">Deschide grupul</a></li>
+  <li><h3>Devino tester</h3><p>Deschide pagina de testare de pe Google Play cu același cont și apasă Devino tester.</p><a class="button alt" href="https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv" target="_blank" rel="noopener">Deschide pagina de testare</a></li>
+  <li><h3>Instalează aplicația</h3><p>Instalează Kepuli-TV din Google Play. Dacă pagina nu este găsită, așteaptă câteva minute și încearcă din nou.</p><a class="button alt" href="https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv" target="_blank" rel="noopener">Deschide Google Play</a></li>
+</ol>
+<p class="android-more">Pentru televizor, fă primii doi pași pe un telefon sau pe un calculator, apoi caută Kepuli-TV în Magazin Play de pe televizor. <a href="../ro/iptv-app-android/">Instrucțiuni complete pentru fiecare dispozitiv</a></p>
+</section>
+
+<section class="gallery" aria-label="Capturi de ecran">
 <div class="side-scroll">
 <button type="button" class="side-scroll-arrow prev" aria-label="Imaginea anterioară" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg></button>
 <div class="shots" tabindex="0" aria-label="Capturi de ecran">
@@ -204,89 +250,44 @@
 </div>
 </section>
 
-<p>Un player IPTV gratuit și open source pentru Chrome și Firefox. Adu-ți contul
-Xtream Codes, playlistul M3U sau portalul Stalker și urmărește TV în direct,
-filme și seriale într-o filă de browser. Nu instalezi nicio aplicație și nu
-îți faci cont la noi, iar datele tale rămân în browserul tău.</p>
-
-<div class="table-scroll">
-<table>
-  <thead><tr><th>Browser</th><th>Instalare</th></tr></thead>
-  <tbody>
-    <tr><td>Google Chrome 116 sau mai nou</td><td><a href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi" target="_blank" rel="noopener">Chrome Web Store</a></td></tr>
-    <tr><td>Mozilla Firefox 130 sau mai nou</td><td><a href="https://addons.mozilla.org/firefox/addon/kepuli-tv/" target="_blank" rel="noopener">Firefox Add-ons</a></td></tr>
-    <tr><td>Android: Firefox pentru Android 142 sau mai nou</td><td><a href="https://addons.mozilla.org/firefox/addon/kepuli-tv/" target="_blank" rel="noopener">Firefox Add-ons</a>, vezi <a href="#pe-telefon-sau-pe-tabletă">Pe telefon sau pe tabletă</a></td></tr>
-    <tr><td>iPhone (iOS): Orion</td><td>Lista de extensii a lui Orion, vezi <a href="#pe-telefon-sau-pe-tabletă">Pe telefon sau pe tabletă</a></td></tr>
-    <tr><td>Telefon, tabletă sau televizor cu Android: aplicația</td><td>În testare pe Google Play, vezi <a href="#aplicația-pentru-android">Aplicația pentru Android</a></td></tr>
-  </tbody>
-</table>
-</div>
-
-<p><strong><a href="https://youtu.be/Wr4FcXlTbOM" target="_blank" rel="noopener">Urmărește turul de patru minute pe YouTube</a></strong></p>
-
-<p><a href="https://kepuli.tv/">Site-ul Kepuli-TV</a> are ghiduri pas
-cu pas pentru fiecare browser, telefon și tip de abonament, în treizeci de
-limbi.</p>
-
-<nav class="guides" aria-labelledby="guides">
-<h2 id="guides">Ghiduri</h2>
-<ul>
-  <li><a href="../ro/iptv-player-chrome/"><img src="../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>Player IPTV pentru Chrome</strong><span>Kepuli-TV este o extensie gratuită și open source de player IPTV pentru Google Chrome. Adaugă-ți playlistul M3U, contul Xtream Codes sau portalul Stalker și urmărește într-o filă.</span></a></li>
-  <li><a href="../ro/iptv-player-firefox/"><img src="../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>Player IPTV pentru Firefox</strong><span>Kepuli-TV este un supliment IPTV gratuit și open source pentru Mozilla Firefox. Redă-ți playlistul M3U, contul Xtream Codes sau portalul Stalker într-o filă, cu ghid de programe.</span></a></li>
-  <li><a href="../ro/iptv-player-android/"><img src="../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Player IPTV pentru Android, în Firefox</strong><span>Urmărește-ți abonamentul IPTV pe un telefon sau o tabletă Android, fără o aplicație separată. Kepuli-TV se instalează în Firefox pentru Android ca supliment, gratuit și open source.</span></a></li>
-  <li><a href="../ro/iptv-player-iphone/"><img src="../img/guides/iptv-player-iphone.webp" width="720" height="480" loading="lazy" alt=""><strong>Player IPTV pentru iPhone, în Orion</strong><span>Kepuli-TV îți redă abonamentul IPTV pe iPhone în browserul Orion, care instalează suplimente Firefox pe iOS. Gratuit, open source, fără o aplicație IPTV separată.</span></a></li>
-  <li><a href="../ro/m3u-playlist-player/"><img src="../img/guides/m3u-playlist-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Player de playlisturi M3U în browser</strong><span>Redă un playlist M3U sau M3U8 în Chrome sau Firefox cu Kepuli-TV. Lipește adresa playlistului sau alege fișierul și primești grupuri, sigle, ghid de programe XMLTV și catch-up.</span></a></li>
-  <li><a href="../ro/xtream-codes-player/"><img src="../img/guides/xtream-codes-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Player Xtream Codes în browser</strong><span>Folosește-ți contul Xtream Codes în browser. Kepuli-TV primește serverul, numele de utilizator și parola și arată TV în direct, filme, seriale, ghidul de programe și catch-up.</span></a></li>
-  <li><a href="../ro/stalker-portal-player/"><img src="../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Player de portal Stalker în browser</strong><span>Urmărește un portal Stalker (MAG) în Chrome sau Firefox, fără set-top box. Kepuli-TV primește adresa portalului și adresa MAC înregistrată pe abonamentul tău.</span></a></li>
-  <li><a href="../ro/iptv-epg-guide/"><img src="../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>Player IPTV cu ghid de programe</strong><span>Kepuli-TV afișează ghidul de programe al furnizorului tău ca grilă în browser: ce rulează acum, cinci zile înainte, catch-up din arhivă, căutare de emisiuni, mementouri și înregistrare.</span></a></li>
-  <li><a href="../ro/mkv-player-browser/"><img src="../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV în browser, cu sunet și subtitrări</strong><span>Kepuli-TV redă filmele și episoadele MKV ale abonamentului tău IPTV într-o filă de browser: derulare, toate pistele audio, sunet AC-3, E-AC-3 și DTS și subtitrări text în stilul ales de tine.</span></a></li>
-  <li><a href="../ro/faq/"><img src="../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Întrebări și răspunsuri</strong><span>Este Kepuli-TV gratuit? Vine cu canale? Merge pe Android și pe iPhone? Răspunsuri scurte despre extensia de player IPTV pentru Chrome și Firefox.</span></a></li>
-</ul>
-</nav>
-
-<nav class="toc" aria-label="Cuprins">
-<ul>
-  <li><a href="#funcții-principale">Funcții principale</a></li>
-  <li><a href="#primii-pași">Primii pași</a></li>
-  <li><a href="#aplicația-pentru-android">Aplicația pentru Android</a></li>
-  <li><a href="#pe-telefon-sau-pe-tabletă">Pe telefon sau pe tabletă</a></li>
-  <li><a href="#ghidul-utilizatorului">Ghidul utilizatorului</a></li>
-  <li><a href="#utilizare-prevăzută">Utilizare prevăzută</a></li>
-</ul>
-</nav>
-
+<section>
 <h2 id="funcții-principale">Funcții principale</h2>
 
-<ul>
-  <li><strong>TV în direct</strong> după țară și temă, cu ce rulează acum, un ghid de programe
-interactiv, catch-up și căutare de emisiuni</li>
-  <li><strong>Filme și seriale</strong> ca coperți sau ca listă, filtrate după categorie și
+<ul class="features">
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg><strong>TV în direct</strong> după țară și temă, cu ce rulează acum, un ghid de programe
+interactiv, catch-up și căutare de emisiuni; un canal al cărui flux
+păstrează și ce s-a difuzat deja poate fi derulat înapoi până unde ajunge</li>
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3.5" width="14" height="13" rx="1.6"/><path d="M6.5 3.5v13M13.5 3.5v13M3 10h14M3 6.8h3.5M3 13.2h3.5M13.5 6.8H17M13.5 13.2H17"/></svg><strong>Filme și seriale</strong> ca coperți sau ca listă, filtrate după categorie și
 durată, cu subiectul, nota, regizorul, distribuția, titluri asemănătoare și
-formatul fișierului, plus dacă se redă în browserul tău; filmele văzute
+formatul fișierului, plus dacă se redă pe dispozitivul tău; filmele văzute
 sunt marcate, redarea se reia de unde te-ai oprit, iar episodul următor
 pornește singur</li>
-  <li><strong>O pagină de start</strong> cu ce ai lăsat la jumătate, ce rulează acum și în
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.2 10 3.4l7 5.8M5 8v8.5h10V8M8.3 16.5v-4.6h3.4v4.6"/></svg><strong>O pagină de start</strong> cu ce ai lăsat la jumătate, ce rulează acum și în
 curând pe canalele tale și canalele urmărite de curând</li>
-  <li><strong>MKV în browser</strong>, cu derulare, cu subtitrări în mărimea și stilul alese de
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.8"/><path d="M5.5 12.3h4M11.5 12.3h3M5.5 9.5h2"/></svg><strong>MKV în browser</strong>, cu derulare, cu subtitrări în mărimea și stilul alese de
 tine și cu toate pistele audio, inclusiv AC-3, E-AC-3 și DTS</li>
-  <li><strong>Înregistrarea</strong> canalului pe care îl urmărești sau a unei emisiuni
-programate din ghid, păstrată în browser și salvată ca fișier când vrei</li>
-  <li><strong>Două canale alăturat</strong>, dacă abonamentul permite două fluxuri sau ai un al
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><circle cx="10" cy="10" r="2.8" fill="currentColor" stroke="none"/></svg><strong>Înregistrarea</strong> canalului pe care îl urmărești sau a unei emisiuni
+programate din ghid, păstrată în player și salvată ca fișier când vrei, așa
+cum a fost transmisă sau comprimată la aproximativ jumătate din mărime</li>
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.8"/><path d="M10 4.5v11"/></svg><strong>Două canale alăturat</strong>, dacă abonamentul permite două fluxuri sau ai un al
 doilea cont la același furnizor</li>
-  <li><strong>Favorite</strong> peste tot, liste de canale personale și doar țările și
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2.8 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.1l5-.7z"/></svg><strong>Favorite</strong> peste tot, liste de canale personale și doar țările și
 categoriile pe care le alegi</li>
-  <li><strong>Mai multe conturi</strong> unul lângă altul și sincronizare între calculatoare
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8.2a6.4 6.4 0 0 1 11.6-1.6M16 11.8a6.4 6.4 0 0 1-11.6 1.6M15.9 3.2v3.6h-3.6M4.1 16.8v-3.6h3.6"/></svg><strong>Mai multe conturi</strong> unul lângă altul și sincronizare între calculatoare
 prin sincronizarea proprie a browserului, oprită până o pornești tu</li>
-  <li><strong>Chromecast</strong>, imagine în imagine și predarea fluxului către VLC sau alt
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 7V5.8c0-.7.6-1.3 1.3-1.3h12.4c.7 0 1.3.6 1.3 1.3v8.4c0 .7-.6 1.3-1.3 1.3H12M2.5 9.5a6 6 0 0 1 6 6M2.5 12.5a3 3 0 0 1 3 3"/></svg><strong>Chromecast</strong>, imagine în imagine și predarea fluxului către VLC sau alt
 player</li>
-  <li><strong>Gândit pentru tastatură</strong>, în treizeci de limbi, întunecat sau luminos</li>
+  <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="5" width="16" height="10" rx="1.8"/><path d="M5 8h.01M8 8h.01M11 8h.01M14.5 8h.01M6.5 12h7"/></svg><strong>Gândit pentru tastatură</strong>, deget și telecomandă, în treizeci de limbi,
+întunecat sau luminos</li>
 </ul>
+</section>
 
+<section>
 <h2 id="primii-pași">Primii pași</h2>
 
-<ol>
-  <li>Instalează Kepuli-TV din magazinul browserului tău și dă clic pe
-pictograma lui din bara de instrumente.</li>
+<ol class="steps">
+  <li>Instalează Kepuli-TV din magazinul browserului tău și dă clic pe pictograma
+lui din bara de instrumente, sau deschide aplicația pentru Android.</li>
   <li>Lipește adresa M3U primită de la furnizor (sau alege playlistul ca fișier),
 ori introdu serverul Xtream Codes, numele de utilizator și parola, ori un
 portal Stalker cu adresa MAC înregistrată pe abonamentul tău.</li>
@@ -294,90 +295,26 @@ portal Stalker cu adresa MAC înregistrată pe abonamentul tău.</li>
 </ol>
 
 <aside class="note important"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.6"/><circle cx="10" cy="6.3" r=".9" fill="currentColor" stroke="none"/></svg><p>Kepuli-TV nu conține canale sau conținut: ai nevoie de propriul abonament.</p></aside>
+</section>
 
-<h2 id="aplicația-pentru-android">Aplicația pentru Android</h2>
-
-<p>Kepuli-TV este și o aplicație de sine stătătoare pentru telefoane și tablete
-cu Android și pentru Android TV (Google TV), cu un player care proiectează pe
-un Chromecast și care, pe televizor, se folosește cu telecomanda. Este în
-testare închisă pe Google Play: Google deschide magazinul pentru toată lumea
-abia după ce destui oameni au testat o aplicație timp de două săptămâni, așa
-că fiecare tester aduce acea zi mai aproape. Înscrierea durează un minut și
-este gratuită:</p>
-
-<ol>
-  <li>Intră în
-<a href="https://groups.google.com/g/kepuli-tv-testers" target="_blank" rel="noopener">grupul testerilor Kepuli-TV</a>
-cu contul Google pe care telefonul sau televizorul tău îl folosește în
-Magazin Play: deschide pagina conectat și apasă <strong>Înscrie-te în grup</strong>.</li>
-  <li>Deschide
-<a href="https://play.google.com/apps/testing/io.github.bigtimesam.kepulitv" target="_blank" rel="noopener">pagina de testare de pe Google Play</a>
-cu același cont și apasă <strong>Devino tester</strong>.</li>
-  <li>Instalează
-<a href="https://play.google.com/store/apps/details?id=io.github.bigtimesam.kepulitv" target="_blank" rel="noopener">Kepuli-TV din Google Play</a>.
-Pagina poate spune câteva minute că aplicația nu a fost găsită; trece după
-ce Google te-a notat ca tester.</li>
-</ol>
-
-<p><strong>Pe un televizor</strong>, fă pașii 1 și 2 pe un telefon sau un computer, conectat
-la contul pe care îl folosește televizorul. Apoi deschide acolo pagina Play de
-la pasul 3, apasă <strong>Instalează</strong> și alege televizorul ca dispozitiv, sau caută
-Kepuli-TV în Magazin Play de pe televizor.</p>
-
-<p>Aplicația este același player ca în browsere și primește aceleași versiuni,
-iar contul îl adaugi în ea ca în <a href="#primii-pași">Primii pași</a>. Grupul este doar
-lista de testeri pe care o cere Google Play: când te înscrii, adresa contului
-tău Google este văzută de proprietarul grupului și de nimeni altcineva, nu
-este folosită la nimic, și poți părăsi grupul și testarea oricând. Spune ce nu
-merge în
-<a href="https://github.com/BigTimeSam/kepuli-tv/issues" target="_blank" rel="noopener">sesizările de pe GitHub</a>.</p>
-
-<h2 id="pe-telefon-sau-pe-tabletă">Pe telefon sau pe tabletă</h2>
-
-<p>Kepuli-TV merge și pe Android și pe iPhone, într-un browser care acceptă
-suplimente Firefox. Chrome pentru Android și Safari nu instalează extensii,
-așa că rămâne unul dintre acestea două:</p>
-
-<p><strong>Android: Firefox</strong></p>
-
-<ol>
-  <li>Instalează <a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox" target="_blank" rel="noopener">Firefox</a>
-(142 sau mai nou) din Play Store.</li>
-  <li>Deschide în el <a href="https://addons.mozilla.org/firefox/addon/kepuli-tv/" target="_blank" rel="noopener">Kepuli-TV pe Firefox Add-ons</a>
-și atinge <strong>Adaugă în Firefox</strong>, sau alege <strong>Extensii</strong> din meniul Firefox
-și caută acolo Kepuli-TV.</li>
-  <li>Deschide meniul Firefox, alege <strong>Extensii</strong> și apoi <strong>Kepuli-TV</strong>:
-playerul se deschide într-o filă.</li>
-</ol>
-
-<p><strong>iPhone (iOS): Orion</strong></p>
-
-<ol>
-  <li>Instalează <a href="https://apps.apple.com/app/orion-browser-by-kagi/id1484498200" target="_blank" rel="noopener">Orion Browser by Kagi</a>
-din App Store. Instalează suplimente Firefox, ceea ce Safari și celelalte
-browsere de pe iOS nu fac.</li>
-  <li>În meniul Orion alege <strong>Extensions</strong>, apoi <strong>+</strong> și <strong>Install Firefox
-extension</strong>, caută Kepuli-TV și instalează-l.</li>
-  <li>Alege <strong>Kepuli-TV</strong> din meniul Orion ca să deschizi playerul.</li>
-</ol>
-
-<p>De aici totul e ca pe calculator: adaugă-ți contul ca la
-<a href="#primii-pași">Primii pași</a>, iar listele, ghidul de programe și playerul se
-potrivesc singure pe ecran. Ce diferă pe telefon:</p>
-
+<nav class="guides" aria-labelledby="guides">
+<h2 id="guides">Ghiduri</h2>
 <ul>
-  <li><strong>Ecran complet</strong> este butonul din antet pe Android și playerul video
-propriu al iPhone-ului pe iPhone.</li>
-  <li><strong>Deschide în VLC</strong> din meniul playerului predă fluxul aplicației VLC; dacă
-VLC nu e instalat, se deschide pagina lui din magazin.</li>
-  <li><strong>Chromecast</strong> nu se oferă pe iPhone, unde niciun browser nu ajunge la el;
-AirPlay se află printre comenzile playerului propriu al iPhone-ului, pe
-ecran complet. Pe Android, VLC poate trimite fluxul mai departe pe un
-Chromecast.</li>
-  <li><strong>Pe iPhone</strong> un canal în direct poate aștepta o atingere pe <strong>Redă</strong>
-înainte să pornească, fiindcă iOS permite sunetul doar după o atingere.</li>
+  <li><a href="../ro/iptv-app-android/"><img src="../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Player IPTV pentru Android</strong><span>Kepuli-TV este o aplicație IPTV gratuită pentru telefoane și tablete Android și pentru Android TV, în testare pe Google Play. Înscrie-te în trei pași și instaleaz-o.</span></a></li>
+  <li><a href="../ro/iptv-player-chrome/"><img src="../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>Player IPTV pentru Chrome</strong><span>Kepuli-TV este o extensie gratuită și open source de player IPTV pentru Google Chrome. Adaugă-ți playlistul M3U, contul Xtream Codes sau portalul Stalker și urmărește într-o filă.</span></a></li>
+  <li><a href="../ro/iptv-player-firefox/"><img src="../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>Player IPTV pentru Firefox</strong><span>Kepuli-TV este un supliment IPTV gratuit și open source pentru Mozilla Firefox. Redă-ți playlistul M3U, contul Xtream Codes sau portalul Stalker într-o filă, cu ghid de programe.</span></a></li>
+  <li><a href="../ro/iptv-player-android/"><img src="../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Player IPTV pentru Android, în Firefox</strong><span>Urmărește-ți abonamentul IPTV în Firefox, pe un telefon sau o tabletă Android. Kepuli-TV se instalează în Firefox pentru Android ca supliment, gratuit și open source.</span></a></li>
+  <li><a href="../ro/iptv-player-iphone/"><img src="../img/guides/iptv-player-iphone.webp" width="720" height="480" loading="lazy" alt=""><strong>Player IPTV pentru iPhone, în Orion</strong><span>Kepuli-TV îți redă abonamentul IPTV pe iPhone în browserul Orion, care instalează suplimente Firefox pe iOS. Gratuit, open source, fără o aplicație IPTV separată.</span></a></li>
+  <li><a href="../ro/m3u-playlist-player/"><img src="../img/guides/m3u-playlist-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Player de playlisturi M3U în browser</strong><span>Redă un playlist M3U sau M3U8 în Chrome sau Firefox cu Kepuli-TV. Lipește adresa playlistului sau alege fișierul și primești grupuri, sigle, ghid de programe XMLTV și catch-up.</span></a></li>
+  <li><a href="../ro/xtream-codes-player/"><img src="../img/guides/xtream-codes-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Player Xtream Codes în browser</strong><span>Folosește-ți contul Xtream Codes în browser. Kepuli-TV primește serverul, numele de utilizator și parola și arată TV în direct, filme, seriale, ghidul de programe și catch-up.</span></a></li>
+  <li><a href="../ro/stalker-portal-player/"><img src="../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Player de portal Stalker în browser</strong><span>Urmărește un portal Stalker (MAG) în Chrome sau Firefox, fără set-top box. Kepuli-TV primește adresa portalului și adresa MAC înregistrată pe abonamentul tău.</span></a></li>
+  <li><a href="../ro/iptv-epg-guide/"><img src="../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>Player IPTV cu ghid de programe</strong><span>Kepuli-TV afișează ghidul de programe al furnizorului tău ca grilă în browser: ce rulează acum, cinci zile înainte, catch-up din arhivă, căutare de emisiuni, mementouri și înregistrare.</span></a></li>
+  <li><a href="../ro/mkv-player-browser/"><img src="../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV în browser, cu sunet și subtitrări</strong><span>Kepuli-TV redă filmele și episoadele MKV ale abonamentului tău IPTV într-o filă de browser: derulare, toate pistele audio, sunet AC-3, E-AC-3 și DTS și subtitrări text în stilul ales de tine.</span></a></li>
 </ul>
+</nav>
 
+<div class="pair">
+<section>
 <h2 id="ghidul-utilizatorului">Ghidul utilizatorului</h2>
 
 <p><a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md" target="_blank" rel="noopener">Ghidul utilizatorului</a>
@@ -390,7 +327,8 @@ de făcut când ceva nu merge.</p>
 
 <aside class="note warning"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2 2.6 16.2h14.8z"/><path d="M10 8.2v3.6"/><circle cx="10" cy="14" r=".9" fill="currentColor" stroke="none"/></svg><p>Nu trece într-o sesizare datele tale de autentificare și nicio adresă de
 flux care le conține: sesizarea este publică.</p></aside>
-
+</section>
+<section>
 <h2 id="utilizare-prevăzută">Utilizare prevăzută</h2>
 
 <p>Kepuli-TV este doar un player. Nu vine cu canale, playlisturi sau conținut
@@ -405,27 +343,42 @@ sesizările de pe GitHub care le cer sunt închise. Kepuli-TV nu are nicio
 legătură cu vreun furnizor, iar numele și sigla sa nu pot fi folosite pentru a
 promova sau a recomanda vreunul.</p>
 
-<p>Datele tale de autentificare sunt păstrate în stocarea proprie a browserului,
-pe calculatorul tău, și ajung pe alte calculatoare doar dacă pornești
+<p>Datele tale de autentificare sunt păstrate în stocarea proprie a playerului,
+pe dispozitivul tău, și ajung pe alte calculatoare doar dacă pornești
 sincronizarea și incluzi parolele. Vezi
-<a href="https://kepuli.tv/privacy/">politica de confidențialitate</a> și
-<a href="https://kepuli.tv/terms/">condițiile de utilizare</a>.</p>
+<a href="../ro/privacy/">politica de confidențialitate</a> și
+<a href="../ro/terms/">condițiile de utilizare</a>.</p>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Instalează Kepuli-TV</h2>
 <p>Gratuit și open source. Nu vine cu niciun canal: adu-ți propriul abonament și folosește-l doar pentru conținut pe care ai dreptul să-l vezi.</p>
+<div class="store-groups">
+<div class="store-group extension">
+<p class="store-kind">Extensie de browser</p>
 <p class="stores">
-  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener">Adaugă în Chrome</a>
-  <a class="alt" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener">Adaugă în Firefox</a>
+  <a data-store="chrome" href="https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener"><img src="../img/browsers/chrome.png" width="20" height="20" alt="">Chrome</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener"><img src="../img/browsers/firefox.png" width="20" height="20" alt="">Firefox</a>
+  <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=home-end" target="_blank" rel="noopener"><img src="../img/browsers/edge.png" width="20" height="20" alt="">Edge</a>
 </p>
-<p class="phone-note android">Pe Android, Kepuli-TV se instalează în Firefox: <a href="../ro/iptv-player-android/">cum îl configurezi</a>.</p>
+</div>
+<div class="store-group app">
+<p class="store-kind">Aplicație</p>
+<p class="stores">
+  <a data-store="android" href="../ro/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android</a>
+  <span class="soon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>iPhone și iPad<small>În curând</small></span>
+</p>
+</div>
+</div>
+<p class="phone-note android">Preferi un browser? Pe Android, Kepuli-TV se instalează și în Firefox: <a href="../ro/iptv-player-android/">cum îl configurezi</a>.</p>
 <p class="phone-note ios">Pe iPhone, Kepuli-TV se instalează în browserul Orion: <a href="../ro/iptv-player-iphone/">cum îl configurezi</a>.</p>
 </section>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, Licența MIT. <a href="../privacy/">Politica de confidențialitate</a>, <a href="../terms/">Condiții de utilizare</a> (în engleză)</p>
-  <p>Kepuli-TV este doar un player și nu are nicio legătură cu vreun furnizor IPTV, cu Google, Mozilla sau Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Licența MIT. <a href="../ro/privacy/">Politica de confidențialitate</a>, <a href="../ro/terms/">Condiții de utilizare</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Codul sursă pe GitHub</a>. Versiunea 1.19.1.</p>
+  <p>Kepuli-TV este doar un player: un proiect independent, fără legătură cu vreun furnizor IPTV sau cu vreo altă companie. Numele și siglele browserelor sunt mărci ale proprietarilor lor.</p>
 </footer>
 
 </div>

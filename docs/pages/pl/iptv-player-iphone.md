@@ -40,5 +40,6 @@ karcie Oriona.
 
 - Kepuli-TV sprawdzono na iPhonie. Orion działa też na iPadzie, gdzie
   jeszcze go nie wypróbowano.
-- Na Androidzie droga prowadzi przez Firefoksa: zobacz [Android](/iptv-player-android/).
+- Osobna aplikacja na iPhone'a i iPada jest w przygotowaniu. Na Androida już
+  jest: zobacz [aplikację na Androida](/iptv-app-android/).
 - Cała reszta jest w [instrukcji obsługi](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (po angielsku).

@@ -1,17 +1,19 @@
 # Kepuli-TV – IPTV Player
 
-Ilmainen, avoimen lähdekoodin IPTV-soitin Chromeen ja Firefoxiin. Tuo oma
-Xtream Codes -tilisi, M3U-soittolistasi tai Stalker-portaalisi ja katso suoria
-lähetyksiä, elokuvia ja sarjoja selaimen välilehdessä. Erillistä sovellusta
-ei asenneta eikä meille luoda tiliä, ja tietosi pysyvät selaimessasi.
+Ilmainen, avoimen lähdekoodin IPTV-soitin Chromeen, Firefoxiin ja Edgeen sekä
+sovellus Android-puhelimiin, -tabletteihin ja -televisioihin. Tuo oma Xtream
+Codes -tilisi, M3U-soittolistasi tai Stalker-portaalisi ja katso suoria
+lähetyksiä, elokuvia ja sarjoja. Meille ei luoda tiliä, ja tietosi pysyvät
+laitteellasi.
 
-| Selain | Asennus |
+| Laite tai selain | Asennus |
 | --- | --- |
 | Google Chrome 116 tai uudempi | [Chrome Web Store](https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi) |
 | Mozilla Firefox 130 tai uudempi | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
+| Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj) |
+| Android-puhelin, -tabletti tai -televisio: sovellus | Testattavana Google Playssa, katso [Android-sovellus](#android-sovellus) |
 | Android: Firefox for Android 142 tai uudempi | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), katso [Puhelimella tai tabletilla](#puhelimella-tai-tabletilla) |
 | iPhone (iOS): Orion | Orionin oma laajennusluettelo, katso [Puhelimella tai tabletilla](#puhelimella-tai-tabletilla) |
-| Android-puhelin, -tabletti tai -televisio: sovellus | Testattavana Google Playssa, katso [Android-sovellus](#android-sovellus) |
 
 **[Katso neljän minuutin esittely YouTubessa](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -23,18 +25,20 @@ kolmellakymmenellä kielellä.
 
 - **Suorat lähetykset** maittain ja aiheittain: näet, mitä kanavilla tulee
   juuri nyt, ja käytössäsi ovat vuorovaikutteinen ohjelmaopas, jälkikatselu
-  ja ohjelmahaku
+  ja ohjelmahaku; kanavaa voi kelata taaksepäin niin pitkälle kuin sen virta
+  ulottuu
 - **Elokuvat ja sarjat** kansina tai luettelona, kategorian ja keston mukaan
   suodatettuina. Näet juonen, arvosanan, ohjaajan, näyttelijät,
   samankaltaiset nimikkeet, tiedoston muodon ja sen, toistuuko tiedosto
-  selaimessasi. Katsotut elokuvat merkitään, toisto jatkuu siitä, mihin
+  laitteellasi. Katsotut elokuvat merkitään, toisto jatkuu siitä, mihin
   jäit, ja seuraava jakso alkaa itsestään
 - **Aloitusruutu**, jossa näkyvät kesken jääneet, kanaviesi nykyiset ja pian
   alkavat ohjelmat sekä viimeksi katsomasi kanavat
 - **MKV selaimessa** kelauksineen: tekstitys haluamassasi koossa ja tyylissä
   ja kaikki ääniraidat, myös AC-3, E-AC-3 ja DTS
 - **Tallennus** katsomaltasi kanavalta tai oppaasta ajastetusta ohjelmasta.
-  Tallenne säilyy selaimessa, ja tallennat sen tiedostoksi, kun haluat
+  Tallenne säilyy soittimessa, ja tallennat sen tiedostoksi, kun haluat,
+  sellaisenaan tai noin puoleen pakattuna
 - **Kaksi kanavaa rinnakkain**, kun tilauksesi sallii kaksi yhteyttä tai
   sinulla on toinen tili samalta palveluntarjoajalta
 - **Suosikit** kaikkialla, omat kanavalistat ja vain ne maat ja kategoriat,
@@ -43,12 +47,13 @@ kolmellakymmenellä kielellä.
   omalla synkronoinnilla; se on pois päältä, kunnes otat sen käyttöön
 - **Chromecast**, kuva kuvassa ja virran luovutus VLC:lle tai muulle
   soittimelle
-- **Tehty näppäimistölle**, kolmellakymmenellä kielellä, tummana tai vaaleana
+- **Tehty näppäimistölle**, sormelle ja kaukosäätimelle, kolmellakymmenellä
+  kielellä, tummana tai vaaleana
 
 ## Alkuun
 
 1. Asenna Kepuli-TV selaimesi kaupasta ja napsauta sen kuvaketta
-   työkalupalkissa.
+   työkalupalkissa, tai avaa Android-sovellus.
 2. Liitä palveluntarjoajasi M3U-osoite (tai valitse soittolista tiedostona),
    syötä Xtream Codes -palvelin, käyttäjätunnus ja salasana tai anna
    Stalker-portaali ja tilaukseesi rekisteröity MAC-osoite.
@@ -159,7 +164,7 @@ niitä pyytävät GitHub-issuet suljetaan. Kepuli-TV:llä ei ole yhteyttä
 yhteenkään palveluntarjoajaan, eikä sen nimeä tai logoa saa käyttää
 palveluntarjoajan mainostamiseen tai suosittelemiseen.
 
-Tunnuksesi säilytetään selaimen omassa tallennustilassa tietokoneellasi, ja
+Tunnuksesi säilytetään soittimen omassa tallennustilassa laitteellasi, ja
 ne päätyvät muille koneille vain, jos otat synkronoinnin käyttöön ja valitset
 mukaan myös salasanat. Katso
 [tietosuojakäytäntö](https://kepuli.tv/privacy/) ja

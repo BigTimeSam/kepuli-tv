@@ -1,17 +1,18 @@
 # Kepuli-TV – IPTV Player
 
-Besplatan IPTV plejer otvorenog koda za Chrome i Firefox. Donesi svoj Xtream
-Codes nalog, M3U plejlistu ili Stalker portal i gledaj TV uživo, filmove i
-serije u kartici pregledača. Nema aplikacije za instaliranje ni naloga kod
-nas, a tvoji podaci ostaju u tvom pregledaču.
+Besplatan IPTV plejer otvorenog koda za Chrome, Firefox i Edge i aplikacija za
+Android telefone, tablete i televizore. Donesi svoj Xtream Codes nalog, M3U
+plejlistu ili Stalker portal i gledaj TV uživo, filmove i serije. Nema naloga
+kod nas, a tvoji podaci ostaju na tvom uređaju.
 
-| Pregledač | Instalacija |
+| Uređaj ili pregledač | Instalacija |
 | --- | --- |
 | Google Chrome 116 ili noviji | [Chrome Web Store](https://chromewebstore.google.com/detail/kepuli-tv/okkgclcakhjhldkdcblgagoaibghpfmi) |
 | Mozilla Firefox 130 ili noviji | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/) |
+| Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ioapfmoljjmhebmbndbdaeolggaibjcj) |
+| Android telefon, tablet ili televizor: aplikacija | Na testiranju na Google Play-u, vidi [Aplikacija za Android](#aplikacija-za-android) |
 | Android: Firefox za Android 142 ili noviji | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/kepuli-tv/), vidi [Na telefonu ili tabletu](#na-telefonu-ili-tabletu) |
 | iPhone (iOS): Orion | Orionova lista proširenja, vidi [Na telefonu ili tabletu](#na-telefonu-ili-tabletu) |
-| Android telefon, tablet ili televizor: aplikacija | Na testiranju na Google Play-u, vidi [Aplikacija za Android](#aplikacija-za-android) |
 
 **[Pogledaj obilazak od četiri minuta na YouTube-u](https://youtu.be/Wr4FcXlTbOM)**
 
@@ -22,10 +23,11 @@ jezika.
 ## Glavne mogućnosti
 
 - **TV uživo** po zemlji i temi, sa onim što je sada na programu,
-  interaktivnim vodičem kroz program, catch-upom i pretragom emisija
+  interaktivnim vodičem kroz program, catch-upom i pretragom emisija; kanal
+  čiji strim čuva već emitovano premotava se unazad dokle god strim seže
 - **Filmovi i serije** kao omoti ili lista, filtrirani po kategoriji i
   trajanju, sa radnjom, ocenom, rediteljem, glumcima, sličnim naslovima i
-  formatom datoteke, i sa oznakom da li se reprodukuje u tvom pregledaču;
+  formatom datoteke, i sa oznakom da li se reprodukuje na tvom uređaju;
   pogledani filmovi su označeni, reprodukcija se nastavlja tamo gde si stao,
   a sledeća epizoda kreće sama
 - **Početna stranica** sa onim što si ostavio na pola, onim što je na tvojim
@@ -33,7 +35,8 @@ jezika.
 - **MKV u pregledaču**, zajedno sa premotavanjem, sa titlovima u veličini i
   stilu koje izabereš i svakim zvučnim zapisom, uključujući AC-3, E-AC-3 i DTS
 - **Snimanje** kanala koji gledaš ili emisije zakazane iz vodiča; snimak se
-  čuva u pregledaču, a kao datoteku ga sačuvaš kad poželiš
+  čuva u plejeru, a kao datoteku ga sačuvaš kad poželiš, onako kako je
+  emitovan ili komprimovan na otprilike pola veličine
 - **Dva kanala uporedo**, ako tvoja pretplata dozvoljava dva strima ili imaš
   drugi nalog kod istog provajdera
 - **Omiljeno** svuda, lične liste kanala i samo one zemlje i kategorije koje
@@ -41,12 +44,13 @@ jezika.
 - **Više naloga** jedan pored drugog i sinhronizacija između računara preko
   sinhronizacije samog pregledača, isključena dok je ne uključiš
 - **Chromecast**, slika u slici i prosleđivanje u VLC ili drugi plejer
-- **Pravljen za tastaturu**, na trideset jezika, taman ili svetao
+- **Pravljen za tastaturu**, prst i daljinski upravljač, na trideset jezika,
+  taman ili svetao
 
 ## Prvi koraci
 
 1. Instaliraj Kepuli-TV iz prodavnice svog pregledača i klikni na njegovu
-   ikonicu na traci sa alatkama.
+   ikonicu na traci sa alatkama, ili otvori aplikaciju za Android.
 2. Nalepi M3U adresu svog provajdera (ili izaberi plejlistu kao datoteku),
    ili upiši Xtream Codes server, korisničko ime i lozinku, ili Stalker
    portal sa MAC adresom registrovanom za tvoju pretplatu.
@@ -156,8 +160,8 @@ a GitHub prijave koje ih traže se zatvaraju. Kepuli-TV nije povezan ni sa
 jednim provajderom, a njegovo ime i logotip ne smeju se koristiti za
 oglašavanje ili preporučivanje nekog od njih.
 
-Tvoji podaci za prijavu čuvaju se u sopstvenom skladištu pregledača na tvom
-računaru, a na druge računare stižu samo ako uključiš sinhronizaciju i u nju
+Tvoji podaci za prijavu čuvaju se u sopstvenom skladištu plejera na tvom
+uređaju, a na druge računare stižu samo ako uključiš sinhronizaciju i u nju
 uključiš lozinke. Pogledaj
 [politiku privatnosti](https://kepuli.tv/privacy/) i
 [uslove korišćenja](https://kepuli.tv/terms/).

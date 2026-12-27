@@ -59,7 +59,7 @@ quindi quanto indietro arriva dipende dal servizio.
 
 Su uno schermo stretto la guida lascia quasi tutto lo spazio alla griglia:
 scorri per spostarti nel tempo, e un tocco su un programma ne apre i
-dettagli in un pannello dal basso. Vedi [Android](/iptv-player-android/) e
+dettagli in un pannello dal basso. Vedi [Android](/iptv-app-android/) e
 [iPhone](/iptv-player-iphone/).
 
 Trovi tutto nella [guida per l'utente](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md#the-programme-guide) (in inglese).

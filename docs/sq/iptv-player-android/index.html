@@ -5,12 +5,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luajtës IPTV për Android në Firefox, falas | Kepuli-TV</title>
-<meta name="description" content="Shiko abonimin tënd IPTV në telefon ose tablet Android pa aplikacion të veçantë. Kepuli-TV instalohet si shtesë në Firefox për Android, falas dhe me kod të hapur.">
+<meta name="description" content="Shiko abonimin tënd IPTV në Firefox, në telefon ose tablet Android. Kepuli-TV instalohet si shtesë në Firefox për Android, falas dhe me kod të hapur.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kepuli-TV">
 <meta property="og:title" content="Luajtës IPTV për Android në Firefox, falas | Kepuli-TV">
-<meta property="og:description" content="Shiko abonimin tënd IPTV në telefon ose tablet Android pa aplikacion të veçantë. Kepuli-TV instalohet si shtesë në Firefox për Android, falas dhe me kod të hapur.">
+<meta property="og:description" content="Shiko abonimin tënd IPTV në Firefox, në telefon ose tablet Android. Kepuli-TV instalohet si shtesë në Firefox për Android, falas dhe me kod të hapur.">
 <meta property="og:url" content="https://kepuli.tv/sq/iptv-player-android/">
 <meta property="og:image" content="https://kepuli.tv/img/01-channels.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../../img/icon128.png">
 <link rel="stylesheet" href="../../site.css">
-<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-firefox');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
 <script defer src="../../site.js"></script>
 </head>
 <body data-close="Mbyll" data-previous="Figura e mëparshme" data-next="Figura tjetër" data-screenshot="Pamje ekrani">
@@ -60,9 +60,11 @@
   <button type="button" class="site-menu" aria-label="Menyja" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../../sq/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Kreu</a>
+    <a href="../../sq/iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Aplikacioni Android</a>
     <details class="current">
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Udhëzime</summary>
       <ul>
+        <li><a href="../../sq/iptv-app-android/">Luajtës IPTV për Android</a></li>
         <li><a href="../../sq/iptv-player-chrome/">Luajtës IPTV për Chrome</a></li>
         <li><a href="../../sq/iptv-player-firefox/">Luajtës IPTV për Firefox</a></li>
         <li><a href="../../sq/iptv-player-android/" aria-current="page">Luajtës IPTV për Android, në Firefox</a></li>
@@ -125,23 +127,31 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>Luajtës IPTV për Android, në Firefox</h1>
-<p class="lead">Në një telefon ose tablet Android, Kepuli-TV punon në Firefox, i cili
-instalon shtesa aty njësoj si në kompjuter. Chrome për Android nuk instalon
-shtesa, ndaj mbetet Firefox-i. Merr të njëjtin luajtës: kanale drejtpërdrejt
-me udhëzues programesh, filma dhe seriale nga lista jote M3U, llogaria
-Xtream Codes ose portali Stalker.</p>
+<p class="lead">Kepuli-TV ka <a href="../../sq/iptv-app-android/">aplikacionin e vet për Android</a>, në testim
+në Google Play, për telefonin, tabletin dhe televizorin. Kjo faqe është për
+ata që e parapëlqejnë në shfletues: në një telefon ose tablet Android ai punon
+në Firefox, i cili instalon shtesa aty njësoj si në kompjuter. Chrome për
+Android nuk instalon shtesa, ndaj mbetet Firefox-i. Merr të njëjtin luajtës:
+kanale drejtpërdrejt me udhëzues programesh, filma dhe seriale nga lista jote
+M3U, llogaria Xtream Codes ose portali Stalker.</p>
 <p class="stores">
-  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-android" target="_blank" rel="noopener">Shtoje te Firefox-i</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-android" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Shtoje te Firefox-i</a>
 </p>
+</div>
 <figure class="shot">
   <a href="../../img/01-channels.png"><img src="../../img/01-channels.png" width="1280" height="800" alt="Kepuli-TV duke luajtur një kanal drejtpërdrejt pranë listës së kanaleve"></a>
   <figcaption>Gjithçka që shfaqet është përmbajtje demonstruese fiktive.</figcaption>
 </figure>
+</section>
 
+<div class="panels">
+<section class="panel wide">
 <h2 id="instaloje-në-android">Instaloje në Android</h2>
 
-<ol>
+<ol class="steps">
   <li>Instalo <a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox" target="_blank" rel="noopener">Firefox</a>
 (142 ose më të ri) nga Play Store.</li>
   <li>Hape këtë faqe në Firefox dhe zgjidh <strong>Shtoje te Firefox-i</strong> më sipër,
@@ -151,7 +161,8 @@ Luajtësi hapet në një skedë.</li>
   <li>Ngjit adresën që të ka dërguar ofruesi dhe shtyp <strong>Lidhu</strong>. Firefox-i
 pyet nëse Kepuli-TV mund ta arrijë atë server: zgjidh <strong>Lejoje</strong>.</li>
 </ol>
-
+</section>
+<section class="panel">
 <h2 id="çfarë-ndryshon-në-telefon">Çfarë ndryshon në telefon</h2>
 
 <ul>
@@ -169,28 +180,32 @@ tij në Play Store.</li>
 mundësi nuk ofrohet.</li>
   <li><strong>Ekrani mbetet i ndezur</strong> sa kohë luhet një figurë.</li>
 </ul>
-
+</section>
+<section class="panel">
 <h2 id="mirë-të-dihet">Mirë të dihet</h2>
 
 <ul>
-  <li>Android TV ose një kuti televizori nuk janë provuar: kjo është për
-telefona dhe tabletë me Firefox.</li>
+  <li>Për Android TV dhe Google TV ka <a href="../../sq/iptv-app-android/">aplikacionin</a>: kjo faqe
+është për telefona dhe tabletë me Firefox.</li>
   <li>Në iPhone rruga është një shfletues tjetër: shih
 <a href="../../sq/iptv-player-iphone/">iPhone</a>.</li>
   <li>Gjithçka tjetër gjendet te <a href="https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md" target="_blank" rel="noopener">udhëzuesi i përdorimit</a> (në anglisht).</li>
 </ul>
+</section>
+</div>
 
 <section class="cta" aria-labelledby="get">
 <h2 id="get">Merr Kepuli-TV</h2>
 <p>Falas dhe me kod të hapur. Nuk vjen me kanale: sill abonimin tënd dhe përdore vetëm për përmbajtje që ke të drejtë ta shikosh.</p>
 <p class="stores">
-  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-android-end" target="_blank" rel="noopener">Shtoje te Firefox-i</a>
+  <a data-store="firefox" href="https://addons.mozilla.org/firefox/addon/kepuli-tv/?utm_source=github-pages&amp;utm_medium=site&amp;utm_campaign=iptv-player-android-end" target="_blank" rel="noopener"><img src="../../img/browsers/firefox.png" width="20" height="20" alt="">Shtoje te Firefox-i</a>
 </p>
 </section>
 
 <nav class="guides" aria-labelledby="guides">
 <h2 id="guides">Udhëzime</h2>
 <ul>
+  <li><a href="../../sq/iptv-app-android/"><img src="../../img/guides/iptv-app-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Luajtës IPTV për Android</strong></a></li>
   <li><a href="../../sq/iptv-player-chrome/"><img src="../../img/guides/iptv-player-chrome.webp" width="720" height="480" loading="lazy" alt=""><strong>Luajtës IPTV për Chrome</strong></a></li>
   <li><a href="../../sq/iptv-player-firefox/"><img src="../../img/guides/iptv-player-firefox.webp" width="720" height="480" loading="lazy" alt=""><strong>Luajtës IPTV për Firefox</strong></a></li>
   <li><a href="../../sq/iptv-player-android/" aria-current="page"><img src="../../img/guides/iptv-player-android.webp" width="720" height="480" loading="lazy" alt=""><strong>Luajtës IPTV për Android, në Firefox</strong></a></li>
@@ -200,14 +215,13 @@ telefona dhe tabletë me Firefox.</li>
   <li><a href="../../sq/stalker-portal-player/"><img src="../../img/guides/stalker-portal-player.webp" width="720" height="480" loading="lazy" alt=""><strong>Luajtës për portal Stalker në shfletues</strong></a></li>
   <li><a href="../../sq/iptv-epg-guide/"><img src="../../img/guides/iptv-epg-guide.webp" width="720" height="480" loading="lazy" alt=""><strong>Luajtës IPTV me udhëzues programesh</strong></a></li>
   <li><a href="../../sq/mkv-player-browser/"><img src="../../img/guides/mkv-player-browser.webp" width="720" height="480" loading="lazy" alt=""><strong>MKV në shfletues, me zë dhe titra</strong></a></li>
-  <li><a href="../../sq/faq/"><img src="../../img/guides/faq.webp" width="720" height="480" loading="lazy" alt=""><strong>Pyetje dhe përgjigje</strong></a></li>
 </ul>
 </nav>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, Licenca MIT. <a href="../../privacy/">Politika e privatësisë</a>, <a href="../../terms/">Kushtet e përdorimit</a> (në anglisht)</p>
-  <p>Kepuli-TV është vetëm një luajtës dhe nuk ka lidhje me asnjë ofrues IPTV, as me Google, Mozilla apo Kagi.</p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, Licenca MIT. <a href="../../sq/privacy/">Politika e privatësisë</a>, <a href="../../sq/terms/">Kushtet e përdorimit</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Kodi burim në GitHub</a>. Versioni 1.19.1.</p>
+  <p>Kepuli-TV është vetëm një luajtës: një projekt i pavarur, pa lidhje me asnjë ofrues IPTV apo me ndonjë kompani tjetër. Emrat dhe logot e shfletuesve janë marka tregtare të pronarëve të tyre.</p>
 </footer>
 
 </div>

@@ -1,266 +1,58 @@
 <!doctype html>
-<html lang="en">
+<!-- Generated from docs/pages/privacy.html by dev/site.mjs. Edit that file, not this one. -->
+<html lang="en" data-root="../" data-path="privacy/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy — Kepuli-TV</title>
+<title>Privacy Policy | Kepuli-TV</title>
 <meta name="description" content="The privacy policy of the Kepuli-TV browser extension and of the Kepuli-TV apps for Android, the iPhone and the iPad: what data they handle, where it is sent and how it is deleted.">
 <meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kepuli-TV">
+<meta property="og:title" content="Privacy Policy | Kepuli-TV">
+<meta property="og:description" content="The privacy policy of the Kepuli-TV browser extension and of the Kepuli-TV apps for Android, the iPhone and the iPad: what data they handle, where it is sent and how it is deleted.">
+<meta property="og:url" content="https://kepuli.tv/privacy/">
+<meta property="og:image" content="https://kepuli.tv/img/01-channels.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kepuli.tv/privacy/">
+<link rel="alternate" hreflang="en" href="https://kepuli.tv/privacy/">
+<link rel="alternate" hreflang="fi" href="https://kepuli.tv/fi/privacy/">
+<link rel="alternate" hreflang="sv" href="https://kepuli.tv/sv/privacy/">
+<link rel="alternate" hreflang="nb" href="https://kepuli.tv/nb/privacy/">
+<link rel="alternate" hreflang="da" href="https://kepuli.tv/da/privacy/">
+<link rel="alternate" hreflang="de" href="https://kepuli.tv/de/privacy/">
+<link rel="alternate" hreflang="nl" href="https://kepuli.tv/nl/privacy/">
+<link rel="alternate" hreflang="fr" href="https://kepuli.tv/fr/privacy/">
+<link rel="alternate" hreflang="es" href="https://kepuli.tv/es/privacy/">
+<link rel="alternate" hreflang="pt-BR" href="https://kepuli.tv/pt/privacy/">
+<link rel="alternate" hreflang="it" href="https://kepuli.tv/it/privacy/">
+<link rel="alternate" hreflang="pl" href="https://kepuli.tv/pl/privacy/">
+<link rel="alternate" hreflang="tr" href="https://kepuli.tv/tr/privacy/">
+<link rel="alternate" hreflang="cs" href="https://kepuli.tv/cs/privacy/">
+<link rel="alternate" hreflang="hu" href="https://kepuli.tv/hu/privacy/">
+<link rel="alternate" hreflang="ro" href="https://kepuli.tv/ro/privacy/">
+<link rel="alternate" hreflang="hr" href="https://kepuli.tv/hr/privacy/">
+<link rel="alternate" hreflang="sq" href="https://kepuli.tv/sq/privacy/">
+<link rel="alternate" hreflang="el" href="https://kepuli.tv/el/privacy/">
+<link rel="alternate" hreflang="ru" href="https://kepuli.tv/ru/privacy/">
+<link rel="alternate" hreflang="uk" href="https://kepuli.tv/uk/privacy/">
+<link rel="alternate" hreflang="bg" href="https://kepuli.tv/bg/privacy/">
+<link rel="alternate" hreflang="sk" href="https://kepuli.tv/sk/privacy/">
+<link rel="alternate" hreflang="sl" href="https://kepuli.tv/sl/privacy/">
+<link rel="alternate" hreflang="sr" href="https://kepuli.tv/sr/privacy/">
+<link rel="alternate" hreflang="lt" href="https://kepuli.tv/lt/privacy/">
+<link rel="alternate" hreflang="lv" href="https://kepuli.tv/lv/privacy/">
+<link rel="alternate" hreflang="et" href="https://kepuli.tv/et/privacy/">
+<link rel="alternate" hreflang="id" href="https://kepuli.tv/id/privacy/">
+<link rel="alternate" hreflang="vi" href="https://kepuli.tv/vi/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://kepuli.tv/privacy/">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/icon32.png">
 <link rel="icon" type="image/png" sizes="128x128" href="../img/icon128.png">
-<style>
-  :root {
-    --bg: #0a0c11;
-    --panel: #11141c;
-    --panel-2: #161a24;
-    --border: #232838;
-    --text: #e7eaf2;
-    --muted: #9aa2b6;
-    --dim: #6d7488;
-    --accent: #8f74ff;
-    --accent-2: #22d3ee;
-    --warn: #e0a458;
-  }
-
-  * { box-sizing: border-box; }
-
-  html { -webkit-text-size-adjust: 100%; }
-
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
-    font-synthesis-weight: none;
-  }
-
-  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 22px 96px; }
-
-/* site:nav */
-  .site {
-    position: sticky; top: 0; z-index: 10;
-    background: var(--panel); border-bottom: 1px solid var(--border);
-    font-size: 14px; line-height: 1.4;
-    --hover: color-mix(in srgb, var(--text) 8%, transparent);
-  }
-  /* The bar's contents keep to the column of the page under them. */
-  .site-bar {
-    max-width: 760px; margin: 0 auto; min-height: 52px; padding: 6px 22px;
-    display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px;
-  }
-  html { scroll-padding-top: 68px; }
-
-  .brand {
-    display: flex; align-items: center; gap: 8px; padding: 5px 11px; margin: -5px -11px; border-radius: 6px;
-    font-weight: 650; letter-spacing: -0.01em; white-space: nowrap;
-    color: var(--text); text-decoration: none;
-  }
-  .brand:hover { background: var(--hover); }
-  .brand-mark { width: 18px; height: 18px; flex: none; }
-
-  .tabs { display: flex; gap: 2px; background: var(--panel-2); padding: 3px; border-radius: 9px; }
-  .tabs a, .tabs summary {
-    display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 6px;
-    color: var(--muted); text-decoration: none; white-space: nowrap; cursor: pointer;
-  }
-  .tabs svg, .site-end svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .tabs a:hover, .tabs summary:hover, .tabs details[open] > summary { color: var(--text); }
-  .tabs [aria-current], .tabs details.current > summary, .tabs details.current[open] > summary { background: #6d4ff0; color: #fff; }
-  .tabs details { position: relative; }
-  .tabs summary { list-style: none; }
-  .tabs summary::-webkit-details-marker { display: none; }
-  /* Drawn, not a "▾" character: the system font's was a dot at this size. */
-  .tabs summary::after { content: ""; flex: none; width: 6px; height: 6px; margin: -3px 2px 0 1px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); opacity: .8; }
-  .tabs ul {
-    position: absolute; top: calc(100% + 9px); left: -3px; min-width: 250px;
-    list-style: none; margin: 0; padding: 6px;
-    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
-  }
-  .tabs li { margin: 0; }
-  .tabs ul a { display: block; }
-  .tabs ul a:hover { background: var(--hover); }
-  .tabs ul [aria-current] { background: var(--panel-2); color: var(--text); }
-
-  .site-end { margin-left: auto; display: flex; align-items: center; gap: 2px; }
-  .site-end a, .site-end summary { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 6px; color: var(--muted); text-decoration: none; white-space: nowrap; cursor: pointer; }
-  .site-end a:hover, .site-end summary:hover, .site-end details[open] > summary { color: var(--text); background: var(--hover); }
-  /* The languages: the player's own drop-down (js/picker.js and
-     css/pickers.css) from the bar's right end: a field that narrows the
-     thirty names by what is typed, over a list that scrolls. The field is
-     the script's; without it the list alone opens. */
-  .lang { position: relative; }
-  .lang summary { list-style: none; }
-  .lang summary::-webkit-details-marker { display: none; }
-  /* Drawn, not a "▾" character: the system font's was a dot at this size. */
-  .lang summary::after { content: ""; flex: none; width: 6px; height: 6px; margin: -3px 2px 0 1px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); opacity: .8; }
-  .lang-pop {
-    position: absolute; top: calc(100% + 12px); right: 0; z-index: 2; width: 230px; max-width: calc(100vw - 28px); max-height: min(360px, calc(100vh - 90px));
-    display: flex; flex-direction: column; gap: 4px; padding: 4px; overflow: hidden;
-    background: var(--panel); border: 1px solid var(--border); border-radius: 9px;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, .45); font-size: 13px;
-  }
-  .lang-field { position: relative; display: flex; flex: none; }
-  .lang-field[hidden], .lang li[hidden], .lang-none[hidden] { display: none; }
-  .lang-field svg { position: absolute; left: 10px; top: 50%; translate: 0 -50%; width: 14px; height: 14px; stroke: var(--muted); stroke-width: 1.8; pointer-events: none; }
-  .lang-field input {
-    width: 100%; margin: 0; padding: 6px 8px 6px 30px; border: 1px solid var(--border); border-radius: 6px;
-    background: var(--panel-2); color: var(--text); font: inherit; outline: none; appearance: none;
-  }
-  .lang-field input:focus { border-color: var(--link); }
-  .lang ul { list-style: none; margin: 0; padding: 0; overflow-y: auto; min-height: 0; }
-  .lang li { margin: 0; }
-  .lang ul a { display: block; padding: 6px 9px; border-radius: 5px; overflow: hidden; text-overflow: ellipsis; }
-  .lang ul a.active { background: var(--hover); color: var(--text); }
-  .lang ul a[aria-current], .lang ul a[aria-current]:hover { color: var(--link); font-weight: 600; }
-  .lang-none { margin: 0; padding: 8px 9px; color: var(--muted); }
-  .site a:focus-visible, .site summary:focus-visible { outline: 2px solid var(--link); outline-offset: 0; }
-
-  /* On a phone the bar is the television, the name and, at its right end,
-     the three lines of the player's own menu button: a press opens the
-     tabs, the guides, the languages and GitHub as rows under the bar, and
-     turns the lines into a cross. Only where the script has run (nav-js):
-     without it the links stay in sight, wrapped onto rows of their own. */
-  .site-menu { display: none; }
-  @media (max-width: 640px) {
-    .nav-js .site-menu {
-      display: inline-flex; align-items: center; justify-content: center; margin-left: auto; width: 36px; height: 34px; padding: 0;
-      border: 1px solid var(--border); border-radius: 8px; background: none; color: var(--muted); cursor: pointer;
-    }
-    .nav-js .site-menu:hover { color: var(--text); background: var(--hover); }
-    .nav-js .site-menu:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-    .site-menu svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
-    .site-menu .shut, .site.open .site-menu .lines { display: none; }
-    .site.open .site-menu .shut { display: block; }
-    /* The first row is as tall open as shut: the bar's rows are laid from
-       the top, and the name and the button have the height the bar gives
-       them on one row, so nothing moves when the menu opens under them. */
-    .nav-js .site-bar { max-height: 100vh; overflow-y: auto; align-content: flex-start; row-gap: 0; }
-    .nav-js .brand, .nav-js .site-menu { margin-top: 3px; margin-bottom: 3px; }
-    .nav-js .brand { min-height: 34px; }
-    .nav-js .tabs, .nav-js .site-end { display: none; }
-    .nav-js .site.open .tabs, .nav-js .site.open .site-end { display: flex; flex-direction: column; align-items: stretch; flex: 0 0 100%; gap: 2px; margin: 0; padding: 0; background: none; border-radius: 0; }
-    .nav-js .site.open .tabs { margin-top: 6px; padding: 8px 0 6px; border-top: 1px solid var(--border); }
-    .nav-js .site.open .site-end { padding: 6px 0 10px; border-top: 1px solid var(--border); }
-    .nav-js .site.open { box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
-    .nav-js .site.open :is(.tabs, .site-end) :is(a, summary) { display: flex; padding: 10px 12px; border-radius: 8px; font-size: 15px; }
-    .nav-js .site.open :is(.tabs, .site-end) summary::after { margin-left: auto; }
-    .nav-js .site.open :is(.tabs ul, .lang-pop) { position: static; max-height: none; overflow: visible; width: auto; min-width: 0; max-width: none; margin: 0 0 6px 12px; padding: 0 0 0 10px; border: 0; border-left: 1px solid var(--border); border-radius: 0; box-shadow: none; background: none; }
-    .nav-js .site.open .lang ul { display: grid; grid-template-columns: repeat(2, 1fr); overflow: visible; }
-    .nav-js .site.open .lang-field { margin: 4px 0 6px; font-size: 16px; }
-    .nav-js .site.open :is(.tabs, .lang) ul a { padding: 8px 12px; font-size: 14.5px; }
-  }
-
-  /* Links read as the player's do ("The full user guide" in its Help): the
-     accent as ink, underlined only under the pointer, and one that leaves
-     the site followed by the player's own arrow out of a box. The store
-     buttons and the video picture name where they go themselves. */
-  :root { --link: #a48cff; --out: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 3h6v6M17 3l-8 8M8 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4'/%3E%3C/svg%3E"); }
-  @media (prefers-color-scheme: light) { :root { --link: #5537d6; } }
-  .site a:hover, .stores a:hover, .guides a:hover, .video:hover, .shots a:hover, .shot a:hover { text-decoration: none; }
-  a[href^="http"]:not([href^="https://kepuli.tv/"]):not([data-store]):not(.video)::after {
-    content: ""; display: inline-block; width: 12px; height: 12px; margin-left: 5px; vertical-align: -1px;
-    background: currentColor;
-    -webkit-mask: var(--out) center / contain no-repeat; mask: var(--out) center / contain no-repeat;
-  }
-
-  @media print { .site { display: none; } a::after { display: none !important; } }
-/* /site:nav */
-
-  h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; margin: 22px 0 10px; }
-
-  .meta { color: var(--dim); font-size: 13.5px; margin: 0; }
-
-  /* Suomenkielisen osan meta-rivin alla on headerin padding-bottom ja
-     margin-bottom sekä kielivalitsin. Englanninkielisellä osiolla ei ole
-     headeria, joten sama väli tehdään tässä. */
-  #en > .meta { margin-bottom: 36px; }
-
-  /* ---------------------------------------------------------- sisältö */
-
-  h2 {
-    font-size: 19px; letter-spacing: -0.01em; margin: 44px 0 12px;
-    padding-top: 10px;
-  }
-  h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 8px; }
-
-  h3 { font-size: 15.5px; margin: 26px 0 8px; color: var(--text); }
-
-  p, li { color: #cfd5e4; }
-  p { margin: 0 0 14px; }
-
-  ul { margin: 0 0 14px; padding-left: 20px; }
-  li { margin-bottom: 7px; }
-  li::marker { color: var(--dim); }
-
-  a { color: var(--link); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: 2px; }
-
-  strong { color: var(--text); font-weight: 620; }
-
-  code {
-    font: 500 13.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    background: var(--panel-2); border: 1px solid var(--border);
-    border-radius: 5px; padding: 1px 5px; color: #d7ccff;
-  }
-
-  /* -------------------------------------------------------- tiivistys */
-
-  .summary {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: 10px; padding: 20px 22px 8px; margin: 0 0 8px;
-  }
-  .summary h2 { margin-top: 0; font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-  .summary ul { padding-left: 18px; }
-
-  .note {
-    background: var(--panel-2); border: 1px solid var(--border);
-    border-radius: 10px; padding: 16px 20px; margin: 20px 0;
-  }
-  .note p:last-child { margin-bottom: 0; }
-
-  /* ---------------------------------------------------------- taulukko */
-
-  .table-scroll { overflow-x: auto; margin: 0 0 18px; }
-  table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 14.5px; }
-  th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--border); }
-  th { color: var(--muted); font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; background: var(--panel); }
-  td:first-child { color: var(--text); font-weight: 560; }
-  tr:last-child td { border-bottom: 0; }
-
-  /* ---------------------------------------------------------- alatunniste */
-
-  footer {
-    margin-top: 56px; padding-top: 24px;
-    border-top: 1px solid var(--border);
-    color: var(--dim); font-size: 13.5px;
-  }
-  footer p { color: var(--dim); }
-
-  hr.sep { border: 0; border-top: 1px solid var(--border); margin: 64px 0 44px; }
-
-  /* ---------------------------------------------------------- vaalea */
-
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg: #ffffff; --panel: #f6f7fa; --panel-2: #f0f2f7; --border: #dfe3ec;
-      --text: #14171f; --muted: #5b6377; --dim: #767e91; --accent: #5b3fd6; --accent-2: #0f7c8c;
-    }
-    p, li { color: #333a49; }
-    code { color: #4a32b8; }
-  }
-
-  @media print {
-    body { background: #fff; color: #000; font-size: 11pt; }
-    .wrap { max-width: none; padding: 0; }
-    p, li, footer p { color: #000; }
-    a { color: #000; }
-    .summary, .note { border: 1px solid #999; }
-    h2 { page-break-after: avoid; }
-  }
-</style>
+<link rel="stylesheet" href="../site.css">
+<script>(function(){var u=navigator.userAgent,h=document.documentElement,c=h.classList;if(/Android/.test(u))c.add('on-android','prefers-android');else if(/iPhone|iPad|iPod/.test(u))c.add('on-ios','prefers-firefox');else if(/Firefox\//.test(u))c.add('prefers-firefox');else if(/Edg\//.test(u))c.add('prefers-edge');try{if(h.lang==='en'&&!localStorage.getItem('kepuli-lang')){var want=navigator.languages||[navigator.language||''];for(var i=0;i<want.length;i++){var two=want[i].toLowerCase().slice(0,2);if(two==='en')break;if(two==='no'||two==='nn')two='nb';if(document.querySelector('link[rel="alternate"][hreflang="'+(two==='pt'?'pt-BR':two)+'"]')){location.replace(h.getAttribute('data-root')+two+'/'+h.getAttribute('data-path')+location.search+location.hash);break;}}}}catch(e){}})();</script>
+<script defer src="../site.js"></script>
 </head>
-<body>
+<body data-close="Close" data-previous="Previous picture" data-next="Next picture" data-screenshot="Screenshot">
 <!-- site:nav -->
 <header class="site">
 <div class="site-bar">
@@ -268,9 +60,11 @@
   <button type="button" class="site-menu" aria-label="Menu" aria-expanded="false"><svg class="lines" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="shut" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
   <nav class="tabs" aria-label="Kepuli-TV">
     <a href="../"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M7 2.5 10 5l3-2.5M6.5 18h7"/></svg>Home</a>
+    <a href="../iptv-app-android/"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M9 15h2"/></svg>Android app</a>
     <details>
       <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Guides</summary>
       <ul>
+        <li><a href="../iptv-app-android/">IPTV player for Android</a></li>
         <li><a href="../iptv-player-chrome/">IPTV player for Chrome</a></li>
         <li><a href="../iptv-player-firefox/">IPTV player for Firefox</a></li>
         <li><a href="../iptv-player-android/">IPTV player for Android, in Firefox</a></li>
@@ -290,36 +84,36 @@
       <div class="lang-pop">
       <span class="lang-field" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 18 18"/></svg><input type="search" placeholder="Filter…" aria-label="Filter…" autocomplete="off" spellcheck="false"></span>
       <ul>
-        <li><a href="../id/" lang="id" hreflang="id">Bahasa Indonesia</a></li>
-        <li><a href="../cs/" lang="cs" hreflang="cs">Čeština</a></li>
-        <li><a href="../da/" lang="da" hreflang="da">Dansk</a></li>
-        <li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li>
-        <li><a href="../et/" lang="et" hreflang="et">Eesti</a></li>
-        <li><a href="../" lang="en" hreflang="en" aria-current="true">English</a></li>
-        <li><a href="../es/" lang="es" hreflang="es">Español</a></li>
-        <li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li>
-        <li><a href="../hr/" lang="hr" hreflang="hr">Hrvatski</a></li>
-        <li><a href="../it/" lang="it" hreflang="it">Italiano</a></li>
-        <li><a href="../lv/" lang="lv" hreflang="lv">Latviešu</a></li>
-        <li><a href="../lt/" lang="lt" hreflang="lt">Lietuvių</a></li>
-        <li><a href="../hu/" lang="hu" hreflang="hu">Magyar</a></li>
-        <li><a href="../nl/" lang="nl" hreflang="nl">Nederlands</a></li>
-        <li><a href="../nb/" lang="nb" hreflang="nb">Norsk bokmål</a></li>
-        <li><a href="../pl/" lang="pl" hreflang="pl">Polski</a></li>
-        <li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
-        <li><a href="../ro/" lang="ro" hreflang="ro">Română</a></li>
-        <li><a href="../sq/" lang="sq" hreflang="sq">Shqip</a></li>
-        <li><a href="../sk/" lang="sk" hreflang="sk">Slovenčina</a></li>
-        <li><a href="../sl/" lang="sl" hreflang="sl">Slovenščina</a></li>
-        <li><a href="../sr/" lang="sr" hreflang="sr">Srpski</a></li>
-        <li><a href="../fi/" lang="fi" hreflang="fi">Suomi</a></li>
-        <li><a href="../sv/" lang="sv" hreflang="sv">Svenska</a></li>
-        <li><a href="../vi/" lang="vi" hreflang="vi">Tiếng Việt</a></li>
-        <li><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a></li>
-        <li><a href="../el/" lang="el" hreflang="el">Ελληνικά</a></li>
-        <li><a href="../bg/" lang="bg" hreflang="bg">Български</a></li>
-        <li><a href="../ru/" lang="ru" hreflang="ru">Русский</a></li>
-        <li><a href="../uk/" lang="uk" hreflang="uk">Українська</a></li>
+        <li><a href="../id/privacy/" lang="id" hreflang="id">Bahasa Indonesia</a></li>
+        <li><a href="../cs/privacy/" lang="cs" hreflang="cs">Čeština</a></li>
+        <li><a href="../da/privacy/" lang="da" hreflang="da">Dansk</a></li>
+        <li><a href="../de/privacy/" lang="de" hreflang="de">Deutsch</a></li>
+        <li><a href="../et/privacy/" lang="et" hreflang="et">Eesti</a></li>
+        <li><a href="../privacy/" lang="en" hreflang="en" aria-current="true">English</a></li>
+        <li><a href="../es/privacy/" lang="es" hreflang="es">Español</a></li>
+        <li><a href="../fr/privacy/" lang="fr" hreflang="fr">Français</a></li>
+        <li><a href="../hr/privacy/" lang="hr" hreflang="hr">Hrvatski</a></li>
+        <li><a href="../it/privacy/" lang="it" hreflang="it">Italiano</a></li>
+        <li><a href="../lv/privacy/" lang="lv" hreflang="lv">Latviešu</a></li>
+        <li><a href="../lt/privacy/" lang="lt" hreflang="lt">Lietuvių</a></li>
+        <li><a href="../hu/privacy/" lang="hu" hreflang="hu">Magyar</a></li>
+        <li><a href="../nl/privacy/" lang="nl" hreflang="nl">Nederlands</a></li>
+        <li><a href="../nb/privacy/" lang="nb" hreflang="nb">Norsk bokmål</a></li>
+        <li><a href="../pl/privacy/" lang="pl" hreflang="pl">Polski</a></li>
+        <li><a href="../pt/privacy/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+        <li><a href="../ro/privacy/" lang="ro" hreflang="ro">Română</a></li>
+        <li><a href="../sq/privacy/" lang="sq" hreflang="sq">Shqip</a></li>
+        <li><a href="../sk/privacy/" lang="sk" hreflang="sk">Slovenčina</a></li>
+        <li><a href="../sl/privacy/" lang="sl" hreflang="sl">Slovenščina</a></li>
+        <li><a href="../sr/privacy/" lang="sr" hreflang="sr">Srpski</a></li>
+        <li><a href="../fi/privacy/" lang="fi" hreflang="fi">Suomi</a></li>
+        <li><a href="../sv/privacy/" lang="sv" hreflang="sv">Svenska</a></li>
+        <li><a href="../vi/privacy/" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+        <li><a href="../tr/privacy/" lang="tr" hreflang="tr">Türkçe</a></li>
+        <li><a href="../el/privacy/" lang="el" hreflang="el">Ελληνικά</a></li>
+        <li><a href="../bg/privacy/" lang="bg" hreflang="bg">Български</a></li>
+        <li><a href="../ru/privacy/" lang="ru" hreflang="ru">Русский</a></li>
+        <li><a href="../uk/privacy/" lang="uk" hreflang="uk">Українська</a></li>
       </ul>
       <p class="lang-none" hidden>Nothing matches</p>
       </div>
@@ -333,9 +127,14 @@
 <div class="wrap">
 
 <main>
+<section class="hero">
+<div class="hero-words">
 <h1>Privacy Policy</h1>
-<p class="meta">Applies to the Kepuli-TV browser extension for Chrome and Firefox and to the Kepuli-TV apps for Android phones, tablets and televisions and for the iPhone and the iPad. Effective 17 November 2026, version 1.8</p>
+<p class="meta">Applies to the Kepuli-TV browser extension for Chrome, Firefox and Edge and to the Kepuli-TV apps for Android phones, tablets and televisions and for the iPhone and the iPad. Effective 27 December 2026, version 1.9</p>
+</div>
+</section>
 
+<div class="panels legal">
 <section class="summary">
   <h2>In short</h2>
   <ul>
@@ -347,7 +146,7 @@
     <li><strong>The apps for Android, the iPhone and the iPad are the same player.</strong> An app is the extension, run by a browser engine inside the app, so everything here holds for it too. What differs in an app (what the system is asked to allow, what the engine itself looks up, what Google Play tells the developer, and what Google's Cast software sends to Google once you cast to a Chromecast) is in section 6.</li>
   </ul>
 </section>
-
+<section class="panel wide">
 <h2><span class="num">1.</span>What Kepuli-TV is</h2>
 <p>
   Kepuli-TV is a browser extension that plays back the content of the <strong>user's own</strong>
@@ -355,11 +154,12 @@
   list and no accounts of its own: it is a player, and plays nothing until the user adds an account or a playlist from their own provider.
 </p>
 <p>
-  The developer and author of this policy is <strong>Samuli Vainio</strong>, a private individual.
+  The developer and author of this policy is <strong>BigTimeSam</strong>, a private individual.
   Kepuli-TV is a personal project, not a company product.
-  Contact: <a href="mailto:samuli.vainio@gmail.com">samuli.vainio@gmail.com</a>.
+  Contact: <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>.
 </p>
-
+</section>
+<section class="panel wide">
 <h2><span class="num">2.</span>What data the extension handles</h2>
 <p>
   Everything below is created by the user's own actions inside the extension's own tab and is
@@ -411,9 +211,9 @@
   <strong>Sync between computers is off unless you turn it on</strong> (<em>Settings → Account &amp; data</em>).
   When it is on, your accounts, settings, favourites, channel lists, reminders, and the newest of
   your watch history and resume positions are also written to the browser's sync storage
-  (<code>chrome.storage.sync</code>), which Chrome keeps in your Google account and Firefox in your
-  Firefox account, and which they bring to the computers signed in to the same account. That
-  storage is the browser's, governed by Google's or Mozilla's terms; the developer has no access
+  (<code>chrome.storage.sync</code>), which Chrome keeps in your Google account, Firefox in your
+  Firefox account and Edge in your Microsoft account, and which they bring to the computers signed in to the same account. That
+  storage is the browser's, governed by Google's, Mozilla's or Microsoft's terms; the developer has no access
   to it. Passwords go there only if you also tick <em>Include passwords</em>; without it, an
   Xtream account goes without its password, a programme guide address that carries credentials
   goes blank, the stream addresses of your favourites and history stay behind (they often carry
@@ -426,7 +226,8 @@
   The extension does not ask for or handle names, email addresses, location, payment
   information, health information, contacts, messages or browsing history.
 </p>
-
+</section>
+<section class="panel wide">
 <h2><span class="num">3.</span>Where data is sent</h2>
 <p>
   The extension has no server or cloud service of its own and sends nothing to the developer.
@@ -454,12 +255,12 @@
   </li>
   <li>
     <strong>Your browser's sync, only if you turn it on.</strong> See section 2. The browser, not
-    the extension, sends that data to Google's or Mozilla's servers.
+    the extension, sends that data to Google's, Mozilla's or Microsoft's servers.
   </li>
   <li>
     <strong>When you uninstall the extension.</strong> The browser opens a one-question Google
-    Forms page asking why. Its address carries the extension's version, the browser (Chrome or
-    Firefox) and the interface language, pre-filled into the form, and nothing else: no account,
+    Forms page asking why. Its address carries the extension's version, the browser's kind (Chrome's or
+    Firefox's) and the interface language, pre-filled into the form, and nothing else: no account,
     server, playlist or viewing information. Nothing is sent unless you choose an answer and press
     Submit; the form does not collect your email address or ask you to sign in. Answers go to the
     developer through Google Forms, under Google's privacy policy. You can simply close the page.
@@ -502,7 +303,8 @@
     you paste or share them.
   </li>
 </ul>
-
+</section>
+<section class="panel wide">
 <h2><span class="num">4.</span>Credential storage and security</h2>
 <div class="note">
   <p>
@@ -517,7 +319,8 @@
   that traffic is unencrypted on the network too — use an <code>https</code> address whenever
   your provider offers one.
 </p>
-
+</section>
+<section class="panel wide">
 <h2><span class="num">5.</span>Permissions and why they are requested</h2>
 <ul>
   <li><strong><code>storage</code></strong> — to keep settings, credentials, favourites, history and resume positions on the device, and, if you turn sync on, in the browser's sync storage.</li>
@@ -540,7 +343,8 @@
   The extension has no content scripts: it does not read, modify or observe any other tab or
   web page. It operates solely within its own tab.
 </p>
-
+</section>
+<section class="panel wide">
 <h2><span class="num">6.</span>The apps for Android, the iPhone and the iPad</h2>
 <p>
   The app for Android phones, tablets and televisions (Google Play) and the app for the iPhone
@@ -579,7 +383,7 @@
     handed to the device you chose over your local network, and the device fetches the
     stream from your provider by itself. Once started, Google's software sends Google data
     of its own, described for each app below, under
-    <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google's privacy policy</a>;
+    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>;
     the developer of Kepuli-TV never receives it and cannot see it.
   </li>
   <li>
@@ -620,7 +424,7 @@
     and it sends Google usage data of its own (that devices were looked for, that a session
     began or ended, the kind of phone and the app's name and version), without an identifier
     that can be traced to you, encrypted on the way, as Google describes in its
-    <a href="https://developers.google.com/cast/docs/android_sender/data_disclosure" rel="noopener noreferrer">data disclosure for the Cast software</a>.
+    <a href="https://developers.google.com/cast/docs/android_sender/data_disclosure" target="_blank" rel="noopener">data disclosure for the Cast software</a>.
     Neither you nor the developer can turn that off other than by not casting.
   </li>
   <li>
@@ -662,14 +466,16 @@
     to the VLC app on the same device.
   </li>
 </ul>
-
+</section>
+<section class="panel wide">
 <h2><span class="num">7.</span>Remote code</h2>
 <p>
   The extension neither loads nor executes any code from outside its package. All executable
   code — including the media libraries and the WebAssembly audio decoder — ships inside the
   extension package. Only media and catalogue data are fetched from the network; never code.
 </p>
-
+</section>
+<section class="panel wide">
 <h2><span class="num">8.</span>Deleting your data</h2>
 <ul>
   <li><strong>Cache:</strong> can be cleared from the extension's settings at any time
@@ -683,7 +489,8 @@
     everything the app stored.</li>
   <li><strong>Everything:</strong> uninstalling the extension removes all data it stored on the device. There is nothing for the developer to delete, because nothing was ever sent to the developer — apart from an uninstall answer you may have chosen to give, which carries nothing that identifies you.</li>
 </ul>
-
+</section>
+<section class="panel wide">
 <h2><span class="num">9.</span>Sale and transfer of data</h2>
 <p>
   User data is not sold or transferred to third parties. It is not used or transferred for
@@ -691,13 +498,15 @@
   for lending purposes. This is guaranteed technically: the developer receives no data at all,
   apart from the anonymous answer to the uninstall question, if you choose to give one.
 </p>
-
+</section>
+<section class="panel wide">
 <h2><span class="num">10.</span>Children</h2>
 <p>
   The extension is not directed at children under 13 and collects no data from them — as it
   collects none from anyone.
 </p>
-
+</section>
+<section class="panel wide">
 <h2><span class="num">11.</span>Data controller and GDPR</h2>
 <p>
   Because the developer neither receives, processes nor stores personal data, using the
@@ -706,23 +515,27 @@
   rectification, erasure, portability) are in practice directed at your IPTV provider, which is
   its own controller.
 </p>
-
+</section>
+<section class="panel wide">
 <h2><span class="num">12.</span>Changes</h2>
 <p>
   If this policy changes, the updated version is published at this address and the date at the
   top of the page changes. Material changes are noted in the extension's release notes.
 </p>
-
+</section>
+<section class="panel wide">
 <h2><span class="num">13.</span>Contact</h2>
 <p>
-  BigTimeSam / Samuli Vainio<br>
-  <a href="mailto:samuli.vainio@gmail.com">samuli.vainio@gmail.com</a>
+  BigTimeSam<br>
+  <a href="mailto:contact@kepuli.tv">contact@kepuli.tv</a>
 </p>
+</section>
+</div>
 </main>
 
 <footer>
-  <p>Kepuli-TV, © 2026 Samuli Vainio, <a href="mailto:samuli.vainio@gmail.com">samuli.vainio@gmail.com</a></p>
-  <p><a href="../privacy/">Privacy Policy</a>, <a href="../terms/">Terms of Use</a></p>
+  <p>Kepuli-TV, © 2026 BigTimeSam, MIT licence. <a href="../privacy/">Privacy Policy</a>, <a href="../terms/">Terms of Use</a>, <a href="https://github.com/BigTimeSam/kepuli-tv" target="_blank" rel="noopener">Source on GitHub</a>. Version 1.19.1.</p>
+  <p>Kepuli-TV is a player only: an independent project, not affiliated with any IPTV provider or any other company. The browsers' names and logos are trademarks of their owners.</p>
 </footer>
 
 </div>

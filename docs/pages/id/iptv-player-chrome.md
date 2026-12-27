@@ -43,9 +43,10 @@ untuk server itu saja.
 
 ## Perlu diketahui
 
+- Microsoft Edge punya ekstensi yang sama di tokonya sendiri, Edge Add-ons.
 - Chrome di Android dan di iPhone tidak memasang ekstensi. Untuk ponsel,
-  lihat [Android](/iptv-player-android/) dan
-  [iPhone](/iptv-player-iphone/).
+  tablet, atau televisi, lihat [aplikasi Android](/iptv-app-android/), dan
+  untuk [iPhone](/iptv-player-iphone/) ada halamannya sendiri.
 - File MKV diputar di tab, termasuk lompat ke bagian mana pun, dengan suara
   AC-3, E-AC-3, dan DTS: lihat [MKV di browser](/mkv-player-browser/).
 - Selebihnya ada di [panduan pengguna](https://github.com/BigTimeSam/kepuli-tv/blob/main/docs/user-guide.md) (dalam bahasa Inggris).
