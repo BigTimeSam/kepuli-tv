@@ -42,8 +42,12 @@ try {
   page = session(target.webSocketDebuggerUrl);
   await evaluate(`chrome.storage.local.set({
     config: { scheme: 'http', host: '127.0.0.1', port: '${port}', username: 'demo', password: 'demo', sourceMode: 'xtream', streamMode: 'auto' },
-    settings: { lang: 'fi', epgEnabled: true }, ui: { tab: 'series' }
+    settings: { lang: 'fi', epgEnabled: true }
   })`);
+  // The tab goes through the player's own queue of writes. Set beside it, a
+  // save the starting page had begun put its older state back over the tab,
+  // and the check waited for covers among the channels (CI, 2026-12-27).
+  await evaluate(`import('./js/config.js').then((store) => store.saveUiState({ tab: 'series' }))`);
   await page.call('Page.reload');
   await waitFor(`document.querySelectorAll('#list .row').length > 0 && document.querySelector('#list').getAttribute('aria-busy') === 'false'`);
   await evaluate(`window.uiErrors = [];
