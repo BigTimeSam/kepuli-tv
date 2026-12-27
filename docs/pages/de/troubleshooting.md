@@ -50,6 +50,10 @@ nach Land, ein VPN oder zu viele Versuche in kurzer Zeit. Versuche es ohne VPN
 oder über ein anderes Land, warte ein paar Minuten und frage den Anbieter, welche
 Adresse an deinem Standort zu verwenden ist.
 
+Manche Server lassen auch nur Player zu, die sie kennen. Nennt dir dein Anbieter
+einen bestimmten **User-Agent**, trage ihn in den Verbindungseinstellungen unter
+**Erweiterte Einstellungen** ein (ab Version 1.22.0).
+
 ## "Diese Adresse antwortet nicht als Server für Xtream Codes"
 
 Die Adresse führt irgendwohin, aber nicht zu einem Server für Xtream Codes.

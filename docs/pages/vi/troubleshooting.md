@@ -46,6 +46,10 @@ VPN, hoặc thử quá nhiều lần trong thời gian ngắn. Hãy thử khi t�
 qua quốc gia khác, đợi vài phút, và hỏi nhà cung cấp nên dùng địa chỉ nào ở nơi
 bạn đang ở.
 
+Một số máy chủ cũng chỉ cho qua những trình phát mà chúng biết. Nếu nhà cung cấp
+bảo bạn dùng một **User-Agent** nhất định, hãy nhập nó trong cài đặt kết nối, ở
+mục **Cài đặt nâng cao** (từ phiên bản 1.22.0).
+
 ## “Địa chỉ này không phản hồi như máy chủ Xtream Codes”
 
 Địa chỉ có dẫn tới đâu đó, nhưng không phải máy chủ Xtream Codes. Hãy kiểm tra

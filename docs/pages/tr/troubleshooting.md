@@ -48,6 +48,10 @@ engelleme, VPN ya da kısa sürede çok fazla deneme söz konusudur. VPN’siz y
 başka bir ülke üzerinden dene, birkaç dakika bekle ve sağlayıcına bulunduğun
 yerden hangi adresi kullanman gerektiğini sor.
 
+Bazı sunucular yalnızca tanıdıkları oynatıcılara izin verir. Sağlayıcın belirli
+bir **User-Agent** kullanmanı söylüyorsa onu bağlantı ayarlarında **Gelişmiş
+ayarlar** altına yaz (1.22.0 sürümünden itibaren).
+
 ## “Bu adres bir Xtream Codes sunucusu gibi yanıt vermiyor”
 
 Adres bir yere çıkıyor ama bir Xtream Codes sunucusuna değil. Sunucuyu ve

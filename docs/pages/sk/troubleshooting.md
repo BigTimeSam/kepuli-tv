@@ -47,6 +47,10 @@ VPN alebo priveľa pokusov za krátky čas. Skús to bez VPN alebo cez inú
 krajinu, počkaj pár minút a spýtaj sa poskytovateľa, akú adresu použiť tam,
 kde si.
 
+Niektoré servery púšťajú len prehrávače, ktoré poznajú. Ak ti poskytovateľ
+povie, že máš použiť určitý **User-Agent**, zapíš ho v nastaveniach pripojenia
+pod **Rozšírené nastavenia** (od verzie 1.22.0).
+
 ## „Táto adresa neodpovedá ako server Xtream Codes“
 
 Adresa niekam vedie, ale nie na server Xtream Codes. Skontroluj server a port.

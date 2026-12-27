@@ -48,6 +48,10 @@ land, en VPN eller for mange forsøg på kort tid. Prøv uden VPN'en eller genne
 et andet land, vent et par minutter, og spørg udbyderen, hvilken adresse du skal
 bruge, hvor du er.
 
+Nogle servere lukker også kun afspillere ind, som de kender. Beder din udbyder
+dig bruge en bestemt **User-Agent**, så skriv den i forbindelsens indstillinger
+under **Avancerede indstillinger** (fra version 1.22.0).
+
 ## "Denne adresse svarer ikke som en Xtream Codes-server"
 
 Adressen fører et sted hen, men ikke til en Xtream Codes-server. Tjek serveren

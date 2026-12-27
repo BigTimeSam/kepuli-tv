@@ -49,6 +49,10 @@ sipas shtetit, një VPN ose shumë përpjekje brenda pak kohe. Provo pa VPN ose
 përmes një shteti tjetër, prit disa minuta dhe pyet ofruesin cilën adresë të
 përdorësh aty ku je.
 
+Disa serverë lejojnë vetëm luajtësit që njohin. Nëse ofruesi të thotë të
+përdorësh një **User-Agent** të caktuar, shkruaje te cilësimet e lidhjes, nën
+**Cilësime të përparuara** (nga versioni 1.22.0).
+
 ## „Kjo adresë nuk përgjigjet si server Xtream Codes“
 
 Adresa çon diku, por jo te një server Xtream Codes. Kontrollo serverin dhe

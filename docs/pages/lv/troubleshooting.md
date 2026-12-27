@@ -48,6 +48,10 @@ valsts, VPN vai pārāk daudz mēģinājumu īsā laikā. Pamēģini bez VPN vai
 citu valsti, pagaidi dažas minūtes un pajautā sniedzējam, kuru adresi lietot
 tur, kur tu atrodies.
 
+Daži serveri ielaiž tikai tos atskaņotājus, kurus pazīst. Ja sniedzējs norāda
+lietot noteiktu **User-Agent**, ieraksti to savienojuma iestatījumos sadaļā
+**Papildu iestatījumi** (no versijas 1.22.0).
+
 ## “Šī adrese neatbild kā Xtream Codes serveris”
 
 Adrese kaut kur ved, bet ne uz Xtream Codes serveri. Pārbaudi serveri un

@@ -51,6 +51,10 @@ land, een VPN of te veel pogingen in korte tijd. Probeer het zonder VPN of via
 een ander land, wacht een paar minuten en vraag je aanbieder welk adres je op
 jouw locatie moet gebruiken.
 
+Sommige servers laten ook alleen spelers toe die ze kennen. Noemt je aanbieder
+een bepaalde **User-Agent**, vul die dan in bij de verbindingsinstellingen,
+onder **Geavanceerde instellingen** (vanaf versie 1.22.0).
+
 ## ‘Dit adres reageert niet als een Xtream Codes-server’
 
 Het adres leidt ergens heen, maar niet naar een Xtream Codes-server.

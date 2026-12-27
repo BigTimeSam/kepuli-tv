@@ -49,6 +49,10 @@ esto, VPN tai liian monta yritystä lyhyessä ajassa. Kokeile ilman VPN:ää tai
 toisen maan kautta, odota muutama minuutti ja kysy palveluntarjoajalta, mitä
 osoitetta sijainnistasi kannattaa käyttää.
 
+Jotkin palvelimet päästävät läpi vain tuntemansa soittimet. Jos
+palveluntarjoajasi neuvoo käyttämään tiettyä **User-Agentia**, kirjoita se
+yhteyden asetuksiin kohtaan **Lisäasetukset** (versiosta 1.22.0 alkaen).
+
 ## "Tämä osoite ei vastaa Xtream Codes -palvelimena"
 
 Osoite johtaa jonnekin, mutta ei Xtream Codes -palvelimeen. Tarkista palvelin

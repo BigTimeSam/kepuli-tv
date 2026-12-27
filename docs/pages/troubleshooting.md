@@ -53,6 +53,10 @@ a VPN, or too many attempts in a short time. Try without the VPN or through
 another country, wait a few minutes, and ask your provider which address to use
 where you are.
 
+Some servers also let in only players they know. If your provider tells you to
+use a certain **User-Agent**, write it in the connection settings, under
+**Advanced settings** (from version 1.22.0 on).
+
 ## "This address does not answer as an Xtream Codes server"
 
 The address leads somewhere, but not to an Xtream Codes server. Check the

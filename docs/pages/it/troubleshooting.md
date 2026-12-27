@@ -50,6 +50,10 @@ paese, una VPN o troppi tentativi in poco tempo. Prova senza VPN o passando da
 un altro paese, aspetta qualche minuto e chiedi al provider quale indirizzo
 usare dove ti trovi.
 
+Alcuni server inoltre lasciano entrare solo i lettori che conoscono. Se il tuo
+provider ti indica uno **User-Agent** preciso, scrivilo nelle impostazioni della
+connessione, sotto **Impostazioni avanzate** (dalla versione 1.22.0).
+
 ## «Questo indirizzo non risponde come un server Xtream Codes»
 
 L'indirizzo porta da qualche parte, ma non a un server Xtream Codes. Controlla

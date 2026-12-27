@@ -49,6 +49,10 @@ Serverul a răspuns, dar nu a lăsat nimic să treacă. De obicei este un blocaj
 prin altă țară, așteaptă câteva minute și întreabă furnizorul ce adresă să
 folosești acolo unde ești.
 
+Unele servere lasă să intre doar playerele pe care le cunosc. Dacă furnizorul
+îți spune să folosești un anumit **User-Agent**, scrie-l în setările conexiunii,
+la **Setări avansate** (de la versiunea 1.22.0).
+
 ## „Această adresă nu răspunde ca un server Xtream Codes”
 
 Adresa duce undeva, dar nu la un server Xtream Codes. Verifică serverul și

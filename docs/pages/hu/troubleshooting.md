@@ -49,6 +49,10 @@ vagy rövid időn belüli túl sok próbálkozás az oka. Próbáld VPN nélkül
 másik országon keresztül, várj néhány percet, és kérdezd meg a szolgáltatót,
 melyik címet használd ott, ahol vagy.
 
+Egyes szerverek csak az általuk ismert lejátszókat engedik be. Ha a szolgáltatód
+meghatározott **User-Agent** használatát kéri, írd be a kapcsolat
+beállításaiban, a **Speciális beállítások** alatt (az 1.22.0-s verziótól).
+
 ## „Ez a cím nem úgy válaszol, mint egy Xtream Codes szerver”
 
 A cím elvisz valahová, de nem egy Xtream Codes szerverre. Ellenőrizd a szervert

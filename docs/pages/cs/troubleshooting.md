@@ -46,6 +46,10 @@ Server odpověděl, ale nic nepustil. Obvykle jde o blokování podle země, VPN
 příliš mnoho pokusů v krátké době. Zkus to bez VPN nebo přes jinou zemi, počkej
 pár minut a zeptej se poskytovatele, jakou adresu použít tam, kde jsi.
 
+Některé servery také pouštějí jen přehrávače, které znají. Pokud ti poskytovatel
+řekne, že máš použít určitý **User-Agent**, zapiš ho v nastavení připojení pod
+**Pokročilá nastavení** (od verze 1.22.0).
+
 ## "Tato adresa neodpovídá jako server Xtream Codes"
 
 Adresa někam vede, ale ne na server Xtream Codes. Zkontroluj server a port.

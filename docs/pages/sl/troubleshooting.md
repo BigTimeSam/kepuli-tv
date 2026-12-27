@@ -48,6 +48,10 @@ državi, VPN ali preveč poskusov v kratkem času. Poskusi brez VPN ali prek
 druge države, počakaj nekaj minut in vprašaj ponudnika, kateri naslov
 uporabiti tam, kjer si.
 
+Nekateri strežniki spustijo skozi le predvajalnike, ki jih poznajo. Če ti
+ponudnik naroči uporabo določenega **User-Agent**, ga vpiši v nastavitvah
+povezave pod **Napredne nastavitve** (od različice 1.22.0).
+
 ## »Ta naslov ne odgovarja kot strežnik Xtream Codes«
 
 Naslov nekam vodi, a ne do strežnika Xtream Codes. Preveri strežnik in vrata.

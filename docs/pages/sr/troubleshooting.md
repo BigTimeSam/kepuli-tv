@@ -47,6 +47,10 @@ VPN ili previše pokušaja za kratko vreme. Probaj bez VPN-a ili preko druge
 zemlje, sačekaj nekoliko minuta i pitaj provajdera koju adresu da koristiš tu
 gde si.
 
+Neki serveri puštaju samo plejere koje poznaju. Ako ti provajder kaže da
+koristiš određeni **User-Agent**, upiši ga u podešavanjima veze, pod **Napredna
+podešavanja** (od verzije 1.22.0).
+
 ## „Ova adresa ne odgovara kao Xtream Codes server“
 
 Adresa vodi nekud, ali ne do Xtream Codes servera. Proveri server i port. Ako

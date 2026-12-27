@@ -49,6 +49,10 @@ land, et VPN eller for mange forsøk på kort tid. Prøv uten VPN eller gjennom
 et annet land, vent noen minutter, og spør leverandøren hvilken adresse du
 skal bruke der du er.
 
+Noen servere slipper også bare inn spillere de kjenner. Ber leverandøren deg
+bruke en bestemt **User-Agent**, skriver du den i tilkoblingens innstillinger
+under **Avanserte innstillinger** (fra versjon 1.22.0).
+
 ## «Denne adressen svarer ikke som en Xtream Codes-server»
 
 Adressen fører et sted, men ikke til en Xtream Codes-server. Sjekk serveren og

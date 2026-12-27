@@ -50,6 +50,10 @@ una VPN o demasiados intentos en poco tiempo. Prueba sin la VPN o a través de
 otro país, espera unos minutos y pregunta a tu proveedor qué dirección usar
 donde estás.
 
+Algunos servidores además solo dejan entrar a los reproductores que conocen. Si
+tu proveedor te indica un **User-Agent** determinado, escríbelo en los ajustes
+de la conexión, en **Ajustes avanzados** (desde la versión 1.22.0).
+
 ## «Esta dirección no responde como un servidor Xtream Codes»
 
 La dirección lleva a algún sitio, pero no a un servidor Xtream Codes. Revisa el

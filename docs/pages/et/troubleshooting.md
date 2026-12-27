@@ -46,6 +46,10 @@ blokeeringu, VPN-i või liiga paljude katsetega lühikese aja jooksul. Proovi
 ilma VPN-ita või mõne teise riigi kaudu, oota mõni minut ja küsi pakkujalt,
 millist aadressi sinu asukohas kasutada.
 
+Mõni server laseb läbi ainult neid mängijaid, mida ta tunneb. Kui teenusepakkuja
+ütleb, et kasutada tuleb kindlat **User-Agenti**, kirjuta see ühenduse seadetes
+jaotisse **Täpsemad seaded** (alates versioonist 1.22.0).
+
 ## „See aadress ei vasta nagu Xtream Codes server“
 
 Aadress viib kuhugi, kuid mitte Xtream Codes serverisse. Kontrolli serverit ja

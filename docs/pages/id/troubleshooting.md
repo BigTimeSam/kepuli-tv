@@ -47,6 +47,10 @@ berdasarkan negara, VPN, atau terlalu banyak percobaan dalam waktu singkat.
 Coba tanpa VPN atau lewat negara lain, tunggu beberapa menit, dan tanyakan
 kepada penyedia alamat mana yang dipakai di tempatmu.
 
+Beberapa server juga hanya menerima pemutar yang dikenalnya. Jika penyedia
+memintamu memakai **User-Agent** tertentu, tuliskan di pengaturan koneksi, di
+bawah **Pengaturan lanjutan** (mulai versi 1.22.0).
+
 ## "Alamat ini tidak menjawab seperti server Xtream Codes"
 
 Alamatnya mengarah ke suatu tempat, tetapi bukan ke server Xtream Codes.

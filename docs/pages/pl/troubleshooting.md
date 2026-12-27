@@ -47,6 +47,10 @@ albo zbyt wiele prób w krótkim czasie. Spróbuj bez VPN lub przez inny kraj,
 poczekaj kilka minut i zapytaj dostawcę, jakiego adresu używać tam, gdzie
 jesteś.
 
+Niektóre serwery wpuszczają też tylko odtwarzacze, które znają. Jeśli dostawca
+każe użyć określonego **User-Agent**, wpisz go w ustawieniach połączenia, w
+sekcji **Ustawienia zaawansowane** (od wersji 1.22.0).
+
 ## „Ten adres nie odpowiada jak serwer Xtream Codes”
 
 Adres dokądś prowadzi, ale nie do serwera Xtream Codes. Sprawdź serwer i port.

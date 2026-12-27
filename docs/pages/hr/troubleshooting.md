@@ -48,6 +48,10 @@ državi, VPN ili previše pokušaja u kratkom vremenu. Pokušaj bez VPN-a ili
 preko druge države, pričekaj nekoliko minuta i pitaj pružatelja koju adresu
 koristiti tamo gdje jesi.
 
+Neki poslužitelji propuštaju samo reproduktore koje poznaju. Ako ti pružatelj
+kaže da koristiš određeni **User-Agent**, upiši ga u postavkama veze, pod
+**Napredne postavke** (od verzije 1.22.0).
+
 ## „Ova adresa ne odgovara kao Xtream Codes poslužitelj”
 
 Adresa vodi nekamo, ali ne na Xtream Codes poslužitelj. Provjeri poslužitelj i

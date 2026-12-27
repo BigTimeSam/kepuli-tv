@@ -47,6 +47,10 @@ VPN arba per daug bandymų per trumpą laiką. Pabandyk be VPN arba per kitą
 šalį, palauk kelias minutes ir paklausk tiekėjo, kokį adresą naudoti ten,
 kur esi.
 
+Kai kurie serveriai įleidžia tik jiems žinomus grotuvus. Jei tiekėjas nurodo
+naudoti tam tikrą **User-Agent**, įrašyk jį ryšio nustatymuose, dalyje
+**Išplėstiniai nustatymai** (nuo 1.22.0 versijos).
+
 ## „Šis adresas neatsako kaip Xtream Codes serveris“
 
 Adresas kažkur veda, bet ne į Xtream Codes serverį. Patikrink serverį ir

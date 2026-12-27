@@ -48,6 +48,10 @@ país, uma VPN ou tentativas demais em pouco tempo. Tente sem a VPN ou por outro
 país, espere alguns minutos e pergunte ao provedor qual endereço usar onde você
 está.
 
+Alguns servidores também só aceitam players que conhecem. Se o seu provedor
+indicar um **User-Agent** específico, escreva-o nas configurações da conexão, em
+**Configurações avançadas** (a partir da versão 1.22.0).
+
 ## “Este endereço não responde como um servidor Xtream Codes”
 
 O endereço leva a algum lugar, mas não a um servidor Xtream Codes. Confira o

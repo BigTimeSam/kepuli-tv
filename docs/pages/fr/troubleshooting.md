@@ -51,6 +51,11 @@ blocage par pays, d’un VPN ou de trop de tentatives en peu de temps. Essayez
 sans le VPN ou en passant par un autre pays, attendez quelques minutes et
 demandez à votre fournisseur quelle adresse utiliser là où vous êtes.
 
+Certains serveurs n’acceptent aussi que les lecteurs qu’ils connaissent. Si
+votre fournisseur vous indique un **User-Agent** précis, saisissez-le dans les
+réglages de la connexion, sous **Réglages avancés** (à partir de la version
+1.22.0).
+
 ## « Cette adresse ne répond pas comme un serveur Xtream Codes »
 
 L’adresse mène quelque part, mais pas à un serveur Xtream Codes. Vérifiez le
