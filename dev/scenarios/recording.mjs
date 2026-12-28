@@ -121,7 +121,7 @@ export async function recordold(page) {
     await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).some((r) => r.state === 'recording'))`, 'the recording under way');
     await sleep(16000);
     await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
-    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).every((r) => r.state === 'done' && r.comp && r.comp.state !== 'running'))`, 'the compressing done', 120000);
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).every((r) => r.state === 'done' && ['done', 'kept'].includes(r.comp?.state)))`, 'the compressing done', 120000);
     const r = await evaluate(page, `chrome.storage.local.get('recordings').then((d) => d.recordings[0])`);
     assert(r.comp.state === 'done' && r.ext === 'mp4' && r.bytes < r.comp.total, `the recording: ${JSON.stringify({ comp: r.comp, ext: r.ext, bytes: r.bytes })}`);
     // The file: a picture track with every picture, the sound as it was sent, and its stereo copy.
@@ -330,7 +330,7 @@ export async function recordsoft(page) {
     // Three parts, one every ten seconds: the pictures of the first are there when the second is done with.
     await sleep(24000);
     await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
-    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).every((r) => r.state === 'done' && r.comp && r.comp.state !== 'running'))`, 'the compressing done', 90000);
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).every((r) => r.state === 'done' && ['done', 'kept'].includes(r.comp?.state)))`, 'the compressing done', 90000);
     const r = await evaluate(page, `chrome.storage.local.get('recordings').then((d) => d.recordings[0])`);
     const wasm = await evaluate(page, `({ refused: window.__refused, playing: (() => { const v = document.getElementById('video'); return v.readyState >= 2 && !v.paused; })() })`);
     assert(wasm.refused >= 1, `the browser's decoder refused nothing (${wasm.refused}): the other decoder was not what read the stream`);
@@ -587,7 +587,10 @@ export async function recordmp4(page) {
     await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).some((r) => r.state === 'recording'))`, 'the recording under way');
     await sleep(ms);
     await evaluate(page, `document.getElementById('btn-record').click()`, { gesture: true });
-    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).every((r) => r.state === 'done' && r.comp?.state !== 'running'))`, 'the recording saved', 30000);
+    // The recording is said to be over before its MP4 is: until then its
+    // comp has no state at all or 'running', and on a busy computer the list
+    // was read in between.
+    await waitFor(page, `chrome.storage.local.get('recordings').then((d) => (d.recordings || []).every((r) => r.state === 'done' && (!r.comp || ['done', 'kept'].includes(r.comp.state))))`, 'the recording saved', 30000);
   };
   const openPlayback = async () => {
     await evaluate(page, `document.getElementById('btn-settings').click()`);
