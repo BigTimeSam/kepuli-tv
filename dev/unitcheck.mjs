@@ -3530,6 +3530,25 @@ check('VLC for iOS is handed the stream address, encoded whole',
   }
 }
 
+/* ---------------------------------------- Safari on the Mac: no recording */
+
+{
+  // The App Store's rules leave recording out there, and the page knows
+  // Safari by its address: a module read afresh with that address in place.
+  const had = Object.getOwnPropertyDescriptor(globalThis, 'location');
+  const told = [];
+  for (const protocol of ['safari-web-extension:', 'chrome-extension:', 'moz-extension:']) {
+    Object.defineProperty(globalThis, 'location', { value: { protocol, search: '' }, configurable: true });
+    told.push((await import(`../js/platform.js?${protocol}`)).safari);
+  }
+  if (had) Object.defineProperty(globalThis, 'location', had); else delete globalThis.location;
+  check('the extension knows Safari from the other browsers', told, [true, false, false]);
+  const text = readFileSync(new URL('../store/macappstore.txt', import.meta.url), 'utf8');
+  const fields = [...text.matchAll(/^=== (?!END)(.+?) ===\n([\s\S]*?)\n=== END ===/gm)];
+  check('the Mac App Store\'s texts promise no recording and name no other browser',
+    [fields.length > 8, fields.filter(([, , body]) => /\brecord\w*|tallen(?!net)|tallenteet|nauhoi|Chrome|Firefox|Edge\b|Android/i.test(body)).map(([, name]) => name)], [true, []]);
+}
+
 /* ------------------------------------------------------------------ done */
 
 console.log(failed ? `${failed} of ${count} cases failed` : `PASS: ${count} cases`);

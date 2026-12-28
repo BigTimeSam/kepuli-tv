@@ -43,14 +43,12 @@ free development certificate of the owner's Apple account.
 - **Playback**: `MediaSource` and `ManagedMediaSource` both exist. A live
   channel plays through the `hls` engine, an MP4 film natively, an MKV film
   through `remux`. A stream started by script plays, with sound too.
-- **Recording works**: the origin private file system has `createWritable`;
-  a fifteen second recording of an HLS channel was 6.2 MB of MPEG-TS.
-  **Save to computer** puts it in Downloads (a blob address and a link
-  with `download`, pressed by the viewer; it also arrived when the link was
-  clicked a second and a half after the press). The file takes a few
-  seconds to appear, and for a while after that press the page's elements
-  were gone from the accessibility tree until the page was loaded again:
-  `press` then finds nothing.
+- **No recording** (the owner, 2026-12-28): the App Store's guideline 5.2.3
+  forbids saving media from third-party sources without their leave, as in
+  the iPhone and iPad app. `safari` in `js/platform.js` turns it off in
+  `js/recordingsui.js`, and Settings shows no section for it. It is a rule
+  and not a limit: Safari did record (6.2 MB of MPEG-TS in fifteen seconds,
+  through the origin private file system).
 - **No sync between computers.** `storage.sync` is there but stays on the
   Mac (Apple's compatibility page lists it so), and the box in Settings is
   not shown (`js/sync.js`).

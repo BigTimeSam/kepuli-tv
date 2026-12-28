@@ -26,7 +26,7 @@
 // not go at all.
 
 import { api } from './browser.js';
-import { native } from './platform.js';
+import { native, safari } from './platform.js';
 import { accountKey, PERSONAL, isConfigured } from './config.js';
 import { shortHash } from './m3u.js';
 
@@ -42,7 +42,6 @@ const QUOTA = 100 * 1024;
 // but one that stays on the device and syncs nowhere, so the box in
 // Settings would promise what does not happen. Safari's is the same: Apple
 // lists it as implemented without the syncing.
-const safari = typeof location !== 'undefined' && location.protocol === 'safari-web-extension:';
 const area = () => (native || safari ? undefined : api.storage.sync);
 
 /* --------------------------------------------------------------- coding */

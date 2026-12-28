@@ -7,11 +7,8 @@ provider, address, person or phone number is written here. Nothing is sent
 by a tool: the owner pastes it, on their own go (AGENTS.md rule 2). The build
 and its signing are in safari/AGENTS.md.
 
-The texts do NOT speak of recording. Guideline 5.2.3 forbids saving media
-from third-party sources without their authorisation, and the owner has not
-yet decided whether the Safari extension keeps the feature. If it stays, the
-description and the review notes must name it: a hidden feature is refused
-under 2.3.1.
+The extension does not record in Safari (the owner, 2026-12-28; guideline
+5.2.3, js/platform.js `safari`), so no text here speaks of it.
 
 English (U.K.) is the primary language and Finnish the second, as for the
 iPhone and iPad app. The window and the player speak 30.
@@ -192,7 +189,6 @@ The viewer supplies the subscription and is responsible for their right to watch
 
 --- OPEN BEFORE SUBMISSION --------------------------------------------------
 
-  • The owner's decision on recording (the top of this file).
   • The membership active, and the certificates: safari/AGENTS.md, Signing
     for the store.
   • The five pictures.

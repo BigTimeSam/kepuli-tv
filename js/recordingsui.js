@@ -24,7 +24,7 @@ import { cancelAutoNext } from './nextepisode.js';
 import { renderAudio, renderQuality, renderSubtitles, sizePicture } from './tracksui.js';
 import { channelKey, itemAddress, newPlayRun, playItem, renderNowLogo, renderNowSub, startPlayback } from './playing.js';
 import { headersFor, sendWith } from './streamheaders.js';
-import { ios } from './platform.js';
+import { ios, safari } from './platform.js';
 import { nativeYield, pageShares } from './nativeplayer.js';
 import { toast } from './toast.js';
 import { $, el, $dialog, $input } from './dom.js';
@@ -56,10 +56,11 @@ function compressChoice() {
 }
 
 export async function loadRecordingList() {
-  // Not in the app for the iPhone and the iPad: the App Store's rules
+  // Not in the app for the iPhone and the iPad, nor in Safari, whose
+  // extensions the Mac App Store carries: the App Store's rules (5.2.3)
   // forbid saving media from third-party sources without their leave, and
   // the viewer's provider is one. Catch-up stays, being streaming.
-  canRecord = !ios && await recordingSupported();
+  canRecord = !ios && !safari && await recordingSupported();
   await settleOrphans().catch((err) => console.warn('[iptv] settling the recordings failed', err));
   compressible = canRecord ? await compressFormats().catch(() => []) : [];
   // In the Android apps the formats are the device's, said by the app when

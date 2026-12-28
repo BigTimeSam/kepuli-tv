@@ -11,9 +11,8 @@
 // (8794) unless one answers there already, and stops it again.
 //
 // What it covers is what differs in Safari (safari/AGENTS.md): the host
-// permission's dialog, the three ways a stream is played, recording to the
-// private file system, reminders without a notifications permission. The
-// rest of the player is the same code the Chrome scenarios cover
+// permission's dialog, the three ways a stream is played, recording left
+// out, reminders without a notifications permission. The rest of the player is the same code the Chrome scenarios cover
 // (dev/playcheck.mjs), which Safari has no protocol to run.
 //
 // The picture is muted throughout: the mock's sound would come out of the
@@ -172,23 +171,22 @@ const SCENARIOS = {
     return `"${film}" playing through ${how}, ${at.width} px wide`;
   },
 
-  /** A channel recorded to the private file system: MPEG-TS, closed and listed as done. */
+  /** The App Store's rules leave recording out: nothing of it shows, even with the setting on from elsewhere. */
   async record() {
-    const made = await run(`${MUTE} const api = globalThis.browser || chrome; const { state } = await import('./js/state.js'); const { playItem } = await import('./js/playing.js');
-      const ui = await import('./js/recordingsui.js'); const rec = await import('./js/recorder.js'); const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-      const was = state.settings.recordingEnabled; await api.storage.local.remove('recordings'); state.settings.recordingEnabled = true;
+    const seen = await run(`${MUTE} const { state } = await import('./js/state.js'); const { playItem } = await import('./js/playing.js'); const { t } = await import('./js/i18n.js');
+      const ui = await import('./js/recordingsui.js'); const wait = (ms) => new Promise((r) => setTimeout(r, ms)); const inSight = (id) => document.getElementById(id).getClientRects().length > 0;
+      const was = state.settings.recordingEnabled; state.settings.recordingEnabled = true;
       try {
-        playItem((await state.lib.ensureFull('live'))[0]); await wait(6000);
-        await ui.toggleRecordNow(); await wait(10000); await ui.toggleRecordNow(); await wait(3000);
-        const [entry] = (await api.storage.local.get('recordings')).recordings || [];
-        if (!entry) return { supported: await rec.recordingSupported(), entry: null };
-        const blob = await rec.recordingBlob(entry.id);
-        const first = new Uint8Array(await blob.slice(0, 1).arrayBuffer())[0];
-        await rec.deleteRecordingFiles(entry.id); await api.storage.local.remove('recordings');
-        return { supported: await rec.recordingSupported(), state: entry.state || entry.status, bytes: blob.size, first };
-      } finally { state.settings.recordingEnabled = was; document.getElementById('btn-home').click(); }`, 90000);
-    assert(made.supported && made.state === 'done' && made.bytes > 500000 && made.first === 0x47, `the recording: ${JSON.stringify(made)}`);
-    return `ten seconds of a channel recorded: ${(made.bytes / 1048576).toFixed(1)} MB of MPEG-TS, listed as done`;
+        playItem((await state.lib.ensureFull('live'))[0]); await wait(5000); ui.renderRecordingState();
+        const player = inSight('btn-record'); const menu = document.getElementById('btn-recordings-menu').hidden;
+        (await import('./js/setupui.js')).openSetup(); await wait(800);
+        const settings = document.getElementById('group-record').parentElement.hidden;
+        const words = [...document.querySelectorAll('#setup *')].filter((n) => !n.children.length && n.getClientRects().length && n.textContent.trim() === t('rec.title')).length;
+        document.getElementById('setup').close();
+        return { able: ui.canRecord, on: ui.recordingOn(), player, menuHidden: menu, settingsHidden: settings, words };
+      } finally { state.settings.recordingEnabled = was; document.getElementById('btn-home').click(); }`, 60000);
+    assert(!seen.able && !seen.on && !seen.player && seen.menuHidden && seen.settingsHidden && !seen.words, `something of recording is offered: ${JSON.stringify(seen)}`);
+    return 'nothing of recording in the player, the menu or Settings, with the setting on';
   },
 
   /** Safari's storage.sync stays on the Mac: the box in Settings would promise what does not happen. */

@@ -9,7 +9,7 @@
 // Sync object, built from js/sync.js alone; everything else waits until the
 // player calls in.
 
-import { remote } from './platform.js';
+import { remote, safari } from './platform.js';
 import { $, el, $button, $input, $select } from './dom.js';
 import { caretWelcome } from './caret.js';
 import { SCALE_BASE, pictureHeight, subtitleLook } from './subdisplay.js';
@@ -87,6 +87,9 @@ export function openSetup({ section, adding = false } = {}) {
   $input('f-home-continue').checked = state.settings.homeContinue !== false;
   $input('f-home-recent').checked = state.settings.homeRecent !== false;
   $input('f-record').disabled = !canRecord;
+  // Nothing of recording is shown in Safari (js/recordingsui.js); the
+  // iPhone's and the iPad's app hides the same section in css/last.css.
+  /** @type {HTMLElement} */ ($('group-record').parentElement).hidden = safari;
   // The formats this browser can encode, asked when the player started.
   const format = $select('f-recformat');
   while (format.options.length > 2) format.remove(2);

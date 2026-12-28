@@ -7,7 +7,9 @@
 // the address's scheme, and is not the app; and a test can open the same
 // page in a desktop browser. A module of its own, without the DOM's
 // elements or the extension API, so that every module and the unit tests
-// can take it. All four are false in Node.
+// can take it. All five are false in Node.
+// `safari` alone is read from the scheme, for what holds in any browser
+// that has it.
 //
 // What each app does around the page is in a module of its own:
 // js/iosapp.js, js/androidapp.js and js/remote.js; the line to the native
@@ -37,3 +39,10 @@ export const remote = Boolean(asked?.has('tv'));
  * iPhone's and the iPad's, or Android's on a phone or a tablet.
  */
 export const native = ios || inApp;
+
+/**
+ * The extension in Safari on the Mac, which the Mac App Store's rules
+ * cover (safari/): told by the address Safari gives an extension's pages.
+ * The iPhone's app hosts the same files itself and is `ios`, not this.
+ */
+export const safari = !native && typeof location !== 'undefined' && location.protocol === 'safari-web-extension:';
