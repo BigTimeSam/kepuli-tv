@@ -249,6 +249,35 @@ subskrypcji. Zobacz <a href="../../pl/stalker-portal-player/">Portale Stalker</a
 </details>
 
 <details class="qa">
+<summary><h2 id="https">"Serwer dostawcy jest źle skonfigurowany": co to znaczy?</h2></summary>
+
+<p>Podany adres zaczyna się od <code>http://</code>, ale połączenie zostało przełączone na
+<code>https://</code>, a tam serwer nie odpowiada. Nazwa użytkownika i hasło nie są
+przyczyną, a błąd nie leży w Kepuli-TV.</p>
+
+<p><strong>Przykład.</strong> Dostawca podaje Ci adres <code>http://tv.panel.example.com</code>. Serwer
+tam odpowiada, ale w ustawieniach domeny (DNS) jest rekord HTTPS, który każe
+przeglądarkom używać HTTPS. Przeglądarka go słucha i otwiera
+<code>https://tv.panel.example.com</code>. Serwer nie ma ważnego certyfikatu dla tej
+nazwy, więc połączenie zrywa się, zanim cokolwiek się wczyta.</p>
+
+<p><strong>Dlaczego działa w innym odtwarzaczu?</strong> Wiele odtwarzaczy nie czyta tego
+rekordu i używa adresu w podanej postaci. Przeglądarka stosuje się do rekordu,
+a rozszerzenie nie może temu zapobiec. Błąd może też pojawiać się i znikać, bo
+przeglądarka nie zawsze dostaje rekord na czas.</p>
+
+<p><strong>Co możesz zrobić?</strong></p>
+
+<ul>
+  <li>Poproś dostawcę o inny adres. Wielu ma ich kilka.</li>
+  <li>Napisz dostawcy: "Domena ma w DNS rekord HTTPS, ale HTTPS nie działa na
+serwerze." Może dodać certyfikat albo usunąć rekord.</li>
+  <li>Nie zmieniaj w ustawieniach protokołu na HTTPS: to właśnie on nie działa.</li>
+</ul>
+
+</details>
+
+<details class="qa">
 <summary><h2 id="czy-jest-przewodnik-po-programach-epg">Czy jest przewodnik po programach (EPG)?</h2></summary>
 
 <p>Tak, z catch-up, wyszukiwaniem programów i przypomnieniami. Zobacz

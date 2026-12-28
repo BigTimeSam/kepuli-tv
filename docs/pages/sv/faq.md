@@ -70,6 +70,31 @@ användarnamn och lösenord. Se [Xtream Codes](/xtream-codes-player/).
 Ja: portalens adress och den MAC-adress som är registrerad på ditt eget
 abonnemang. Se [Stalker-portaler](/stalker-portal-player/).
 
+## "Leverantörens server är felinställd": vad betyder det? {#https}
+
+Du angav en adress som börjar med `http://`, men anslutningen byttes till
+`https://`, och där svarar servern inte. Ditt användarnamn och lösenord är inte
+orsaken, och felet ligger inte i Kepuli-TV.
+
+**Ett exempel.** Din leverantör ger dig adressen `http://tv.panel.example.com`.
+Servern svarar där, men domänens inställningar (DNS) innehåller en HTTPS-post
+som säger åt webbläsare att använda HTTPS i stället. Webbläsaren lyder och
+öppnar `https://tv.panel.example.com`. Servern har inget giltigt certifikat för
+det namnet, så anslutningen bryts innan något har laddats.
+
+**Varför fungerar det i en annan spelare?** Många spelare läser inte posten
+utan använder adressen som du angav den. En webbläsare följer posten, och ett
+tillägg kan inte hindra det. Felet kan också komma och gå, eftersom webbläsaren
+inte alltid får posten i tid.
+
+**Vad kan du göra?**
+
+- Be leverantören om en annan adress. Många har flera.
+- Säg till leverantören: "Domänen har en HTTPS-post i DNS, men HTTPS fungerar
+  inte på servern." De kan lägga till ett certifikat eller ta bort posten.
+- Byt inte protokollet till HTTPS i inställningarna: det är just det som inte
+  fungerar.
+
 ## Finns det en programguide (EPG)?
 
 Ja, med uppspelning i efterhand, programsökning och påminnelser. Se

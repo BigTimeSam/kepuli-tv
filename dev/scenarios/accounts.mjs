@@ -225,6 +225,47 @@ export async function playlistonly(page, { target }) {
 }
 
 /**
+ * A domain that turns the http address given into an https nothing answers
+ * at (js/permissions.js, forcedToHttps): the player says that the fault is
+ * in the provider's settings and leads to the site's answer. A server that
+ * is down is still said to be down.
+ */
+export async function forcedhttps(page, { target }) {
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const origin = target.url.match(/^(?:chrome|moz)-extension:\/\/[^/]+/)[0];
+  const failing = async (account) => {
+    await page.call('Page.navigate', { url: `${origin}/css/player.css` });
+    await sleep(500);
+    await evaluate(page, `chrome.storage.local.clear().then(() => chrome.storage.local.set(${JSON.stringify({ settings: { lang: 'en' }, config: account, accounts: [account] })}))`);
+    await page.call('Page.navigate', { url: bare(target.url) });
+    await waitFor(page, `!document.getElementById('overlay').hidden && document.querySelectorAll('#overlay-actions button').length > 2`, 'the connection error', 20000);
+    // The test browser has not been allowed to reach the server, which is said before anything else: allowed here, and tried again.
+    await evaluate(page, `(() => { for (const api of [globalThis.browser, globalThis.chrome]) if (api?.permissions) api.permissions.contains = async () => true;
+      [...document.querySelectorAll('#overlay-actions button')].find((b) => b.textContent === 'Try again').click(); })()`, { gesture: true });
+    await sleep(500);
+    await waitFor(page, `!document.getElementById('overlay').hidden && document.querySelectorAll('#overlay-actions button').length > 2`, 'the connection error again', 20000);
+    await sleep(1500);
+    return evaluate(page, `({ title: document.getElementById('overlay-title').textContent, text: document.getElementById('overlay-text').textContent, buttons: [...document.querySelectorAll('#overlay-actions button')].map((b) => b.textContent) })`);
+  };
+  process.env.KEPULI_MOCK_HTTPS = '1';
+  try {
+    const said = await failing(XTREAM_ACCOUNT);
+    assert(said.title === 'The provider’s server is set up incorrectly' && /127\.0\.0\.1 switched the connection to HTTPS/.test(said.text), `the message: ${JSON.stringify(said)}`);
+    assert(said.buttons.join() === 'Try again,Settings,What does this mean?,Email us', `the buttons: ${said.buttons}`);
+    const link = await evaluate(page, `(() => { let opened = ''; const click = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { opened = this.href; };
+      try { [...document.querySelectorAll('#overlay-actions button')].find((b) => b.textContent === 'What does this mean?').click(); } finally { HTMLAnchorElement.prototype.click = click; } return opened; })()`, { gesture: true });
+    assert(/^https:\/\/kepuli\.tv\/faq\/\?.*#https$/.test(link), `the link: "${link}"`);
+    process.env.KEPULI_MOCK_HTTPS = '';
+    // Port 9 answers nobody.
+    const down = await failing({ ...XTREAM_ACCOUNT, port: '9' });
+    assert(down.title === 'Connection failed' && down.buttons.includes('Troubleshooting'), `a server that is down: ${JSON.stringify(down)}`);
+    return { ok: true, detail: `"${said.title}", leading to ${link}; a server that is down is "${down.title}"` };
+  } finally {
+    process.env.KEPULI_MOCK_HTTPS = '';
+  }
+}
+
+/**
  * A playlist account's films from an address of their own (moviesUrl): added
  * in the form, they are in Movies under their genres, found by the search,
  * described on their page and played. The same films as a playlist do as

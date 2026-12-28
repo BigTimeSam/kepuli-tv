@@ -235,7 +235,10 @@ function render(blocks, { contents = true } = {}) {
     switch (b.type) {
       case 'heading': {
         if (b.level === 1 && body.length === 0) { title = plain(b.text); break; }
-        const id = slug(b.text);
+        // "## A question {#name}": an address that is the same in every language, for the player to link to.
+        const named = /^(.*\S)\s+\{#([a-z][a-z0-9-]*)\}$/.exec(b.text);
+        if (named) b.text = named[1];
+        const id = named ? named[2] : slug(b.text);
         if (b.level === 2) toc.push({ id, text: inline(b.text) });
         body.push({ tag: `h${b.level}`, html: `<h${b.level} id="${id}">${inline(b.text)}</h${b.level}>` });
         break;
@@ -873,7 +876,7 @@ const SLIDER = `document.querySelectorAll('.side-scroll').forEach(function(box){
 const LIGHTBOX = `(function(){var links=[].slice.call(document.querySelectorAll('.shots a, .shot a'));if(!links.length||!window.HTMLDialogElement)return;var d=document.createElement('dialog');d.className='lightbox';d.setAttribute('aria-label',document.body.dataset.screenshot);function button(cls,label,path){var b=document.createElement('button');b.type='button';b.className='side-scroll-arrow '+cls;b.setAttribute('aria-label',label);var NS='http://www.w3.org/2000/svg',v=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');v.setAttribute('viewBox','0 0 20 20');v.setAttribute('aria-hidden','true');p.setAttribute('d',path);v.appendChild(p);b.appendChild(v);return b;}var say=document.body.dataset,close=button('lightbox-close',say.close,'M5 5l10 10M15 5 5 15'),prev=button('prev',say.previous,'m12 4-6 6 6 6'),next=button('next',say.next,'m8 4 6 6-6 6'),img=document.createElement('img'),cap=document.createElement('p'),at=0;d.append(close,img,cap,prev,next);document.body.appendChild(d);function show(i){at=i;var a=links[i],note=a.parentNode.querySelector('figcaption');img.src=a.href;img.alt=a.querySelector('img').alt;cap.textContent=note?note.textContent:'';prev.hidden=i<=0;next.hidden=i>=links.length-1;}links.forEach(function(a,i){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();show(i);d.showModal();});});close.onclick=function(){d.close();};prev.onclick=function(){show(at-1);};next.onclick=function(){show(at+1);};d.addEventListener('click',function(e){if(e.target===d)d.close();});d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'&&at>0)show(at-1);if(e.key==='ArrowRight'&&at<links.length-1)show(at+1);});})();`;
 
 // A link to a licence's text opens it: it is folded.
-const NOTICE_OPEN = `(function(){function open(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS'){t.open=true;t.scrollIntoView();}}addEventListener('hashchange',open);open();})();`;
+const NOTICE_OPEN = `(function(){function open(){var t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1))),d=t&&t.closest('details');if(d){d.open=true;t.scrollIntoView();}}addEventListener('hashchange',open);open();})();`;
 
 const STYLE = `  * { box-sizing: border-box; }
 

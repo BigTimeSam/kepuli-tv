@@ -247,6 +247,36 @@ abonnement. Se <a href="../../da/stalker-portal-player/">Stalker-portaler</a>.</
 </details>
 
 <details class="qa">
+<summary><h2 id="https">"Udbyderens server er sat forkert op": hvad betyder det?</h2></summary>
+
+<p>Du angav en adresse, der begynder med <code>http://</code>, men forbindelsen blev skiftet
+til <code>https://</code>, og der svarer serveren ikke. Dit brugernavn og din adgangskode
+er ikke årsagen, og fejlen ligger ikke i Kepuli-TV.</p>
+
+<p><strong>Et eksempel.</strong> Din udbyder giver dig adressen <code>http://tv.panel.example.com</code>.
+Serveren svarer der, men domænets indstillinger (DNS) har en HTTPS-post, som
+beder browsere om at bruge HTTPS i stedet. Browseren adlyder og åbner
+<code>https://tv.panel.example.com</code>. Serveren har ikke noget gyldigt certifikat til
+det navn, så forbindelsen afbrydes, før noget er indlæst.</p>
+
+<p><strong>Hvorfor virker det i en anden afspiller?</strong> Mange afspillere læser ikke
+posten, men bruger adressen, som du angav den. En browser følger posten, og en
+udvidelse kan ikke forhindre det. Fejlen kan også komme og gå, fordi browseren
+ikke altid får posten i tide.</p>
+
+<p><strong>Hvad kan du gøre?</strong></p>
+
+<ul>
+  <li>Bed udbyderen om en anden adresse. Mange har flere.</li>
+  <li>Sig til udbyderen: "Domænet har en HTTPS-post i DNS, men HTTPS virker ikke på
+serveren." De kan tilføje et certifikat eller fjerne posten.</li>
+  <li>Skift ikke protokollen til HTTPS i indstillingerne: det er netop den, der
+ikke virker.</li>
+</ul>
+
+</details>
+
+<details class="qa">
 <summary><h2 id="er-der-en-programguide-epg">Er der en programguide (EPG)?</h2></summary>
 
 <p>Ja, med genafspilning, programsøgning og påmindelser. Se

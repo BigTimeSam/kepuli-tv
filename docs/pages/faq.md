@@ -73,6 +73,31 @@ password. See [Xtream Codes](/xtream-codes-player/).
 Yes: the portal's address and the MAC address registered to your own
 subscription. See [Stalker portals](/stalker-portal-player/).
 
+## "The provider's server is set up incorrectly": what does it mean? {#https}
+
+You entered an address that begins with `http://`, but the connection was
+switched to `https://`, and the server does not answer there. Your user name
+and password are not the cause, and the fault is not in Kepuli-TV.
+
+**An example.** Your provider gives you the address
+`http://tv.panel.example.com`. The server answers there, but the domain's
+settings (its DNS) carry an HTTPS record, which tells browsers to use HTTPS
+instead. The browser obeys and opens `https://tv.panel.example.com`. The
+server has no valid certificate for that name, so the connection fails before
+anything is loaded.
+
+**Why does it work in another player?** Many players do not read the record
+and use the address as you gave it. A browser follows the record, and an
+extension cannot prevent it. The fault can also come and go, as the browser
+does not always get the record in time.
+
+**What can you do?**
+
+- Ask your provider for another address. Many have several.
+- Tell your provider: "The domain has a DNS HTTPS record, but HTTPS does not
+  work on the server." They can add a certificate or remove the record.
+- Do not change the protocol to HTTPS in the settings: it is what fails.
+
 ## Is there a programme guide (EPG)?
 
 Yes, with catch-up, programme search and reminders. See

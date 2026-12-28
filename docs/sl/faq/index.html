@@ -248,6 +248,35 @@ ime in geslo. Glej <a href="../../sl/xtream-codes-player/">Xtream Codes</a>.</p>
 </details>
 
 <details class="qa">
+<summary><h2 id="https">"Ponudnikov strežnik je napačno nastavljen": kaj to pomeni?</h2></summary>
+
+<p>Vneseni naslov se začne s <code>http://</code>, vendar je bila povezava preklopljena na
+<code>https://</code>, tam pa strežnik ne odgovarja. Uporabniško ime in geslo nista vzrok
+in napaka ni v Kepuli-TV.</p>
+
+<p><strong>Primer.</strong> Ponudnik ti da naslov <code>http://tv.panel.example.com</code>. Strežnik se
+tam odziva, vendar je v nastavitvah domene (DNS) zapis HTTPS, ki brskalnikom
+naroča, naj uporabijo HTTPS. Brskalnik uboga in odpre
+<code>https://tv.panel.example.com</code>. Strežnik za to ime nima veljavnega potrdila,
+zato se povezava prekine, preden se kar koli naloži.</p>
+
+<p><strong>Zakaj deluje v drugem predvajalniku?</strong> Številni predvajalniki zapisa ne
+berejo in uporabijo naslov tak, kot je vnesen. Brskalnik zapis upošteva in
+razširitev tega ne more preprečiti. Napaka se lahko tudi pojavlja in izginja,
+ker brskalnik zapisa ne dobi vedno pravočasno.</p>
+
+<p><strong>Kaj lahko narediš?</strong></p>
+
+<ul>
+  <li>Ponudnika prosi za drug naslov. Številni jih imajo več.</li>
+  <li>Ponudniku povej: "Domena ima v DNS zapis HTTPS, vendar HTTPS na strežniku ne
+deluje." Lahko doda potrdilo ali odstrani zapis.</li>
+  <li>V nastavitvah ne spreminjaj protokola v HTTPS: prav ta ne deluje.</li>
+</ul>
+
+</details>
+
+<details class="qa">
 <summary><h2 id="ali-ima-programski-vodič-epg">Ali ima programski vodič (EPG)?</h2></summary>
 
 <p>Da, s catch-upom, iskanjem oddaj in opomniki. Glej

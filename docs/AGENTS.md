@@ -43,7 +43,9 @@ they are (a file or directory whose name begins with a dot is left out).
   user guide's plain tone: no ratings, user counts or comparisons, no
   browser or device that has not been tried, and the UI's names as they read
   on screen. A link within the site starts with `/` (`/faq/`); a guide's
-  file name is its address, so renaming one breaks the links to it. Each
+  file name is its address, so renaming one breaks the links to it. A heading
+  that ends in `{#name}` has that address in every language: the player
+  links to `faq/#https`, which must stay. Each
   page must differ in substance from the others: a page that only repeats
   another with a different keyword is not added.
 - **Every language of the player has the site.** A translation keeps the

@@ -70,6 +70,32 @@ felhasználónevet és a jelszót. Lásd: [Xtream Codes](/xtream-codes-player/).
 Igen: a portál címe és a saját előfizetésedhez regisztrált MAC-cím kell.
 Lásd: [Stalker portálok](/stalker-portal-player/).
 
+## "A szolgáltató szervere hibásan van beállítva": mit jelent ez? {#https}
+
+`http://` kezdetű címet adtál meg, de a kapcsolat átváltott erre: `https://`,
+és ott a szerver nem válaszol. Nem a felhasználóneved vagy a jelszavad az ok,
+és a hiba nem a Kepuli-TV-ben van.
+
+**Egy példa.** A szolgáltatód ezt a címet adja: `http://tv.panel.example.com`.
+A szerver ott válaszol, de a tartomány beállításaiban (DNS) van egy
+HTTPS-rekord, amely HTTPS használatára utasítja a böngészőket. A böngésző
+engedelmeskedik, és ezt nyitja meg: `https://tv.panel.example.com`. A
+szervernek nincs érvényes tanúsítványa ehhez a névhez, ezért a kapcsolat
+megszakad, mielőtt bármi betöltődne.
+
+**Miért működik egy másik lejátszóban?** Sok lejátszó nem olvassa a rekordot,
+és úgy használja a címet, ahogy megadtad. A böngésző követi a rekordot, és ezt
+egy bővítmény nem tudja megakadályozni. A hiba jöhet és mehet is, mert a
+böngésző nem mindig kapja meg időben a rekordot.
+
+**Mit tehetsz?**
+
+- Kérj másik címet a szolgáltatótól. Sokuknak több is van.
+- Írd meg a szolgáltatónak: "A tartománynak van HTTPS-rekordja a DNS-ben, de a
+  HTTPS nem működik a szerveren." Hozzáadhat egy tanúsítványt, vagy törölheti a
+  rekordot.
+- Ne állítsd a protokollt HTTPS-re a beállításokban: éppen az nem működik.
+
 ## Van műsorfüzet (EPG)?
 
 Igen, visszanézéssel, műsorkereséssel és emlékeztetőkkel. Lásd:

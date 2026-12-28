@@ -246,6 +246,35 @@ predplatnému. Pozri <a href="../../sk/stalker-portal-player/">Portály Stalker<
 </details>
 
 <details class="qa">
+<summary><h2 id="https">"Server poskytovateľa je nesprávne nastavený": čo to znamená?</h2></summary>
+
+<p>Zadaná adresa sa začína na <code>http://</code>, ale pripojenie sa preplo na <code>https://</code> a
+tam server neodpovedá. Používateľské meno a heslo nie sú príčinou a chyba nie
+je v Kepuli-TV.</p>
+
+<p><strong>Príklad.</strong> Poskytovateľ ti dá adresu <code>http://tv.panel.example.com</code>. Server na
+nej odpovedá, ale v nastaveniach domény (DNS) je záznam HTTPS, ktorý
+prehliadačom hovorí, aby použili HTTPS. Prehliadač poslúchne a otvorí
+<code>https://tv.panel.example.com</code>. Server nemá pre toto meno platný certifikát,
+takže sa pripojenie preruší skôr, než sa čokoľvek načíta.</p>
+
+<p><strong>Prečo to v inom prehrávači funguje?</strong> Mnoho prehrávačov záznam nečíta a
+použije adresu tak, ako je zadaná. Prehliadač sa záznamom riadi a rozšírenie
+tomu nemôže zabrániť. Chyba sa môže aj objavovať a miznúť, pretože prehliadač
+nedostane záznam vždy včas.</p>
+
+<p><strong>Čo môžeš urobiť?</strong></p>
+
+<ul>
+  <li>Požiadaj poskytovateľa o inú adresu. Mnohí ich majú niekoľko.</li>
+  <li>Napíš poskytovateľovi: "Doména má v DNS záznam HTTPS, ale HTTPS na serveri
+nefunguje." Môže pridať certifikát alebo záznam odstrániť.</li>
+  <li>Nemeň v nastaveniach protokol na HTTPS: práve ten nefunguje.</li>
+</ul>
+
+</details>
+
+<details class="qa">
 <summary><h2 id="má-programového-sprievodcu-epg">Má programového sprievodcu (EPG)?</h2></summary>
 
 <p>Áno, s catch-upom, hľadaním relácií a pripomienkami. Pozri

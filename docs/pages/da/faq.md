@@ -68,6 +68,31 @@ og adgangskode. Se [Xtream Codes](/xtream-codes-player/).
 Ja: portalens adresse og den MAC-adresse, der er registreret på dit eget
 abonnement. Se [Stalker-portaler](/stalker-portal-player/).
 
+## "Udbyderens server er sat forkert op": hvad betyder det? {#https}
+
+Du angav en adresse, der begynder med `http://`, men forbindelsen blev skiftet
+til `https://`, og der svarer serveren ikke. Dit brugernavn og din adgangskode
+er ikke årsagen, og fejlen ligger ikke i Kepuli-TV.
+
+**Et eksempel.** Din udbyder giver dig adressen `http://tv.panel.example.com`.
+Serveren svarer der, men domænets indstillinger (DNS) har en HTTPS-post, som
+beder browsere om at bruge HTTPS i stedet. Browseren adlyder og åbner
+`https://tv.panel.example.com`. Serveren har ikke noget gyldigt certifikat til
+det navn, så forbindelsen afbrydes, før noget er indlæst.
+
+**Hvorfor virker det i en anden afspiller?** Mange afspillere læser ikke
+posten, men bruger adressen, som du angav den. En browser følger posten, og en
+udvidelse kan ikke forhindre det. Fejlen kan også komme og gå, fordi browseren
+ikke altid får posten i tide.
+
+**Hvad kan du gøre?**
+
+- Bed udbyderen om en anden adresse. Mange har flere.
+- Sig til udbyderen: "Domænet har en HTTPS-post i DNS, men HTTPS virker ikke på
+  serveren." De kan tilføje et certifikat eller fjerne posten.
+- Skift ikke protokollen til HTTPS i indstillingerne: det er netop den, der
+  ikke virker.
+
 ## Er der en programguide (EPG)?
 
 Ja, med genafspilning, programsøgning og påmindelser. Se

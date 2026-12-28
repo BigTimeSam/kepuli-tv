@@ -247,6 +247,35 @@ Shih <a href="../../sq/stalker-portal-player/">Portalet Stalker</a>.</p>
 </details>
 
 <details class="qa">
+<summary><h2 id="https">"Serveri i ofruesit është konfiguruar gabim": çfarë do të thotë?</h2></summary>
+
+<p>Ke dhënë një adresë që fillon me <code>http://</code>, por lidhja u kalua në <code>https://</code>,
+dhe atje serveri nuk përgjigjet. Emri i përdoruesit dhe fjalëkalimi nuk janë
+shkaku dhe gabimi nuk është te Kepuli-TV.</p>
+
+<p><strong>Një shembull.</strong> Ofruesi të jep adresën <code>http://tv.panel.example.com</code>. Serveri
+përgjigjet atje, por te cilësimet e domenit (DNS) ka një regjistrim HTTPS, që u
+thotë shfletuesve të përdorin HTTPS. Shfletuesi bindet dhe hap
+<code>https://tv.panel.example.com</code>. Serveri nuk ka certifikatë të vlefshme për atë
+emër, ndaj lidhja ndërpritet para se të ngarkohet gjë.</p>
+
+<p><strong>Pse punon në një lexues tjetër?</strong> Shumë lexues nuk e lexojnë regjistrimin dhe
+e përdorin adresën ashtu siç e ke dhënë. Shfletuesi e ndjek regjistrimin dhe
+një shtesë nuk mund ta pengojë. Gabimi mund edhe të shfaqet e të zhduket, sepse
+shfletuesi nuk e merr gjithmonë regjistrimin në kohë.</p>
+
+<p><strong>Çfarë mund të bësh?</strong></p>
+
+<ul>
+  <li>Kërkoji ofruesit një adresë tjetër. Shumë prej tyre kanë disa.</li>
+  <li>Thuaji ofruesit: "Domeni ka një regjistrim HTTPS në DNS, por HTTPS nuk punon
+në server." Ai mund të shtojë një certifikatë ose ta heqë regjistrimin.</li>
+  <li>Mos e ndrysho protokollin në HTTPS te cilësimet: pikërisht ai nuk punon.</li>
+</ul>
+
+</details>
+
+<details class="qa">
 <summary><h2 id="a-ka-udhëzues-programesh-epg">A ka udhëzues programesh (EPG)?</h2></summary>
 
 <p>Po, me catch-up, kërkim programesh dhe kujtesa. Shih

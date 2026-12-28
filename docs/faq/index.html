@@ -247,6 +247,36 @@ subscription. See <a href="../stalker-portal-player/">Stalker portals</a>.</p>
 </details>
 
 <details class="qa">
+<summary><h2 id="https">"The provider's server is set up incorrectly": what does it mean?</h2></summary>
+
+<p>You entered an address that begins with <code>http://</code>, but the connection was
+switched to <code>https://</code>, and the server does not answer there. Your user name
+and password are not the cause, and the fault is not in Kepuli-TV.</p>
+
+<p><strong>An example.</strong> Your provider gives you the address
+<code>http://tv.panel.example.com</code>. The server answers there, but the domain's
+settings (its DNS) carry an HTTPS record, which tells browsers to use HTTPS
+instead. The browser obeys and opens <code>https://tv.panel.example.com</code>. The
+server has no valid certificate for that name, so the connection fails before
+anything is loaded.</p>
+
+<p><strong>Why does it work in another player?</strong> Many players do not read the record
+and use the address as you gave it. A browser follows the record, and an
+extension cannot prevent it. The fault can also come and go, as the browser
+does not always get the record in time.</p>
+
+<p><strong>What can you do?</strong></p>
+
+<ul>
+  <li>Ask your provider for another address. Many have several.</li>
+  <li>Tell your provider: "The domain has a DNS HTTPS record, but HTTPS does not
+work on the server." They can add a certificate or remove the record.</li>
+  <li>Do not change the protocol to HTTPS in the settings: it is what fails.</li>
+</ul>
+
+</details>
+
+<details class="qa">
 <summary><h2 id="is-there-a-programme-guide-epg">Is there a programme guide (EPG)?</h2></summary>
 
 <p>Yes, with catch-up, programme search and reminders. See

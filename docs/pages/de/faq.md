@@ -68,6 +68,35 @@ Benutzername und Passwort ein. Siehe [Xtream Codes](/xtream-codes-player/).
 Ja: die Adresse des Portals und die MAC-Adresse, die für dein eigenes Abo
 registriert ist. Siehe [Stalker-Portale](/stalker-portal-player/).
 
+## "Der Server des Anbieters ist falsch eingerichtet": Was bedeutet das? {#https}
+
+Du hast eine Adresse angegeben, die mit `http://` beginnt, aber die Verbindung
+wurde auf `https://` umgestellt, und dort antwortet der Server nicht. Dein
+Benutzername und dein Passwort sind nicht die Ursache, und der Fehler liegt
+nicht an Kepuli-TV.
+
+**Ein Beispiel.** Dein Anbieter gibt dir die Adresse
+`http://tv.panel.example.com`. Der Server antwortet dort, aber in den
+Einstellungen der Domain (DNS) steht ein HTTPS-Eintrag, der Browser anweist,
+stattdessen HTTPS zu verwenden. Der Browser gehorcht und öffnet
+`https://tv.panel.example.com`. Der Server hat für diesen Namen kein gültiges
+Zertifikat, also bricht die Verbindung ab, bevor etwas geladen ist.
+
+**Warum funktioniert es in einem anderen Player?** Viele Player lesen den
+Eintrag nicht und verwenden die Adresse so, wie du sie angegeben hast. Ein
+Browser folgt dem Eintrag, und eine Erweiterung kann das nicht verhindern. Der
+Fehler kann auch kommen und gehen, weil der Browser den Eintrag nicht immer
+rechtzeitig erhält.
+
+**Was kannst du tun?**
+
+- Bitte den Anbieter um eine andere Adresse. Viele haben mehrere.
+- Sag dem Anbieter: "Die Domain hat einen HTTPS-Eintrag im DNS, aber HTTPS
+  funktioniert auf dem Server nicht." Er kann ein Zertifikat hinzufügen oder
+  den Eintrag entfernen.
+- Stell das Protokoll in den Einstellungen nicht auf HTTPS um: Genau das
+  funktioniert nicht.
+
 ## Gibt es eine Programmübersicht (EPG)?
 
 Ja, mit Catch-up, Sendungssuche und Erinnerungen. Siehe

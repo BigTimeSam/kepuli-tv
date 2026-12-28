@@ -69,6 +69,30 @@ ime i lozinku. Vidi [Xtream Codes](/xtream-codes-player/).
 Da: adresu portala i MAC adresu registriranu na tvoju vlastitu pretplatu.
 Vidi [Stalker portali](/stalker-portal-player/).
 
+## "Poslužitelj pružatelja usluge pogrešno je postavljen": što to znači? {#https}
+
+Unesena adresa počinje s `http://`, ali veza je prebačena na `https://`, a
+ondje poslužitelj ne odgovara. Korisničko ime i lozinka nisu uzrok i greška
+nije u Kepuli-TV-u.
+
+**Primjer.** Pružatelj ti daje adresu `http://tv.panel.example.com`.
+Poslužitelj ondje odgovara, ali u postavkama domene (DNS) nalazi se HTTPS
+zapis, koji preglednicima kaže da koriste HTTPS. Preglednik posluša i otvara
+`https://tv.panel.example.com`. Poslužitelj za to ime nema valjan certifikat,
+pa se veza prekida prije nego što se išta učita.
+
+**Zašto radi u drugom playeru?** Mnogi playeri ne čitaju zapis i koriste adresu
+onako kako je unesena. Preglednik slijedi zapis i proširenje to ne može
+spriječiti. Greška se može i pojavljivati i nestajati, jer preglednik ne dobije
+uvijek zapis na vrijeme.
+
+**Što možeš učiniti?**
+
+- Zatraži od pružatelja drugu adresu. Mnogi ih imaju više.
+- Reci pružatelju: "Domena u DNS-u ima HTTPS zapis, ali HTTPS na poslužitelju
+  ne radi." Može dodati certifikat ili ukloniti zapis.
+- Ne mijenjaj protokol u postavkama na HTTPS: upravo on ne radi.
+
 ## Ima li TV vodič (EPG)?
 
 Da, s catch-upom, pretragom emisija i podsjetnicima. Vidi

@@ -893,6 +893,14 @@ the extension's sync storage too.
   button asks for confirmation itself — a second dialog opened on top of the
   settings dialog would end up beneath it — and reloads the page at the end,
   because the state in memory would correspond to nothing after the wipe.
+- **An `http://` address is not always asked for as such.** A domain whose
+  DNS has an HTTPS record (type 65) has the browser change the address to
+  `https://` before anything is sent, and Cloudflare writes one for every host
+  behind it, a certificate or not. An extension cannot prevent it. A failed
+  connection is therefore asked about once more (`forcedToHttps` in
+  `js/permissions.js`), and the message leads to the site's question
+  `faq/#https`. The Android apps have the change turned off in the engine
+  (`EngineActivity.java`).
 - The host permissions are in the `optional_host_permissions` list, so
   installation asks for access to nothing. Access is asked for only when the
   server address is saved, and only for that server's origin. A missing

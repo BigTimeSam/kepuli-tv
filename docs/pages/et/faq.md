@@ -68,6 +68,30 @@ parool. Vaata [Xtream Codes](/xtream-codes-player/).
 Jah: portaali aadress ja sinu enda tellimusele registreeritud MAC-aadress.
 Vaata [Stalkeri portaalid](/stalker-portal-player/).
 
+## "Teenusepakkuja server on valesti seadistatud": mida see tähendab? {#https}
+
+Sisestasid aadressi, mille alguses on `http://`, kuid ühendus lülitati kujule
+`https://` ja seal server ei vasta. Põhjus ei ole sinu kasutajanimes ega
+paroolis ja viga ei ole Kepuli-TV-s.
+
+**Näide.** Teenusepakkuja annab sulle aadressi `http://tv.panel.example.com`.
+Server vastab seal, kuid domeeni seadetes (DNS) on HTTPS-kirje, mis käsib
+brauseritel kasutada HTTPS-i. Brauser kuuletub ja avab aadressi
+`https://tv.panel.example.com`. Serveril ei ole selle nime jaoks kehtivat
+sertifikaati, seega ühendus katkeb enne, kui midagi laaditud saab.
+
+**Miks see teises mängijas töötab?** Paljud mängijad seda kirjet ei loe ja
+kasutavad aadressi nii, nagu sa selle sisestasid. Brauser järgib kirjet ja
+laiendus ei saa seda takistada. Viga võib ka tulla ja minna, sest brauser ei
+saa kirjet alati õigel ajal kätte.
+
+**Mida saad teha?**
+
+- Küsi teenusepakkujalt teist aadressi. Paljudel on neid mitu.
+- Ütle teenusepakkujale: "Domeenil on DNS-is HTTPS-kirje, kuid HTTPS serveris
+  ei tööta." Ta saab lisada sertifikaadi või kirje eemaldada.
+- Ära muuda seadetes protokolli HTTPS-iks: just see ei tööta.
+
 ## Kas saatekava (EPG) on olemas?
 
 Jah, koos järelvaatamise, saadete otsingu ja meeldetuletustega. Vaata

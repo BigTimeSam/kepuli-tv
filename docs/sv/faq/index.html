@@ -249,6 +249,36 @@ abonnemang. Se <a href="../../sv/stalker-portal-player/">Stalker-portaler</a>.</
 </details>
 
 <details class="qa">
+<summary><h2 id="https">"Leverantörens server är felinställd": vad betyder det?</h2></summary>
+
+<p>Du angav en adress som börjar med <code>http://</code>, men anslutningen byttes till
+<code>https://</code>, och där svarar servern inte. Ditt användarnamn och lösenord är inte
+orsaken, och felet ligger inte i Kepuli-TV.</p>
+
+<p><strong>Ett exempel.</strong> Din leverantör ger dig adressen <code>http://tv.panel.example.com</code>.
+Servern svarar där, men domänens inställningar (DNS) innehåller en HTTPS-post
+som säger åt webbläsare att använda HTTPS i stället. Webbläsaren lyder och
+öppnar <code>https://tv.panel.example.com</code>. Servern har inget giltigt certifikat för
+det namnet, så anslutningen bryts innan något har laddats.</p>
+
+<p><strong>Varför fungerar det i en annan spelare?</strong> Många spelare läser inte posten
+utan använder adressen som du angav den. En webbläsare följer posten, och ett
+tillägg kan inte hindra det. Felet kan också komma och gå, eftersom webbläsaren
+inte alltid får posten i tid.</p>
+
+<p><strong>Vad kan du göra?</strong></p>
+
+<ul>
+  <li>Be leverantören om en annan adress. Många har flera.</li>
+  <li>Säg till leverantören: "Domänen har en HTTPS-post i DNS, men HTTPS fungerar
+inte på servern." De kan lägga till ett certifikat eller ta bort posten.</li>
+  <li>Byt inte protokollet till HTTPS i inställningarna: det är just det som inte
+fungerar.</li>
+</ul>
+
+</details>
+
+<details class="qa">
 <summary><h2 id="finns-det-en-programguide-epg">Finns det en programguide (EPG)?</h2></summary>
 
 <p>Ja, med uppspelning i efterhand, programsökning och påminnelser. Se

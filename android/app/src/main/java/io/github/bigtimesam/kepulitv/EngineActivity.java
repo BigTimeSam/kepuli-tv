@@ -244,7 +244,14 @@ abstract class EngineActivity extends Activity {
             + "  extensions.getAddons.cache.enabled: false\n"
             + "  app.normandy.enabled: false\n"
             + "  dom.push.enabled: false\n"
-            // Not for quiet, and the one line here that is not: the full
+            // Not for quiet: the address the viewer gave is the one used. A
+            // host's DNS may carry an HTTPS record, which has the engine
+            // turn http:// into https:// by itself. Cloudflare writes one
+            // for every host behind it, a certificate or not, and a
+            // provider without one could then not be reached at all.
+            + "  network.dns.upgrade_with_https_rr: false\n"
+            + "  network.dns.use_https_rr_as_altsvc: false\n"
+            // Nor is this for quiet, the last such line: the full
             // screen button of the app's own controls (PlayerControls) is
             // pressed in the app, and its word reaches the page as a
             // message, which the engine does not take for the viewer's own

@@ -68,6 +68,30 @@ i lozinku. Vidi [Xtream Codes](/xtream-codes-player/).
 Da: adresu portala i MAC adresu registrovanu za tvoju sopstvenu pretplatu.
 Vidi [Stalker portale](/stalker-portal-player/).
 
+## "Server provajdera je pogrešno podešen": šta to znači? {#https}
+
+Uneta adresa počinje sa `http://`, ali veza je prebačena na `https://`, a tamo
+server ne odgovara. Korisničko ime i lozinka nisu uzrok i greška nije u
+Kepuli-TV-u.
+
+**Primer.** Provajder ti daje adresu `http://tv.panel.example.com`. Server tamo
+odgovara, ali u podešavanjima domena (DNS) postoji HTTPS zapis, koji
+pregledačima kaže da koriste HTTPS. Pregledač posluša i otvara
+`https://tv.panel.example.com`. Server za to ime nema važeći sertifikat, pa se
+veza prekida pre nego što se bilo šta učita.
+
+**Zašto radi u drugom plejeru?** Mnogi plejeri ne čitaju zapis i koriste adresu
+onako kako je uneta. Pregledač prati zapis i proširenje to ne može da spreči.
+Greška može i da se pojavljuje i nestaje, jer pregledač ne dobije uvek zapis na
+vreme.
+
+**Šta možeš da uradiš?**
+
+- Zatraži od provajdera drugu adresu. Mnogi ih imaju više.
+- Reci provajderu: "Domen u DNS-u ima HTTPS zapis, ali HTTPS na serveru ne
+  radi." Može da doda sertifikat ili da ukloni zapis.
+- Ne menjaj protokol u podešavanjima na HTTPS: upravo on ne radi.
+
 ## Da li postoji vodič kroz program (EPG)?
 
 Da, sa catch-upom, pretragom emisija i podsetnicima. Vidi

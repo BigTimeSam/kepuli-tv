@@ -1192,6 +1192,9 @@ function handle(req, res) {
   // KEPULI_MOCK_NO_XTREAM: a provider that has a playlist at get.php and no
   // Xtream interface beside it.
   if (path === '/player_api.php' && (process.env.KEPULI_MOCK_NO_XTREAM || process.env.KEPULI_MOCK_FILMS_APART)) return send(res, 404, '<html>Not found</html>', 'text/html');
+  // KEPULI_MOCK_HTTPS: a domain that turns every http address into an https
+  // that is not there, as a browser does by the domain's DNS (js/permissions.js).
+  if (process.env.KEPULI_MOCK_HTTPS) { res.writeHead(307, { Location: `https://${req.headers.host}${req.url}`, 'Access-Control-Allow-Origin': '*' }); return void res.end(); }
   if (path === '/player_api.php') return api(req, res, url);
   if (path === '/c/' || path === '/c/index.html') return send(res, 200, '<!doctype html><title>Stalker</title>', 'text/html');
   if (path === '/server/load.php' || path === '/portal.php') return stalker(req, res, url);

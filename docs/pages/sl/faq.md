@@ -69,6 +69,30 @@ ime in geslo. Glej [Xtream Codes](/xtream-codes-player/).
 Da: naslov portala in naslov MAC, ki je registriran za tvojo naročnino. Glej
 [Portali Stalker](/stalker-portal-player/).
 
+## "Ponudnikov strežnik je napačno nastavljen": kaj to pomeni? {#https}
+
+Vneseni naslov se začne s `http://`, vendar je bila povezava preklopljena na
+`https://`, tam pa strežnik ne odgovarja. Uporabniško ime in geslo nista vzrok
+in napaka ni v Kepuli-TV.
+
+**Primer.** Ponudnik ti da naslov `http://tv.panel.example.com`. Strežnik se
+tam odziva, vendar je v nastavitvah domene (DNS) zapis HTTPS, ki brskalnikom
+naroča, naj uporabijo HTTPS. Brskalnik uboga in odpre
+`https://tv.panel.example.com`. Strežnik za to ime nima veljavnega potrdila,
+zato se povezava prekine, preden se kar koli naloži.
+
+**Zakaj deluje v drugem predvajalniku?** Številni predvajalniki zapisa ne
+berejo in uporabijo naslov tak, kot je vnesen. Brskalnik zapis upošteva in
+razširitev tega ne more preprečiti. Napaka se lahko tudi pojavlja in izginja,
+ker brskalnik zapisa ne dobi vedno pravočasno.
+
+**Kaj lahko narediš?**
+
+- Ponudnika prosi za drug naslov. Številni jih imajo več.
+- Ponudniku povej: "Domena ima v DNS zapis HTTPS, vendar HTTPS na strežniku ne
+  deluje." Lahko doda potrdilo ali odstrani zapis.
+- V nastavitvah ne spreminjaj protokola v HTTPS: prav ta ne deluje.
+
 ## Ali ima programski vodič (EPG)?
 
 Da, s catch-upom, iskanjem oddaj in opomniki. Glej

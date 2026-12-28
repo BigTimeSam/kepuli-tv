@@ -68,6 +68,30 @@ parolayı gir. Bkz. [Xtream Codes](/xtream-codes-player/).
 Evet: portalın adresi ve kendi aboneliğine kayıtlı MAC adresi. Bkz.
 [Stalker portalları](/stalker-portal-player/).
 
+## "Sağlayıcının sunucusu yanlış ayarlanmış": bu ne demek? {#https}
+
+`http://` ile başlayan bir adres girdin, ama bağlantı `https://` olarak
+değiştirildi ve sunucu orada yanıt vermiyor. Nedeni kullanıcı adın ya da
+parolan değil, hata Kepuli-TV’de de değil.
+
+**Bir örnek.** Sağlayıcın sana `http://tv.panel.example.com` adresini veriyor.
+Sunucu orada yanıt veriyor, ama alan adının ayarlarında (DNS) tarayıcılara
+HTTPS kullanmalarını söyleyen bir HTTPS kaydı var. Tarayıcı buna uyup
+`https://tv.panel.example.com` adresini açıyor. Sunucunun bu ad için geçerli
+bir sertifikası olmadığından bağlantı, hiçbir şey yüklenmeden kesiliyor.
+
+**Başka bir oynatıcıda neden çalışıyor?** Birçok oynatıcı bu kaydı okumaz ve
+adresi girdiğin gibi kullanır. Tarayıcı kayda uyar ve bir eklenti bunu
+engelleyemez. Hata bazen görünüp bazen kaybolabilir, çünkü tarayıcı kaydı her
+zaman zamanında alamaz.
+
+**Ne yapabilirsin?**
+
+- Sağlayıcıdan başka bir adres iste. Birçoğunun birden fazla adresi vardır.
+- Sağlayıcıya şunu yaz: "Alan adının DNS’inde bir HTTPS kaydı var, ama HTTPS
+  sunucuda çalışmıyor." Sertifika ekleyebilir ya da kaydı kaldırabilir.
+- Ayarlardan protokolü HTTPS yapma: çalışmayan tam da o.
+
 ## Program rehberi (EPG) var mı?
 
 Evet; geri izleme, program araması ve hatırlatmalarla birlikte. Bkz.

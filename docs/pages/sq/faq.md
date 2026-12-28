@@ -68,6 +68,30 @@ përdoruesit dhe fjalëkalimin. Shih [Xtream Codes](/xtream-codes-player/).
 Po: adresën e portalit dhe adresën MAC të regjistruar për abonimin tënd.
 Shih [Portalet Stalker](/stalker-portal-player/).
 
+## "Serveri i ofruesit është konfiguruar gabim": çfarë do të thotë? {#https}
+
+Ke dhënë një adresë që fillon me `http://`, por lidhja u kalua në `https://`,
+dhe atje serveri nuk përgjigjet. Emri i përdoruesit dhe fjalëkalimi nuk janë
+shkaku dhe gabimi nuk është te Kepuli-TV.
+
+**Një shembull.** Ofruesi të jep adresën `http://tv.panel.example.com`. Serveri
+përgjigjet atje, por te cilësimet e domenit (DNS) ka një regjistrim HTTPS, që u
+thotë shfletuesve të përdorin HTTPS. Shfletuesi bindet dhe hap
+`https://tv.panel.example.com`. Serveri nuk ka certifikatë të vlefshme për atë
+emër, ndaj lidhja ndërpritet para se të ngarkohet gjë.
+
+**Pse punon në një lexues tjetër?** Shumë lexues nuk e lexojnë regjistrimin dhe
+e përdorin adresën ashtu siç e ke dhënë. Shfletuesi e ndjek regjistrimin dhe
+një shtesë nuk mund ta pengojë. Gabimi mund edhe të shfaqet e të zhduket, sepse
+shfletuesi nuk e merr gjithmonë regjistrimin në kohë.
+
+**Çfarë mund të bësh?**
+
+- Kërkoji ofruesit një adresë tjetër. Shumë prej tyre kanë disa.
+- Thuaji ofruesit: "Domeni ka një regjistrim HTTPS në DNS, por HTTPS nuk punon
+  në server." Ai mund të shtojë një certifikatë ose ta heqë regjistrimin.
+- Mos e ndrysho protokollin në HTTPS te cilësimet: pikërisht ai nuk punon.
+
 ## A ka udhëzues programesh (EPG)?
 
 Po, me catch-up, kërkim programesh dhe kujtesa. Shih

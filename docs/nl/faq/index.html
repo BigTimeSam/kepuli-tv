@@ -248,6 +248,37 @@ is geregistreerd. Zie <a href="../../nl/stalker-portal-player/">Stalker-portals<
 </details>
 
 <details class="qa">
+<summary><h2 id="https">"De server van de aanbieder is verkeerd ingesteld": wat betekent dat?</h2></summary>
+
+<p>Je hebt een adres opgegeven dat met <code>http://</code> begint, maar de verbinding is
+omgezet naar <code>https://</code>, en daar antwoordt de server niet. Je gebruikersnaam en
+wachtwoord zijn niet de oorzaak, en de fout zit niet in Kepuli-TV.</p>
+
+<p><strong>Een voorbeeld.</strong> Je aanbieder geeft je het adres
+<code>http://tv.panel.example.com</code>. De server antwoordt daar, maar in de
+instellingen van het domein (DNS) staat een HTTPS-record dat browsers opdraagt
+HTTPS te gebruiken. De browser gehoorzaamt en opent
+<code>https://tv.panel.example.com</code>. De server heeft geen geldig certificaat voor
+die naam, dus de verbinding wordt verbroken voordat er iets geladen is.</p>
+
+<p><strong>Waarom werkt het in een andere speler?</strong> Veel spelers lezen het record niet
+en gebruiken het adres zoals jij het hebt opgegeven. Een browser volgt het
+record, en een extensie kan dat niet voorkomen. De fout kan ook komen en gaan,
+omdat de browser het record niet altijd op tijd krijgt.</p>
+
+<p><strong>Wat kun je doen?</strong></p>
+
+<ul>
+  <li>Vraag de aanbieder om een ander adres. Veel aanbieders hebben er meer.</li>
+  <li>Zeg tegen de aanbieder: "Het domein heeft een HTTPS-record in DNS, maar HTTPS
+werkt niet op de server." Ze kunnen een certificaat toevoegen of het record
+verwijderen.</li>
+  <li>Zet het protocol in de instellingen niet op HTTPS: juist dat werkt niet.</li>
+</ul>
+
+</details>
+
+<details class="qa">
 <summary><h2 id="is-er-een-programmagids-epg">Is er een programmagids (EPG)?</h2></summary>
 
 <p>Ja, met terugkijken, zoeken in programma’s en herinneringen. Zie

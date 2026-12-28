@@ -248,6 +248,35 @@ Skati <a href="../../lv/stalker-portal-player/">Stalker portāli</a>.</p>
 </details>
 
 <details class="qa">
+<summary><h2 id="https">"Pakalpojuma sniedzēja serveris ir nepareizi iestatīts": ko tas nozīmē?</h2></summary>
+
+<p>Tu ievadīji adresi, kas sākas ar <code>http://</code>, bet savienojums tika pārslēgts uz
+<code>https://</code>, un tur serveris neatbild. Tavs lietotājvārds un parole nav cēlonis,
+un kļūda nav Kepuli-TV.</p>
+
+<p><strong>Piemērs.</strong> Pakalpojuma sniedzējs tev iedod adresi
+<code>http://tv.panel.example.com</code>. Serveris tur atbild, bet domēna iestatījumos
+(DNS) ir HTTPS ieraksts, kas pārlūkiem liek izmantot HTTPS. Pārlūks paklausa un
+atver <code>https://tv.panel.example.com</code>. Serverim nav šim nosaukumam derīga
+sertifikāta, tāpēc savienojums pārtrūkst, pirms kaut kas ir ielādēts.</p>
+
+<p><strong>Kāpēc citā atskaņotājā tas darbojas?</strong> Daudzi atskaņotāji ierakstu nelasa un
+izmanto adresi tādu, kādu tu to ievadīji. Pārlūks ierakstu ievēro, un
+paplašinājums to nevar novērst. Kļūda var arī parādīties un pazust, jo pārlūks
+ierakstu ne vienmēr saņem laikā.</p>
+
+<p><strong>Ko tu vari darīt?</strong></p>
+
+<ul>
+  <li>Palūdz pakalpojuma sniedzējam citu adresi. Daudziem to ir vairākas.</li>
+  <li>Pasaki pakalpojuma sniedzējam: "Domēnam DNS ir HTTPS ieraksts, bet HTTPS
+serverī nedarbojas." Viņš var pievienot sertifikātu vai noņemt ierakstu.</li>
+  <li>Nemaini iestatījumos protokolu uz HTTPS: tieši tas nedarbojas.</li>
+</ul>
+
+</details>
+
+<details class="qa">
 <summary><h2 id="vai-ir-programmas-ceļvedis-epg">Vai ir programmas ceļvedis (EPG)?</h2></summary>
 
 <p>Jā, ar catch-up, raidījumu meklēšanu un atgādinājumiem. Skati

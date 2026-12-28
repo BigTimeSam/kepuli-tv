@@ -68,6 +68,32 @@ ja salasana. Katso [Xtream Codes](/xtream-codes-player/).
 Tukee: tarvitset portaalin osoitteen ja omaan tilaukseesi rekisteröidyn
 MAC-osoitteen. Katso [Stalker-portaalit](/stalker-portal-player/).
 
+## "Palveluntarjoajan palvelin on määritetty väärin": mitä se tarkoittaa? {#https}
+
+Annoit osoitteen, jonka alussa on `http://`, mutta yhteys vaihdettiin muotoon
+`https://`, eikä palvelin vastaa siinä. Syy ei ole käyttäjätunnuksessasi tai
+salasanassasi, eikä vika ole Kepuli-TV:ssä.
+
+**Esimerkki.** Palveluntarjoajasi antaa osoitteen
+`http://tv.panel.example.com`. Palvelin vastaa siinä, mutta verkkotunnuksen
+asetuksissa (DNS) on HTTPS-tietue, joka käskee selaimia käyttämään HTTPS:ää.
+Selain tottelee ja avaa osoitteen `https://tv.panel.example.com`. Palvelimella
+ei ole tälle nimelle voimassa olevaa varmennetta, joten yhteys katkeaa ennen
+kuin mitään ehtii latautua.
+
+**Miksi se toimii toisessa soittimessa?** Moni soitin ei lue tietuetta, vaan
+käyttää osoitetta sellaisena kuin annoit sen. Selain noudattaa tietuetta, eikä
+laajennus voi estää sitä. Vika voi myös tulla ja mennä, koska selain ei aina
+saa tietuetta ajoissa.
+
+**Mitä voit tehdä?**
+
+- Pyydä palveluntarjoajalta toinen osoite. Monella niitä on useita.
+- Kerro palveluntarjoajalle: "Verkkotunnuksella on DNS:ssä HTTPS-tietue, mutta
+  HTTPS ei toimi palvelimella." He voivat lisätä varmenteen tai poistaa
+  tietueen.
+- Älä vaihda asetuksista protokollaksi HTTPS:ää: juuri se ei toimi.
+
 ## Onko siinä ohjelmaopas (EPG)?
 
 On, ja lisäksi jälkikatselu, ohjelmahaku ja muistutukset. Katso

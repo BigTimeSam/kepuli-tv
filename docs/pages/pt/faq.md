@@ -68,6 +68,32 @@ usuário e a senha. Veja [Xtream Codes](/xtream-codes-player/).
 Sim: o endereço do portal e o endereço MAC registrado na sua própria
 assinatura. Veja [Portais Stalker](/stalker-portal-player/).
 
+## "O servidor do provedor está mal configurado": o que isso significa? {#https}
+
+Você informou um endereço que começa com `http://`, mas a conexão foi mudada
+para `https://`, e ali o servidor não responde. Seu nome de usuário e sua senha
+não são a causa, e a falha não está no Kepuli-TV.
+
+**Um exemplo.** Seu provedor lhe dá o endereço `http://tv.panel.example.com`. O
+servidor responde ali, mas as configurações do domínio (DNS) têm um registro
+HTTPS, que manda os navegadores usarem HTTPS. O navegador obedece e abre
+`https://tv.panel.example.com`. O servidor não tem um certificado válido para
+esse nome, então a conexão falha antes de carregar qualquer coisa.
+
+**Por que funciona em outro player?** Muitos players não leem o registro e usam
+o endereço como você o informou. Um navegador segue o registro, e uma extensão
+não pode impedir isso. A falha também pode ir e vir, porque o navegador nem
+sempre recebe o registro a tempo.
+
+**O que você pode fazer?**
+
+- Peça outro endereço ao provedor. Muitos têm vários.
+- Diga ao provedor: "O domínio tem um registro DNS HTTPS, mas o HTTPS não
+  funciona no servidor." Ele pode adicionar um certificado ou remover o
+  registro.
+- Não mude o protocolo para HTTPS nas configurações: é justamente ele que
+  falha.
+
 ## Tem guia de programação (EPG)?
 
 Sim, com catch-up, pesquisa de programas e lembretes. Veja

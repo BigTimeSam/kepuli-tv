@@ -67,6 +67,31 @@ utilizator și parola. Vezi [Xtream Codes](/xtream-codes-player/).
 Da: adresa portalului și adresa MAC înregistrată pe propriul tău
 abonament. Vezi [Portaluri Stalker](/stalker-portal-player/).
 
+## "Serverul furnizorului este configurat greșit": ce înseamnă? {#https}
+
+Ai introdus o adresă care începe cu `http://`, dar conexiunea a fost trecută pe
+`https://`, iar acolo serverul nu răspunde. Numele de utilizator și parola nu
+sunt cauza, iar greșeala nu este în Kepuli-TV.
+
+**Un exemplu.** Furnizorul îți dă adresa `http://tv.panel.example.com`.
+Serverul răspunde acolo, dar setările domeniului (DNS) conțin o înregistrare
+HTTPS, care le spune browserelor să folosească HTTPS. Browserul ascultă și
+deschide `https://tv.panel.example.com`. Serverul nu are un certificat valid
+pentru acest nume, așa că legătura se întrerupe înainte să se încarce ceva.
+
+**De ce funcționează în alt player?** Multe playere nu citesc înregistrarea și
+folosesc adresa așa cum ai introdus-o. Un browser urmează înregistrarea, iar o
+extensie nu poate împiedica asta. Greșeala poate și să apară și să dispară,
+fiindcă browserul nu primește mereu înregistrarea la timp.
+
+**Ce poți face?**
+
+- Cere-i furnizorului altă adresă. Mulți au mai multe.
+- Spune-i furnizorului: "Domeniul are o înregistrare DNS HTTPS, dar HTTPS nu
+  funcționează pe server." Poate adăuga un certificat sau poate șterge
+  înregistrarea.
+- Nu schimba protocolul pe HTTPS în setări: tocmai el nu funcționează.
+
 ## Există un ghid de programe (EPG)?
 
 Da, cu catch-up, căutare de emisiuni și mementouri. Vezi

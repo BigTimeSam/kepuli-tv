@@ -247,6 +247,34 @@ slaptažodį. Žr. <a href="../../lt/xtream-codes-player/">Xtream Codes</a>.</p>
 </details>
 
 <details class="qa">
+<summary><h2 id="https">"Teikėjo serveris netinkamai sukonfigūruotas": ką tai reiškia?</h2></summary>
+
+<p>Įvedei adresą, kuris prasideda <code>http://</code>, bet ryšys buvo perjungtas į
+<code>https://</code>, o ten serveris neatsako. Tavo naudotojo vardas ir slaptažodis nėra
+priežastis, ir klaida ne Kepuli-TV.</p>
+
+<p><strong>Pavyzdys.</strong> Teikėjas tau duoda adresą <code>http://tv.panel.example.com</code>. Serveris
+ten atsako, bet domeno nustatymuose (DNS) yra HTTPS įrašas, nurodantis
+naršyklėms naudoti HTTPS. Naršyklė paklūsta ir atveria
+<code>https://tv.panel.example.com</code>. Serveris neturi galiojančio šio vardo
+sertifikato, todėl ryšys nutrūksta dar nieko neįkėlus.</p>
+
+<p><strong>Kodėl kitame grotuve veikia?</strong> Daug grotuvų įrašo neskaito ir naudoja adresą
+tokį, kokį įvedei. Naršyklė laikosi įrašo, ir plėtinys negali to sutrukdyti.
+Klaida gali ir atsirasti, ir dingti, nes naršyklė ne visada įrašą gauna laiku.</p>
+
+<p><strong>Ką gali padaryti?</strong></p>
+
+<ul>
+  <li>Paprašyk teikėjo kito adreso. Daugelis jų turi kelis.</li>
+  <li>Pasakyk teikėjui: "Domenas DNS turi HTTPS įrašą, bet HTTPS serveryje
+neveikia." Jis gali pridėti sertifikatą arba pašalinti įrašą.</li>
+  <li>Nekeisk nustatymuose protokolo į HTTPS: būtent jis ir neveikia.</li>
+</ul>
+
+</details>
+
+<details class="qa">
 <summary><h2 id="ar-yra-programų-gidas-epg">Ar yra programų gidas (EPG)?</h2></summary>
 
 <p>Taip, su catch-up, laidų paieška ir priminimais. Žr.

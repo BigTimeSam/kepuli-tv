@@ -69,6 +69,30 @@ paroli. Skati [Xtream Codes](/xtream-codes-player/).
 Jā: vajadzīga portāla adrese un tavam abonementam reģistrētā MAC adrese.
 Skati [Stalker portāli](/stalker-portal-player/).
 
+## "Pakalpojuma sniedzēja serveris ir nepareizi iestatīts": ko tas nozīmē? {#https}
+
+Tu ievadīji adresi, kas sākas ar `http://`, bet savienojums tika pārslēgts uz
+`https://`, un tur serveris neatbild. Tavs lietotājvārds un parole nav cēlonis,
+un kļūda nav Kepuli-TV.
+
+**Piemērs.** Pakalpojuma sniedzējs tev iedod adresi
+`http://tv.panel.example.com`. Serveris tur atbild, bet domēna iestatījumos
+(DNS) ir HTTPS ieraksts, kas pārlūkiem liek izmantot HTTPS. Pārlūks paklausa un
+atver `https://tv.panel.example.com`. Serverim nav šim nosaukumam derīga
+sertifikāta, tāpēc savienojums pārtrūkst, pirms kaut kas ir ielādēts.
+
+**Kāpēc citā atskaņotājā tas darbojas?** Daudzi atskaņotāji ierakstu nelasa un
+izmanto adresi tādu, kādu tu to ievadīji. Pārlūks ierakstu ievēro, un
+paplašinājums to nevar novērst. Kļūda var arī parādīties un pazust, jo pārlūks
+ierakstu ne vienmēr saņem laikā.
+
+**Ko tu vari darīt?**
+
+- Palūdz pakalpojuma sniedzējam citu adresi. Daudziem to ir vairākas.
+- Pasaki pakalpojuma sniedzējam: "Domēnam DNS ir HTTPS ieraksts, bet HTTPS
+  serverī nedarbojas." Viņš var pievienot sertifikātu vai noņemt ierakstu.
+- Nemaini iestatījumos protokolu uz HTTPS: tieši tas nedarbojas.
+
 ## Vai ir programmas ceļvedis (EPG)?
 
 Jā, ar catch-up, raidījumu meklēšanu un atgādinājumiem. Skati

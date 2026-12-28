@@ -247,6 +247,40 @@ registriert ist. Siehe <a href="../../de/stalker-portal-player/">Stalker-Portale
 </details>
 
 <details class="qa">
+<summary><h2 id="https">"Der Server des Anbieters ist falsch eingerichtet": Was bedeutet das?</h2></summary>
+
+<p>Du hast eine Adresse angegeben, die mit <code>http://</code> beginnt, aber die Verbindung
+wurde auf <code>https://</code> umgestellt, und dort antwortet der Server nicht. Dein
+Benutzername und dein Passwort sind nicht die Ursache, und der Fehler liegt
+nicht an Kepuli-TV.</p>
+
+<p><strong>Ein Beispiel.</strong> Dein Anbieter gibt dir die Adresse
+<code>http://tv.panel.example.com</code>. Der Server antwortet dort, aber in den
+Einstellungen der Domain (DNS) steht ein HTTPS-Eintrag, der Browser anweist,
+stattdessen HTTPS zu verwenden. Der Browser gehorcht und öffnet
+<code>https://tv.panel.example.com</code>. Der Server hat für diesen Namen kein gültiges
+Zertifikat, also bricht die Verbindung ab, bevor etwas geladen ist.</p>
+
+<p><strong>Warum funktioniert es in einem anderen Player?</strong> Viele Player lesen den
+Eintrag nicht und verwenden die Adresse so, wie du sie angegeben hast. Ein
+Browser folgt dem Eintrag, und eine Erweiterung kann das nicht verhindern. Der
+Fehler kann auch kommen und gehen, weil der Browser den Eintrag nicht immer
+rechtzeitig erhält.</p>
+
+<p><strong>Was kannst du tun?</strong></p>
+
+<ul>
+  <li>Bitte den Anbieter um eine andere Adresse. Viele haben mehrere.</li>
+  <li>Sag dem Anbieter: "Die Domain hat einen HTTPS-Eintrag im DNS, aber HTTPS
+funktioniert auf dem Server nicht." Er kann ein Zertifikat hinzufügen oder
+den Eintrag entfernen.</li>
+  <li>Stell das Protokoll in den Einstellungen nicht auf HTTPS um: Genau das
+funktioniert nicht.</li>
+</ul>
+
+</details>
+
+<details class="qa">
 <summary><h2 id="gibt-es-eine-programmübersicht-epg">Gibt es eine Programmübersicht (EPG)?</h2></summary>
 
 <p>Ja, mit Catch-up, Sendungssuche und Erinnerungen. Siehe

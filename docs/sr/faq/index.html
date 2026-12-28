@@ -247,6 +247,35 @@ Vidi <a href="../../sr/stalker-portal-player/">Stalker portale</a>.</p>
 </details>
 
 <details class="qa">
+<summary><h2 id="https">"Server provajdera je pogrešno podešen": šta to znači?</h2></summary>
+
+<p>Uneta adresa počinje sa <code>http://</code>, ali veza je prebačena na <code>https://</code>, a tamo
+server ne odgovara. Korisničko ime i lozinka nisu uzrok i greška nije u
+Kepuli-TV-u.</p>
+
+<p><strong>Primer.</strong> Provajder ti daje adresu <code>http://tv.panel.example.com</code>. Server tamo
+odgovara, ali u podešavanjima domena (DNS) postoji HTTPS zapis, koji
+pregledačima kaže da koriste HTTPS. Pregledač posluša i otvara
+<code>https://tv.panel.example.com</code>. Server za to ime nema važeći sertifikat, pa se
+veza prekida pre nego što se bilo šta učita.</p>
+
+<p><strong>Zašto radi u drugom plejeru?</strong> Mnogi plejeri ne čitaju zapis i koriste adresu
+onako kako je uneta. Pregledač prati zapis i proširenje to ne može da spreči.
+Greška može i da se pojavljuje i nestaje, jer pregledač ne dobije uvek zapis na
+vreme.</p>
+
+<p><strong>Šta možeš da uradiš?</strong></p>
+
+<ul>
+  <li>Zatraži od provajdera drugu adresu. Mnogi ih imaju više.</li>
+  <li>Reci provajderu: "Domen u DNS-u ima HTTPS zapis, ali HTTPS na serveru ne
+radi." Može da doda sertifikat ili da ukloni zapis.</li>
+  <li>Ne menjaj protokol u podešavanjima na HTTPS: upravo on ne radi.</li>
+</ul>
+
+</details>
+
+<details class="qa">
 <summary><h2 id="da-li-postoji-vodič-kroz-program-epg">Da li postoji vodič kroz program (EPG)?</h2></summary>
 
 <p>Da, sa catch-upom, pretragom emisija i podsetnicima. Vidi

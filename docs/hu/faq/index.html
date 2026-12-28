@@ -249,6 +249,37 @@ Lásd: <a href="../../hu/stalker-portal-player/">Stalker portálok</a>.</p>
 </details>
 
 <details class="qa">
+<summary><h2 id="https">"A szolgáltató szervere hibásan van beállítva": mit jelent ez?</h2></summary>
+
+<p><code>http://</code> kezdetű címet adtál meg, de a kapcsolat átváltott erre: <code>https://</code>,
+és ott a szerver nem válaszol. Nem a felhasználóneved vagy a jelszavad az ok,
+és a hiba nem a Kepuli-TV-ben van.</p>
+
+<p><strong>Egy példa.</strong> A szolgáltatód ezt a címet adja: <code>http://tv.panel.example.com</code>.
+A szerver ott válaszol, de a tartomány beállításaiban (DNS) van egy
+HTTPS-rekord, amely HTTPS használatára utasítja a böngészőket. A böngésző
+engedelmeskedik, és ezt nyitja meg: <code>https://tv.panel.example.com</code>. A
+szervernek nincs érvényes tanúsítványa ehhez a névhez, ezért a kapcsolat
+megszakad, mielőtt bármi betöltődne.</p>
+
+<p><strong>Miért működik egy másik lejátszóban?</strong> Sok lejátszó nem olvassa a rekordot,
+és úgy használja a címet, ahogy megadtad. A böngésző követi a rekordot, és ezt
+egy bővítmény nem tudja megakadályozni. A hiba jöhet és mehet is, mert a
+böngésző nem mindig kapja meg időben a rekordot.</p>
+
+<p><strong>Mit tehetsz?</strong></p>
+
+<ul>
+  <li>Kérj másik címet a szolgáltatótól. Sokuknak több is van.</li>
+  <li>Írd meg a szolgáltatónak: "A tartománynak van HTTPS-rekordja a DNS-ben, de a
+HTTPS nem működik a szerveren." Hozzáadhat egy tanúsítványt, vagy törölheti a
+rekordot.</li>
+  <li>Ne állítsd a protokollt HTTPS-re a beállításokban: éppen az nem működik.</li>
+</ul>
+
+</details>
+
+<details class="qa">
 <summary><h2 id="van-műsorfüzet-epg">Van műsorfüzet (EPG)?</h2></summary>
 
 <p>Igen, visszanézéssel, műsorkereséssel és emlékeztetőkkel. Lásd:

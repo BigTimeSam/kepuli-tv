@@ -30,7 +30,7 @@ import { cachePurge } from './db.js';
 import { baseUrl, parsePlaylistUrl, playlistOf } from './xtream.js';
 import { formatRoute, parseRoute } from './route.js';
 
-import { requestAccess, hasAccess, hasAccessEverywhere, requestAccessEverywhere, redirects } from './permissions.js';
+import { requestAccess, hasAccess, hasAccessEverywhere, requestAccessEverywhere, forcedToHttps, redirects } from './permissions.js';
 
 import { createCast, supported as castSupported } from './cast.js';
 import { renderCasting, sessionFound } from './castui.js';
@@ -439,7 +439,27 @@ function showConnectionError(err, problem = null) {
   showOverlayActions(actions);
   const address = accountAddress(state.config);
   if (address) offerAccess(address, actions, () => connect(), { explain: true });
+  if (address && apiError && err.kind === 'network') explainHttps(address, el.overlayText.textContent);
   console.error('[iptv] yhteysvirhe', err);
+}
+
+/**
+ * "The server did not answer" is wrong when the provider's domain sent the
+ * connection to an HTTPS that does not work (forcedToHttps): the viewer
+ * would go on checking an address and a password that are right. Said once
+ * it is known, and only over the message it corrects.
+ */
+async function explainHttps(url, message) {
+  if (!(await hasAccess(url)) || !(await forcedToHttps(url))) return;
+  if (el.overlay.hidden || el.overlayText.textContent !== message) return;
+  const text = t('error.https', { host: new URL(url).hostname });
+  el.overlayTitle.textContent = t('error.https.title');
+  el.overlayText.textContent = text;
+  showOverlayActions([
+    { label: t('player.retry'), onClick: () => connect() },
+    { label: t('btn.settings'), onClick: openSetup },
+    ...connectHelp(text, { label: t('error.https.help'), page: 'faq/', at: '#https' }),
+  ]);
 }
 
 /**
@@ -492,11 +512,11 @@ async function offerAccess(url, actions, onGranted, { stream = false, explain = 
  * the iPhone's app links to no page that offers the other stores, and the
  * Android app leaves the letter to the page, which has the address.
  */
-function connectHelp(said) {
+function connectHelp(said, { label = t('error.connect.help'), page: name = 'troubleshooting/', at = '' } = {}) {
   if (remote || ios) return [];
   const lang = store.interfaceLanguage(state.settings);
-  const page = `https://kepuli.tv/${lang === 'en' ? '' : `${lang}/`}troubleshooting/?utm_source=${native ? 'app' : 'extension'}&utm_medium=error`;
-  const help = [{ label: t('error.connect.help'), onClick: () => openLink(page) }];
+  const page = `https://kepuli.tv/${lang === 'en' ? '' : `${lang}/`}${name}?utm_source=${native ? 'app' : 'extension'}&utm_medium=error${at}`;
+  const help = [{ label, onClick: () => openLink(page) }];
   if (!native) {
     const body = `\n\n\n--\nKepuli-TV ${api.runtime.getManifest().version}\n${navigator.userAgent}\n${said}`;
     help.push({ label: t('error.connect.contact'), onClick: () => openLink(`mailto:contact@kepuli.tv?subject=${encodeURIComponent('Kepuli-TV')}&body=${encodeURIComponent(body)}`) });

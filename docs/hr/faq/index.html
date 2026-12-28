@@ -248,6 +248,35 @@ Vidi <a href="../../hr/stalker-portal-player/">Stalker portali</a>.</p>
 </details>
 
 <details class="qa">
+<summary><h2 id="https">"Poslužitelj pružatelja usluge pogrešno je postavljen": što to znači?</h2></summary>
+
+<p>Unesena adresa počinje s <code>http://</code>, ali veza je prebačena na <code>https://</code>, a
+ondje poslužitelj ne odgovara. Korisničko ime i lozinka nisu uzrok i greška
+nije u Kepuli-TV-u.</p>
+
+<p><strong>Primjer.</strong> Pružatelj ti daje adresu <code>http://tv.panel.example.com</code>.
+Poslužitelj ondje odgovara, ali u postavkama domene (DNS) nalazi se HTTPS
+zapis, koji preglednicima kaže da koriste HTTPS. Preglednik posluša i otvara
+<code>https://tv.panel.example.com</code>. Poslužitelj za to ime nema valjan certifikat,
+pa se veza prekida prije nego što se išta učita.</p>
+
+<p><strong>Zašto radi u drugom playeru?</strong> Mnogi playeri ne čitaju zapis i koriste adresu
+onako kako je unesena. Preglednik slijedi zapis i proširenje to ne može
+spriječiti. Greška se može i pojavljivati i nestajati, jer preglednik ne dobije
+uvijek zapis na vrijeme.</p>
+
+<p><strong>Što možeš učiniti?</strong></p>
+
+<ul>
+  <li>Zatraži od pružatelja drugu adresu. Mnogi ih imaju više.</li>
+  <li>Reci pružatelju: "Domena u DNS-u ima HTTPS zapis, ali HTTPS na poslužitelju
+ne radi." Može dodati certifikat ili ukloniti zapis.</li>
+  <li>Ne mijenjaj protokol u postavkama na HTTPS: upravo on ne radi.</li>
+</ul>
+
+</details>
+
+<details class="qa">
 <summary><h2 id="ima-li-tv-vodič-epg">Ima li TV vodič (EPG)?</h2></summary>
 
 <p>Da, s catch-upom, pretragom emisija i podsjetnicima. Vidi

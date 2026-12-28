@@ -250,6 +250,39 @@ abonnement. Voir <a href="../../fr/stalker-portal-player/">Portails Stalker</a>.
 </details>
 
 <details class="qa">
+<summary><h2 id="https">"Le serveur du fournisseur est mal configuré": qu’est-ce que cela signifie ?</h2></summary>
+
+<p>Vous avez saisi une adresse qui commence par <code>http://</code>, mais la connexion est
+passée en <code>https://</code>, et le serveur n’y répond pas. Votre nom d’utilisateur et
+votre mot de passe ne sont pas en cause, et l’erreur ne vient pas de Kepuli-TV.</p>
+
+<p><strong>Un exemple.</strong> Votre fournisseur vous donne l’adresse
+<code>http://tv.panel.example.com</code>. Le serveur y répond, mais les réglages du
+domaine (DNS) contiennent un enregistrement HTTPS, qui demande aux navigateurs
+d’utiliser HTTPS. Le navigateur obéit et ouvre <code>https://tv.panel.example.com</code>.
+Le serveur n’a pas de certificat valide pour ce nom : la connexion échoue donc
+avant que quoi que ce soit ne soit chargé.</p>
+
+<p><strong>Pourquoi cela fonctionne-t-il dans un autre lecteur ?</strong> Beaucoup de lecteurs
+ne lisent pas l’enregistrement et utilisent l’adresse telle que vous l’avez
+saisie. Un navigateur suit l’enregistrement, et une extension ne peut pas
+l’empêcher. L’erreur peut aussi aller et venir, car le navigateur ne reçoit pas
+toujours l’enregistrement à temps.</p>
+
+<p><strong>Que pouvez-vous faire ?</strong></p>
+
+<ul>
+  <li>Demandez une autre adresse au fournisseur. Beaucoup en ont plusieurs.</li>
+  <li>Dites au fournisseur : "Le domaine a un enregistrement DNS HTTPS, mais HTTPS
+ne fonctionne pas sur le serveur." Il peut ajouter un certificat ou supprimer
+l’enregistrement.</li>
+  <li>Ne passez pas le protocole en HTTPS dans les réglages : c’est justement ce
+qui ne fonctionne pas.</li>
+</ul>
+
+</details>
+
+<details class="qa">
 <summary><h2 id="y-a-t-il-un-guide-des-programmes-epg">Y a-t-il un guide des programmes (EPG) ?</h2></summary>
 
 <p>Oui, avec le replay, la recherche de programmes et les rappels. Voir

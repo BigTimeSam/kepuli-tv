@@ -71,6 +71,34 @@ nom d’utilisateur et le mot de passe. Voir [Xtream Codes](/xtream-codes-player
 Oui : l’adresse du portail et l’adresse MAC enregistrée pour votre propre
 abonnement. Voir [Portails Stalker](/stalker-portal-player/).
 
+## "Le serveur du fournisseur est mal configuré": qu’est-ce que cela signifie ? {#https}
+
+Vous avez saisi une adresse qui commence par `http://`, mais la connexion est
+passée en `https://`, et le serveur n’y répond pas. Votre nom d’utilisateur et
+votre mot de passe ne sont pas en cause, et l’erreur ne vient pas de Kepuli-TV.
+
+**Un exemple.** Votre fournisseur vous donne l’adresse
+`http://tv.panel.example.com`. Le serveur y répond, mais les réglages du
+domaine (DNS) contiennent un enregistrement HTTPS, qui demande aux navigateurs
+d’utiliser HTTPS. Le navigateur obéit et ouvre `https://tv.panel.example.com`.
+Le serveur n’a pas de certificat valide pour ce nom : la connexion échoue donc
+avant que quoi que ce soit ne soit chargé.
+
+**Pourquoi cela fonctionne-t-il dans un autre lecteur ?** Beaucoup de lecteurs
+ne lisent pas l’enregistrement et utilisent l’adresse telle que vous l’avez
+saisie. Un navigateur suit l’enregistrement, et une extension ne peut pas
+l’empêcher. L’erreur peut aussi aller et venir, car le navigateur ne reçoit pas
+toujours l’enregistrement à temps.
+
+**Que pouvez-vous faire ?**
+
+- Demandez une autre adresse au fournisseur. Beaucoup en ont plusieurs.
+- Dites au fournisseur : "Le domaine a un enregistrement DNS HTTPS, mais HTTPS
+  ne fonctionne pas sur le serveur." Il peut ajouter un certificat ou supprimer
+  l’enregistrement.
+- Ne passez pas le protocole en HTTPS dans les réglages : c’est justement ce
+  qui ne fonctionne pas.
+
 ## Y a-t-il un guide des programmes (EPG) ?
 
 Oui, avec le replay, la recherche de programmes et les rappels. Voir

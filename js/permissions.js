@@ -134,3 +134,32 @@ export async function redirects(url, { timeout = 5000 } = {}) {
     ctrl.abort();
   }
 }
+
+/**
+ * Whether an address given as http:// was turned into https:// on the way,
+ * where nothing answers.
+ *
+ * A domain's DNS may carry an HTTPS record, which says that its hosts speak
+ * HTTPS, and Chrome then changes the scheme by itself before anything is
+ * sent (an internal 307, "Non-Authoritative-Reason: DNS"). Cloudflare writes
+ * the record for every host behind it, a certificate or not. Measured on a
+ * provider whose host had none: the player's request failed as if the server
+ * were down, while the same address answered every other program. It came
+ * and went, as Chrome waits for the record only a moment.
+ *
+ * The page is told nothing of the change, but redirect 'manual' stops at it
+ * as at a server's own. A server that itself sends http to a broken https
+ * looks the same, and the same is to be said of it. An address that sends on
+ * to somewhere else (a short link) has an https of its own that answers.
+ * @param {string} url
+ */
+export async function forcedToHttps(url, { timeout = 5000 } = {}) {
+  if (!/^http:/i.test(url) || !(await redirects(url, { timeout }))) return false;
+  try {
+    // Opaque, so that any answer at all counts, whatever it allows a page to read.
+    await fetch(new URL('/', url.replace(/^http:/i, 'https:')), { method: 'HEAD', mode: 'no-cors', credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(timeout) });
+    return false;
+  } catch {
+    return true;
+  }
+}

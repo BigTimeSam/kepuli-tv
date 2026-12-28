@@ -246,6 +246,36 @@ abonament. Vezi <a href="../../ro/stalker-portal-player/">Portaluri Stalker</a>.
 </details>
 
 <details class="qa">
+<summary><h2 id="https">"Serverul furnizorului este configurat greșit": ce înseamnă?</h2></summary>
+
+<p>Ai introdus o adresă care începe cu <code>http://</code>, dar conexiunea a fost trecută pe
+<code>https://</code>, iar acolo serverul nu răspunde. Numele de utilizator și parola nu
+sunt cauza, iar greșeala nu este în Kepuli-TV.</p>
+
+<p><strong>Un exemplu.</strong> Furnizorul îți dă adresa <code>http://tv.panel.example.com</code>.
+Serverul răspunde acolo, dar setările domeniului (DNS) conțin o înregistrare
+HTTPS, care le spune browserelor să folosească HTTPS. Browserul ascultă și
+deschide <code>https://tv.panel.example.com</code>. Serverul nu are un certificat valid
+pentru acest nume, așa că legătura se întrerupe înainte să se încarce ceva.</p>
+
+<p><strong>De ce funcționează în alt player?</strong> Multe playere nu citesc înregistrarea și
+folosesc adresa așa cum ai introdus-o. Un browser urmează înregistrarea, iar o
+extensie nu poate împiedica asta. Greșeala poate și să apară și să dispară,
+fiindcă browserul nu primește mereu înregistrarea la timp.</p>
+
+<p><strong>Ce poți face?</strong></p>
+
+<ul>
+  <li>Cere-i furnizorului altă adresă. Mulți au mai multe.</li>
+  <li>Spune-i furnizorului: "Domeniul are o înregistrare DNS HTTPS, dar HTTPS nu
+funcționează pe server." Poate adăuga un certificat sau poate șterge
+înregistrarea.</li>
+  <li>Nu schimba protocolul pe HTTPS în setări: tocmai el nu funcționează.</li>
+</ul>
+
+</details>
+
+<details class="qa">
 <summary><h2 id="există-un-ghid-de-programe-epg">Există un ghid de programe (EPG)?</h2></summary>
 
 <p>Da, cu catch-up, căutare de emisiuni și mementouri. Vezi

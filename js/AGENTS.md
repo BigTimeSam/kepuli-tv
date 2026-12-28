@@ -37,7 +37,7 @@ lists, series info, stream URL) for its kind:
 | `streamheaders.js` | the User-Agent and Referer a playlist names for a stream, and an account's own User-Agent, set by `declarativeNetRequest` session rules |
 | `stalker.js` | Stalker/Ministra portals (MAC in a cookie set by a `declarativeNetRequest` session rule) |
 | `library.js` | the lazy data layer over them: load as little as possible, as late as possible |
-| `permissions.js` | optional host permissions, asked for per provider host |
+| `permissions.js` | optional host permissions, asked for per provider host; `forcedToHttps`: whether the browser turned an `http://` address into an HTTPS that does not work, by the domain's DNS |
 
 **Programme data**: `epg.js` (per channel, lazily), `guide.js` + `xmltv.js`
 (an M3U's XMLTV), `epggrid.js` (the guide grid), `picks.js` (the start page's

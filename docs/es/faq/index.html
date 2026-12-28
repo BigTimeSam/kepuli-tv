@@ -248,6 +248,36 @@ suscripción. Consulta <a href="../../es/stalker-portal-player/">Portales Stalke
 </details>
 
 <details class="qa">
+<summary><h2 id="https">"El servidor del proveedor está mal configurado": ¿qué significa?</h2></summary>
+
+<p>Has introducido una dirección que empieza por <code>http://</code>, pero la conexión se
+cambió a <code>https://</code>, y ahí el servidor no responde. Tu usuario y tu contraseña
+no son la causa, y el fallo no está en Kepuli-TV.</p>
+
+<p><strong>Un ejemplo.</strong> Tu proveedor te da la dirección <code>http://tv.panel.example.com</code>.
+El servidor responde ahí, pero los ajustes del dominio (DNS) contienen un
+registro HTTPS que indica a los navegadores que usen HTTPS. El navegador
+obedece y abre <code>https://tv.panel.example.com</code>. El servidor no tiene un
+certificado válido para ese nombre, así que la conexión falla antes de cargar
+nada.</p>
+
+<p><strong>¿Por qué funciona en otro reproductor?</strong> Muchos reproductores no leen el
+registro y usan la dirección tal como la has introducido. Un navegador sigue el
+registro, y una extensión no puede impedirlo. El fallo también puede ir y
+venir, porque el navegador no siempre recibe el registro a tiempo.</p>
+
+<p><strong>¿Qué puedes hacer?</strong></p>
+
+<ul>
+  <li>Pide otra dirección al proveedor. Muchos tienen varias.</li>
+  <li>Dile al proveedor: "El dominio tiene un registro DNS HTTPS, pero HTTPS no
+funciona en el servidor." Puede añadir un certificado o quitar el registro.</li>
+  <li>No cambies el protocolo a HTTPS en los ajustes: es justo lo que falla.</li>
+</ul>
+
+</details>
+
+<details class="qa">
 <summary><h2 id="hay-guía-de-programación-epg">¿Hay guía de programación (EPG)?</h2></summary>
 
 <p>Sí, con catch-up, búsqueda de programas y recordatorios. Consulta

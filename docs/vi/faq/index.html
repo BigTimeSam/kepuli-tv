@@ -247,6 +247,35 @@ Xem <a href="../../vi/xtream-codes-player/">Xtream Codes</a>.</p>
 </details>
 
 <details class="qa">
+<summary><h2 id="https">"Máy chủ của nhà cung cấp được cấu hình sai": nghĩa là gì?</h2></summary>
+
+<p>Bạn đã nhập một địa chỉ bắt đầu bằng <code>http://</code>, nhưng kết nối bị chuyển sang
+<code>https://</code>, và máy chủ không trả lời ở đó. Nguyên nhân không phải là tên người
+dùng hay mật khẩu của bạn, và lỗi không nằm ở Kepuli-TV.</p>
+
+<p><strong>Một ví dụ.</strong> Nhà cung cấp cho bạn địa chỉ <code>http://tv.panel.example.com</code>. Máy
+chủ trả lời ở đó, nhưng cài đặt của tên miền (DNS) có một bản ghi HTTPS yêu cầu
+trình duyệt dùng HTTPS. Trình duyệt làm theo và mở
+<code>https://tv.panel.example.com</code>. Máy chủ không có chứng chỉ hợp lệ cho tên đó,
+nên kết nối thất bại trước khi tải được gì.</p>
+
+<p><strong>Vì sao trình phát khác lại chạy được?</strong> Nhiều trình phát không đọc bản ghi
+này và dùng đúng địa chỉ bạn đã nhập. Trình duyệt tuân theo bản ghi, và tiện
+ích mở rộng không thể ngăn điều đó. Lỗi cũng có thể lúc có lúc không, vì trình
+duyệt không phải lúc nào cũng nhận được bản ghi kịp thời.</p>
+
+<p><strong>Bạn có thể làm gì?</strong></p>
+
+<ul>
+  <li>Xin nhà cung cấp một địa chỉ khác. Nhiều nơi có vài địa chỉ.</li>
+  <li>Báo cho nhà cung cấp: "Tên miền có bản ghi HTTPS trong DNS, nhưng HTTPS không
+hoạt động trên máy chủ." Họ có thể thêm chứng chỉ hoặc xóa bản ghi.</li>
+  <li>Đừng đổi giao thức sang HTTPS trong phần cài đặt: chính nó đang bị lỗi.</li>
+</ul>
+
+</details>
+
+<details class="qa">
 <summary><h2 id="có-lịch-phát-sóng-epg-không">Có lịch phát sóng (EPG) không?</h2></summary>
 
 <p>Có, kèm catch-up, tìm chương trình và lời nhắc. Xem

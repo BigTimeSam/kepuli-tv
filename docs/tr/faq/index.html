@@ -247,6 +247,35 @@ parolayı gir. Bkz. <a href="../../tr/xtream-codes-player/">Xtream Codes</a>.</p
 </details>
 
 <details class="qa">
+<summary><h2 id="https">"Sağlayıcının sunucusu yanlış ayarlanmış": bu ne demek?</h2></summary>
+
+<p><code>http://</code> ile başlayan bir adres girdin, ama bağlantı <code>https://</code> olarak
+değiştirildi ve sunucu orada yanıt vermiyor. Nedeni kullanıcı adın ya da
+parolan değil, hata Kepuli-TV’de de değil.</p>
+
+<p><strong>Bir örnek.</strong> Sağlayıcın sana <code>http://tv.panel.example.com</code> adresini veriyor.
+Sunucu orada yanıt veriyor, ama alan adının ayarlarında (DNS) tarayıcılara
+HTTPS kullanmalarını söyleyen bir HTTPS kaydı var. Tarayıcı buna uyup
+<code>https://tv.panel.example.com</code> adresini açıyor. Sunucunun bu ad için geçerli
+bir sertifikası olmadığından bağlantı, hiçbir şey yüklenmeden kesiliyor.</p>
+
+<p><strong>Başka bir oynatıcıda neden çalışıyor?</strong> Birçok oynatıcı bu kaydı okumaz ve
+adresi girdiğin gibi kullanır. Tarayıcı kayda uyar ve bir eklenti bunu
+engelleyemez. Hata bazen görünüp bazen kaybolabilir, çünkü tarayıcı kaydı her
+zaman zamanında alamaz.</p>
+
+<p><strong>Ne yapabilirsin?</strong></p>
+
+<ul>
+  <li>Sağlayıcıdan başka bir adres iste. Birçoğunun birden fazla adresi vardır.</li>
+  <li>Sağlayıcıya şunu yaz: "Alan adının DNS’inde bir HTTPS kaydı var, ama HTTPS
+sunucuda çalışmıyor." Sertifika ekleyebilir ya da kaydı kaldırabilir.</li>
+  <li>Ayarlardan protokolü HTTPS yapma: çalışmayan tam da o.</li>
+</ul>
+
+</details>
+
+<details class="qa">
 <summary><h2 id="program-rehberi-epg-var-mı">Program rehberi (EPG) var mı?</h2></summary>
 
 <p>Evet; geri izleme, program araması ve hatırlatmalarla birlikte. Bkz.

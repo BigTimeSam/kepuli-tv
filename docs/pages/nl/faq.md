@@ -69,6 +69,32 @@ gebruikersnaam en het wachtwoord in. Zie [Xtream Codes](/xtream-codes-player/).
 Ja: het adres van de portal en het MAC-adres dat bij je eigen abonnement
 is geregistreerd. Zie [Stalker-portals](/stalker-portal-player/).
 
+## "De server van de aanbieder is verkeerd ingesteld": wat betekent dat? {#https}
+
+Je hebt een adres opgegeven dat met `http://` begint, maar de verbinding is
+omgezet naar `https://`, en daar antwoordt de server niet. Je gebruikersnaam en
+wachtwoord zijn niet de oorzaak, en de fout zit niet in Kepuli-TV.
+
+**Een voorbeeld.** Je aanbieder geeft je het adres
+`http://tv.panel.example.com`. De server antwoordt daar, maar in de
+instellingen van het domein (DNS) staat een HTTPS-record dat browsers opdraagt
+HTTPS te gebruiken. De browser gehoorzaamt en opent
+`https://tv.panel.example.com`. De server heeft geen geldig certificaat voor
+die naam, dus de verbinding wordt verbroken voordat er iets geladen is.
+
+**Waarom werkt het in een andere speler?** Veel spelers lezen het record niet
+en gebruiken het adres zoals jij het hebt opgegeven. Een browser volgt het
+record, en een extensie kan dat niet voorkomen. De fout kan ook komen en gaan,
+omdat de browser het record niet altijd op tijd krijgt.
+
+**Wat kun je doen?**
+
+- Vraag de aanbieder om een ander adres. Veel aanbieders hebben er meer.
+- Zeg tegen de aanbieder: "Het domein heeft een HTTPS-record in DNS, maar HTTPS
+  werkt niet op de server." Ze kunnen een certificaat toevoegen of het record
+  verwijderen.
+- Zet het protocol in de instellingen niet op HTTPS: juist dat werkt niet.
+
 ## Is er een programmagids (EPG)?
 
 Ja, met terugkijken, zoeken in programma’s en herinneringen. Zie

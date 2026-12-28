@@ -68,6 +68,30 @@ jméno a heslo. Viz [Xtream Codes](/xtream-codes-player/).
 Ano: adresu portálu a adresu MAC registrovanou k tvému vlastnímu
 předplatnému. Viz [portály Stalker](/stalker-portal-player/).
 
+## "Server poskytovatele je špatně nastavený": co to znamená? {#https}
+
+Zadaná adresa začíná na `http://`, ale připojení se přepnulo na `https://` a
+tam server neodpovídá. Uživatelské jméno a heslo nejsou příčinou a chyba není v
+Kepuli-TV.
+
+**Příklad.** Poskytovatel ti dá adresu `http://tv.panel.example.com`. Server na
+ní odpovídá, ale v nastavení domény (DNS) je záznam HTTPS, který prohlížečům
+říká, aby použily HTTPS. Prohlížeč poslechne a otevře
+`https://tv.panel.example.com`. Server nemá pro toto jméno platný certifikát,
+takže se připojení přeruší dřív, než se cokoli načte.
+
+**Proč to v jiném přehrávači funguje?** Mnoho přehrávačů záznam nečte a použije
+adresu tak, jak je zadaná. Prohlížeč se záznamem řídí a rozšíření tomu nemůže
+zabránit. Chyba se také může objevovat a mizet, protože prohlížeč nedostane
+záznam vždy včas.
+
+**Co můžeš udělat?**
+
+- Požádej poskytovatele o jinou adresu. Mnozí jich mají několik.
+- Napiš poskytovateli: "Doména má v DNS záznam HTTPS, ale HTTPS na serveru
+  nefunguje." Může přidat certifikát, nebo záznam odstranit.
+- Neměň v nastavení protokol na HTTPS: právě ten nefunguje.
+
 ## Je tu programový průvodce (EPG)?
 
 Ano, s catch-upem, hledáním pořadů a připomenutími. Viz

@@ -248,6 +248,36 @@ abonnement. Se <a href="../../nb/stalker-portal-player/">Stalker-portaler</a>.</
 </details>
 
 <details class="qa">
+<summary><h2 id="https">"Leverandørens server er feil satt opp": hva betyr det?</h2></summary>
+
+<p>Du oppga en adresse som begynner med <code>http://</code>, men tilkoblingen ble byttet til
+<code>https://</code>, og der svarer ikke serveren. Brukernavnet og passordet ditt er ikke
+årsaken, og feilen ligger ikke i Kepuli-TV.</p>
+
+<p><strong>Et eksempel.</strong> Leverandøren gir deg adressen <code>http://tv.panel.example.com</code>.
+Serveren svarer der, men domenets innstillinger (DNS) har en HTTPS-oppføring
+som ber nettlesere bruke HTTPS i stedet. Nettleseren adlyder og åpner
+<code>https://tv.panel.example.com</code>. Serveren har ikke noe gyldig sertifikat for det
+navnet, så tilkoblingen brytes før noe er lastet inn.</p>
+
+<p><strong>Hvorfor virker det i en annen spiller?</strong> Mange spillere leser ikke
+oppføringen, men bruker adressen slik du oppga den. En nettleser følger
+oppføringen, og en utvidelse kan ikke hindre det. Feilen kan også komme og gå,
+fordi nettleseren ikke alltid får oppføringen i tide.</p>
+
+<p><strong>Hva kan du gjøre?</strong></p>
+
+<ul>
+  <li>Be leverandøren om en annen adresse. Mange har flere.</li>
+  <li>Si til leverandøren: "Domenet har en HTTPS-oppføring i DNS, men HTTPS virker
+ikke på serveren." De kan legge til et sertifikat eller fjerne oppføringen.</li>
+  <li>Ikke bytt protokollen til HTTPS i innstillingene: det er nettopp den som ikke
+virker.</li>
+</ul>
+
+</details>
+
+<details class="qa">
 <summary><h2 id="finnes-det-en-programguide-epg">Finnes det en programguide (EPG)?</h2></summary>
 
 <p>Ja, med mulighet til å se i etterkant, programsøk og påminnelser. Se

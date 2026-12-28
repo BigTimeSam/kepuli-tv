@@ -68,6 +68,29 @@ slaptažodį. Žr. [Xtream Codes](/xtream-codes-player/).
 Taip: reikia portalo adreso ir tavo prenumeratai užregistruoto MAC adreso.
 Žr. [Stalker portalai](/stalker-portal-player/).
 
+## "Teikėjo serveris netinkamai sukonfigūruotas": ką tai reiškia? {#https}
+
+Įvedei adresą, kuris prasideda `http://`, bet ryšys buvo perjungtas į
+`https://`, o ten serveris neatsako. Tavo naudotojo vardas ir slaptažodis nėra
+priežastis, ir klaida ne Kepuli-TV.
+
+**Pavyzdys.** Teikėjas tau duoda adresą `http://tv.panel.example.com`. Serveris
+ten atsako, bet domeno nustatymuose (DNS) yra HTTPS įrašas, nurodantis
+naršyklėms naudoti HTTPS. Naršyklė paklūsta ir atveria
+`https://tv.panel.example.com`. Serveris neturi galiojančio šio vardo
+sertifikato, todėl ryšys nutrūksta dar nieko neįkėlus.
+
+**Kodėl kitame grotuve veikia?** Daug grotuvų įrašo neskaito ir naudoja adresą
+tokį, kokį įvedei. Naršyklė laikosi įrašo, ir plėtinys negali to sutrukdyti.
+Klaida gali ir atsirasti, ir dingti, nes naršyklė ne visada įrašą gauna laiku.
+
+**Ką gali padaryti?**
+
+- Paprašyk teikėjo kito adreso. Daugelis jų turi kelis.
+- Pasakyk teikėjui: "Domenas DNS turi HTTPS įrašą, bet HTTPS serveryje
+  neveikia." Jis gali pridėti sertifikatą arba pašalinti įrašą.
+- Nekeisk nustatymuose protokolo į HTTPS: būtent jis ir neveikia.
+
 ## Ar yra programų gidas (EPG)?
 
 Taip, su catch-up, laidų paieška ir priminimais. Žr.

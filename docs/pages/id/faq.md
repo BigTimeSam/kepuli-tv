@@ -70,6 +70,31 @@ kata sandi. Lihat [Xtream Codes](/xtream-codes-player/).
 Ya: alamat portal dan alamat MAC yang terdaftar pada langgananmu sendiri.
 Lihat [Portal Stalker](/stalker-portal-player/).
 
+## "Server penyedia salah dikonfigurasi": apa artinya? {#https}
+
+Kamu memasukkan alamat yang diawali `http://`, tetapi koneksi dialihkan ke
+`https://`, dan di sana server tidak menjawab. Nama pengguna dan kata sandimu
+bukan penyebabnya, dan kesalahannya bukan di Kepuli-TV.
+
+**Contoh.** Penyedia memberimu alamat `http://tv.panel.example.com`. Server
+menjawab di sana, tetapi pengaturan domainnya (DNS) berisi catatan HTTPS yang
+menyuruh browser memakai HTTPS. Browser menurut dan membuka
+`https://tv.panel.example.com`. Server tidak punya sertifikat yang sah untuk
+nama itu, jadi koneksi gagal sebelum ada yang dimuat.
+
+**Mengapa berfungsi di pemutar lain?** Banyak pemutar tidak membaca catatan itu
+dan memakai alamat persis seperti yang kamu masukkan. Browser mengikuti catatan
+itu, dan ekstensi tidak bisa mencegahnya. Kesalahannya juga bisa muncul dan
+hilang, karena browser tidak selalu menerima catatan itu tepat waktu.
+
+**Apa yang bisa kamu lakukan?**
+
+- Minta alamat lain kepada penyedia. Banyak yang punya beberapa.
+- Beri tahu penyedia: "Domain ini punya catatan HTTPS di DNS, tetapi HTTPS
+  tidak berfungsi di server." Mereka bisa menambahkan sertifikat atau menghapus
+  catatan itu.
+- Jangan ubah protokol ke HTTPS di pengaturan: justru itulah yang gagal.
+
 ## Apakah ada panduan acara (EPG)?
 
 Ya, dengan catch-up, pencarian acara, dan pengingat. Lihat
