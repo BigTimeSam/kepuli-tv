@@ -100,7 +100,11 @@ Price                The download is free; the app is locked without a
                      existing subscribers.
                      Needs the Paid Apps agreement, bank and tax details,
                      and an EU trader status (the owner's), and a name and
-                     description of each product in the store's languages.
+                     description of each product in the store's languages:
+                       en-GB  Year    The whole app for a year
+                              Month   The whole app for a month
+                       fi     Vuosi      Koko sovellus vuodeksi
+                              Kuukausi   Koko sovellus kuukaudeksi
                      The texts must say that the app needs a subscription
                      and never call it free.
 Availability         All countries and regions (the owner's decision; the
@@ -198,12 +202,20 @@ Choose Cast to a Chromecast and pick the device. The Chromecast fetches the stre
 
 PRIVATE BY DESIGN
 
-No sign-up, no ads, no tracking. Your accounts, favourites and history stay on your device. Kepuli-TV talks to your own provider's server, and channel logos may load from a public logo collection. Casting uses Google's Cast software, which sends Google the diagnostics its privacy label names.
+No account with us, no ads, no tracking. Your accounts, favourites and history stay on your device. Kepuli-TV talks to your own provider's server, and channel logos may load from a public logo collection. Casting uses Google's Cast software, which sends Google the diagnostics its privacy label names.
+
+
+THE SUBSCRIPTION
+
+The app needs a subscription, by the year or by the month, which begins with a free week for new subscribers. It pays for the player, not for any channels. The price is shown before you buy. It renews by itself until you cancel it in the settings of your Apple account, at least 24 hours before the period ends.
+
+Terms of use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy policy: https://kepuli.tv/privacy/
 
 
 PLEASE NOTE
 
-Kepuli-TV contains no channels, films or playlists and comes with no provider. You need a subscription of your own. Use it only for content you have the right to watch, and make sure the service is lawful where you live.
+Kepuli-TV contains no channels, films or playlists and comes with no provider. You also need an IPTV subscription or a playlist of your own. Use it only for content you have the right to watch, and make sure the service is lawful where you live.
 
 
 GET STARTED
@@ -251,9 +263,17 @@ YKSITYISYYS EDELLÄ
 Ei rekisteröitymistä, ei mainoksia, ei seurantaa. Tilisi, suosikkisi ja historiasi pysyvät laitteessasi. Kepuli-TV on yhteydessä oman palveluntarjoajasi palvelimeen, ja kanavien logot voivat latautua julkisesta logokokoelmasta. Lähettäminen käyttää Googlen Cast-ohjelmistoa, joka lähettää Googlelle tietosuojaselosteessa nimetyt diagnostiikkatiedot.
 
 
+TILAUS
+
+Sovellus vaatii vuosi- tai kuukausitilauksen, joka alkaa uusille tilaajille ilmaisella viikolla. Maksat soittimesta, et kanavista. Hinta näytetään ennen ostoa. Tilaus uusiutuu itsestään, kunnes peruutat sen Apple-tilisi asetuksissa vähintään 24 tuntia ennen jakson päättymistä.
+
+Käyttöehdot: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Tietosuojakäytäntö: https://kepuli.tv/fi/privacy/
+
+
 HUOMAA
 
-Kepuli-TV ei sisällä kanavia, elokuvia eikä soittolistoja, eikä sen mukana tule palveluntarjoajaa. Tarvitset oman tilauksen. Käytä sitä vain sisältöön, jonka katsomiseen sinulla on oikeus, ja varmista, että palvelu on laillinen asuinmaassasi.
+Kepuli-TV ei sisällä kanavia, elokuvia eikä soittolistoja, eikä sen mukana tule palveluntarjoajaa. Tarvitset lisäksi oman IPTV-tilauksen tai soittolistan. Käytä sitä vain sisältöön, jonka katsomiseen sinulla on oikeus, ja varmista, että palvelu on laillinen asuinmaassasi.
 
 
 ALOITA
@@ -470,25 +490,28 @@ this review and every later one.
 WHAT THE APP IS
 Kepuli-TV is a video player for an IPTV subscription the viewer already has. It contains no streams, films, playlists, provider addresses, provider list or accounts, and it plays nothing until the viewer enters their own provider's details. The one list it carries is an index of file names from a public collection of channel logos, used only to show a logo beside a channel that the viewer's own provider already lists; nothing can be found or played with it. It does not save or download streams: there is no such function in the app.
 
+SUBSCRIPTION
+The app is locked without its auto-renewable subscription. The first screen is Apple's SubscriptionStoreView: subscribe there and the player opens. It pays for the player alone and includes no channels, as the screen says.
+
 DEMO ACCOUNT (invented content only, made for this review)
-1. Open the app. "Connect to your provider" appears.
+1. Open the app and subscribe. "Connect to your provider" appears.
 2. Under Connection choose "Server and credentials (Xtream Codes)".
 3. Protocol: HTTPS. Server: <DEMO HOST>. Port: 443. Username: demo. Password: demo.
 4. Tap Connect. Choose a country, then a channel: it plays.
 5. Movies and Series hold demo films; Series > Nordic Noir > Silent Fjord is an MKV file with subtitles. The programme guide is the button above the channel list.
-Every title, channel and programme in the demo is fictional and belongs to the project.
+Everything in the demo is fictional and belongs to the project.
 
 NATIVE FEATURES
-• Google Cast sender: Cast to a Chromecast in the player's menu opens Google's device dialog; the Chromecast then plays the stream and the app is its remote control. The very first time, Google's note on finding devices and the system's local-network question come first, and choosing Cast again opens the device list.
+• Google Cast sender: Cast to a Chromecast in the player's menu opens Google's device dialog; the Chromecast then plays the stream and the app is its remote control. The first time, Google's note and the system's local-network question come first; choose Cast again for the device list.
 • Local notifications: Remind me on a programme in the guide schedules a notification a minute before it starts (Settings > Show reminders as notifications).
 • Files: a playlist can be picked from the Files app.
-• The screen stays awake while a picture plays, links open in a Safari view over the player, and Open in VLC hands a stream to VLC.
-• Full screen: the button in the picture's corner or a double tap gives the picture the whole screen; the same, or a swipe down, leaves it.
+• The screen stays awake while a picture plays, links open in a Safari view, and Open in VLC hands a stream to VLC.
+• Full screen: the button in the picture's corner or a double tap; a swipe down leaves it.
 • Portrait and landscape on the iPhone and the iPad, Split View on the iPad, 30 languages.
 What sets it apart from other players: channels grouped by country out of a provider's hundreds of categories, a full programme guide with search across channels, MKV playback with subtitle tracks, and accounts of three kinds side by side.
 
 CHROMECAST CANNOT BE TRIED WITHOUT A DEVICE
-Without a Chromecast on the network, Google's dialog opens and finds nothing, and the app goes on playing on the device. The first attached video shows a session with a real device: choosing it, a film playing on the television, the remote control, and stopping.
+Without a Chromecast on the network, Google's dialog opens and finds nothing, and the app goes on playing on the device. The first attached video shows a session with a real device.
 
 PERMISSIONS AND KEYS
 • Local network: asked when the viewer first casts (to find Chromecast devices), or earlier when the viewer's own provider is at an address on their home network.
@@ -549,14 +572,16 @@ the rules above, and the device checklist.
     rule at the top of this file says what follows if one fails.
   • The two videos: recorded from the TestFlight build, the first with a
     real Chromecast.
-  • The seller name, the trader status for the EU, and the review contact.
-  • A contact address on the support page (guideline 1.5 asks for an easy
-    way to reach the developer; the page leads to the project's issues on
-    GitHub alone, which needs an account there). The address is the
-    owner's to choose and is not written anywhere yet.
+  • The trader status for the EU and the review contact. The seller is the
+    owner's legal name (an individual membership, decided 2026-12-28).
+  • The Paid Apps agreement, and the two products made in App Store Connect
+    and submitted with the version, each with a picture of the subscription
+    view for the reviewer.
+  • A contact address on the support page (guideline 1.5): DONE
+    2026-12-28, contact@kepuli.tv.
 
 
---- CHARACTER COUNTS (2026-11-13) -------------------------------------------
+--- CHARACTER COUNTS (2026-12-28) -------------------------------------------
 
   Each section as it is pasted, between its "===" line and its END line,
   without the line breaks around it.
@@ -567,8 +592,8 @@ the rules above, and the device checklist.
   PROMOTIONAL TEXT fi         133 of 170
   KEYWORDS en-GB               99 of 100
   KEYWORDS fi                  98 of 100
-  DESCRIPTION en-GB          2957 of 4000
-  DESCRIPTION fi             3021 of 4000
+  DESCRIPTION en-GB          3446 of 4000
+  DESCRIPTION fi             3469 of 4000
   WHAT'S NEW en-GB             46 of 4000
   WHAT'S NEW fi                41 of 4000
-  REVIEW NOTES               3926 of 4000
+  REVIEW NOTES               3975 of 4000

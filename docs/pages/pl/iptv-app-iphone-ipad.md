@@ -74,6 +74,12 @@ portal Stalker, które już masz.
   zaplanowanych nagrań. Archiwum kanału (catch-up) odtwarza się jak zwykle,
   a Kepuli-TV w przeglądarce na komputerze nagrywa.
 
+## Subskrypcja aplikacji na iPhone’a i iPada
+
+Aplikacja na iPhone’a i iPada wymaga subskrypcji, którą Apple sprzedaje w App Store. Opłacasz nią tylko odtwarzacz: nie zawiera on kanałów ani innych treści. Cena i ewentualny bezpłatny okres próbny są pokazywane przed zakupem.
+
+Subskrypcja odnawia się automatycznie, dopóki nie anulujesz jej w ustawieniach konta Apple co najmniej 24 godziny przed końcem okresu. Bez niej aplikacja niczego nie odtwarza. Płatności i zwroty obsługuje Apple na własnych warunkach, a twoje prawa konsumenta pozostają bez zmian.
+
 ## Warto wiedzieć
 
 - Samo Kepuli-TV niczego nie zbiera. To, co część aplikacji odpowiedzialna
@@ -82,3 +88,4 @@ portal Stalker, które już masz.
   licencji](/licences/).
 - Pytania i usterki: [zgłoszenia projektu w
   GitHubie](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)

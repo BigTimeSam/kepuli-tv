@@ -76,6 +76,12 @@ Stalker che hai già.
   L'archivio di un canale (catch-up) si riproduce come sempre, e Kepuli-TV
   in un browser su un computer registra.
 
+## L’abbonamento dell’app per iPhone e iPad
+
+L’app per iPhone e iPad richiede un abbonamento, venduto da Apple sull’App Store. Paga solo il lettore: non sono inclusi canali né altri contenuti. Il prezzo e l’eventuale prova gratuita sono mostrati prima dell’acquisto.
+
+L’abbonamento si rinnova automaticamente finché non lo annulli nelle impostazioni del tuo account Apple, almeno 24 ore prima della fine del periodo. Senza abbonamento l’app non riproduce nulla. Apple gestisce pagamenti e rimborsi secondo le proprie condizioni, e i tuoi diritti di consumatore restano invariati.
+
 ## Buono a sapersi
 
 - Kepuli-TV di per sé non raccoglie nulla. Ciò che la parte Chromecast
@@ -84,3 +90,4 @@ Stalker che hai già.
   licenze](/licences/).
 - Domande e problemi: [le issue del progetto su
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)

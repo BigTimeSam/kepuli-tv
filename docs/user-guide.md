@@ -237,6 +237,8 @@ app's **Help** opens, is
 [Kepuli-TV on the iPhone and the iPad](https://kepuli.tv/iptv-app-iphone-ipad/).
 What differs:
 
+- **The app needs a subscription**, bought in it from the App Store, with a
+  free week for new subscribers. The browser extension is free.
 - **The app follows the way the device is held**, upright or on its side,
   on the iPhone and the iPad, in full screen too; the device's own rotation
   lock decides, and turning it does not interrupt what plays. Laid on its

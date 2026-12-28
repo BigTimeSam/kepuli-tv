@@ -70,6 +70,12 @@ Stalker-portalen du allerede har.
   iPad. En kanals arkiv (se i etterkant) spilles som vanlig, og Kepuli-TV i
   en nettleser på en datamaskin tar opp.
 
+## Abonnementet i appen for iPhone og iPad
+
+Appen for iPhone og iPad krever et abonnement, som Apple selger via App Store. Det gjelder bare spilleren: ingen kanaler eller annet innhold følger med. Prisen og en eventuell gratis prøveperiode vises før du kjøper.
+
+Abonnementet fornyes automatisk til du sier det opp i innstillingene for Apple-kontoen din, minst 24 timer før perioden utløper. Uten det spiller ikke appen av noe. Apple håndterer betalinger og refusjoner etter sine egne vilkår, og forbrukerrettighetene dine forblir uendret.
+
 ## Greit å vite
 
 - Kepuli-TV samler ikke inn noe selv. Hva Chromecast-delen av appen sender
@@ -77,3 +83,4 @@ Stalker-portalen du allerede har.
 - Lisensene for koden appen bygger på, står på [lisenssiden](/licences/).
 - Spørsmål og feil: [prosjektets saker på
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)

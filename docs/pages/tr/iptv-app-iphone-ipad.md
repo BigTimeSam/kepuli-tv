@@ -72,6 +72,12 @@ hesabını ya da Stalker portalını sen getirirsin.
   iPhone ve iPad’de yer almaz. Bir kanalın arşivi (geri izleme) her zamanki
   gibi oynatılır ve bilgisayardaki bir tarayıcıda Kepuli-TV kayıt yapar.
 
+## iPhone ve iPad uygulamasının aboneliği
+
+iPhone ve iPad uygulaması, Apple’ın App Store üzerinden sattığı bir abonelik gerektirir. Abonelik yalnızca oynatıcı içindir: kanal veya başka içerik dahil değildir. Fiyat ve varsa ücretsiz deneme satın almadan önce gösterilir.
+
+Abonelik, dönem bitmeden en az 24 saat önce Apple hesabınızın ayarlarından iptal edilene kadar kendiliğinden yenilenir. Abonelik olmadan uygulama hiçbir şey oynatmaz. Ödemeleri ve iadeleri Apple kendi koşullarına göre yürütür; tüketici haklarınız aynen geçerlidir.
+
 ## Bilmekte fayda var
 
 - Kepuli-TV’nin kendisi hiçbir şey toplamaz. Uygulamanın Chromecast
@@ -80,3 +86,4 @@ hesabını ya da Stalker portalını sen getirirsin.
   sayfasındadır](/licences/).
 - Sorular ve hatalar: [projenin GitHub’daki sorun
   kayıtları](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)

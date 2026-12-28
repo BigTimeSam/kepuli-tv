@@ -74,6 +74,12 @@ Stalker që e ke tashmë.
   planifikuara mungojnë në iPhone dhe iPad. Arkivi i një kanali (catch-up)
   luhet si zakonisht, dhe Kepuli-TV në një shfletues në kompjuter incizon.
 
+## Abonimi i aplikacionit për iPhone dhe iPad
+
+Aplikacioni për iPhone dhe iPad kërkon një abonim, të cilin Apple e shet në App Store. Ai paguan vetëm luajtësin: nuk përfshihen kanale apo përmbajtje tjetër. Çmimi dhe prova falas, nëse ka, shfaqen para blerjes.
+
+Abonimi rinovohet vetë derisa ta anulosh te cilësimet e llogarisë sate Apple, të paktën 24 orë para përfundimit të periudhës. Pa të, aplikacioni nuk luan asgjë. Apple i trajton pagesat dhe rimbursimet sipas kushteve të veta, dhe të drejtat e tua si konsumator mbeten të pandryshuara.
+
 ## Mirë të dihet
 
 - Vetë Kepuli-TV nuk mbledh asgjë. Çfarë i dërgon Google-it pjesa e
@@ -82,3 +88,4 @@ Stalker që e ke tashmë.
   licencave](/licences/).
 - Pyetje dhe defekte: [çështjet e projektit në
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)

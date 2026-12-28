@@ -73,6 +73,12 @@ Xtream Codes, atau portal Stalker yang sudah kamu miliki.
   terjadwal ditiadakan di iPhone dan iPad. Arsip saluran (catch-up) diputar
   seperti biasa, dan Kepuli-TV di browser pada komputer bisa merekam.
 
+## Langganan aplikasi untuk iPhone dan iPad
+
+Aplikasi untuk iPhone dan iPad memerlukan langganan, yang dijual Apple melalui App Store. Langganan ini hanya untuk pemutarnya: tidak ada saluran atau konten lain yang disertakan. Harga dan uji coba gratis, jika ada, ditampilkan sebelum kamu membeli.
+
+Langganan diperpanjang otomatis sampai kamu membatalkannya di pengaturan akun Apple-mu, paling lambat 24 jam sebelum periode berakhir. Tanpa langganan, aplikasi tidak memutar apa pun. Apple menangani pembayaran dan pengembalian dana menurut ketentuannya sendiri, dan hak-hakmu sebagai konsumen tidak berubah.
+
 ## Perlu diketahui
 
 - Kepuli-TV sendiri tidak mengumpulkan apa pun. Apa yang dikirim bagian
@@ -81,3 +87,4 @@ Xtream Codes, atau portal Stalker yang sudah kamu miliki.
   lisensi](/licences/).
 - Pertanyaan dan gangguan: [isu proyek di
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)

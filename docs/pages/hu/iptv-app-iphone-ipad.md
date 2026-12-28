@@ -80,6 +80,12 @@ Codes fiókot vagy a Stalker portált, amely már megvan.
   csatorna archívuma (visszanézés) a szokott módon játszható le, a
   számítógépen, böngészőben futó Kepuli-TV pedig rögzít.
 
+## Az iPhone- és iPad-alkalmazás előfizetése
+
+Az iPhone- és iPad-alkalmazáshoz előfizetés szükséges, amelyet az Apple árul az App Store-ban. Ez csak a lejátszóért jár: csatornát vagy más tartalmat nem foglal magában. Az ár és az esetleges ingyenes próbaidő a vásárlás előtt látható.
+
+Az előfizetés magától megújul, amíg le nem mondod az Apple-fiókod beállításaiban, legalább 24 órával az időszak vége előtt. Nélküle az alkalmazás semmit sem játszik le. A fizetéseket és a visszatérítéseket az Apple a saját feltételei szerint intézi, fogyasztói jogaid változatlanok maradnak.
+
 ## Jó tudni
 
 - Maga a Kepuli-TV semmit sem gyűjt. Hogy az alkalmazás Chromecast-része mit
@@ -88,3 +94,4 @@ Codes fiókot vagy a Stalker portált, amely már megvan.
   oldalán](/licences/) vannak.
 - Kérdések és hibák: [a projekt hibajegyei a
   GitHubon](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)

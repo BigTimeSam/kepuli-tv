@@ -71,6 +71,12 @@ vai Stalker portālu, kas tev jau ir.
   ir izlaisti. Kanāla arhīvs (catch-up) tiek atskaņots kā parasti, un
   Kepuli-TV pārlūkā datorā ieraksta.
 
+## iPhone un iPad lietotnes abonements
+
+iPhone un iPad lietotnei ir vajadzīgs abonements, ko Apple pārdod App Store. Ar to tiek apmaksāts tikai atskaņotājs: kanāli un cits saturs nav iekļauts. Cena un bezmaksas izmēģinājums, ja tāds ir, tiek parādīti pirms pirkuma.
+
+Abonements atjaunojas automātiski, līdz tu to atcel sava Apple konta iestatījumos vismaz 24 stundas pirms perioda beigām. Bez tā lietotne neko neatskaņo. Maksājumus un naudas atmaksu Apple veic saskaņā ar saviem noteikumiem, un tavas patērētāja tiesības paliek nemainīgas.
+
 ## Der zināt
 
 - Pati Kepuli-TV neko nevāc. Ko lietotnes Chromecast daļa sūta uzņēmumam
@@ -78,3 +84,4 @@ vai Stalker portālu, kas tev jau ir.
 - Koda, uz kura balstās lietotne, licences ir [licenču lapā](/licences/).
 - Jautājumi un kļūmes: [projekta pieteikumi vietnē
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)

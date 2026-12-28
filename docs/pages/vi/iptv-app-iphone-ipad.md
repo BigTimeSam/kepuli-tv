@@ -74,6 +74,12 @@ Xtream Codes hoặc cổng Stalker mà bạn đã có.
   phát như thường, và Kepuli-TV trong trình duyệt trên máy tính thì ghi
   được.
 
+## Gói đăng ký của ứng dụng cho iPhone và iPad
+
+Ứng dụng cho iPhone và iPad cần một gói đăng ký do Apple bán qua App Store. Gói này chỉ trả cho trình phát: không kèm kênh hay nội dung nào khác. Giá và thời gian dùng thử miễn phí, nếu có, được hiển thị trước khi bạn mua.
+
+Gói đăng ký tự động gia hạn cho đến khi bạn hủy trong phần cài đặt tài khoản Apple, ít nhất 24 giờ trước khi kỳ hạn kết thúc. Không có gói này, ứng dụng không phát gì cả. Apple xử lý thanh toán và hoàn tiền theo điều khoản riêng của mình, và quyền lợi người tiêu dùng của bạn vẫn giữ nguyên.
+
 ## Nên biết
 
 - Bản thân Kepuli-TV không thu thập gì. Phần Chromecast của ứng dụng gửi gì
@@ -81,3 +87,4 @@ Xtream Codes hoặc cổng Stalker mà bạn đã có.
 - Giấy phép của mã mà ứng dụng dựa trên nằm ở [trang giấy phép](/licences/).
 - Câu hỏi và lỗi: [các vấn đề của dự án trên
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)

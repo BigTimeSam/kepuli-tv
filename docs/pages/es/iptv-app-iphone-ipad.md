@@ -76,6 +76,12 @@ el portal Stalker que ya tienes.
   (catch-up) se reproduce como siempre, y Kepuli-TV en un navegador en un
   ordenador sí graba.
 
+## La suscripción de la aplicación para iPhone y iPad
+
+La aplicación para iPhone y iPad necesita una suscripción, que Apple vende en el App Store. Solo paga el reproductor: no incluye canales ni otros contenidos. El precio y la posible prueba gratuita se muestran antes de comprar.
+
+La suscripción se renueva automáticamente hasta que la canceles en los ajustes de tu cuenta de Apple, al menos 24 horas antes de que termine el periodo. Sin ella, la aplicación no reproduce nada. Apple gestiona los pagos y los reembolsos según sus propias condiciones, y tus derechos como consumidor no cambian.
+
 ## Conviene saber
 
 - Kepuli-TV no recopila nada por sí mismo. Lo que la parte de Chromecast de
@@ -84,3 +90,4 @@ el portal Stalker que ya tienes.
   licencias](/licences/).
 - Preguntas y fallos: [las incidencias del proyecto en
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)

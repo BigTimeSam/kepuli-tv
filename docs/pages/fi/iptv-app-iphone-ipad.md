@@ -73,6 +73,12 @@ Stalker-portaalin, joka sinulla jo on.
   pois iPhonesta ja iPadista. Kanavan arkisto (jälkikatselu) toistuu
   tavalliseen tapaan, ja Kepuli-TV tallentaa tietokoneen selaimessa.
 
+## iPhone- ja iPad-sovelluksen tilaus
+
+iPhone- ja iPad-sovellus vaatii tilauksen, jonka Apple myy App Storessa. Maksat vain soittimesta: mukana ei tule kanavia eikä muuta sisältöä. Hinta ja mahdollinen ilmainen kokeilu näytetään ennen ostoa.
+
+Tilaus uusiutuu itsestään, kunnes peruutat sen Apple-tilisi asetuksissa vähintään 24 tuntia ennen jakson päättymistä. Ilman tilausta sovellus ei toista mitään. Apple hoitaa maksut ja hyvitykset omien ehtojensa mukaan, ja kuluttajansuojalain mukaiset oikeutesi säilyvät ennallaan.
+
 ## Hyvä tietää
 
 - Kepuli-TV itse ei kerää mitään. Se, mitä sovelluksen Chromecast-osa
@@ -81,3 +87,4 @@ Stalker-portaalin, joka sinulla jo on.
   [lisenssisivulla](/licences/).
 - Kysymykset ja viat: [projektin issues-sivu
   GitHubissa](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)

@@ -288,6 +288,10 @@ the device build and then from the TestFlight build, and ticked here
 (`- [x]`) by whoever saw it. `node ios/release.mjs status` prints the list,
 and it is a gate: nothing is submitted with a line open.
 
+- [ ] Without a subscription the app is locked; the free week is bought in
+  the sandbox, the player opens, and it opens again in flight mode.
+- [ ] The app removed and installed again: Restore Subscription opens it.
+  After the sandbox's subscription has run out it is locked again.
 - [ ] A provider on plain http at a public host name: the lists, an HLS
   channel and an MP4 film load.
 - [ ] A provider at an address on the local network: the system's question

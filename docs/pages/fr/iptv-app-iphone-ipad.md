@@ -80,6 +80,12 @@ le compte Xtream Codes ou le portail Stalker que vous avez déjà.
   l’iPhone et l’iPad. Les archives d’une chaîne (le replay) se lisent comme
   d’habitude, et Kepuli-TV dans un navigateur sur un ordinateur enregistre.
 
+## L’abonnement de l’application pour iPhone et iPad
+
+L’application pour iPhone et iPad nécessite un abonnement, vendu par Apple sur l’App Store. Il ne paie que le lecteur : aucune chaîne ni aucun autre contenu n’est fourni. Le prix et l’éventuel essai gratuit sont affichés avant l’achat.
+
+L’abonnement se renouvelle automatiquement jusqu’à ce que vous le résiliiez dans les réglages de votre compte Apple, au moins 24 heures avant la fin de la période. Sans lui, l’application ne lit rien. Apple gère les paiements et les remboursements selon ses propres conditions, et vos droits de consommateur restent inchangés.
+
 ## Bon à savoir
 
 - Kepuli-TV ne collecte rien lui-même. Ce que la partie Chromecast de l’app
@@ -88,3 +94,4 @@ le compte Xtream Codes ou le portail Stalker que vous avez déjà.
   licences](/licences/).
 - Questions et défauts : [les tickets du projet sur
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)

@@ -69,6 +69,12 @@ Stalkeri portaali, mis sul juba on.
   iPhone’is ja iPadis välja jäetud. Kanali arhiivi (järelvaatamist)
   mängitakse nagu tavaliselt ja Kepuli-TV arvuti brauseris salvestab.
 
+## iPhone’i ja iPadi rakenduse tellimus
+
+iPhone’i ja iPadi rakendus vajab tellimust, mida Apple müüb App Store’is. Sellega tasud ainult mängija eest: kanaleid ega muud sisu kaasas ei ole. Hind ja võimalik tasuta prooviaeg näidatakse enne ostu.
+
+Tellimus pikeneb ise, kuni tühistad selle oma Apple’i konto seadetes vähemalt 24 tundi enne perioodi lõppu. Ilma selleta rakendus midagi ei esita. Makseid ja tagasimakseid haldab Apple oma tingimuste järgi ning sinu õigused tarbijana jäävad samaks.
+
 ## Hea teada
 
 - Kepuli-TV ise ei kogu midagi. Mida rakenduse Chromecasti osa Google’ile
@@ -77,3 +83,4 @@ Stalkeri portaali, mis sul juba on.
   lehel](/licences/).
 - Küsimused ja vead: [projekti probleemid
   GitHubis](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)

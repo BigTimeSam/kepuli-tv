@@ -70,6 +70,12 @@ portal koji već imaš.
   iPhoneu i iPadu. Arhiva kanala (catch-up) pušta se kao i obično, a
   Kepuli-TV u pregledaču na računaru snima.
 
+## Pretplata aplikacije za iPhone i iPad
+
+Aplikacija za iPhone i iPad zahteva pretplatu, koju Apple prodaje u App Store-u. Njome se plaća samo plejer: kanali i drugi sadržaj nisu uključeni. Cena i eventualni besplatni probni period prikazuju se pre kupovine.
+
+Pretplata se sama obnavlja dok je ne otkažeš u podešavanjima svog Apple naloga, najmanje 24 sata pre kraja perioda. Bez nje aplikacija ništa ne reprodukuje. Plaćanja i povraćaj novca obrađuje Apple po sopstvenim uslovima, a tvoja potrošačka prava ostaju nepromenjena.
+
 ## Dobro je znati
 
 - Sam Kepuli-TV ne prikuplja ništa. Šta deo aplikacije za Chromecast šalje
@@ -78,3 +84,4 @@ portal koji već imaš.
   licencama](/licences/).
 - Pitanja i kvarovi: [prijave projekta na
   GitHubu](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)

@@ -72,6 +72,12 @@ Codes alebo portál Stalker, ktorý už máš.
   aj naplánované nahrávania. Archív kanála (catch-up) sa prehráva ako
   zvyčajne a Kepuli-TV v prehliadači na počítači nahráva.
 
+## Predplatné aplikácie pre iPhone a iPad
+
+Aplikácia pre iPhone a iPad vyžaduje predplatné, ktoré predáva Apple v App Store. Platí sa iba za prehrávač: žiadne kanály ani iný obsah v ňom nie sú. Cena a prípadné bezplatné vyskúšanie sa zobrazia pred nákupom.
+
+Predplatné sa samo obnovuje, kým ho nezrušíš v nastaveniach svojho účtu Apple, a to najmenej 24 hodín pred koncom obdobia. Bez neho aplikácia nič neprehráva. Platby a vrátenie peňazí vybavuje Apple podľa vlastných podmienok a tvoje spotrebiteľské práva zostávajú bez zmeny.
+
 ## Dobré vedieť
 
 - Samotná Kepuli-TV nič nezbiera. Čo posiela Googlu časť aplikácie pre
@@ -80,3 +86,4 @@ Codes alebo portál Stalker, ktorý už máš.
   licencií](/licences/).
 - Otázky a chyby: [hlásenia projektu na
   GitHube](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)

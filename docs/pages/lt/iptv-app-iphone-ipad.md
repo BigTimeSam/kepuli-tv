@@ -72,6 +72,12 @@ arba Stalker portalą, kurį jau turi.
   ir iPad įrenginiuose nėra. Kanalo archyvas (catch-up) rodomas kaip
   įprasta, o Kepuli-TV naršyklėje kompiuteryje įrašo.
 
+## „iPhone“ ir „iPad“ programos prenumerata
+
+„iPhone“ ir „iPad“ programai reikia prenumeratos, kurią „Apple“ parduoda „App Store“. Ja apmokamas tik grotuvas: kanalai ar kitas turinys neįtraukti. Kaina ir nemokamas bandomasis laikotarpis, jei jis yra, parodomi prieš perkant.
+
+Prenumerata atnaujinama automatiškai, kol jos neatšauki „Apple“ paskyros nustatymuose likus bent 24 valandoms iki laikotarpio pabaigos. Be jos programa nieko neleidžia. Mokėjimus ir pinigų grąžinimą „Apple“ tvarko pagal savo sąlygas, o tavo, kaip vartotojo, teisės lieka nepakitusios.
+
 ## Verta žinoti
 
 - Pati Kepuli-TV nieko nerenka. Ką programėlės Chromecast dalis siunčia
@@ -80,3 +86,4 @@ arba Stalker portalą, kurį jau turi.
   puslapyje](/licences/).
 - Klausimai ir gedimai: [projekto užklausos
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)

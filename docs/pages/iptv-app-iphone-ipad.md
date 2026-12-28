@@ -77,6 +77,12 @@ account or the Stalker portal you already have.
   (catch-up) plays as usual, and Kepuli-TV in a browser on a computer
   records.
 
+## The subscription of the iPhone and iPad app
+
+The app for the iPhone and the iPad needs a subscription, which Apple sells through the App Store. It pays for the player only: no channels or other content come with it. The price and any free trial are shown before you buy.
+
+The subscription renews by itself until you cancel it in the settings of your Apple account, at least 24 hours before the period ends. Without it the app does not play. Apple handles payments and refunds under its own terms, and your rights under consumer law stay as they are.
+
 ## Good to know
 
 - Kepuli-TV itself collects nothing. What the Chromecast part of the app
@@ -85,3 +91,4 @@ account or the Stalker portal you already have.
   [licences page](/licences/).
 - Questions and faults go to
   [the project's issues on GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)

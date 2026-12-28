@@ -79,6 +79,12 @@ Xtream-Codes-Konto oder das Stalker-Portal mit, das du schon hast.
   Kanals (Catch-up) läuft wie gewohnt, und Kepuli-TV in einem Browser auf
   einem Computer nimmt auf.
 
+## Das Abo der App für iPhone und iPad
+
+Die App für iPhone und iPad erfordert ein Abo, das Apple über den App Store verkauft. Es bezahlt nur den Player: Kanäle oder andere Inhalte sind nicht enthalten. Der Preis und eine mögliche kostenlose Testphase werden vor dem Kauf angezeigt.
+
+Das Abo verlängert sich automatisch, bis du es in den Einstellungen deines Apple-Accounts kündigst, spätestens 24 Stunden vor Ablauf des Zeitraums. Ohne Abo spielt die App nichts ab. Apple wickelt Zahlungen und Erstattungen nach eigenen Bedingungen ab, und deine gesetzlichen Verbraucherrechte bleiben unberührt.
+
 ## Gut zu wissen
 
 - Kepuli-TV selbst sammelt nichts. Was der Chromecast-Teil der App an Google
@@ -87,3 +93,4 @@ Xtream-Codes-Konto oder das Stalker-Portal mit, das du schon hast.
   [Lizenzseite](/licences/).
 - Fragen und Fehler: [die Issues des Projekts auf
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)

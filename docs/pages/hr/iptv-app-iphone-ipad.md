@@ -70,6 +70,12 @@ Stalker portal koji već imaš.
   iPadu. Arhiva kanala (catch-up) reproducira se kao i obično, a Kepuli-TV u
   pregledniku na računalu snima.
 
+## Pretplata aplikacije za iPhone i iPad
+
+Aplikacija za iPhone i iPad zahtijeva pretplatu, koju Apple prodaje u App Storeu. Njome se plaća samo reproduktor: kanali i drugi sadržaj nisu uključeni. Cijena i eventualno besplatno probno razdoblje prikazuju se prije kupnje.
+
+Pretplata se sama obnavlja dok je ne otkažeš u postavkama svojeg Apple računa, najmanje 24 sata prije kraja razdoblja. Bez nje aplikacija ništa ne reproducira. Plaćanja i povrate novca obrađuje Apple prema vlastitim uvjetima, a tvoja potrošačka prava ostaju nepromijenjena.
+
 ## Dobro je znati
 
 - Sam Kepuli-TV ne prikuplja ništa. Što dio aplikacije za Chromecast šalje
@@ -78,3 +84,4 @@ Stalker portal koji već imaš.
   licencama](/licences/).
 - Pitanja i kvarovi: [prijave projekta na
   GitHubu](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)

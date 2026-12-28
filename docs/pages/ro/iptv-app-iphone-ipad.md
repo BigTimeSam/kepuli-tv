@@ -75,6 +75,12 @@ Stalker pe care îl ai deja.
   (catch-up) se redă ca de obicei, iar Kepuli-TV într-un browser pe
   calculator înregistrează.
 
+## Abonamentul aplicației pentru iPhone și iPad
+
+Aplicația pentru iPhone și iPad necesită un abonament, vândut de Apple prin App Store. Plătești doar playerul: nu sunt incluse canale sau alt conținut. Prețul și eventuala perioadă de probă gratuită sunt afișate înainte de cumpărare.
+
+Abonamentul se reînnoiește automat până când îl anulezi în setările contului tău Apple, cu cel puțin 24 de ore înainte de sfârșitul perioadei. Fără el, aplicația nu redă nimic. Apple se ocupă de plăți și rambursări conform propriilor condiții, iar drepturile tale de consumator rămân neschimbate.
+
 ## Bine de știut
 
 - Kepuli-TV în sine nu colectează nimic. Ce trimite către Google partea de
@@ -84,3 +90,4 @@ Stalker pe care îl ai deja.
   licențelor](/licences/).
 - Întrebări și defecte: [tichetele proiectului pe
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)

@@ -77,6 +77,12 @@ Codes-account of het Stalker-portal mee dat je al hebt.
   zender (terugkijken) speelt zoals altijd, en Kepuli-TV in een browser op
   een computer neemt wel op.
 
+## Het abonnement van de app voor iPhone en iPad
+
+De app voor iPhone en iPad vereist een abonnement, dat Apple via de App Store verkoopt. Je betaalt alleen voor de speler: er zitten geen zenders of andere inhoud bij. De prijs en een eventuele gratis proefperiode worden vóór de aankoop getoond.
+
+Het abonnement wordt automatisch verlengd totdat je het opzegt in de instellingen van je Apple-account, minstens 24 uur voor het einde van de periode. Zonder abonnement speelt de app niets af. Apple handelt betalingen en terugbetalingen af volgens zijn eigen voorwaarden, en je wettelijke consumentenrechten blijven gelden.
+
 ## Goed om te weten
 
 - Kepuli-TV verzamelt zelf niets. Wat het Chromecast-deel van de app naar
@@ -85,3 +91,4 @@ Codes-account of het Stalker-portal mee dat je al hebt.
   [licentiepagina](/licences/).
 - Vragen en fouten: [de issues van het project op
   GitHub](https://github.com/BigTimeSam/kepuli-tv/issues).
+- [contact@kepuli.tv](mailto:contact@kepuli.tv)
