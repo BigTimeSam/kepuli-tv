@@ -178,7 +178,30 @@ async function bootScenario(d) {
   assert(locked.locked === true && after.locked === false, `the subscription's lock: ${JSON.stringify({ asked: locked.locked, open: after.locked })}`);
   await sleep(1500);
   await d.shot('boot-locked');
-  return `no extension or context error; location.search ?ios=1; html.ios; host ${page.host.idiom} ${page.host.version} (${page.host.build}); access granted without a question; no background in the manifest; a start that fails says so, and its button starts the player; without a subscription the player is locked`;
+  // Dark in either theme: on a light device its letters were black on the dark ground.
+  assert(locked.lockStyle === 'dark', `the subscription view on this device is ${locked.lockStyle}`);
+  // Nothing plays under it: not in the page, loaded again too, and the
+  // app's player and the Chromecast refuse. The same sound plays unlocked.
+  const tried = `await until(() => document.readyState === 'complete', 5000);
+    const rate = 8000, wav = new Uint8Array(44 + rate * 2), at = new DataView(wav.buffer);
+    [0x52494646, 0x57415645, 0x666d7420, 0x64617461].forEach((word, i) => at.setUint32([0, 8, 12, 36][i], word));
+    at.setUint32(4, 36 + rate * 2, true); at.setUint32(16, 16, true); at.setUint16(20, 1, true); at.setUint16(22, 1, true);
+    at.setUint32(24, rate, true); at.setUint32(28, rate, true); at.setUint16(32, 1, true); at.setUint16(34, 8, true); at.setUint32(40, rate * 2, true);
+    wav.fill(128, 44);
+    const sound = new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' })));
+    sound.play().catch(() => {}); await pause(1200); const played = sound.currentTime; sound.pause();
+    const host = await import('./js/host.js'); const said = [];
+    for (const type of ['player.load', 'cast.load']) said.push(await host.request(type, { url: 'http://127.0.0.1:1/none.m3u8' }).then((a) => a.error || 'ok', (err) => err.message));
+    return { played, said };`;
+  const under = await d.page(tried, 30000);
+  await d.native('reload');
+  await sleep(1500);
+  const reloadedUnder = await d.page(tried, 30000);
+  for (const seen of [under, reloadedUnder]) assert(seen.played === 0 && seen.said.every((word) => /locked/.test(word)), `under the subscription view: ${JSON.stringify([under, reloadedUnder])}`);
+  await d.launch();
+  const open = await d.page(tried, 30000);
+  assert(open.played > 0.5 && !open.said.some((word) => /locked/.test(word)), `with the subscription: ${JSON.stringify(open)}`);
+  return `no extension or context error; location.search ?ios=1; html.ios; host ${page.host.idiom} ${page.host.version} (${page.host.build}); access granted without a question; no background in the manifest; a start that fails says so, and its button starts the player; without a subscription the player is locked and plays nothing, loaded again too`;
 }
 
 async function firstrun(d) {

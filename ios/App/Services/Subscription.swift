@@ -32,6 +32,10 @@ final class Subscription {
     /// has answered nothing is said: a subscriber would see the view flash.
     func watch(_ changed: @escaping (Bool) -> Void) {
         self.changed = changed
+        // A scene that was let go and made again has a new controller, which
+        // knows nothing of what was said to the one before.
+        if let active { changed(active) }
+        listening?.cancel()
         #if DEBUG
         // The scenarios have no App Store behind them: open unless
         // KEPULI_SUBSCRIPTION asks for the lock (locked) or for StoreKit (store).
@@ -102,7 +106,6 @@ struct SubscriptionView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(PlayerViewController.ground))
         .tint(Color(red: 0x7c / 255, green: 0x5c / 255, blue: 1))
-        .preferredColorScheme(.dark)
         .task(id: tries) {
             found = nil
             let answer = (try? await Product.products(for: Subscription.products)) ?? []
@@ -155,5 +158,6 @@ struct SubscriptionView: View {
             Text(NSLocalizedString("offerNote", comment: "")).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
         .multilineTextAlignment(.center)
+        .frame(maxWidth: 520)
     }
 }

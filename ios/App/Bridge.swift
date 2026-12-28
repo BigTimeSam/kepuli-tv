@@ -62,6 +62,13 @@ final class Bridge {
 
     var connected: Bool { ready }
 
+    /// Without a subscription (`PlayerViewController.setLock`): the page is
+    /// there under the subscription view, and what it asks to be played,
+    /// here or on a Chromecast, is refused. A page loaded again or a
+    /// reminder tapped would otherwise start a channel under the view.
+    var locked = false
+    static let refusedWhenLocked: Set = ["player.load", "player.play", "cast.prompt", "cast.load", "cast.controls"]
+
     /// Whether the page is offered the app's own player. KEPULI_PLAYER=page
     /// in the Debug build keeps the picture in the page, for the scenarios
     /// that are about the page's own player (ios/simcheck.mjs): it still
@@ -202,6 +209,10 @@ final class Bridge {
             answer["re"] = id
             if answer["ok"] == nil { answer["ok"] = true }
             port?.sendMessage(answer) { _ in }
+        }
+        if locked && Self.refusedWhenLocked.contains(type) {
+            reply(["ok": false, "error": "locked"])
+            return
         }
         guard let service = services.first(where: { $0.prefixes.contains { type.hasPrefix($0) } }) else {
             reply(["ok": false, "error": "unknown"])

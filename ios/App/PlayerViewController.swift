@@ -54,15 +54,25 @@ final class PlayerViewController: UIViewController {
     }
 
     /// Without a subscription the player lies under the view that offers
-    /// one, and nothing in it plays. The page is loaded all the same, so it
-    /// is there at once when the subscription is.
+    /// one, and nothing plays: not in the page, in the app's player or on a
+    /// Chromecast, and the bridge refuses what the page asks for meanwhile.
+    /// The page is loaded anew when the subscription is there, as what it
+    /// tried under the view failed.
     private func setLock(_ on: Bool) {
         host.webView?.setAllMediaPlaybackSuspended(on)
-        if on { Services.player.pageGone() }
+        Bridge.shared.locked = on
         guard on != (lock != nil) else { return }
         if on {
+            Services.player.pageGone()
+            Services.cast.handle("cast.end", [:]) { _ in }
+            // Google's controls, a file picker: they would lie over the view.
+            presentedViewController?.dismiss(animated: false)
             view.endEditing(true)
             let shown = UIHostingController(rootView: SubscriptionView())
+            // The view is dark in either theme, and says so here: a colour
+            // scheme asked for in SwiftUI does not reach a child controller,
+            // and on a light device its letters were black on the dark ground.
+            shown.overrideUserInterfaceStyle = .dark
             shown.view.frame = view.bounds
             shown.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
             shown.view.accessibilityViewIsModal = true
@@ -75,7 +85,9 @@ final class PlayerViewController: UIViewController {
             lock?.view.removeFromSuperview()
             lock?.removeFromParent()
             lock = nil
+            if let webView = host.webView, webView.url != nil { webView.reload() }
         }
+        setNeedsStatusBarAppearanceUpdate()
     }
 
     /// The extension loaded and its page shown, or the failure said. Run
@@ -320,6 +332,7 @@ final class PlayerViewController: UIViewController {
 
     /// Dark letters on a light ground and the other way round.
     override var preferredStatusBarStyle: UIStatusBarStyle {
+        if lock != nil { return .lightContent }
         var white: CGFloat = 0
         view.backgroundColor?.getWhite(&white, alpha: nil)
         return white > 0.6 ? .darkContent : .lightContent
