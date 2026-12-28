@@ -17,6 +17,7 @@ behind them in [development.md → Publishing to the stores](../docs/development
 | `amo-screenshots.json` | a hash of each picture last uploaded to AMO, read by `amo-screenshots.mjs --check` in `dev/release.mjs` | `dev/amo-screenshots.mjs` / `--done` only |
 | `edge-dashboard.txt` | every Partner Center field for the Microsoft Edge Add-ons store, in the form's order: the account, the package, the texts it shares with the Chrome dashboard, pictures, search terms, the notes for certification, the publish API. Not submitted yet | hand / agent |
 | `appstore.txt` | every App Store Connect field for the iPhone and iPad app: name, subtitle, keywords, promotional text and description in English and Finnish, URLs, categories, the privacy label, the age-rating answers, export compliance, the review notes, the screenshot plan | hand / agent |
+| `macappstore.txt` | the same for the Safari extension in the Mac App Store, with what is open before its submission |
 
 `_locales/` (the manifest's translated name and summary) and `dist/listings/`
 (texts unwrapped for pasting) are generated from `listings/` by

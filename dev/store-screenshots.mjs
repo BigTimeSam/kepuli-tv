@@ -36,12 +36,14 @@ import { startMockServer, PORT as MOCK_PORT, USER, PASS } from './mock/server.mj
 // The same five views in either browser, as dev/playcheck.mjs runs the same
 // scenarios in either: KEPULI_BROWSER=firefox swaps the driver underneath.
 const FIREFOX = process.env.KEPULI_BROWSER === 'firefox';
+// The Mac App Store's, at 2560x1600.
+const SAFARI = process.env.KEPULI_BROWSER === 'safari';
 const { ensureChrome, openPlayer, session, setViewport, clearViewport, capture, sleep, evaluate, waitFor } =
-  await import(FIREFOX ? '../firefox/playcheck-driver.mjs' : './screenshot.mjs');
+  await import(FIREFOX ? '../firefox/playcheck-driver.mjs' : SAFARI ? '../safari/shots-driver.mjs' : './screenshot.mjs');
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = process.env.KEPULI_SHOTS_DIR ? resolve(process.env.KEPULI_SHOTS_DIR)
-  : join(ROOT, 'brand', FIREFOX ? 'firefox-screenshots' : 'screenshots');
+  : join(ROOT, 'brand', FIREFOX ? 'firefox-screenshots' : SAFARI ? 'safari-screenshots' : 'screenshots');
 const DEMO = process.env.KEPULI_DEMO_URL ? new URL(process.env.KEPULI_DEMO_URL) : null;
 const THEME = process.env.KEPULI_SHOTS_THEME || 'dark';
 if (!['dark', 'light'].includes(THEME)) throw new Error(`KEPULI_SHOTS_THEME is dark or light, not ${THEME}`);
@@ -151,7 +153,7 @@ try {
   })`);
   // URL.origin is null for an extension scheme, and Firefox's is moz-extension
   // with a uuid rather than Chrome's [a-p]{32}.
-  const origin = target.url.match(/^(?:chrome|moz)-extension:\/\/[^/]+/)[0];
+  const origin = target.url.match(/^(?:chrome|moz|safari-web)-extension:\/\/[^/]+/)[0];
   await page.call('Page.navigate', { url: `${origin}/css/player.css` });
   await sleep(500);
   const dropped = await evaluate(page, `indexedDB.databases().then((dbs) => Promise.all(dbs.map((d) => new Promise((resolve) => {

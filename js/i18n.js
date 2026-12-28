@@ -551,6 +551,10 @@ const STRINGS = {
     'ios.offer': 'Live channels, the programme guide, films and series from your own IPTV, on the iPhone, the iPad and a Chromecast.',
     'ios.offer.note': 'Kepuli-TV is a player and includes no channels. You need an IPTV subscription or a playlist of your own.',
     'ios.offer.failed': 'The App Store did not answer. Check your connection and try again.',
+    'safari.on': 'Kepuli-TV is on in Safari. Press its button in Safari’s toolbar to open the player.',
+    'safari.off': 'Turn on Kepuli-TV in Safari’s settings, under Extensions. Then press its button in Safari’s toolbar to open the player.',
+    'safari.open': 'Open Safari’s settings',
+    'safari.quit': 'Quit Kepuli-TV',
 
     /* --------------------------------------------------------- settings */
     'setup.title': 'Settings',
@@ -1428,6 +1432,10 @@ const STRINGS = {
     'ios.offer': 'Oman IPTV:si kanavat, ohjelmaopas, elokuvat ja sarjat iPhonessa, iPadissa ja Chromecastissa.',
     'ios.offer.note': 'Kepuli-TV on soitin, eikä siinä ole mukana kanavia. Tarvitset oman IPTV-tilauksen tai soittolistan.',
     'ios.offer.failed': 'App Store ei vastannut. Tarkista yhteys ja yritä uudelleen.',
+    'safari.on': 'Kepuli-TV on käytössä Safarissa. Avaa soitin painamalla sen painiketta Safarin työkalurivillä.',
+    'safari.off': 'Ota Kepuli-TV käyttöön Safarin asetusten kohdassa Laajennukset. Avaa soitin sen jälkeen painamalla sen painiketta Safarin työkalurivillä.',
+    'safari.open': 'Avaa Safarin asetukset',
+    'safari.quit': 'Lopeta Kepuli-TV',
 
     /* --------------------------------------------------------- settings */
     'setup.title': 'Asetukset',

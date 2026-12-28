@@ -3316,6 +3316,7 @@ check('VLC for iOS is handed the stream address, encoded whole',
     'player.elsewhere': 'the app is one page: there is no other tab',
     'account.othertab': 'the app is one page: there is no other tab',
     'account.elsewhere': 'the app is one page: there is no other tab',
+    'safari.': 'said by the Safari extension\'s own window on the Mac (safari/app/)',
   };
   const excused = (key) => Object.keys(NEVER_IN_THE_APP).find((name) => key === name || (/\.$/.test(name) ? key.startsWith(name) : key.startsWith(`${name}.`)));
   // An excuse is needed when either language's sentence names one.

@@ -1,0 +1,14 @@
+/* The player's own ground, words and button (css/player.css), dark and light. */
+:root { color-scheme: light dark; --bg: light-dark(#f3f4f8, #0a0c11); --text: light-dark(#161925, #e7eaf2); --accent: #6d4ff0; }
+* { -webkit-user-select: none; cursor: default; }
+html { height: 100%; }
+body {
+  box-sizing: border-box; min-height: 100%; margin: 0; padding: 24px 40px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--bg); color: var(--text); font: 14px/1.5 -apple-system; text-align: center;
+}
+h1 { margin: 10px 0 6px; font-size: 20px; }
+p { margin: 0 0 20px; max-width: 24rem; text-wrap: balance; }
+button { font: inherit; font-weight: 550; color: #fff; background: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 6px 14px; }
+button:hover { filter: brightness(1.1); }
+button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }

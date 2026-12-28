@@ -83,6 +83,7 @@ does what a page cannot there. The page knows which by its address
 | `store/chrome-dashboard.txt` | the Chrome Web Store dashboard fields and the store procedures |
 | `store/edge-dashboard.txt` | the Microsoft Edge Add-ons store's Partner Center fields; the texts it shares are the Chrome dashboard's |
 | `store/appstore.txt` | every App Store Connect field for the iPhone and iPad app: texts in English and Finnish, privacy and age answers, review notes |
+| `store/macappstore.txt` | the same for the Safari extension in the Mac App Store |
 
 Long-form documentation: [user guide](docs/user-guide.md),
 [development](docs/development.md), [internals](docs/internals.md),

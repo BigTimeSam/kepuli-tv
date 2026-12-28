@@ -2,7 +2,7 @@
 // The player's scenarios in this Mac's Safari, against the mock server.
 //
 //   node safari/check.mjs [scenario …]     all of them, or the ones named
-//                                          (start connect deny live mp4 mkv record cast reminders)
+//                                          (start connect deny live mp4 mkv record sync cast reminders)
 //
 // Safari must run with the built extension on and the player open
 // (node safari/build.mjs, node safari/drive.mjs start): this neither builds
@@ -191,11 +191,19 @@ const SCENARIOS = {
     return `ten seconds of a channel recorded: ${(made.bytes / 1048576).toFixed(1)} MB of MPEG-TS, listed as done`;
   },
 
-  /** Safari reaches no Chromecast, only AirPlay: the menu does not offer to cast to one. */
+  /** Safari's storage.sync stays on the Mac: the box in Settings would promise what does not happen. */
+  async sync() {
+    const seen = await run(`const { syncAvailable } = await import('./js/sync.js'); document.getElementById('btn-setup')?.click(); await new Promise((r) => setTimeout(r, 500));
+      const out = { available: syncAvailable(), hidden: document.getElementById('sync-box').hidden }; document.getElementById('f-done')?.click(); return out;`);
+    assert(seen.available === false && seen.hidden === true, `sync in Safari: ${JSON.stringify(seen)}`);
+    return 'no Sync between computers in Settings';
+  },
+
+  /** Safari reaches no Chromecast, only AirPlay: the top bar has no mark for one. */
   async cast() {
-    const seen = await run(`const cast = await import('./js/cast.js'); return { supported: cast.supported, item: !document.getElementById('btn-cast').hidden, remote: 'remote' in HTMLMediaElement.prototype };`);
+    const seen = await run(`const cast = await import('./js/cast.js'); return { supported: cast.supported, item: !document.getElementById('btn-cast-top').hidden, remote: 'remote' in HTMLMediaElement.prototype };`);
     assert(seen.supported === false && seen.item === false, `casting in Safari: ${JSON.stringify(seen)}`);
-    return `no Cast to a Chromecast in the menu${seen.remote ? ', though the engine has Remote Playback (AirPlay)' : ''}`;
+    return `no Chromecast mark on the top bar${seen.remote ? ', though the engine has Remote Playback (AirPlay)' : ''}`;
   },
 
   /** No notifications permission in Safari: the switch is not offered, and asking is refused without Safari being asked. */

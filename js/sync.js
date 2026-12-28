@@ -40,8 +40,10 @@ const QUOTA = 100 * 1024;
 // Not in the app for the iPhone and the iPad, nor in the Android app on a
 // phone or a tablet (js/platform.js): their engines have a storage.sync,
 // but one that stays on the device and syncs nowhere, so the box in
-// Settings would promise what does not happen.
-const area = () => (native ? undefined : api.storage.sync);
+// Settings would promise what does not happen. Safari's is the same: Apple
+// lists it as implemented without the syncing.
+const safari = typeof location !== 'undefined' && location.protocol === 'safari-web-extension:';
+const area = () => (native || safari ? undefined : api.storage.sync);
 
 /* --------------------------------------------------------------- coding */
 

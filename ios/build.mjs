@@ -57,7 +57,7 @@ const EXTENSION = join(DIST, 'extension');
 // The page's language codes are the .lproj names, except where iOS wants
 // the variety spelled out: the Portuguese here is Brazil's and the Serbian
 // is written in Latin script (js/i18n.js says the same to the page).
-const LPROJ = { pt: 'pt-BR', sr: 'sr-Latn' };
+export const LPROJ = { pt: 'pt-BR', sr: 'sr-Latn' };
 const LOCAL_NETWORK = 'ios.localnetwork';
 // The shell's own two strings (PlayerViewController.fail), by their names
 // in Localizable.strings: the page that would say them did not load.

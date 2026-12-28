@@ -1,0 +1,201 @@
+Kepuli-TV — App Store Connect copy for the Safari extension on the Mac
+======================================================================
+The Mac App Store's counterpart of store/appstore.txt, whose rules hold here
+too: no other platform, browser or product is named (2.3.10), nothing is
+promised that the extension does not do in Safari (2.3.1), and no real
+provider, address, person or phone number is written here. Nothing is sent
+by a tool: the owner pastes it, on their own go (AGENTS.md rule 2). The build
+and its signing are in safari/AGENTS.md.
+
+The texts do NOT speak of recording. Guideline 5.2.3 forbids saving media
+from third-party sources without their authorisation, and the owner has not
+yet decided whether the Safari extension keeps the feature. If it stays, the
+description and the review notes must name it: a hidden feature is refused
+under 2.3.1.
+
+English (U.K.) is the primary language and Finnish the second, as for the
+iPhone and iPad app. The window and the player speak 30.
+
+
+--- APP INFORMATION ---------------------------------------------------------
+
+=== NAME ===
+Kepuli-TV for Safari
+=== END ===
+
+  Not the iPhone app's name: that is a record of its own, and a name can be
+  used once in the store.
+
+=== SUBTITLE en-GB ===
+IPTV player with a TV guide
+=== END ===
+
+=== SUBTITLE fi ===
+IPTV-soitin ja ohjelmaopas
+=== END ===
+
+Platform             macOS, 26.0 or later
+Bundle ID            io.github.bigtimesam.kepulitv.safari
+                     (the extension's: the same with .Extension after it)
+SKU                  kepuli-tv-safari
+Primary category     Entertainment
+Secondary category   Utilities
+Content rights       As in store/appstore.txt.
+Age rating           The answers of store/appstore.txt.
+App privacy          Data not collected, as in store/appstore.txt.
+Encryption           Exempt (ITSAppUsesNonExemptEncryption is NO in the app).
+Price                Free, no purchases (the owner, 2026-12-28).
+Availability         All countries and regions.
+Copyright            2026 and the seller's name.
+
+
+--- URLS --------------------------------------------------------------------
+
+Marketing URL        (left empty: the site's front page is about other browsers)
+Support URL          https://kepuli.tv/troubleshooting/
+Privacy policy URL   https://kepuli.tv/privacy/
+
+
+--- VERSION INFORMATION -----------------------------------------------------
+
+=== PROMOTIONAL TEXT en-GB ===
+Your own IPTV subscription in a Safari tab: channels that open in seconds, a programme guide, films and series.
+=== END ===
+
+=== PROMOTIONAL TEXT fi ===
+Oma IPTV-tilauksesi Safarin välilehdellä: sekunneissa avautuvat kanavat, ohjelmaopas, elokuvat ja sarjat.
+=== END ===
+
+=== KEYWORDS en-GB ===
+m3u,xtream,stalker,epg,subtitles,playlist,live tv,extension,mkv,xmltv,channels,series,films,stream
+=== END ===
+
+=== KEYWORDS fi ===
+m3u,xtream,stalker,epg,tekstitys,soittolista,suora tv,laajennus,mkv,xmltv,kanavat,sarjat,elokuvat
+=== END ===
+
+=== DESCRIPTION en-GB ===
+Kepuli-TV is a Safari extension that plays the IPTV subscription you already have: an M3U playlist, an Xtream Codes account or a Stalker portal. It opens in a tab of its own from the button in Safari's toolbar.
+
+• Channels open in a second or two, even from an enormous catalogue
+• Hundreds of messy categories become a tidy list of countries
+• A programme guide (EPG) that fills the window, with catch-up where your provider offers it
+• MKV films and episodes play, with their subtitles and surround sound
+
+
+WHAT YOU GET
+
+• Paste the link your provider sent you and the settings fill themselves.
+• Several accounts: Xtream Codes, an M3U playlist with its XMLTV guide, or a Stalker portal with your box's MAC address.
+• Search that ignores accents and word order, and a filter in every menu.
+• Whatever you left halfway waits at the top, and the next episode starts by itself.
+• Nothing blocks the window while data loads, and what is playing keeps playing.
+• Made for accounts with one connection: switching channels waits for the provider to free it instead of failing.
+• Films and series as covers, with plots, ratings and seasons.
+• Favourites, viewing history and resume positions.
+• Choose the picture's size, up to 4K, where a channel is sent in several. The best one is the default.
+• Keep only the countries you watch, and only the film and series categories you want.
+• Search the programmes of every channel at once.
+• Older broadcast formats play too: interlaced picture, MPEG-2, AC-3 sound.
+• A dark or a light look, and the keyboard reaches everything.
+• In 30 languages.
+
+
+PRIVATE BY DESIGN
+
+No account with us, no ads, no tracking. Kepuli-TV reads none of the pages you browse. It talks to your own provider's server and asks for your permission for that address first. Channel logos may load from a public logo collection.
+
+
+PLEASE NOTE
+
+Kepuli-TV contains no channels, films or playlists and comes with no provider. You need an IPTV subscription or a playlist of your own. Use it only for content you have the right to watch.
+
+
+GET STARTED
+
+Open the app once and turn the extension on in Safari's settings, under Extensions. Press Kepuli-TV's button in Safari's toolbar, then paste the address your provider sent you.
+=== END ===
+
+=== DESCRIPTION fi ===
+Kepuli-TV on Safarin laajennus, joka toistaa IPTV-tilauksen, joka sinulla jo on: M3U-soittolistan, Xtream Codes -tilin tai Stalker-portaalin. Se avautuu omalle välilehdelleen Safarin työkalurivin painikkeesta.
+
+• Kanavat avautuvat sekunnissa tai kahdessa, valtavastakin valikoimasta
+• Sadoista sekavista kategorioista tulee siisti luettelo maita
+• Koko ikkunan täyttävä ohjelmaopas (EPG) ja jälkikatselu, kun palveluntarjoajasi tarjoaa sen
+• MKV-elokuvat ja -jaksot toistuvat tekstityksineen ja tilaäänineen
+
+
+MITÄ SAAT
+
+• Liitä palveluntarjoajasi lähettämä linkki, niin asetukset täyttyvät itsestään.
+• Useita tilejä: Xtream Codes, M3U-soittolista XMLTV-oppaineen tai Stalker-portaali laitteesi MAC-osoitteella.
+• Haku, joka ei välitä aksenteista eikä sanajärjestyksestä, ja suodatin jokaisessa valikossa.
+• Kesken jäänyt odottaa ylimpänä, ja seuraava jakso alkaa itsestään.
+• Mikään ei peitä ikkunaa tietojen latautuessa, ja toisto jatkuu.
+• Tehty tileille, joissa on yksi yhteys: kanavan vaihto odottaa, että palveluntarjoaja vapauttaa yhteyden, eikä epäonnistu.
+• Elokuvat ja sarjat kansikuvina, mukana juonet, arviot ja kaudet.
+• Suosikit, katseluhistoria ja jatkokohdat.
+• Valitse kuvan tarkkuus, jopa 4K, kun kanava lähetetään usealla tarkkuudella. Paras on oletus.
+• Säilytä vain maat, joita katsot, ja vain haluamasi elokuva- ja sarjakategoriat.
+• Hae kaikkien kanavien ohjelmista kerralla.
+• Vanhemmatkin lähetysmuodot toistuvat: lomitettu kuva, MPEG-2 ja AC-3-ääni.
+• Tumma tai vaalea ulkoasu, ja kaikki toimii näppäimistöllä.
+• 30 kielellä.
+
+
+YKSITYISYYS EDELLÄ
+
+Ei rekisteröitymistä, ei mainoksia, ei seurantaa. Kepuli-TV ei lue selaamiasi sivuja. Se on yhteydessä oman palveluntarjoajasi palvelimeen ja kysyy siihen ensin luvan. Kanavien logot voidaan ladata julkisesta logokokoelmasta.
+
+
+HUOMAA
+
+Kepuli-TV ei sisällä kanavia, elokuvia eikä soittolistoja, eikä sen mukana tule palveluntarjoajaa. Tarvitset oman IPTV-tilauksen tai soittolistan. Käytä sitä vain sisältöön, jota sinulla on oikeus katsoa.
+
+
+ALOITA
+
+Avaa sovellus kerran ja ota laajennus käyttöön Safarin asetusten kohdassa Laajennukset. Paina Kepuli-TV:n painiketta Safarin työkalurivillä ja liitä palveluntarjoajasi lähettämä osoite.
+=== END ===
+
+
+--- SCREENSHOTS -------------------------------------------------------------
+
+Five, 2560 × 1600, PNG without an alpha channel, of the mock's demo account:
+  KEPULI_BROWSER=safari KEPULI_MOCK_PORT=8794 node dev/store-screenshots.mjs
+into brand/safari-screenshots/, in the order 01 channels, 02 guide,
+05 movie, 04 subtitles, 03 series.
+
+
+--- APP REVIEW INFORMATION --------------------------------------------------
+
+Sign-in required     No. The demo's address and the review contact are in
+                     ~/.config/kepuli-tv/ios/ and are typed in from there.
+
+=== REVIEW NOTES ===
+Kepuli-TV is a Safari web extension: an IPTV player for a subscription or a playlist the viewer already has. It includes no channels, films, playlists or provider directory. The app's own window shows whether the extension is on and opens Safari's settings for it; the player is the extension.
+
+TO TRY IT
+1. Open Kepuli-TV and press Open Safari's settings. Turn the extension on under Extensions.
+2. Press Kepuli-TV's button in Safari's toolbar. The player opens in a tab.
+3. Paste the demo address given in the notes' first line into the first field and press Connect. The demo is the project's own server, and everything in it is invented.
+4. Safari asks whether the extension may access that server: choose Always Allow. The channels appear.
+5. Press a channel to play it. Guide opens the programme guide; Movies and Series have the films.
+
+PERMISSIONS
+The extension has no content scripts and reads no web page. It asks for access to one server at a time, the viewer's own provider's, when the viewer connects to it. declarativeNetRequest sets the User-Agent and Referer headers that some of those servers require, on requests to them alone.
+
+CONTENT AND RIGHTS
+The viewer supplies the subscription and is responsible for their right to watch it, as the description says. The developer has no relationship with any provider. The source code is public.
+=== END ===
+
+
+--- OPEN BEFORE SUBMISSION --------------------------------------------------
+
+  • The owner's decision on recording (the top of this file).
+  • The membership active, and the certificates: safari/AGENTS.md, Signing
+    for the store.
+  • The five pictures.
+  • The privacy policy names the browsers it covers and says what each does
+    with synced data: Safari joins it, in 30 languages, when the extension
+    is submitted. The site and the README name Safari once it is in the store.

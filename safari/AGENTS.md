@@ -15,9 +15,11 @@ free development certificate of the owner's Apple account.
 | File | What |
 | --- | --- |
 | `build.mjs` | `safari/dist/extension` (the Firefox package with the manifest rewritten), the Xcode project by `xcrun safari-web-extension-converter`, and the ad hoc signed app `dist/build/Build/Products/Debug/Kepuli-TV.app` |
-| `build.mjs --store` | the Mac App Store's Release archive, unsigned, in `dist/safari/`, with the version, the category and the icon; the copy this Mac's Safari runs is left alone. Missing before a submission: signing, the app's own window (the converter's, in English alone), the store's texts and pictures |
+| `build.mjs --store` | the Mac App Store's Release archive, unsigned, in `dist/safari/`, with the version, the category and the icon; the copy this Mac's Safari runs is left alone |
+| `app/` | the app's one window, put in place of the converter's: whether the extension is on, how to open the player and a button to Safari's settings, in the player's 30 languages (`safari.*` in `js/i18n.js`, which the build writes into Info.plist) |
+| `shots-driver.mjs` | the Mac App Store's pictures: `KEPULI_BROWSER=safari KEPULI_MOCK_PORT=8794 node dev/store-screenshots.mjs`, 2560 x 1600 of the page alone, which needs a Retina display |
 | `drive.mjs` | Safari driven by AppleScript: `start`, `eval`, `press`, `dialog` |
-| `check.mjs` | the scenarios: `node safari/check.mjs [scenario …]` (start, connect, deny, live, mp4, mkv, record, cast, reminders), against a mock of its own on 8794 |
+| `check.mjs` | the scenarios: `node safari/check.mjs [scenario …]` (start, connect, deny, live, mp4, mkv, record, sync, cast, reminders), against a mock of its own on 8794 |
 | `scripts/*.applescript` | what `drive.mjs` runs |
 
 ## What differs in Safari (measured in Safari 26.5, macOS 26.5)
@@ -49,6 +51,9 @@ free development certificate of the owner's Apple account.
   seconds to appear, and for a while after that press the page's elements
   were gone from the accessibility tree until the page was loaded again:
   `press` then finds nothing.
+- **No sync between computers.** `storage.sync` is there but stays on the
+  Mac (Apple's compatibility page lists it so), and the box in Settings is
+  not shown (`js/sync.js`).
 - **No Chromecast**: Safari has Remote Playback, but for AirPlay alone, so
   the menu's Cast to a Chromecast is not offered (`supported` in
   `js/cast.js` tells WebKit by `ManagedMediaSource`). AirPlay is in the
@@ -78,6 +83,26 @@ while **Allow unsigned extensions** is ticked, which it forgets when it
 quits and asks the user's password to tick again: that route needs the
 owner at every start of Safari.
 
+## Signing for the store
+
+Not run yet: it needs the paid membership and the API key that
+`ios/RELEASE.md` describes, and becomes a verb of `build.mjs` once it has
+succeeded. The texts are in `store/macappstore.txt`. After `node
+safari/build.mjs --store`:
+
+```sh
+xcodebuild -exportArchive -archivePath dist/safari/Kepuli-TV-<version>.xcarchive \
+  -exportPath dist/safari/export -exportOptionsPlist dist/safari/ExportOptions.plist \
+  -allowProvisioningUpdates \
+  -authenticationKeyPath <key> -authenticationKeyID <keyId> -authenticationKeyIssuerID <issuerId>
+```
+
+with the options of the iPhone app's export (`method` `app-store-connect`,
+`signingStyle` `automatic`, `teamID`). An unsigned archive may be refused
+there, as the sandbox entitlement is given when it is signed: then the
+archive is made with the team instead of `CODE_SIGNING_ALLOWED=NO`. The
+package is a `.pkg`, uploaded with `altool` on the owner's go.
+
 ## Running it in Safari
 
 The owner allows this Mac's own Safari for testing (they do not use it).
@@ -99,6 +124,15 @@ The owner allows this Mac's own Safari for testing (they do not use it).
    '<expression>'` runs code in the page.
 
 ## Traps
+
+- **Safari may want the owner's Touch ID to turn the extension on.** It
+  sees that a script ticked the box ("an app or service that interfered with
+  clicking", 2026-12-28, after the fourth time in a quarter of an hour) and
+  the box stays empty, after a restart of Safari too. That is its protection:
+  the owner ticks it, then `start` again. So do not `reload` for every small
+  change; gather them.
+- **Opening the built app closes the player's tab** in Safari, as macOS
+  registers the extension again: `start` afterwards.
 
 - **One built copy, in one place.** Safari crashed twice (2026-11-18,
   EXC_BAD_ACCESS in `WebExtensionContext::loadDeclarativeNetRequestRules`,

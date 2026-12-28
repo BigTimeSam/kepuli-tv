@@ -54,13 +54,19 @@ on run argv
     set all_ to entire contents of window "Extensions"
     set lastBox to missing value
     set done to false
+    set isOn to false
     repeat with c in all_
       try
         if (role of c) is "AXCheckBox" then set lastBox to c
         if (role of c) is "AXStaticText" and not done then
           if (value of c) starts with "Kepuli-TV" then
             if (value of lastBox) is 0 then click lastBox
-            delay 1
+            -- A build just made takes some seconds to be on, and its toolbar button comes after that.
+            repeat 8 times
+              if (value of lastBox) is 1 then exit repeat
+              delay 1
+            end repeat
+            set isOn to (value of lastBox) is 1
             set said to said & "extension = " & (value of lastBox) & "; "
             set done to true
           end if
@@ -71,19 +77,28 @@ on run argv
     -- The settings window closed, the toolbar button pressed.
     click (first button of window "Extensions" whose subrole is "AXCloseButton")
     delay 1
-    set bw to window 1
-    set all_ to entire contents of bw
-    repeat with c in all_
-      try
-        if (role of c) is "AXButton" then
-          if (description of c) contains "Kepuli" then
+    -- Safari asks for the owner's Touch ID when it sees a script tick the box (safari/AGENTS.md).
+    if done and not isOn then return said & "Safari did not turn it on: the owner ticks it by hand, then start again"
+    set pressed to false
+    repeat 4 times
+      set all_ to entire contents of window 1
+      repeat with c in all_
+        try
+          if (role of c) is "AXButton" and (description of c) contains "Kepuli" then
             click c
-            set said to said & "toolbar button pressed"
+            set pressed to true
             exit repeat
           end if
-        end if
-      end try
+        end try
+      end repeat
+      if pressed then exit repeat
+      delay 1
     end repeat
+    if pressed then
+      set said to said & "toolbar button pressed"
+    else
+      set said to said & "no toolbar button"
+    end if
   end tell
   return said
 end run

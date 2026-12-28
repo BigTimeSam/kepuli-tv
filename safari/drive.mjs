@@ -48,6 +48,11 @@ export const off = () => script('off', [], 90000);
  */
 export function reload(takeOver = false) {
   const here = dirname(fileURLToPath(import.meta.url));
+  // Turning it off presses in Safari's settings, which needs Safari there.
+  if (spawnSync('pgrep', ['-x', 'Safari']).status !== 0) {
+    spawnSync('open', ['-a', 'Safari']);
+    spawnSync('sleep', ['5']);
+  }
   const said = [off()];
   const built = spawnSync(process.execPath, [join(here, 'build.mjs'), ...(takeOver ? ['--take-over'] : [])], { encoding: 'utf8' });
   if (built.status !== 0) throw new Error((built.stdout + built.stderr).trim());

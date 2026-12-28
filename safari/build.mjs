@@ -15,7 +15,8 @@
 // Firefox's:
 //   1. extension/   firefox/dist/ (firefox/build.mjs, which also refuses when the two
 //                   manifests disagree), with the manifest rewritten for Safari
-//   2. project/     the converter's Xcode project, the extension's files copied into it
+//   2. project/     the converter's Xcode project, the extension's files copied into it, and
+//                   the app's own window (safari/app/) in place of the converter's
 //   3. build/       xcodebuild's products: build/Build/Products/Debug/Kepuli-TV.app
 //
 // The package is Firefox's, not Chrome's: in WebKit a manifest with
@@ -55,6 +56,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { homedir } from 'node:os';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LPROJ } from '../ios/build.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
@@ -138,22 +140,44 @@ if (!existsSync(pbx)) fail(`the converter left no project at ${pbx}:\n${said}`);
 // the ones that end in ".Extension".
 writeFileSync(pbx, readFileSync(pbx, 'utf8').replace(/PRODUCT_BUNDLE_IDENTIFIER = "?([^";]+)"?;/g,
   (line, id) => `PRODUCT_BUNDLE_IDENTIFIER = ${/\.Extension$/.test(id) ? EXTENSION_ID : APP_ID};`));
+// The app's window is ours: the converter's is in English alone, quits when
+// it opens Safari's settings, and has a Help menu with nothing behind it.
+const shell = (...path) => join(projectDir, NAME, ...path);
+for (const [file, ...to] of [['AppDelegate.swift'], ['ViewController.swift'], ['Script.js', 'Resources'], ['Style.css', 'Resources'], ['Main.html', 'Resources', 'Base.lproj']]) {
+  if (!existsSync(shell(...to, file))) fail(`the converter no longer writes ${[...to, file].join('/')}: its window has changed`);
+  cpSync(join(HERE, 'app', file), shell(...to, file));
+}
+// Its words, by language, and the list of languages: what macOS chooses the
+// window's language from, and what the App Store says the app speaks.
+const { LANGUAGES, loadLanguage, setLanguage, t } = await import('../js/i18n.js');
+const words = {};
+for (const lang of Object.keys(LANGUAGES)) {
+  await loadLanguage(lang);
+  setLanguage(lang);
+  words[LPROJ[lang] || lang] = Object.fromEntries(['on', 'off', 'open', 'quit'].map((name) => [name, t(`safari.${name}`)]));
+}
+const info = shell('Info.plist');
+run('plutil', ['-replace', 'KepuliWords', '-json', JSON.stringify(words), info]);
+run('plutil', ['-replace', 'CFBundleLocalizations', '-json', JSON.stringify(Object.keys(words)), info]);
 console.log(`${relative(ROOT, PROJECT)}    the Xcode project`);
 if (process.argv.includes('--project')) process.exit(0);
 
-/* 3. The store's archive. */
+/* 3. The app's settings, for both builds. */
+// The oldest macOS is the one whose WebKit is that of the iPhone app's
+// oldest iOS: no older Safari has been tried. The build number rises
+// with the version, as the iPhone app's does (ios/build.mjs).
+const [major, minor, patch] = manifest.version.split('.').map(Number);
+const settings = {
+  MARKETING_VERSION: manifest.version,
+  CURRENT_PROJECT_VERSION: `${major * 10000 + minor * 100 + patch}.1`,
+  MACOSX_DEPLOYMENT_TARGET: '26.0',
+  INFOPLIST_KEY_LSApplicationCategoryType: 'public.app-category.entertainment',
+  INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: 'NO',
+};
+const given = Object.entries(settings).map(([key, value]) => `${key}=${value}`);
+
+/* 4. The store's archive. */
 if (STORE) {
-  // The oldest macOS is the one whose WebKit is that of the iPhone app's
-  // oldest iOS: no older Safari has been tried. The build number rises
-  // with the version, as the iPhone app's does (ios/build.mjs).
-  const [major, minor, patch] = manifest.version.split('.').map(Number);
-  const settings = {
-    MARKETING_VERSION: manifest.version,
-    CURRENT_PROJECT_VERSION: `${major * 10000 + minor * 100 + patch}.1`,
-    MACOSX_DEPLOYMENT_TARGET: '26.0',
-    INFOPLIST_KEY_LSApplicationCategoryType: 'public.app-category.entertainment',
-    INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: 'NO',
-  };
   // The converter's icon is the 128 px one drawn large; the store asks for 1024.
   const icons = join(projectDir, NAME, 'Assets.xcassets', 'AppIcon.appiconset');
   const master = join(DIST, 'icon-1024.png');
@@ -165,7 +189,7 @@ if (STORE) {
   const archive = join(DIST, `${NAME}-${manifest.version}.xcarchive`);
   run('xcodebuild', ['-project', join(projectDir, `${NAME}.xcodeproj`), '-scheme', NAME, '-configuration', 'Release', '-derivedDataPath', BUILD,
     '-destination', 'generic/platform=macOS', '-archivePath', archive, 'CODE_SIGNING_ALLOWED=NO',
-    ...Object.entries(settings).map(([key, value]) => `${key}=${value}`), 'archive'], { maxBuffer: 1 << 28 });
+    ...given, 'archive'], { maxBuffer: 1 << 28 });
   const plist = (path, key) => run('plutil', ['-extract', key, 'raw', path]).trim();
   const made = join(archive, 'Products', 'Applications', `${NAME}.app`, 'Contents');
   for (const [key, want] of [['CFBundleShortVersionString', settings.MARKETING_VERSION], ['CFBundleVersion', settings.CURRENT_PROJECT_VERSION],
@@ -179,10 +203,10 @@ if (STORE) {
   process.exit(0);
 }
 
-/* 4. The app. */
+/* 5. The app. */
 const teamFile = join(homedir(), '.config', 'kepuli-tv', 'safari', 'team');
 const team = process.env.KEPULI_APPLE_TEAM || (existsSync(teamFile) ? readFileSync(teamFile, 'utf8').trim() : '');
-run('xcodebuild', ['-project', join(projectDir, `${NAME}.xcodeproj`), '-scheme', NAME, '-configuration', 'Debug', '-derivedDataPath', BUILD,
+run('xcodebuild', ['-project', join(projectDir, `${NAME}.xcodeproj`), '-scheme', NAME, '-configuration', 'Debug', '-derivedDataPath', BUILD, ...given,
   ...(team ? ['-allowProvisioningUpdates', 'CODE_SIGN_STYLE=Automatic', `DEVELOPMENT_TEAM=${team}`]
     : ['CODE_SIGN_IDENTITY=-', 'CODE_SIGNING_REQUIRED=NO', 'DEVELOPMENT_TEAM=']), 'build']);
 const app = join(BUILD, 'Build', 'Products', 'Debug', `${NAME}.app`);
