@@ -1141,10 +1141,14 @@ async function player(d) {
   const channel = await d.page(`const n = await import('./js/nativeplayer.js'); const { playback } = await import('./js/playing.js');
     if (!await openTab('live', 2)) return null; rows()[0].click();
     if (!await until(() => n.nativePlaying() && n.nativePlace().position > 1, 40000)) return { played: false, engine: playback.engineKey };
-    const from = n.nativePlace().position; await pause(4500);
-    return { played: true, advanced: n.nativePlace().position - from, engine: playback.engineKey, src: video.currentSrc, box: ${BOX}, title: title() };`);
+    // The app says the place every two seconds (NativePlayer's beat), so it
+    // is timed from one word to a later one: over a fixed wait of 4.5 s the
+    // page may have heard of 2.7 s only, which failed here run after run.
+    const word = async () => { const last = n.nativePlace().position; await until(() => n.nativePlace().position !== last, 6000); return { at: performance.now(), position: n.nativePlace().position }; };
+    const first = await word(); await word(); const then = await word();
+    return { played: true, advanced: then.position - first.position, seconds: (then.at - first.at) / 1000, engine: playback.engineKey, src: video.currentSrc, box: ${BOX}, title: title() };`);
   assert(channel?.played, `no channel played in the app's player: ${JSON.stringify(channel)}`);
-  assert(channel.advanced >= 3 && channel.engine === null && !channel.src, `the channel in the app's player: ${JSON.stringify(channel)}`);
+  assert(channel.advanced >= 3 && Math.abs(channel.advanced / channel.seconds - 1) < 0.2 && channel.engine === null && !channel.src, `the channel in the app's player: ${JSON.stringify(channel)}`);
   const on = await d.state();
   const near = (a, b) => a.every((value, i) => Math.abs(value - b[i]) <= 1);
   assert(on.player.on && on.player.state === 'playing' && on.player.live && !on.player.hidden && near(on.player.frame, channel.box) && on.idleTimerDisabled === true,
@@ -1188,7 +1192,7 @@ async function player(d) {
   } finally {
     process.env.KEPULI_MOCK_LIVE_WINDOW = '';
   }
-  return `${channel.title} advanced ${channel.advanced.toFixed(1)} s in 4.5 s in the app's player, in the page's box, with the page's own picture empty; a film's place was kept at ${Math.round(film.kept)} s and its end emptied the player; a live channel listing five minutes was wound back ${Math.round(wound.live - wound.back)} s in the app's player`;
+  return `${channel.title} advanced ${channel.advanced.toFixed(1)} s in ${channel.seconds.toFixed(1)} s in the app's player, in the page's box, with the page's own picture empty; a film's place was kept at ${Math.round(film.kept)} s and its end emptied the player; a live channel listing five minutes was wound back ${Math.round(wound.live - wound.back)} s in the app's player`;
 }
 
 const SCENARIOS = {
